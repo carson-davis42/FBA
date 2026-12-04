@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Bracket } from '../playoffs/Bracket';
@@ -147,13 +147,42 @@ describe('PastBracket rounds layout (32 and 64 slots)', () => {
     expect(container.querySelectorAll('.cols-col:last-child .champ-badge')).toHaveLength(1);
   });
 
-  it('slides the bracket to a round when its header is clicked', () => {
+  it('makes a clicked round the first column, its games spaced like the first round, and steps back from the bar', () => {
     const { container } = render(<PastBracket bracket={full(5)} teams={[]} season={11} />);
     const box = container.querySelector('.bracket.cols') as HTMLElement;
     const scrollTo = vi.fn();
     box.scrollTo = scrollTo as unknown as typeof box.scrollTo;
+    const cols = () => [...container.querySelectorAll('.cols-col')];
+    const spans = (i: number) => [...cols()[i].querySelectorAll<HTMLElement>('.col-slot')].map(s => s.style.getPropertyValue('--span'));
+    expect(spans(2)[0]).toBe('4');
+    expect(screen.queryByRole('group', { name: 'Bracket rounds' })).toBeNull();
+
     fireEvent.click(screen.getByRole('button', { name: 'Elite 8' }));
     expect(scrollTo).toHaveBeenCalledTimes(1);
+    expect(cols().map(c => c.classList.contains('gone'))).toEqual([true, true, false, false, false]);
+    expect(cols()[2].className).toContain('first');
+    expect(spans(2)).toEqual(['1', '1', '1', '1']);
+    expect(spans(3)).toEqual(['2', '2']);
+    expect(spans(4)).toEqual(['4']);
+
+    const bar = screen.getByRole('group', { name: 'Bracket rounds' });
+    fireEvent.click(within(bar).getByRole('button', { name: '‹ Sweet 16' }));
+    expect(cols().map(c => c.classList.contains('gone'))).toEqual([true, false, false, false, false]);
+    fireEvent.click(within(bar).getByRole('button', { name: '‹ Round of 32' }));
+    expect(cols().some(c => c.classList.contains('gone'))).toBe(false);
+    expect(screen.queryByRole('group', { name: 'Bracket rounds' })).toBeNull();
+  });
+
+  it('goes back to the whole bracket from the bar, or by clicking the round in focus again', () => {
+    const { container } = render(<PastBracket bracket={full(6)} teams={[]} season={63} />);
+    const gone = () => container.querySelectorAll('.cols-col.gone').length;
+    fireEvent.click(screen.getByRole('button', { name: 'Final Four' }));
+    expect(gone()).toBe(4);
+    fireEvent.click(screen.getByRole('button', { name: 'Whole bracket' }));
+    expect(gone()).toBe(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Sweet 16' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sweet 16' }));
+    expect(gone()).toBe(0);
   });
 
   it('labels a 32-team page from its field size, and shows scores and OT tags in the cards', () => {
