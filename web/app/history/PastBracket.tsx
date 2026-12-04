@@ -1,8 +1,8 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import type { FranchisesFile, PastBracket as PastBracketDoc, PastSeries, PastSide, Team } from '../../engine/shared/types';
 import { ChampBadge, SideRow } from '../playoffs/Bracket';
 import { TeamFull } from './useTeams';
+import { RoundColumns, type RoundColumn } from '../components/RoundColumns';
 
 const SCORE = /^(\d+)[–-](\d+)(?: (\d?OT))?$/;
 
@@ -47,79 +47,19 @@ export function roundLabel(rounds: number, round: number): string {
   return teams === 2 ? 'Championship' : teams === 4 ? 'Final Four' : teams === 8 ? 'Elite 8' : teams === 16 ? 'Sweet 16' : `Round of ${teams}`;
 }
 
-/** A first-round slot's height when it can't be measured (a game card and its padding). */
-const SLOT_FALLBACK = 76;
-
-/**
- * The big brackets (5 or more rounds): one-sided, left to right, every round a column with its games spread so each sits between the two it
- * came from. Clicking a round's header makes it the first column: the rounds before it fold away to the left, and its games close up to the
- * spacing of first-round games (the later rounds close up with them). A bar above the bracket steps back a round or shows the whole bracket.
- */
+/** The big brackets (5 or more rounds): one-sided, left to right, a column per round (see RoundColumns for the round focus). */
 function ColumnsBracket({ bracket, ...rest }: BracketProps) {
   const R = bracket.rounds;
   const byId = new Map(bracket.series.map(s => [s.id, s]));
-  const box = useRef<HTMLDivElement>(null);
-  const [focus, setFocus] = useState(1);
-  const [slot, setSlot] = useState(SLOT_FALLBACK);
-  // The first-round slot height, from the tallest game card (records and OT tags make some taller), so the spacing matches the drawn cards.
-  useLayoutEffect(() => {
-    const cards = [...(box.current?.querySelectorAll<HTMLElement>('.cols-col.first-round .series-box') ?? [])];
-    const tallest = Math.max(0, ...cards.map(c => c.offsetHeight));
-    if (tallest > 0) setSlot(tallest + 6);
-  }, [bracket]);
-  const show = (r: number) => {
-    setFocus(r);
-    const el = box.current;
-    if (el && typeof el.scrollTo === 'function') el.scrollTo({ left: 0, behavior: 'smooth' });
-  };
-  const style = { '--slot': `${slot}px` } as CSSProperties;
-  return (
-    <div className="cols-wrap">
-      {focus > 1 && (
-        <div className="cols-bar" role="group" aria-label="Bracket rounds">
-          <button type="button" className="btn" onClick={() => show(focus - 1)}>‹ {roundLabel(R, focus - 1)}</button>
-          {focus > 2 && <button type="button" className="btn" onClick={() => show(1)}>Whole bracket</button>}
-          <span className="muted">Showing from the {roundLabel(R, focus)}</span>
-        </div>
-      )}
-      <div className="bracket cols" ref={box} style={style}>
-        {Array.from({ length: R }, (_, i) => i + 1).map(r => {
-          const n = 2 ** (R - r);
-          const gone = r < focus;
-          const span = gone ? 1 : 2 ** (r - focus);
-          return (
-            <div
-              key={r}
-              className={`cols-col${r === R ? ' last' : ''}${r === focus ? ' first' : ''}${r === 1 ? ' first-round' : ''}${gone ? ' gone' : ''}`}
-              aria-hidden={gone || undefined}
-            >
-              <h3 className="col-head">
-                <button
-                  type="button" tabIndex={gone ? -1 : undefined} aria-pressed={r === focus && focus > 1}
-                  title={r === focus ? (focus > 1 ? 'Show the whole bracket' : undefined) : 'Start the bracket at this round'}
-                  onClick={() => show(r === focus ? 1 : r)}
-                >
-                  {roundLabel(R, r)}
-                </button>
-              </h3>
-              <div className="col-slots">
-                {Array.from({ length: n }, (_, k) => {
-                  const s = byId.get(`R${r}-${k + 1}`);
-                  return (
-                    <div key={k} className="col-slot" style={{ '--span': span } as CSSProperties}>
-                      {s && (s.home || s.away)
-                        ? <SeriesBox s={s} finals={r === R} {...rest} />
-                        : <div className="series-box empty" aria-hidden="true" />}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
+  const rounds: RoundColumn[] = Array.from({ length: R }, (_, i) => i + 1).map(r => ({
+    key: r,
+    label: roundLabel(R, r),
+    slots: Array.from({ length: 2 ** (R - r) }, (_, k) => {
+      const s = byId.get(`R${r}-${k + 1}`);
+      return s && (s.home || s.away) ? <SeriesBox s={s} finals={r === R} {...rest} /> : null;
+    }),
+  }));
+  return <RoundColumns rounds={rounds} className="linked" />;
 }
 
 /** The small brackets (up to 16 teams) in the app bracket's style: left half, the final, mirrored right half. */

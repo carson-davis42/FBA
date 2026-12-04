@@ -3,6 +3,7 @@ import type { KnockoutGame, KnockoutRound, PlayersFile, SummaryFile, Team, World
 import type { WorldCupState } from '../../engine/wc/worldcup';
 import { TeamName } from '../components/TeamName';
 import { MvpCard } from './MvpCard';
+import { RoundColumns } from '../components/RoundColumns';
 import type { WcFail, WcOkOrWrites } from './useWcRun';
 
 const ROUNDS: { id: KnockoutRound; label: string }[] = [
@@ -50,21 +51,20 @@ export function KnockoutTab({ wc, byId, season, state, players, summary, blocked
         </div>
       )}
       <div className="table-wrap">
-        <div className="wc-bracket">
-          {ROUNDS.map(r => (
-            <div key={r.id} className={`wc-round${r.id === 'F' ? ' wc-round-final' : ''}`}>
-              <h4>{r.label}</h4>
-              {wc.knockout.filter(k => k.round === r.id).map(g => (
-                <div key={g.id} className="card wc-match" aria-label={g.id}>
-                  {side(g, 'home')}
-                  {side(g, 'away')}
-                  {g.game && <Link className="wc-glink" to={`/league/fbawc/game/${g.game.gameNo}`}>Box score</Link>}
-                  {!g.game && next?.slotId === g.id && <Link className="wc-glink" to={`/league/fbawc/game/${next.gameNo}`}>Watch</Link>}
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
+        <RoundColumns
+          className="wc-bracket"
+          rounds={ROUNDS.map(r => ({
+            key: r.id, label: r.label, className: `wc-round${r.id === 'F' ? ' wc-round-final' : ''}`,
+            slots: wc.knockout.filter(k => k.round === r.id).map(g => (
+              <div key={g.id} className="card wc-match" aria-label={g.id}>
+                {side(g, 'home')}
+                {side(g, 'away')}
+                {g.game && <Link className="wc-glink" to={`/league/fbawc/game/${g.game.gameNo}`}>Box score</Link>}
+                {!g.game && next?.slotId === g.id && <Link className="wc-glink" to={`/league/fbawc/game/${next.gameNo}`}>Watch</Link>}
+              </div>
+            )),
+          }))}
+        />
       </div>
       {wc.champion && <MvpCard wc={wc} state={state} players={players} byId={byId} season={season} summary={summary} blocked={blocked} run={run} />}
     </div>
