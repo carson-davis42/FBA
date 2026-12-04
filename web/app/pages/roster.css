@@ -39,7 +39,7 @@ legend { font-weight: 700; margin-bottom: 4px; }
 .payroll { margin: var(--s2) 0 var(--s3); }
 .payroll-label { font-size: var(--fs-sm); font-weight: 700; color: var(--muted); margin-bottom: 4px; }
 .payroll-track { position: relative; height: 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
-.payroll-track i { display: block; height: 100%; background: var(--team, var(--accent)); transition: width var(--dur) var(--ease); }
+.payroll-track i { display: block; height: 100%; background: var(--team-line, var(--team, var(--accent))); transition: width var(--dur) var(--ease); }
 .payroll-track i.over { background: var(--accent); }
 .payroll-tick { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--text); }
 .payroll-marks { position: relative; height: 16px; font-size: var(--fs-xs); font-weight: 700; color: var(--muted); }

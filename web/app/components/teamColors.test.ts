@@ -20,7 +20,15 @@ describe('teamTheme', () => {
     expect(teamTheme(team('ZZZ'), 'fba').primary).toBe('hsl(10 55% 36%)');
   });
   it('exposes CSS variables', () => {
-    expect(teamVars({ primary: '#000', secondary: '#111', ink: '#fff' })).toEqual({ '--team': '#000', '--team-2': '#111', '--team-ink': '#fff' });
+    expect(teamVars({ primary: '#000', secondary: '#111', ink: '#fff' })).toEqual({ '--team': '#000', '--team-2': '#111', '--team-ink': '#fff', '--team-line': '#000' });
+  });
+  it('draws thin accents in the school colour when the badge background is white', () => {
+    const baylor = { teamId: 'BAY', name: 'Baylor', abbr: 'BAY', group: 'B12', logoFolder: null, badge: { bg: '#FEFEFE', fg: '#111', accent: '#144935' } };
+    const vars = teamVars(teamTheme(baylor, 'fbajc')) as Record<string, string>;
+    expect(vars['--team-line']).toBe('#144935');
+    expect(vars['--team']).toBe('#FEFEFE');
+    const iowaState = { ...baylor, badge: { bg: '#8E1F31', fg: '#fff', accent: '#FBC834' } };
+    expect((teamVars(teamTheme(iowaState, 'fbajc')) as Record<string, string>)['--team-line']).toBe('#8E1F31');
   });
   it('inkFor uses relative luminance', () => {
     expect(inkFor('#F2B516')).toBe('#111');

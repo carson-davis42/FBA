@@ -84,6 +84,10 @@ export function lightAccent(theme: TeamTheme): string {
   return lum(theme.primary) > NEAR_WHITE && lum(theme.secondary) <= NEAR_WHITE ? theme.secondary : theme.primary;
 }
 
+/**
+ * The CSS variables for a team. `--team-line` is the colour of thin accents on a light page (card banners, the active tab, bars): the primary,
+ * or the secondary when the primary is near white, so a school whose badge background is white still shows its colour.
+ */
 export function teamVars(theme: TeamTheme): CSSProperties {
-  return { '--team': theme.primary, '--team-2': theme.secondary, '--team-ink': theme.ink } as CSSProperties;
+  return { '--team': theme.primary, '--team-2': theme.secondary, '--team-ink': theme.ink, '--team-line': lightAccent(theme) } as CSSProperties;
 }
