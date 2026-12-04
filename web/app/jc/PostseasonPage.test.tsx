@@ -135,7 +135,10 @@ describe('PostseasonPage', () => {
     expect(screen.getByRole('button', { name: 'Region 1' }).getAttribute('aria-pressed')).toBe('false');
     cleanup();
     mount(ready, '/league/fbajc/postseason?tab=nit&region=-1');
-    expect((await screen.findByRole('button', { name: 'Final' })).getAttribute('aria-pressed')).toBe('true');
+    // The region tab, not the bracket's Final round header.
+    await screen.findAllByRole('button', { name: 'Final' });
+    const tab = [...document.querySelectorAll('.jc-tabs button')].find(b => b.textContent === 'Final')!;
+    expect(tab.getAttribute('aria-pressed')).toBe('true');
   });
 
   it('plays an NIT round: 16 first-round games, then a save of the postseason and rosters', async () => {

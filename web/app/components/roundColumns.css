@@ -1,0 +1,24 @@
+/* Brackets drawn as columns (RoundColumns): one per round, each game centred between the two it came from. */
+.bracket.cols { display: flex; overflow-x: auto; max-width: 100%; padding: var(--s1) var(--s1) var(--s3); }
+.bracket.cols { gap: 28px; }
+.cols-col { display: flex; flex-direction: column; width: 220px; flex: none; transition: width var(--dur-slow, 0.45s) var(--ease), margin var(--dur-slow, 0.45s) var(--ease), opacity var(--dur-slow, 0.45s) var(--ease); }
+/* A round before the one in focus folds away to the left. */
+.cols-col.gone { width: 0; margin-right: -28px; opacity: 0; overflow: hidden; pointer-events: none; }
+.cols-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s2); }
+.col-head { margin: 0 0 var(--s2); font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); text-align: center; }
+.col-head button { all: unset; cursor: pointer; padding: 2px var(--s2); border-radius: var(--r); }
+.col-head button:hover, .col-head button:focus-visible { background: var(--row-alt); color: var(--text); }
+.col-slots { display: flex; flex-direction: column; }
+/* Each slot is as tall as the first-round slots it spans from the round in focus, so a focused round sits as close as the first round. */
+.col-slot { position: relative; flex: none; display: flex; align-items: center; padding: 3px 0; box-sizing: border-box; height: calc(var(--slot, 76px) * var(--span, 1)); transition: height var(--dur-slow, 0.45s) var(--ease); }
+.cols-col.gone .col-slot { height: var(--slot, 76px); }
+@media (prefers-reduced-motion: reduce) { .cols-col, .col-slot { transition: none; } }
+/* The past brackets draw the lines joining each game to the next round. */
+.col-slot .series-box { width: 100%; }
+.cols.linked .cols-col:not(.last) .col-slot .series-box::after { content: ''; position: absolute; top: 50%; left: 100%; width: 14px; height: 1px; background: var(--border); }
+.cols.linked .cols-col:not(.first):not(.first-round) .col-slot .series-box::before { content: ''; position: absolute; top: 50%; right: 100%; width: 14px; height: 1px; background: var(--border); }
+.cols.linked .cols-col:not(.last) .col-slot::after { content: ''; position: absolute; right: -14px; width: 1px; background: var(--border); }
+.cols.linked .cols-col:not(.last) .col-slot:nth-child(odd)::after { top: 50%; bottom: 0; }
+.cols.linked .cols-col:not(.last) .col-slot:nth-child(even)::after { top: 0; bottom: 50%; }
+.cols-col .series-box.empty::before, .cols-col .series-box.empty::after { display: none; }
+
