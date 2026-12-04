@@ -1064,6 +1064,83 @@
       "lines": [
         "S81 class created: 30 recruits"
       ]
+    },
+    {
+      "seq": 98,
+      "batchId": "bmx9fh971q1g84",
+      "type": "commit",
+      "teams": [
+        "LSU"
+      ],
+      "lines": [
+        "Kaito Fujimoto (5★ C) commits to LSU"
+      ]
+    },
+    {
+      "seq": 99,
+      "batchId": "bmx9fhgyu5bed3",
+      "type": "commit",
+      "teams": [
+        "TTU"
+      ],
+      "lines": [
+        "Isaiah Tolliver (5★ PF) commits to Texas Tech"
+      ]
+    },
+    {
+      "seq": 100,
+      "batchId": "bmx9ficjilae0u",
+      "type": "commit",
+      "teams": [
+        "ILL"
+      ],
+      "lines": [
+        "Mateus Almeida (4★ SG) commits to Illinois"
+      ]
+    },
+    {
+      "seq": 101,
+      "batchId": "bmx9fj55quy8yj",
+      "type": "commit",
+      "teams": [
+        "ARIZ"
+      ],
+      "lines": [
+        "Elias Thornbury (4★ SF) commits to Arizona"
+      ]
+    },
+    {
+      "seq": 102,
+      "batchId": "bmx9fjtxtz60zn",
+      "type": "portal",
+      "teams": [
+        "UNC"
+      ],
+      "lines": [
+        "Gareth Bouchard (So SG, 78) enters the transfer portal from North Carolina"
+      ]
+    },
+    {
+      "seq": 103,
+      "batchId": "bmx9fjtxtz60zn",
+      "type": "commit",
+      "teams": [
+        "UNC"
+      ],
+      "lines": [
+        "Jayce Drexel (So SG, transfer from Arkansas) commits to North Carolina"
+      ]
+    },
+    {
+      "seq": 104,
+      "batchId": "bmx9fl0lg7t744",
+      "type": "commit",
+      "teams": [
+        "MISSST"
+      ],
+      "lines": [
+        "Reed Brooks (Sr PG, transfer from BYU) commits to Mississippi State"
+      ]
     }
   ]
 }

@@ -504,6 +504,20 @@
       "lines": [
         "D2 Draft #39: MC selects C-Nash Holland"
       ]
+    },
+    {
+      "seq": 47,
+      "batchId": "bmx9g9in9j6vrk",
+      "type": "awards",
+      "teams": [
+        "MOS",
+        "DUB",
+        "MAN",
+        "STO"
+      ],
+      "lines": [
+        "S80 D2 awards: Premier League MVP Kayden Kelley (MOS), World League MVP Kip Jensen (DUB), United League MVP Sam Bussey (MAN), International League MVP Asher Wainwright (STO)"
+      ]
     }
   ]
 }

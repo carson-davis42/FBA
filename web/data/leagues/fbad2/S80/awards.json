@@ -1,0 +1,28 @@
+{
+  "league": "fbad2",
+  "season": 80,
+  "locked": true,
+  "awards": [
+    {
+      "award": "MVP-PL",
+      "playerId": "p00344",
+      "teamId": "MOS"
+    },
+    {
+      "award": "MVP-WL",
+      "playerId": "p00242",
+      "teamId": "DUB"
+    },
+    {
+      "award": "MVP-UL",
+      "playerId": "p00156",
+      "teamId": "MAN"
+    },
+    {
+      "award": "MVP-IL",
+      "playerId": "p00426",
+      "teamId": "STO"
+    }
+  ],
+  "allFba": null
+}
