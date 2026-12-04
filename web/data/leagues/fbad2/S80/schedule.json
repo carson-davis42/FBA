@@ -1,0 +1,4808 @@
+{
+  "league": "fbad2",
+  "season": 80,
+  "locked": false,
+  "games": [
+    {
+      "gameNo": 1,
+      "home": "BA",
+      "away": "AUS"
+    },
+    {
+      "gameNo": 2,
+      "home": "ATH",
+      "away": "TAM"
+    },
+    {
+      "gameNo": 3,
+      "home": "OSA",
+      "away": "ROT"
+    },
+    {
+      "gameNo": 4,
+      "home": "SYD",
+      "away": "KIEV"
+    },
+    {
+      "gameNo": 5,
+      "home": "HAM",
+      "away": "MOS"
+    },
+    {
+      "gameNo": 6,
+      "home": "FLO",
+      "away": "KIEV"
+    },
+    {
+      "gameNo": 7,
+      "home": "GUAD",
+      "away": "ZUR"
+    },
+    {
+      "gameNo": 8,
+      "home": "MAN",
+      "away": "ROT"
+    },
+    {
+      "gameNo": 9,
+      "home": "MAD",
+      "away": "GUAD"
+    },
+    {
+      "gameNo": 10,
+      "home": "SYD",
+      "away": "DBA"
+    },
+    {
+      "gameNo": 11,
+      "home": "SP",
+      "away": "LYON"
+    },
+    {
+      "gameNo": 12,
+      "home": "MIA",
+      "away": "MUN"
+    },
+    {
+      "gameNo": 13,
+      "home": "BER",
+      "away": "LIS"
+    },
+    {
+      "gameNo": 14,
+      "home": "EDI",
+      "away": "OSL"
+    },
+    {
+      "gameNo": 15,
+      "home": "EDI",
+      "away": "RIO"
+    },
+    {
+      "gameNo": 16,
+      "home": "MAD",
+      "away": "LON"
+    },
+    {
+      "gameNo": 17,
+      "home": "BUD",
+      "away": "CAS"
+    },
+    {
+      "gameNo": 18,
+      "home": "CAS",
+      "away": "VIE"
+    },
+    {
+      "gameNo": 19,
+      "home": "OMA",
+      "away": "GLAS"
+    },
+    {
+      "gameNo": 20,
+      "home": "GLAS",
+      "away": "LAG"
+    },
+    {
+      "gameNo": 21,
+      "home": "OSL",
+      "away": "CAI"
+    },
+    {
+      "gameNo": 22,
+      "home": "BEI",
+      "away": "SYD"
+    },
+    {
+      "gameNo": 23,
+      "home": "MOS",
+      "away": "EDM"
+    },
+    {
+      "gameNo": 24,
+      "home": "ZUR",
+      "away": "MIL"
+    },
+    {
+      "gameNo": 25,
+      "home": "SALZ",
+      "away": "OTT"
+    },
+    {
+      "gameNo": 26,
+      "home": "CAI",
+      "away": "STO"
+    },
+    {
+      "gameNo": 27,
+      "home": "TOK",
+      "away": "ZAG"
+    },
+    {
+      "gameNo": 28,
+      "home": "NAP",
+      "away": "BRUS"
+    },
+    {
+      "gameNo": 29,
+      "home": "ROME",
+      "away": "MAD"
+    },
+    {
+      "gameNo": 30,
+      "home": "MC",
+      "away": "LYON"
+    },
+    {
+      "gameNo": 31,
+      "home": "MUN",
+      "away": "JOH"
+    },
+    {
+      "gameNo": 32,
+      "home": "DUB",
+      "away": "CAS"
+    },
+    {
+      "gameNo": 33,
+      "home": "DBA",
+      "away": "SHAN"
+    },
+    {
+      "gameNo": 34,
+      "home": "AMS",
+      "away": "SYD"
+    },
+    {
+      "gameNo": 35,
+      "home": "COP",
+      "away": "LIS"
+    },
+    {
+      "gameNo": 36,
+      "home": "EDI",
+      "away": "FRAN"
+    },
+    {
+      "gameNo": 37,
+      "home": "BEL",
+      "away": "ZAG"
+    },
+    {
+      "gameNo": 38,
+      "home": "ZAG",
+      "away": "MUM"
+    },
+    {
+      "gameNo": 39,
+      "home": "SJ",
+      "away": "ACK"
+    },
+    {
+      "gameNo": 40,
+      "home": "CAS",
+      "away": "STP"
+    },
+    {
+      "gameNo": 41,
+      "home": "WAR",
+      "away": "LIV"
+    },
+    {
+      "gameNo": 42,
+      "home": "LUX",
+      "away": "EDI"
+    },
+    {
+      "gameNo": 43,
+      "home": "PAR",
+      "away": "WAR"
+    },
+    {
+      "gameNo": 44,
+      "home": "SHAN",
+      "away": "BARC"
+    },
+    {
+      "gameNo": 45,
+      "home": "OSL",
+      "away": "IST"
+    },
+    {
+      "gameNo": 46,
+      "home": "DHA",
+      "away": "CAS"
+    },
+    {
+      "gameNo": 47,
+      "home": "REC",
+      "away": "LUX"
+    },
+    {
+      "gameNo": 48,
+      "home": "SJ",
+      "away": "REC"
+    },
+    {
+      "gameNo": 49,
+      "home": "ZUR",
+      "away": "BER"
+    },
+    {
+      "gameNo": 50,
+      "home": "BA",
+      "away": "OTT"
+    },
+    {
+      "gameNo": 51,
+      "home": "STO",
+      "away": "IST"
+    },
+    {
+      "gameNo": 52,
+      "home": "MAN",
+      "away": "BARC"
+    },
+    {
+      "gameNo": 53,
+      "home": "LIV",
+      "away": "NAP"
+    },
+    {
+      "gameNo": 54,
+      "home": "MIA",
+      "away": "TOK"
+    },
+    {
+      "gameNo": 55,
+      "home": "STP",
+      "away": "BUD"
+    },
+    {
+      "gameNo": 56,
+      "home": "HAM",
+      "away": "EDM"
+    },
+    {
+      "gameNo": 57,
+      "home": "LAG",
+      "away": "FRAN"
+    },
+    {
+      "gameNo": 58,
+      "home": "BA",
+      "away": "COP"
+    },
+    {
+      "gameNo": 59,
+      "home": "STP",
+      "away": "DHA"
+    },
+    {
+      "gameNo": 60,
+      "home": "MIA",
+      "away": "SP"
+    },
+    {
+      "gameNo": 61,
+      "home": "VIE",
+      "away": "DUB"
+    },
+    {
+      "gameNo": 62,
+      "home": "BEI",
+      "away": "MAN"
+    },
+    {
+      "gameNo": 63,
+      "home": "DBA",
+      "away": "PAR"
+    },
+    {
+      "gameNo": 64,
+      "home": "TAM",
+      "away": "ACK"
+    },
+    {
+      "gameNo": 65,
+      "home": "ATH",
+      "away": "EDI"
+    },
+    {
+      "gameNo": 66,
+      "home": "AUS",
+      "away": "BA"
+    },
+    {
+      "gameNo": 67,
+      "home": "MIL",
+      "away": "LIS"
+    },
+    {
+      "gameNo": 68,
+      "home": "BEL",
+      "away": "MUM"
+    },
+    {
+      "gameNo": 69,
+      "home": "OSA",
+      "away": "FLO"
+    },
+    {
+      "gameNo": 70,
+      "home": "OMA",
+      "away": "STO"
+    },
+    {
+      "gameNo": 71,
+      "home": "LUX",
+      "away": "RIO"
+    },
+    {
+      "gameNo": 72,
+      "home": "MOS",
+      "away": "LON"
+    },
+    {
+      "gameNo": 73,
+      "home": "JOH",
+      "away": "MUM"
+    },
+    {
+      "gameNo": 74,
+      "home": "MC",
+      "away": "STP"
+    },
+    {
+      "gameNo": 75,
+      "home": "BEI",
+      "away": "BRUS"
+    },
+    {
+      "gameNo": 76,
+      "home": "LIV",
+      "away": "AMS"
+    },
+    {
+      "gameNo": 77,
+      "home": "SALZ",
+      "away": "HAM"
+    },
+    {
+      "gameNo": 78,
+      "home": "LON",
+      "away": "ROME"
+    },
+    {
+      "gameNo": 79,
+      "home": "EDI",
+      "away": "ATH"
+    },
+    {
+      "gameNo": 80,
+      "home": "ROT",
+      "away": "LIV"
+    },
+    {
+      "gameNo": 81,
+      "home": "COP",
+      "away": "BER"
+    },
+    {
+      "gameNo": 82,
+      "home": "MC",
+      "away": "DHA"
+    },
+    {
+      "gameNo": 83,
+      "home": "BER",
+      "away": "MIL"
+    },
+    {
+      "gameNo": 84,
+      "home": "BEL",
+      "away": "VIE"
+    },
+    {
+      "gameNo": 85,
+      "home": "FLO",
+      "away": "DBA"
+    },
+    {
+      "gameNo": 86,
+      "home": "LUX",
+      "away": "FRAN"
+    },
+    {
+      "gameNo": 87,
+      "home": "DUB",
+      "away": "MC"
+    },
+    {
+      "gameNo": 88,
+      "home": "ROME",
+      "away": "HAM"
+    },
+    {
+      "gameNo": 89,
+      "home": "RIO",
+      "away": "CAI"
+    },
+    {
+      "gameNo": 90,
+      "home": "BRUS",
+      "away": "AMS"
+    },
+    {
+      "gameNo": 91,
+      "home": "LUX",
+      "away": "OMA"
+    },
+    {
+      "gameNo": 92,
+      "home": "LYON",
+      "away": "MC"
+    },
+    {
+      "gameNo": 93,
+      "home": "NAP",
+      "away": "PAR"
+    },
+    {
+      "gameNo": 94,
+      "home": "SHAN",
+      "away": "NAP"
+    },
+    {
+      "gameNo": 95,
+      "home": "LAG",
+      "away": "REC"
+    },
+    {
+      "gameNo": 96,
+      "home": "ACK",
+      "away": "FRAN"
+    },
+    {
+      "gameNo": 97,
+      "home": "BARC",
+      "away": "MAN"
+    },
+    {
+      "gameNo": 98,
+      "home": "LUX",
+      "away": "IST"
+    },
+    {
+      "gameNo": 99,
+      "home": "LIV",
+      "away": "KIEV"
+    },
+    {
+      "gameNo": 100,
+      "home": "LON",
+      "away": "SALZ"
+    },
+    {
+      "gameNo": 101,
+      "home": "LIV",
+      "away": "OSA"
+    },
+    {
+      "gameNo": 102,
+      "home": "JOH",
+      "away": "CAS"
+    },
+    {
+      "gameNo": 103,
+      "home": "AUS",
+      "away": "LIS"
+    },
+    {
+      "gameNo": 104,
+      "home": "MUN",
+      "away": "DUB"
+    },
+    {
+      "gameNo": 105,
+      "home": "DHA",
+      "away": "SP"
+    },
+    {
+      "gameNo": 106,
+      "home": "SJ",
+      "away": "LUX"
+    },
+    {
+      "gameNo": 107,
+      "home": "COP",
+      "away": "EDM"
+    },
+    {
+      "gameNo": 108,
+      "home": "GUAD",
+      "away": "SALZ"
+    },
+    {
+      "gameNo": 109,
+      "home": "EDI",
+      "away": "TAM"
+    },
+    {
+      "gameNo": 110,
+      "home": "DBA",
+      "away": "WAR"
+    },
+    {
+      "gameNo": 111,
+      "home": "MOS",
+      "away": "OTT"
+    },
+    {
+      "gameNo": 112,
+      "home": "ACK",
+      "away": "GLAS"
+    },
+    {
+      "gameNo": 113,
+      "home": "BUD",
+      "away": "TOK"
+    },
+    {
+      "gameNo": 114,
+      "home": "KIEV",
+      "away": "BEI"
+    },
+    {
+      "gameNo": 115,
+      "home": "OTT",
+      "away": "BA"
+    },
+    {
+      "gameNo": 116,
+      "home": "SJ",
+      "away": "IST"
+    },
+    {
+      "gameNo": 117,
+      "home": "CAI",
+      "away": "RIO"
+    },
+    {
+      "gameNo": 118,
+      "home": "JOH",
+      "away": "TOK"
+    },
+    {
+      "gameNo": 119,
+      "home": "BRUS",
+      "away": "FLO"
+    },
+    {
+      "gameNo": 120,
+      "home": "MIA",
+      "away": "ZAG"
+    },
+    {
+      "gameNo": 121,
+      "home": "LAG",
+      "away": "STO"
+    },
+    {
+      "gameNo": 122,
+      "home": "KIEV",
+      "away": "AMS"
+    },
+    {
+      "gameNo": 123,
+      "home": "PAR",
+      "away": "NAP"
+    },
+    {
+      "gameNo": 124,
+      "home": "LON",
+      "away": "MAD"
+    },
+    {
+      "gameNo": 125,
+      "home": "OSA",
+      "away": "BARC"
+    },
+    {
+      "gameNo": 126,
+      "home": "MUN",
+      "away": "SP"
+    },
+    {
+      "gameNo": 127,
+      "home": "VIE",
+      "away": "STP"
+    },
+    {
+      "gameNo": 128,
+      "home": "RIO",
+      "away": "TAM"
+    },
+    {
+      "gameNo": 129,
+      "home": "LYON",
+      "away": "MUN"
+    },
+    {
+      "gameNo": 130,
+      "home": "LAG",
+      "away": "OMA"
+    },
+    {
+      "gameNo": 131,
+      "home": "BUD",
+      "away": "STP"
+    },
+    {
+      "gameNo": 132,
+      "home": "SJ",
+      "away": "OSL"
+    },
+    {
+      "gameNo": 133,
+      "home": "GLAS",
+      "away": "OMA"
+    },
+    {
+      "gameNo": 134,
+      "home": "SHAN",
+      "away": "KIEV"
+    },
+    {
+      "gameNo": 135,
+      "home": "BER",
+      "away": "ROME"
+    },
+    {
+      "gameNo": 136,
+      "home": "LIV",
+      "away": "ROT"
+    },
+    {
+      "gameNo": 137,
+      "home": "BEL",
+      "away": "MUN"
+    },
+    {
+      "gameNo": 138,
+      "home": "MIL",
+      "away": "ROME"
+    },
+    {
+      "gameNo": 139,
+      "home": "TOK",
+      "away": "MUM"
+    },
+    {
+      "gameNo": 140,
+      "home": "IST",
+      "away": "REC"
+    },
+    {
+      "gameNo": 141,
+      "home": "CAI",
+      "away": "ATH"
+    },
+    {
+      "gameNo": 142,
+      "home": "GUAD",
+      "away": "ROME"
+    },
+    {
+      "gameNo": 143,
+      "home": "AUS",
+      "away": "SALZ"
+    },
+    {
+      "gameNo": 144,
+      "home": "EDM",
+      "away": "HAM"
+    },
+    {
+      "gameNo": 145,
+      "home": "HAM",
+      "away": "ZUR"
+    },
+    {
+      "gameNo": 146,
+      "home": "WAR",
+      "away": "BARC"
+    },
+    {
+      "gameNo": 147,
+      "home": "MIL",
+      "away": "OTT"
+    },
+    {
+      "gameNo": 148,
+      "home": "VIE",
+      "away": "MUM"
+    },
+    {
+      "gameNo": 149,
+      "home": "IST",
+      "away": "OSL"
+    },
+    {
+      "gameNo": 150,
+      "home": "BRUS",
+      "away": "NAP"
+    },
+    {
+      "gameNo": 151,
+      "home": "ZUR",
+      "away": "COP"
+    },
+    {
+      "gameNo": 152,
+      "home": "FLO",
+      "away": "WAR"
+    },
+    {
+      "gameNo": 153,
+      "home": "DHA",
+      "away": "MIA"
+    },
+    {
+      "gameNo": 154,
+      "home": "SP",
+      "away": "MC"
+    },
+    {
+      "gameNo": 155,
+      "home": "OSA",
+      "away": "SYD"
+    },
+    {
+      "gameNo": 156,
+      "home": "GLAS",
+      "away": "ACK"
+    },
+    {
+      "gameNo": 157,
+      "home": "CAS",
+      "away": "ZAG"
+    },
+    {
+      "gameNo": 158,
+      "home": "STO",
+      "away": "ATH"
+    },
+    {
+      "gameNo": 159,
+      "home": "ROME",
+      "away": "AUS"
+    },
+    {
+      "gameNo": 160,
+      "home": "CAS",
+      "away": "LYON"
+    },
+    {
+      "gameNo": 161,
+      "home": "ATH",
+      "away": "FRAN"
+    },
+    {
+      "gameNo": 162,
+      "home": "LUX",
+      "away": "REC"
+    },
+    {
+      "gameNo": 163,
+      "home": "BUD",
+      "away": "MIA"
+    },
+    {
+      "gameNo": 164,
+      "home": "BEL",
+      "away": "JOH"
+    },
+    {
+      "gameNo": 165,
+      "home": "BA",
+      "away": "MOS"
+    },
+    {
+      "gameNo": 166,
+      "home": "LIS",
+      "away": "SALZ"
+    },
+    {
+      "gameNo": 167,
+      "home": "AMS",
+      "away": "NAP"
+    },
+    {
+      "gameNo": 168,
+      "home": "BA",
+      "away": "GUAD"
+    },
+    {
+      "gameNo": 169,
+      "home": "BARC",
+      "away": "ROT"
+    },
+    {
+      "gameNo": 170,
+      "home": "LIS",
+      "away": "EDM"
+    },
+    {
+      "gameNo": 171,
+      "home": "SHAN",
+      "away": "BEI"
+    },
+    {
+      "gameNo": 172,
+      "home": "DUB",
+      "away": "ZAG"
+    },
+    {
+      "gameNo": 173,
+      "home": "AMS",
+      "away": "PAR"
+    },
+    {
+      "gameNo": 174,
+      "home": "TAM",
+      "away": "LAG"
+    },
+    {
+      "gameNo": 175,
+      "home": "MAN",
+      "away": "KIEV"
+    },
+    {
+      "gameNo": 176,
+      "home": "MAD",
+      "away": "ROME"
+    },
+    {
+      "gameNo": 177,
+      "home": "LON",
+      "away": "COP"
+    },
+    {
+      "gameNo": 178,
+      "home": "COP",
+      "away": "AUS"
+    },
+    {
+      "gameNo": 179,
+      "home": "MIA",
+      "away": "DHA"
+    },
+    {
+      "gameNo": 180,
+      "home": "BRUS",
+      "away": "ROT"
+    },
+    {
+      "gameNo": 181,
+      "home": "ROT",
+      "away": "DBA"
+    },
+    {
+      "gameNo": 182,
+      "home": "MOS",
+      "away": "MIL"
+    },
+    {
+      "gameNo": 183,
+      "home": "DUB",
+      "away": "VIE"
+    },
+    {
+      "gameNo": 184,
+      "home": "ROT",
+      "away": "WAR"
+    },
+    {
+      "gameNo": 185,
+      "home": "EDI",
+      "away": "OMA"
+    },
+    {
+      "gameNo": 186,
+      "home": "BUD",
+      "away": "JOH"
+    },
+    {
+      "gameNo": 187,
+      "home": "BER",
+      "away": "EDM"
+    },
+    {
+      "gameNo": 188,
+      "home": "CAI",
+      "away": "FRAN"
+    },
+    {
+      "gameNo": 189,
+      "home": "TOK",
+      "away": "MC"
+    },
+    {
+      "gameNo": 190,
+      "home": "LIV",
+      "away": "PAR"
+    },
+    {
+      "gameNo": 191,
+      "home": "LUX",
+      "away": "GLAS"
+    },
+    {
+      "gameNo": 192,
+      "home": "PAR",
+      "away": "SHAN"
+    },
+    {
+      "gameNo": 193,
+      "home": "DBA",
+      "away": "OSA"
+    },
+    {
+      "gameNo": 194,
+      "home": "BEI",
+      "away": "PAR"
+    },
+    {
+      "gameNo": 195,
+      "home": "REC",
+      "away": "ATH"
+    },
+    {
+      "gameNo": 196,
+      "home": "RIO",
+      "away": "STO"
+    },
+    {
+      "gameNo": 197,
+      "home": "OTT",
+      "away": "MOS"
+    },
+    {
+      "gameNo": 198,
+      "home": "GUAD",
+      "away": "MOS"
+    },
+    {
+      "gameNo": 199,
+      "home": "SYD",
+      "away": "MAN"
+    },
+    {
+      "gameNo": 200,
+      "home": "SALZ",
+      "away": "ZUR"
+    },
+    {
+      "gameNo": 201,
+      "home": "IST",
+      "away": "ACK"
+    },
+    {
+      "gameNo": 202,
+      "home": "FLO",
+      "away": "NAP"
+    },
+    {
+      "gameNo": 203,
+      "home": "OMA",
+      "away": "OSL"
+    },
+    {
+      "gameNo": 204,
+      "home": "SJ",
+      "away": "RIO"
+    },
+    {
+      "gameNo": 205,
+      "home": "ZAG",
+      "away": "BEL"
+    },
+    {
+      "gameNo": 206,
+      "home": "REC",
+      "away": "TAM"
+    },
+    {
+      "gameNo": 207,
+      "home": "SP",
+      "away": "VIE"
+    },
+    {
+      "gameNo": 208,
+      "home": "MIL",
+      "away": "MAD"
+    },
+    {
+      "gameNo": 209,
+      "home": "LYON",
+      "away": "VIE"
+    },
+    {
+      "gameNo": 210,
+      "home": "MUM",
+      "away": "MIA"
+    },
+    {
+      "gameNo": 211,
+      "home": "EDM",
+      "away": "LIS"
+    },
+    {
+      "gameNo": 212,
+      "home": "DHA",
+      "away": "TOK"
+    },
+    {
+      "gameNo": 213,
+      "home": "BUD",
+      "away": "SP"
+    },
+    {
+      "gameNo": 214,
+      "home": "OMA",
+      "away": "SJ"
+    },
+    {
+      "gameNo": 215,
+      "home": "AUS",
+      "away": "COP"
+    },
+    {
+      "gameNo": 216,
+      "home": "BEI",
+      "away": "WAR"
+    },
+    {
+      "gameNo": 217,
+      "home": "OMA",
+      "away": "LAG"
+    },
+    {
+      "gameNo": 218,
+      "home": "MAN",
+      "away": "LIV"
+    },
+    {
+      "gameNo": 219,
+      "home": "OSL",
+      "away": "STO"
+    },
+    {
+      "gameNo": 220,
+      "home": "SYD",
+      "away": "SHAN"
+    },
+    {
+      "gameNo": 221,
+      "home": "GLAS",
+      "away": "TAM"
+    },
+    {
+      "gameNo": 222,
+      "home": "AMS",
+      "away": "OSA"
+    },
+    {
+      "gameNo": 223,
+      "home": "SP",
+      "away": "JOH"
+    },
+    {
+      "gameNo": 224,
+      "home": "BER",
+      "away": "OTT"
+    },
+    {
+      "gameNo": 225,
+      "home": "MIA",
+      "away": "LYON"
+    },
+    {
+      "gameNo": 226,
+      "home": "LON",
+      "away": "GUAD"
+    },
+    {
+      "gameNo": 227,
+      "home": "STP",
+      "away": "VIE"
+    },
+    {
+      "gameNo": 228,
+      "home": "BARC",
+      "away": "LIV"
+    },
+    {
+      "gameNo": 229,
+      "home": "MAD",
+      "away": "SALZ"
+    },
+    {
+      "gameNo": 230,
+      "home": "OSL",
+      "away": "ACK"
+    },
+    {
+      "gameNo": 231,
+      "home": "COP",
+      "away": "ZUR"
+    },
+    {
+      "gameNo": 232,
+      "home": "MUN",
+      "away": "MC"
+    },
+    {
+      "gameNo": 233,
+      "home": "BRUS",
+      "away": "BEI"
+    },
+    {
+      "gameNo": 234,
+      "home": "CAI",
+      "away": "REC"
+    },
+    {
+      "gameNo": 235,
+      "home": "SP",
+      "away": "DUB"
+    },
+    {
+      "gameNo": 236,
+      "home": "MUM",
+      "away": "BEL"
+    },
+    {
+      "gameNo": 237,
+      "home": "BARC",
+      "away": "FLO"
+    },
+    {
+      "gameNo": 238,
+      "home": "MAD",
+      "away": "HAM"
+    },
+    {
+      "gameNo": 239,
+      "home": "REC",
+      "away": "FRAN"
+    },
+    {
+      "gameNo": 240,
+      "home": "MUM",
+      "away": "STP"
+    },
+    {
+      "gameNo": 241,
+      "home": "ZUR",
+      "away": "AUS"
+    },
+    {
+      "gameNo": 242,
+      "home": "WAR",
+      "away": "BRUS"
+    },
+    {
+      "gameNo": 243,
+      "home": "ACK",
+      "away": "OMA"
+    },
+    {
+      "gameNo": 244,
+      "home": "SHAN",
+      "away": "SYD"
+    },
+    {
+      "gameNo": 245,
+      "home": "JOH",
+      "away": "MUN"
+    },
+    {
+      "gameNo": 246,
+      "home": "OSA",
+      "away": "KIEV"
+    },
+    {
+      "gameNo": 247,
+      "home": "MUN",
+      "away": "ZAG"
+    },
+    {
+      "gameNo": 248,
+      "home": "LYON",
+      "away": "DUB"
+    },
+    {
+      "gameNo": 249,
+      "home": "LIS",
+      "away": "ZUR"
+    },
+    {
+      "gameNo": 250,
+      "home": "BEL",
+      "away": "CAS"
+    },
+    {
+      "gameNo": 251,
+      "home": "MIL",
+      "away": "LON"
+    },
+    {
+      "gameNo": 252,
+      "home": "COP",
+      "away": "HAM"
+    },
+    {
+      "gameNo": 253,
+      "home": "OTT",
+      "away": "LON"
+    },
+    {
+      "gameNo": 254,
+      "home": "EDI",
+      "away": "LAG"
+    },
+    {
+      "gameNo": 255,
+      "home": "TOK",
+      "away": "DUB"
+    },
+    {
+      "gameNo": 256,
+      "home": "BA",
+      "away": "ZUR"
+    },
+    {
+      "gameNo": 257,
+      "home": "IST",
+      "away": "OMA"
+    },
+    {
+      "gameNo": 258,
+      "home": "DBA",
+      "away": "SYD"
+    },
+    {
+      "gameNo": 259,
+      "home": "HAM",
+      "away": "GUAD"
+    },
+    {
+      "gameNo": 260,
+      "home": "MAN",
+      "away": "OSA"
+    },
+    {
+      "gameNo": 261,
+      "home": "OMA",
+      "away": "FRAN"
+    },
+    {
+      "gameNo": 262,
+      "home": "ROME",
+      "away": "EDM"
+    },
+    {
+      "gameNo": 263,
+      "home": "GLAS",
+      "away": "FRAN"
+    },
+    {
+      "gameNo": 264,
+      "home": "CAI",
+      "away": "LAG"
+    },
+    {
+      "gameNo": 265,
+      "home": "SHAN",
+      "away": "FLO"
+    },
+    {
+      "gameNo": 266,
+      "home": "TAM",
+      "away": "EDI"
+    },
+    {
+      "gameNo": 267,
+      "home": "OSL",
+      "away": "ATH"
+    },
+    {
+      "gameNo": 268,
+      "home": "LIS",
+      "away": "BER"
+    },
+    {
+      "gameNo": 269,
+      "home": "MUN",
+      "away": "DHA"
+    },
+    {
+      "gameNo": 270,
+      "home": "BUD",
+      "away": "MUN"
+    },
+    {
+      "gameNo": 271,
+      "home": "GLAS",
+      "away": "RIO"
+    },
+    {
+      "gameNo": 272,
+      "home": "STO",
+      "away": "OSL"
+    },
+    {
+      "gameNo": 273,
+      "home": "PAR",
+      "away": "AMS"
+    },
+    {
+      "gameNo": 274,
+      "home": "OSL",
+      "away": "SJ"
+    },
+    {
+      "gameNo": 275,
+      "home": "SALZ",
+      "away": "BA"
+    },
+    {
+      "gameNo": 276,
+      "home": "MIL",
+      "away": "MOS"
+    },
+    {
+      "gameNo": 277,
+      "home": "NAP",
+      "away": "DBA"
+    },
+    {
+      "gameNo": 278,
+      "home": "BUD",
+      "away": "ZAG"
+    },
+    {
+      "gameNo": 279,
+      "home": "ROT",
+      "away": "BEI"
+    },
+    {
+      "gameNo": 280,
+      "home": "ACK",
+      "away": "IST"
+    },
+    {
+      "gameNo": 281,
+      "home": "AUS",
+      "away": "MIL"
+    },
+    {
+      "gameNo": 282,
+      "home": "MC",
+      "away": "TOK"
+    },
+    {
+      "gameNo": 283,
+      "home": "STP",
+      "away": "LYON"
+    },
+    {
+      "gameNo": 284,
+      "home": "JOH",
+      "away": "STP"
+    },
+    {
+      "gameNo": 285,
+      "home": "MAN",
+      "away": "FLO"
+    },
+    {
+      "gameNo": 286,
+      "home": "OTT",
+      "away": "GUAD"
+    },
+    {
+      "gameNo": 287,
+      "home": "ACK",
+      "away": "RIO"
+    },
+    {
+      "gameNo": 288,
+      "home": "BUD",
+      "away": "MUM"
+    },
+    {
+      "gameNo": 289,
+      "home": "DBA",
+      "away": "KIEV"
+    },
+    {
+      "gameNo": 290,
+      "home": "FLO",
+      "away": "BRUS"
+    },
+    {
+      "gameNo": 291,
+      "home": "BA",
+      "away": "EDM"
+    },
+    {
+      "gameNo": 292,
+      "home": "AMS",
+      "away": "BEI"
+    },
+    {
+      "gameNo": 293,
+      "home": "DHA",
+      "away": "ZAG"
+    },
+    {
+      "gameNo": 294,
+      "home": "LYON",
+      "away": "BEL"
+    },
+    {
+      "gameNo": 295,
+      "home": "SJ",
+      "away": "ATH"
+    },
+    {
+      "gameNo": 296,
+      "home": "STO",
+      "away": "ACK"
+    },
+    {
+      "gameNo": 297,
+      "home": "BARC",
+      "away": "NAP"
+    },
+    {
+      "gameNo": 298,
+      "home": "TAM",
+      "away": "GLAS"
+    },
+    {
+      "gameNo": 299,
+      "home": "WAR",
+      "away": "OSA"
+    },
+    {
+      "gameNo": 300,
+      "home": "MIL",
+      "away": "BER"
+    },
+    {
+      "gameNo": 301,
+      "home": "CAI",
+      "away": "ACK"
+    },
+    {
+      "gameNo": 302,
+      "home": "MAD",
+      "away": "OTT"
+    },
+    {
+      "gameNo": 303,
+      "home": "DUB",
+      "away": "LYON"
+    },
+    {
+      "gameNo": 304,
+      "home": "REC",
+      "away": "OMA"
+    },
+    {
+      "gameNo": 305,
+      "home": "FRAN",
+      "away": "TAM"
+    },
+    {
+      "gameNo": 306,
+      "home": "ATH",
+      "away": "OSL"
+    },
+    {
+      "gameNo": 307,
+      "home": "LIV",
+      "away": "WAR"
+    },
+    {
+      "gameNo": 308,
+      "home": "MUM",
+      "away": "TOK"
+    },
+    {
+      "gameNo": 309,
+      "home": "BER",
+      "away": "LON"
+    },
+    {
+      "gameNo": 310,
+      "home": "CAS",
+      "away": "DUB"
+    },
+    {
+      "gameNo": 311,
+      "home": "SALZ",
+      "away": "ROME"
+    },
+    {
+      "gameNo": 312,
+      "home": "EDM",
+      "away": "AUS"
+    },
+    {
+      "gameNo": 313,
+      "home": "DHA",
+      "away": "DUB"
+    },
+    {
+      "gameNo": 314,
+      "home": "ATH",
+      "away": "SJ"
+    },
+    {
+      "gameNo": 315,
+      "home": "MC",
+      "away": "MIA"
+    },
+    {
+      "gameNo": 316,
+      "home": "BARC",
+      "away": "PAR"
+    },
+    {
+      "gameNo": 317,
+      "home": "REC",
+      "away": "RIO"
+    },
+    {
+      "gameNo": 318,
+      "home": "LAG",
+      "away": "CAI"
+    },
+    {
+      "gameNo": 319,
+      "home": "KIEV",
+      "away": "BARC"
+    },
+    {
+      "gameNo": 320,
+      "home": "LUX",
+      "away": "OSL"
+    },
+    {
+      "gameNo": 321,
+      "home": "MC",
+      "away": "BEL"
+    },
+    {
+      "gameNo": 322,
+      "home": "EDI",
+      "away": "STO"
+    },
+    {
+      "gameNo": 323,
+      "home": "ZAG",
+      "away": "JOH"
+    },
+    {
+      "gameNo": 324,
+      "home": "SP",
+      "away": "STP"
+    },
+    {
+      "gameNo": 325,
+      "home": "IST",
+      "away": "GLAS"
+    },
+    {
+      "gameNo": 326,
+      "home": "VIE",
+      "away": "BUD"
+    },
+    {
+      "gameNo": 327,
+      "home": "MOS",
+      "away": "COP"
+    },
+    {
+      "gameNo": 328,
+      "home": "HAM",
+      "away": "SALZ"
+    },
+    {
+      "gameNo": 329,
+      "home": "KIEV",
+      "away": "SHAN"
+    },
+    {
+      "gameNo": 330,
+      "home": "GUAD",
+      "away": "LON"
+    },
+    {
+      "gameNo": 331,
+      "home": "BRUS",
+      "away": "MAN"
+    },
+    {
+      "gameNo": 332,
+      "home": "AMS",
+      "away": "WAR"
+    },
+    {
+      "gameNo": 333,
+      "home": "ROT",
+      "away": "BARC"
+    },
+    {
+      "gameNo": 334,
+      "home": "WAR",
+      "away": "SYD"
+    },
+    {
+      "gameNo": 335,
+      "home": "MAD",
+      "away": "MIL"
+    },
+    {
+      "gameNo": 336,
+      "home": "BA",
+      "away": "LIS"
+    },
+    {
+      "gameNo": 337,
+      "home": "AUS",
+      "away": "GUAD"
+    },
+    {
+      "gameNo": 338,
+      "home": "BEI",
+      "away": "AMS"
+    },
+    {
+      "gameNo": 339,
+      "home": "EDM",
+      "away": "MIL"
+    },
+    {
+      "gameNo": 340,
+      "home": "FLO",
+      "away": "ROT"
+    },
+    {
+      "gameNo": 341,
+      "home": "CAS",
+      "away": "BEL"
+    },
+    {
+      "gameNo": 342,
+      "home": "EDM",
+      "away": "ROME"
+    },
+    {
+      "gameNo": 343,
+      "home": "ZAG",
+      "away": "SP"
+    },
+    {
+      "gameNo": 344,
+      "home": "HAM",
+      "away": "ROME"
+    },
+    {
+      "gameNo": 345,
+      "home": "JOH",
+      "away": "BUD"
+    },
+    {
+      "gameNo": 346,
+      "home": "IST",
+      "away": "STO"
+    },
+    {
+      "gameNo": 347,
+      "home": "HAM",
+      "away": "OTT"
+    },
+    {
+      "gameNo": 348,
+      "home": "NAP",
+      "away": "SHAN"
+    },
+    {
+      "gameNo": 349,
+      "home": "CAI",
+      "away": "OSL"
+    },
+    {
+      "gameNo": 350,
+      "home": "SJ",
+      "away": "LAG"
+    },
+    {
+      "gameNo": 351,
+      "home": "ZUR",
+      "away": "OTT"
+    },
+    {
+      "gameNo": 352,
+      "home": "DUB",
+      "away": "TOK"
+    },
+    {
+      "gameNo": 353,
+      "home": "DHA",
+      "away": "VIE"
+    },
+    {
+      "gameNo": 354,
+      "home": "IST",
+      "away": "TAM"
+    },
+    {
+      "gameNo": 355,
+      "home": "SJ",
+      "away": "FRAN"
+    },
+    {
+      "gameNo": 356,
+      "home": "MC",
+      "away": "MUM"
+    },
+    {
+      "gameNo": 357,
+      "home": "SYD",
+      "away": "AMS"
+    },
+    {
+      "gameNo": 358,
+      "home": "GLAS",
+      "away": "LUX"
+    },
+    {
+      "gameNo": 359,
+      "home": "MOS",
+      "away": "MAD"
+    },
+    {
+      "gameNo": 360,
+      "home": "ROME",
+      "away": "BER"
+    },
+    {
+      "gameNo": 361,
+      "home": "KIEV",
+      "away": "BRUS"
+    },
+    {
+      "gameNo": 362,
+      "home": "FLO",
+      "away": "MAN"
+    },
+    {
+      "gameNo": 363,
+      "home": "CAS",
+      "away": "MIA"
+    },
+    {
+      "gameNo": 364,
+      "home": "SHAN",
+      "away": "OSA"
+    },
+    {
+      "gameNo": 365,
+      "home": "DBA",
+      "away": "BARC"
+    },
+    {
+      "gameNo": 366,
+      "home": "ATH",
+      "away": "RIO"
+    },
+    {
+      "gameNo": 367,
+      "home": "OTT",
+      "away": "LIS"
+    },
+    {
+      "gameNo": 368,
+      "home": "PAR",
+      "away": "BEI"
+    },
+    {
+      "gameNo": 369,
+      "home": "LYON",
+      "away": "MUM"
+    },
+    {
+      "gameNo": 370,
+      "home": "BEI",
+      "away": "OSA"
+    },
+    {
+      "gameNo": 371,
+      "home": "DBA",
+      "away": "LIV"
+    },
+    {
+      "gameNo": 372,
+      "home": "BA",
+      "away": "LON"
+    },
+    {
+      "gameNo": 373,
+      "home": "GLAS",
+      "away": "EDI"
+    },
+    {
+      "gameNo": 374,
+      "home": "SP",
+      "away": "BEL"
+    },
+    {
+      "gameNo": 375,
+      "home": "MIL",
+      "away": "GUAD"
+    },
+    {
+      "gameNo": 376,
+      "home": "SALZ",
+      "away": "COP"
+    },
+    {
+      "gameNo": 377,
+      "home": "SYD",
+      "away": "PAR"
+    },
+    {
+      "gameNo": 378,
+      "home": "VIE",
+      "away": "MIA"
+    },
+    {
+      "gameNo": 379,
+      "home": "BRUS",
+      "away": "SYD"
+    },
+    {
+      "gameNo": 380,
+      "home": "LAG",
+      "away": "TAM"
+    },
+    {
+      "gameNo": 381,
+      "home": "RIO",
+      "away": "LUX"
+    },
+    {
+      "gameNo": 382,
+      "home": "MIL",
+      "away": "AUS"
+    },
+    {
+      "gameNo": 383,
+      "home": "LIS",
+      "away": "MIL"
+    },
+    {
+      "gameNo": 384,
+      "home": "ROT",
+      "away": "PAR"
+    },
+    {
+      "gameNo": 385,
+      "home": "OTT",
+      "away": "BER"
+    },
+    {
+      "gameNo": 386,
+      "home": "MUN",
+      "away": "TOK"
+    },
+    {
+      "gameNo": 387,
+      "home": "EDM",
+      "away": "ZUR"
+    },
+    {
+      "gameNo": 388,
+      "home": "MOS",
+      "away": "BA"
+    },
+    {
+      "gameNo": 389,
+      "home": "OSA",
+      "away": "NAP"
+    },
+    {
+      "gameNo": 390,
+      "home": "JOH",
+      "away": "DHA"
+    },
+    {
+      "gameNo": 391,
+      "home": "FRAN",
+      "away": "RIO"
+    },
+    {
+      "gameNo": 392,
+      "home": "MAN",
+      "away": "SHAN"
+    },
+    {
+      "gameNo": 393,
+      "home": "REC",
+      "away": "CAI"
+    },
+    {
+      "gameNo": 394,
+      "home": "MAD",
+      "away": "MOS"
+    },
+    {
+      "gameNo": 395,
+      "home": "STO",
+      "away": "LAG"
+    },
+    {
+      "gameNo": 396,
+      "home": "STP",
+      "away": "SP"
+    },
+    {
+      "gameNo": 397,
+      "home": "LYON",
+      "away": "BUD"
+    },
+    {
+      "gameNo": 398,
+      "home": "JOH",
+      "away": "LYON"
+    },
+    {
+      "gameNo": 399,
+      "home": "OSL",
+      "away": "LUX"
+    },
+    {
+      "gameNo": 400,
+      "home": "SYD",
+      "away": "ROT"
+    },
+    {
+      "gameNo": 401,
+      "home": "SALZ",
+      "away": "LON"
+    },
+    {
+      "gameNo": 402,
+      "home": "BRUS",
+      "away": "KIEV"
+    },
+    {
+      "gameNo": 403,
+      "home": "ROME",
+      "away": "COP"
+    },
+    {
+      "gameNo": 404,
+      "home": "GUAD",
+      "away": "BA"
+    },
+    {
+      "gameNo": 405,
+      "home": "DHA",
+      "away": "BEL"
+    },
+    {
+      "gameNo": 406,
+      "home": "NAP",
+      "away": "AMS"
+    },
+    {
+      "gameNo": 407,
+      "home": "MAD",
+      "away": "LIS"
+    },
+    {
+      "gameNo": 408,
+      "home": "STP",
+      "away": "TOK"
+    },
+    {
+      "gameNo": 409,
+      "home": "STO",
+      "away": "CAI"
+    },
+    {
+      "gameNo": 410,
+      "home": "MUM",
+      "away": "BUD"
+    },
+    {
+      "gameNo": 411,
+      "home": "LUX",
+      "away": "TAM"
+    },
+    {
+      "gameNo": 412,
+      "home": "DUB",
+      "away": "MUN"
+    },
+    {
+      "gameNo": 413,
+      "home": "JOH",
+      "away": "MC"
+    },
+    {
+      "gameNo": 414,
+      "home": "EDI",
+      "away": "IST"
+    },
+    {
+      "gameNo": 415,
+      "home": "GLAS",
+      "away": "ATH"
+    },
+    {
+      "gameNo": 416,
+      "home": "REC",
+      "away": "ACK"
+    },
+    {
+      "gameNo": 417,
+      "home": "SJ",
+      "away": "TAM"
+    },
+    {
+      "gameNo": 418,
+      "home": "MAD",
+      "away": "AUS"
+    },
+    {
+      "gameNo": 419,
+      "home": "HAM",
+      "away": "LIS"
+    },
+    {
+      "gameNo": 420,
+      "home": "BEI",
+      "away": "DBA"
+    },
+    {
+      "gameNo": 421,
+      "home": "FLO",
+      "away": "OSA"
+    },
+    {
+      "gameNo": 422,
+      "home": "MIL",
+      "away": "ZUR"
+    },
+    {
+      "gameNo": 423,
+      "home": "LIV",
+      "away": "MAN"
+    },
+    {
+      "gameNo": 424,
+      "home": "MIA",
+      "away": "DUB"
+    },
+    {
+      "gameNo": 425,
+      "home": "VIE",
+      "away": "ZAG"
+    },
+    {
+      "gameNo": 426,
+      "home": "FRAN",
+      "away": "EDI"
+    },
+    {
+      "gameNo": 427,
+      "home": "LYON",
+      "away": "CAS"
+    },
+    {
+      "gameNo": 428,
+      "home": "WAR",
+      "away": "KIEV"
+    },
+    {
+      "gameNo": 429,
+      "home": "HAM",
+      "away": "BER"
+    },
+    {
+      "gameNo": 430,
+      "home": "TOK",
+      "away": "LYON"
+    },
+    {
+      "gameNo": 431,
+      "home": "RIO",
+      "away": "ACK"
+    },
+    {
+      "gameNo": 432,
+      "home": "AUS",
+      "away": "MOS"
+    },
+    {
+      "gameNo": 433,
+      "home": "BRUS",
+      "away": "PAR"
+    },
+    {
+      "gameNo": 434,
+      "home": "MAN",
+      "away": "WAR"
+    },
+    {
+      "gameNo": 435,
+      "home": "HAM",
+      "away": "LON"
+    },
+    {
+      "gameNo": 436,
+      "home": "AMS",
+      "away": "LIV"
+    },
+    {
+      "gameNo": 437,
+      "home": "MIA",
+      "away": "BUD"
+    },
+    {
+      "gameNo": 438,
+      "home": "EDM",
+      "away": "BA"
+    },
+    {
+      "gameNo": 439,
+      "home": "ROT",
+      "away": "NAP"
+    },
+    {
+      "gameNo": 440,
+      "home": "MC",
+      "away": "DUB"
+    },
+    {
+      "gameNo": 441,
+      "home": "AUS",
+      "away": "BER"
+    },
+    {
+      "gameNo": 442,
+      "home": "SJ",
+      "away": "OMA"
+    },
+    {
+      "gameNo": 443,
+      "home": "LIV",
+      "away": "DBA"
+    },
+    {
+      "gameNo": 444,
+      "home": "FRAN",
+      "away": "ATH"
+    },
+    {
+      "gameNo": 445,
+      "home": "IST",
+      "away": "LUX"
+    },
+    {
+      "gameNo": 446,
+      "home": "SHAN",
+      "away": "LIV"
+    },
+    {
+      "gameNo": 447,
+      "home": "ZUR",
+      "away": "SALZ"
+    },
+    {
+      "gameNo": 448,
+      "home": "RIO",
+      "away": "LAG"
+    },
+    {
+      "gameNo": 449,
+      "home": "BER",
+      "away": "GUAD"
+    },
+    {
+      "gameNo": 450,
+      "home": "BARC",
+      "away": "KIEV"
+    },
+    {
+      "gameNo": 451,
+      "home": "MUN",
+      "away": "CAS"
+    },
+    {
+      "gameNo": 452,
+      "home": "FLO",
+      "away": "PAR"
+    },
+    {
+      "gameNo": 453,
+      "home": "BEL",
+      "away": "MIA"
+    },
+    {
+      "gameNo": 454,
+      "home": "ACK",
+      "away": "STO"
+    },
+    {
+      "gameNo": 455,
+      "home": "SP",
+      "away": "MUM"
+    },
+    {
+      "gameNo": 456,
+      "home": "CAI",
+      "away": "EDI"
+    },
+    {
+      "gameNo": 457,
+      "home": "MIL",
+      "away": "COP"
+    },
+    {
+      "gameNo": 458,
+      "home": "STP",
+      "away": "CAS"
+    },
+    {
+      "gameNo": 459,
+      "home": "RIO",
+      "away": "REC"
+    },
+    {
+      "gameNo": 460,
+      "home": "ZAG",
+      "away": "STP"
+    },
+    {
+      "gameNo": 461,
+      "home": "MUM",
+      "away": "VIE"
+    },
+    {
+      "gameNo": 462,
+      "home": "BEL",
+      "away": "DHA"
+    },
+    {
+      "gameNo": 463,
+      "home": "OTT",
+      "away": "ROME"
+    },
+    {
+      "gameNo": 464,
+      "home": "PAR",
+      "away": "BRUS"
+    },
+    {
+      "gameNo": 465,
+      "home": "ATH",
+      "away": "STO"
+    },
+    {
+      "gameNo": 466,
+      "home": "JOH",
+      "away": "DUB"
+    },
+    {
+      "gameNo": 467,
+      "home": "SP",
+      "away": "MIA"
+    },
+    {
+      "gameNo": 468,
+      "home": "AMS",
+      "away": "ROT"
+    },
+    {
+      "gameNo": 469,
+      "home": "DBA",
+      "away": "AMS"
+    },
+    {
+      "gameNo": 470,
+      "home": "REC",
+      "away": "STO"
+    },
+    {
+      "gameNo": 471,
+      "home": "SYD",
+      "away": "NAP"
+    },
+    {
+      "gameNo": 472,
+      "home": "LUX",
+      "away": "CAI"
+    },
+    {
+      "gameNo": 473,
+      "home": "MOS",
+      "away": "ZUR"
+    },
+    {
+      "gameNo": 474,
+      "home": "EDM",
+      "away": "MAD"
+    },
+    {
+      "gameNo": 475,
+      "home": "SYD",
+      "away": "BARC"
+    },
+    {
+      "gameNo": 476,
+      "home": "OSA",
+      "away": "MAN"
+    },
+    {
+      "gameNo": 477,
+      "home": "NAP",
+      "away": "BEI"
+    },
+    {
+      "gameNo": 478,
+      "home": "GUAD",
+      "away": "EDM"
+    },
+    {
+      "gameNo": 479,
+      "home": "MC",
+      "away": "VIE"
+    },
+    {
+      "gameNo": 480,
+      "home": "MUM",
+      "away": "ZAG"
+    },
+    {
+      "gameNo": 481,
+      "home": "STO",
+      "away": "SJ"
+    },
+    {
+      "gameNo": 482,
+      "home": "FLO",
+      "away": "SHAN"
+    },
+    {
+      "gameNo": 483,
+      "home": "MUN",
+      "away": "LYON"
+    },
+    {
+      "gameNo": 484,
+      "home": "WAR",
+      "away": "BEI"
+    },
+    {
+      "gameNo": 485,
+      "home": "REC",
+      "away": "LAG"
+    },
+    {
+      "gameNo": 486,
+      "home": "TAM",
+      "away": "FRAN"
+    },
+    {
+      "gameNo": 487,
+      "home": "STO",
+      "away": "OMA"
+    },
+    {
+      "gameNo": 488,
+      "home": "LIS",
+      "away": "GUAD"
+    },
+    {
+      "gameNo": 489,
+      "home": "LON",
+      "away": "ZUR"
+    },
+    {
+      "gameNo": 490,
+      "home": "BA",
+      "away": "SALZ"
+    },
+    {
+      "gameNo": 491,
+      "home": "OTT",
+      "away": "COP"
+    },
+    {
+      "gameNo": 492,
+      "home": "TOK",
+      "away": "STP"
+    },
+    {
+      "gameNo": 493,
+      "home": "OMA",
+      "away": "IST"
+    },
+    {
+      "gameNo": 494,
+      "home": "DHA",
+      "away": "STP"
+    },
+    {
+      "gameNo": 495,
+      "home": "GLAS",
+      "away": "REC"
+    },
+    {
+      "gameNo": 496,
+      "home": "GLAS",
+      "away": "CAI"
+    },
+    {
+      "gameNo": 497,
+      "home": "KIEV",
+      "away": "WAR"
+    },
+    {
+      "gameNo": 498,
+      "home": "DUB",
+      "away": "BEL"
+    },
+    {
+      "gameNo": 499,
+      "home": "LON",
+      "away": "OTT"
+    },
+    {
+      "gameNo": 500,
+      "home": "ZAG",
+      "away": "CAS"
+    },
+    {
+      "gameNo": 501,
+      "home": "MAD",
+      "away": "COP"
+    },
+    {
+      "gameNo": 502,
+      "home": "VIE",
+      "away": "MUN"
+    },
+    {
+      "gameNo": 503,
+      "home": "MOS",
+      "away": "SALZ"
+    },
+    {
+      "gameNo": 504,
+      "home": "BRUS",
+      "away": "DBA"
+    },
+    {
+      "gameNo": 505,
+      "home": "EDI",
+      "away": "GLAS"
+    },
+    {
+      "gameNo": 506,
+      "home": "ACK",
+      "away": "OSL"
+    },
+    {
+      "gameNo": 507,
+      "home": "CAI",
+      "away": "IST"
+    },
+    {
+      "gameNo": 508,
+      "home": "DHA",
+      "away": "BUD"
+    },
+    {
+      "gameNo": 509,
+      "home": "GUAD",
+      "away": "HAM"
+    },
+    {
+      "gameNo": 510,
+      "home": "STO",
+      "away": "TAM"
+    },
+    {
+      "gameNo": 511,
+      "home": "ROT",
+      "away": "MAN"
+    },
+    {
+      "gameNo": 512,
+      "home": "SP",
+      "away": "BUD"
+    },
+    {
+      "gameNo": 513,
+      "home": "ROME",
+      "away": "ZUR"
+    },
+    {
+      "gameNo": 514,
+      "home": "AUS",
+      "away": "OTT"
+    },
+    {
+      "gameNo": 515,
+      "home": "ATH",
+      "away": "ACK"
+    },
+    {
+      "gameNo": 516,
+      "home": "NAP",
+      "away": "FLO"
+    },
+    {
+      "gameNo": 517,
+      "home": "TOK",
+      "away": "SP"
+    },
+    {
+      "gameNo": 518,
+      "home": "IST",
+      "away": "FRAN"
+    },
+    {
+      "gameNo": 519,
+      "home": "BER",
+      "away": "SALZ"
+    },
+    {
+      "gameNo": 520,
+      "home": "SJ",
+      "away": "EDI"
+    },
+    {
+      "gameNo": 521,
+      "home": "MC",
+      "away": "MUN"
+    },
+    {
+      "gameNo": 522,
+      "home": "ACK",
+      "away": "LAG"
+    },
+    {
+      "gameNo": 523,
+      "home": "ROME",
+      "away": "LIS"
+    },
+    {
+      "gameNo": 524,
+      "home": "CAS",
+      "away": "JOH"
+    },
+    {
+      "gameNo": 525,
+      "home": "OSA",
+      "away": "BEI"
+    },
+    {
+      "gameNo": 526,
+      "home": "LIV",
+      "away": "BARC"
+    },
+    {
+      "gameNo": 527,
+      "home": "SHAN",
+      "away": "MAN"
+    },
+    {
+      "gameNo": 528,
+      "home": "BEI",
+      "away": "FLO"
+    },
+    {
+      "gameNo": 529,
+      "home": "NAP",
+      "away": "KIEV"
+    },
+    {
+      "gameNo": 530,
+      "home": "ATH",
+      "away": "LUX"
+    },
+    {
+      "gameNo": 531,
+      "home": "MIA",
+      "away": "MUM"
+    },
+    {
+      "gameNo": 532,
+      "home": "MOS",
+      "away": "ROME"
+    },
+    {
+      "gameNo": 533,
+      "home": "BEI",
+      "away": "SHAN"
+    },
+    {
+      "gameNo": 534,
+      "home": "GLAS",
+      "away": "OSL"
+    },
+    {
+      "gameNo": 535,
+      "home": "ROT",
+      "away": "SHAN"
+    },
+    {
+      "gameNo": 536,
+      "home": "HAM",
+      "away": "MAD"
+    },
+    {
+      "gameNo": 537,
+      "home": "EDM",
+      "away": "BER"
+    },
+    {
+      "gameNo": 538,
+      "home": "OMA",
+      "away": "RIO"
+    },
+    {
+      "gameNo": 539,
+      "home": "AUS",
+      "away": "HAM"
+    },
+    {
+      "gameNo": 540,
+      "home": "VIE",
+      "away": "DHA"
+    },
+    {
+      "gameNo": 541,
+      "home": "BARC",
+      "away": "BRUS"
+    },
+    {
+      "gameNo": 542,
+      "home": "LYON",
+      "away": "JOH"
+    },
+    {
+      "gameNo": 543,
+      "home": "EDM",
+      "away": "COP"
+    },
+    {
+      "gameNo": 544,
+      "home": "LON",
+      "away": "BA"
+    },
+    {
+      "gameNo": 545,
+      "home": "OSA",
+      "away": "AMS"
+    },
+    {
+      "gameNo": 546,
+      "home": "TAM",
+      "away": "REC"
+    },
+    {
+      "gameNo": 547,
+      "home": "BEL",
+      "away": "MC"
+    },
+    {
+      "gameNo": 548,
+      "home": "FRAN",
+      "away": "CAI"
+    },
+    {
+      "gameNo": 549,
+      "home": "WAR",
+      "away": "PAR"
+    },
+    {
+      "gameNo": 550,
+      "home": "MOS",
+      "away": "LIS"
+    },
+    {
+      "gameNo": 551,
+      "home": "TOK",
+      "away": "DHA"
+    },
+    {
+      "gameNo": 552,
+      "home": "LAG",
+      "away": "EDI"
+    },
+    {
+      "gameNo": 553,
+      "home": "ZAG",
+      "away": "LYON"
+    },
+    {
+      "gameNo": 554,
+      "home": "DBA",
+      "away": "MAN"
+    },
+    {
+      "gameNo": 555,
+      "home": "SYD",
+      "away": "BRUS"
+    },
+    {
+      "gameNo": 556,
+      "home": "EDI",
+      "away": "SJ"
+    },
+    {
+      "gameNo": 557,
+      "home": "MC",
+      "away": "JOH"
+    },
+    {
+      "gameNo": 558,
+      "home": "KIEV",
+      "away": "ROT"
+    },
+    {
+      "gameNo": 559,
+      "home": "BER",
+      "away": "AUS"
+    },
+    {
+      "gameNo": 560,
+      "home": "LIS",
+      "away": "MOS"
+    },
+    {
+      "gameNo": 561,
+      "home": "BUD",
+      "away": "DHA"
+    },
+    {
+      "gameNo": 562,
+      "home": "BER",
+      "away": "MAD"
+    },
+    {
+      "gameNo": 563,
+      "home": "VIE",
+      "away": "BEL"
+    },
+    {
+      "gameNo": 564,
+      "home": "SYD",
+      "away": "LIV"
+    },
+    {
+      "gameNo": 565,
+      "home": "ATH",
+      "away": "CAI"
+    },
+    {
+      "gameNo": 566,
+      "home": "LUX",
+      "away": "STO"
+    },
+    {
+      "gameNo": 567,
+      "home": "OSL",
+      "away": "FRAN"
+    },
+    {
+      "gameNo": 568,
+      "home": "SALZ",
+      "away": "LIS"
+    },
+    {
+      "gameNo": 569,
+      "home": "MIA",
+      "away": "STP"
+    },
+    {
+      "gameNo": 570,
+      "home": "LYON",
+      "away": "TOK"
+    },
+    {
+      "gameNo": 571,
+      "home": "MUM",
+      "away": "LYON"
+    },
+    {
+      "gameNo": 572,
+      "home": "JOH",
+      "away": "SP"
+    },
+    {
+      "gameNo": 573,
+      "home": "REC",
+      "away": "SJ"
+    },
+    {
+      "gameNo": 574,
+      "home": "EDM",
+      "away": "GUAD"
+    },
+    {
+      "gameNo": 575,
+      "home": "MUN",
+      "away": "BEL"
+    },
+    {
+      "gameNo": 576,
+      "home": "MIL",
+      "away": "BA"
+    },
+    {
+      "gameNo": 577,
+      "home": "BARC",
+      "away": "OSA"
+    },
+    {
+      "gameNo": 578,
+      "home": "REC",
+      "away": "IST"
+    },
+    {
+      "gameNo": 579,
+      "home": "TAM",
+      "away": "CAI"
+    },
+    {
+      "gameNo": 580,
+      "home": "LAG",
+      "away": "ACK"
+    },
+    {
+      "gameNo": 581,
+      "home": "CAS",
+      "away": "BUD"
+    },
+    {
+      "gameNo": 582,
+      "home": "STO",
+      "away": "RIO"
+    },
+    {
+      "gameNo": 583,
+      "home": "BER",
+      "away": "ZUR"
+    },
+    {
+      "gameNo": 584,
+      "home": "MAN",
+      "away": "AMS"
+    },
+    {
+      "gameNo": 585,
+      "home": "ZAG",
+      "away": "TOK"
+    },
+    {
+      "gameNo": 586,
+      "home": "LON",
+      "away": "HAM"
+    },
+    {
+      "gameNo": 587,
+      "home": "MAN",
+      "away": "PAR"
+    },
+    {
+      "gameNo": 588,
+      "home": "DBA",
+      "away": "FLO"
+    },
+    {
+      "gameNo": 589,
+      "home": "WAR",
+      "away": "FLO"
+    },
+    {
+      "gameNo": 590,
+      "home": "GUAD",
+      "away": "COP"
+    },
+    {
+      "gameNo": 591,
+      "home": "OMA",
+      "away": "REC"
+    },
+    {
+      "gameNo": 592,
+      "home": "COP",
+      "away": "BA"
+    },
+    {
+      "gameNo": 593,
+      "home": "VIE",
+      "away": "SP"
+    },
+    {
+      "gameNo": 594,
+      "home": "SHAN",
+      "away": "AMS"
+    },
+    {
+      "gameNo": 595,
+      "home": "ZAG",
+      "away": "VIE"
+    },
+    {
+      "gameNo": 596,
+      "home": "OMA",
+      "away": "ACK"
+    },
+    {
+      "gameNo": 597,
+      "home": "IST",
+      "away": "RIO"
+    },
+    {
+      "gameNo": 598,
+      "home": "SYD",
+      "away": "OSA"
+    },
+    {
+      "gameNo": 599,
+      "home": "MC",
+      "away": "BUD"
+    },
+    {
+      "gameNo": 600,
+      "home": "LUX",
+      "away": "SJ"
+    },
+    {
+      "gameNo": 601,
+      "home": "WAR",
+      "away": "ROT"
+    },
+    {
+      "gameNo": 602,
+      "home": "NAP",
+      "away": "BARC"
+    },
+    {
+      "gameNo": 603,
+      "home": "AUS",
+      "away": "MAD"
+    },
+    {
+      "gameNo": 604,
+      "home": "DUB",
+      "away": "DHA"
+    },
+    {
+      "gameNo": 605,
+      "home": "OSL",
+      "away": "GLAS"
+    },
+    {
+      "gameNo": 606,
+      "home": "LAG",
+      "away": "IST"
+    },
+    {
+      "gameNo": 607,
+      "home": "LON",
+      "away": "EDM"
+    },
+    {
+      "gameNo": 608,
+      "home": "PAR",
+      "away": "ROT"
+    },
+    {
+      "gameNo": 609,
+      "home": "COP",
+      "away": "SALZ"
+    },
+    {
+      "gameNo": 610,
+      "home": "FRAN",
+      "away": "IST"
+    },
+    {
+      "gameNo": 611,
+      "home": "OSL",
+      "away": "TAM"
+    },
+    {
+      "gameNo": 612,
+      "home": "OSA",
+      "away": "BRUS"
+    },
+    {
+      "gameNo": 613,
+      "home": "KIEV",
+      "away": "OSA"
+    },
+    {
+      "gameNo": 614,
+      "home": "AUS",
+      "away": "ZUR"
+    },
+    {
+      "gameNo": 615,
+      "home": "CAS",
+      "away": "TOK"
+    },
+    {
+      "gameNo": 616,
+      "home": "DHA",
+      "away": "MUM"
+    },
+    {
+      "gameNo": 617,
+      "home": "COP",
+      "away": "ROME"
+    },
+    {
+      "gameNo": 618,
+      "home": "LUX",
+      "away": "ATH"
+    },
+    {
+      "gameNo": 619,
+      "home": "KIEV",
+      "away": "LIV"
+    },
+    {
+      "gameNo": 620,
+      "home": "MIA",
+      "away": "CAS"
+    },
+    {
+      "gameNo": 621,
+      "home": "MUN",
+      "away": "MIA"
+    },
+    {
+      "gameNo": 622,
+      "home": "LIS",
+      "away": "OTT"
+    },
+    {
+      "gameNo": 623,
+      "home": "LYON",
+      "away": "STP"
+    },
+    {
+      "gameNo": 624,
+      "home": "AMS",
+      "away": "DBA"
+    },
+    {
+      "gameNo": 625,
+      "home": "REC",
+      "away": "EDI"
+    },
+    {
+      "gameNo": 626,
+      "home": "HAM",
+      "away": "MIL"
+    },
+    {
+      "gameNo": 627,
+      "home": "SHAN",
+      "away": "PAR"
+    },
+    {
+      "gameNo": 628,
+      "home": "BEL",
+      "away": "STP"
+    },
+    {
+      "gameNo": 629,
+      "home": "MUN",
+      "away": "MUM"
+    },
+    {
+      "gameNo": 630,
+      "home": "OMA",
+      "away": "TAM"
+    },
+    {
+      "gameNo": 631,
+      "home": "LON",
+      "away": "MOS"
+    },
+    {
+      "gameNo": 632,
+      "home": "ZUR",
+      "away": "LIS"
+    },
+    {
+      "gameNo": 633,
+      "home": "MC",
+      "away": "ZAG"
+    },
+    {
+      "gameNo": 634,
+      "home": "DBA",
+      "away": "NAP"
+    },
+    {
+      "gameNo": 635,
+      "home": "ZUR",
+      "away": "GUAD"
+    },
+    {
+      "gameNo": 636,
+      "home": "PAR",
+      "away": "FLO"
+    },
+    {
+      "gameNo": 637,
+      "home": "CAI",
+      "away": "SJ"
+    },
+    {
+      "gameNo": 638,
+      "home": "BA",
+      "away": "ROME"
+    },
+    {
+      "gameNo": 639,
+      "home": "STP",
+      "away": "DUB"
+    },
+    {
+      "gameNo": 640,
+      "home": "BARC",
+      "away": "WAR"
+    },
+    {
+      "gameNo": 641,
+      "home": "FRAN",
+      "away": "STO"
+    },
+    {
+      "gameNo": 642,
+      "home": "MUM",
+      "away": "JOH"
+    },
+    {
+      "gameNo": 643,
+      "home": "SALZ",
+      "away": "MAD"
+    },
+    {
+      "gameNo": 644,
+      "home": "BEI",
+      "away": "LIV"
+    },
+    {
+      "gameNo": 645,
+      "home": "ACK",
+      "away": "ATH"
+    },
+    {
+      "gameNo": 646,
+      "home": "NAP",
+      "away": "SYD"
+    },
+    {
+      "gameNo": 647,
+      "home": "OTT",
+      "away": "HAM"
+    },
+    {
+      "gameNo": 648,
+      "home": "LAG",
+      "away": "SJ"
+    },
+    {
+      "gameNo": 649,
+      "home": "RIO",
+      "away": "FRAN"
+    },
+    {
+      "gameNo": 650,
+      "home": "CAS",
+      "away": "SP"
+    },
+    {
+      "gameNo": 651,
+      "home": "MAN",
+      "away": "BRUS"
+    },
+    {
+      "gameNo": 652,
+      "home": "GLAS",
+      "away": "STO"
+    },
+    {
+      "gameNo": 653,
+      "home": "AUS",
+      "away": "ROME"
+    },
+    {
+      "gameNo": 654,
+      "home": "AUS",
+      "away": "EDM"
+    },
+    {
+      "gameNo": 655,
+      "home": "GUAD",
+      "away": "BER"
+    },
+    {
+      "gameNo": 656,
+      "home": "MAN",
+      "away": "DBA"
+    },
+    {
+      "gameNo": 657,
+      "home": "TOK",
+      "away": "VIE"
+    },
+    {
+      "gameNo": 658,
+      "home": "MC",
+      "away": "SP"
+    },
+    {
+      "gameNo": 659,
+      "home": "LIV",
+      "away": "SYD"
+    },
+    {
+      "gameNo": 660,
+      "home": "BARC",
+      "away": "BEI"
+    },
+    {
+      "gameNo": 661,
+      "home": "LIV",
+      "away": "FLO"
+    },
+    {
+      "gameNo": 662,
+      "home": "MUN",
+      "away": "STP"
+    },
+    {
+      "gameNo": 663,
+      "home": "ROT",
+      "away": "KIEV"
+    },
+    {
+      "gameNo": 664,
+      "home": "SALZ",
+      "away": "MOS"
+    },
+    {
+      "gameNo": 665,
+      "home": "BUD",
+      "away": "DUB"
+    },
+    {
+      "gameNo": 666,
+      "home": "OTT",
+      "away": "MIL"
+    },
+    {
+      "gameNo": 667,
+      "home": "MIA",
+      "away": "BEL"
+    },
+    {
+      "gameNo": 668,
+      "home": "EDI",
+      "away": "REC"
+    },
+    {
+      "gameNo": 669,
+      "home": "TAM",
+      "away": "OMA"
+    },
+    {
+      "gameNo": 670,
+      "home": "OTT",
+      "away": "MAD"
+    },
+    {
+      "gameNo": 671,
+      "home": "FRAN",
+      "away": "LAG"
+    },
+    {
+      "gameNo": 672,
+      "home": "BARC",
+      "away": "SHAN"
+    },
+    {
+      "gameNo": 673,
+      "home": "WAR",
+      "away": "AMS"
+    },
+    {
+      "gameNo": 674,
+      "home": "RIO",
+      "away": "OSL"
+    },
+    {
+      "gameNo": 675,
+      "home": "LON",
+      "away": "BER"
+    },
+    {
+      "gameNo": 676,
+      "home": "TAM",
+      "away": "LUX"
+    },
+    {
+      "gameNo": 677,
+      "home": "ZAG",
+      "away": "MUN"
+    },
+    {
+      "gameNo": 678,
+      "home": "SJ",
+      "away": "GLAS"
+    },
+    {
+      "gameNo": 679,
+      "home": "RIO",
+      "away": "ATH"
+    },
+    {
+      "gameNo": 680,
+      "home": "LIV",
+      "away": "BRUS"
+    },
+    {
+      "gameNo": 681,
+      "home": "STP",
+      "away": "JOH"
+    },
+    {
+      "gameNo": 682,
+      "home": "BA",
+      "away": "MAD"
+    },
+    {
+      "gameNo": 683,
+      "home": "COP",
+      "away": "GUAD"
+    },
+    {
+      "gameNo": 684,
+      "home": "NAP",
+      "away": "ROT"
+    },
+    {
+      "gameNo": 685,
+      "home": "ACK",
+      "away": "CAI"
+    },
+    {
+      "gameNo": 686,
+      "home": "BEI",
+      "away": "NAP"
+    },
+    {
+      "gameNo": 687,
+      "home": "BUD",
+      "away": "MC"
+    },
+    {
+      "gameNo": 688,
+      "home": "ZAG",
+      "away": "DUB"
+    },
+    {
+      "gameNo": 689,
+      "home": "VIE",
+      "away": "JOH"
+    },
+    {
+      "gameNo": 690,
+      "home": "IST",
+      "away": "EDI"
+    },
+    {
+      "gameNo": 691,
+      "home": "DUB",
+      "away": "SP"
+    },
+    {
+      "gameNo": 692,
+      "home": "OMA",
+      "away": "CAI"
+    },
+    {
+      "gameNo": 693,
+      "home": "OSA",
+      "away": "SHAN"
+    },
+    {
+      "gameNo": 694,
+      "home": "MOS",
+      "away": "HAM"
+    },
+    {
+      "gameNo": 695,
+      "home": "BARC",
+      "away": "AMS"
+    },
+    {
+      "gameNo": 696,
+      "home": "VIE",
+      "away": "TOK"
+    },
+    {
+      "gameNo": 697,
+      "home": "REC",
+      "away": "OSL"
+    },
+    {
+      "gameNo": 698,
+      "home": "FLO",
+      "away": "SYD"
+    },
+    {
+      "gameNo": 699,
+      "home": "BA",
+      "away": "MIL"
+    },
+    {
+      "gameNo": 700,
+      "home": "GLAS",
+      "away": "IST"
+    },
+    {
+      "gameNo": 701,
+      "home": "AMS",
+      "away": "BRUS"
+    },
+    {
+      "gameNo": 702,
+      "home": "ZUR",
+      "away": "HAM"
+    },
+    {
+      "gameNo": 703,
+      "home": "LAG",
+      "away": "ATH"
+    },
+    {
+      "gameNo": 704,
+      "home": "DHA",
+      "away": "LYON"
+    },
+    {
+      "gameNo": 705,
+      "home": "MUM",
+      "away": "CAS"
+    },
+    {
+      "gameNo": 706,
+      "home": "SYD",
+      "away": "WAR"
+    },
+    {
+      "gameNo": 707,
+      "home": "PAR",
+      "away": "DBA"
+    },
+    {
+      "gameNo": 708,
+      "home": "SALZ",
+      "away": "EDM"
+    },
+    {
+      "gameNo": 709,
+      "home": "GUAD",
+      "away": "LIS"
+    },
+    {
+      "gameNo": 710,
+      "home": "ROME",
+      "away": "MIL"
+    },
+    {
+      "gameNo": 711,
+      "home": "KIEV",
+      "away": "MAN"
+    },
+    {
+      "gameNo": 712,
+      "home": "BEL",
+      "away": "DUB"
+    },
+    {
+      "gameNo": 713,
+      "home": "STP",
+      "away": "MIA"
+    },
+    {
+      "gameNo": 714,
+      "home": "LUX",
+      "away": "LAG"
+    },
+    {
+      "gameNo": 715,
+      "home": "COP",
+      "away": "LON"
+    },
+    {
+      "gameNo": 716,
+      "home": "TOK",
+      "away": "CAS"
+    },
+    {
+      "gameNo": 717,
+      "home": "PAR",
+      "away": "KIEV"
+    },
+    {
+      "gameNo": 718,
+      "home": "OSA",
+      "away": "PAR"
+    },
+    {
+      "gameNo": 719,
+      "home": "LIS",
+      "away": "MAD"
+    },
+    {
+      "gameNo": 720,
+      "home": "ZUR",
+      "away": "BA"
+    },
+    {
+      "gameNo": 721,
+      "home": "STP",
+      "away": "MUN"
+    },
+    {
+      "gameNo": 722,
+      "home": "DHA",
+      "away": "MUN"
+    },
+    {
+      "gameNo": 723,
+      "home": "TAM",
+      "away": "ATH"
+    },
+    {
+      "gameNo": 724,
+      "home": "MC",
+      "away": "CAS"
+    },
+    {
+      "gameNo": 725,
+      "home": "JOH",
+      "away": "BEL"
+    },
+    {
+      "gameNo": 726,
+      "home": "STP",
+      "away": "MUM"
+    },
+    {
+      "gameNo": 727,
+      "home": "NAP",
+      "away": "WAR"
+    },
+    {
+      "gameNo": 728,
+      "home": "MOS",
+      "away": "GUAD"
+    },
+    {
+      "gameNo": 729,
+      "home": "EDI",
+      "away": "CAI"
+    },
+    {
+      "gameNo": 730,
+      "home": "SJ",
+      "away": "STO"
+    },
+    {
+      "gameNo": 731,
+      "home": "LAG",
+      "away": "GLAS"
+    },
+    {
+      "gameNo": 732,
+      "home": "TOK",
+      "away": "BUD"
+    },
+    {
+      "gameNo": 733,
+      "home": "RIO",
+      "away": "EDI"
+    },
+    {
+      "gameNo": 734,
+      "home": "ROT",
+      "away": "BRUS"
+    },
+    {
+      "gameNo": 735,
+      "home": "STO",
+      "away": "FRAN"
+    },
+    {
+      "gameNo": 736,
+      "home": "ROME",
+      "away": "GUAD"
+    },
+    {
+      "gameNo": 737,
+      "home": "LAG",
+      "away": "OSL"
+    },
+    {
+      "gameNo": 738,
+      "home": "KIEV",
+      "away": "FLO"
+    },
+    {
+      "gameNo": 739,
+      "home": "BARC",
+      "away": "DBA"
+    },
+    {
+      "gameNo": 740,
+      "home": "FRAN",
+      "away": "ACK"
+    },
+    {
+      "gameNo": 741,
+      "home": "DBA",
+      "away": "BEI"
+    },
+    {
+      "gameNo": 742,
+      "home": "OMA",
+      "away": "LUX"
+    },
+    {
+      "gameNo": 743,
+      "home": "BER",
+      "away": "HAM"
+    },
+    {
+      "gameNo": 744,
+      "home": "SP",
+      "away": "ZAG"
+    },
+    {
+      "gameNo": 745,
+      "home": "AUS",
+      "away": "LON"
+    },
+    {
+      "gameNo": 746,
+      "home": "OTT",
+      "away": "EDM"
+    },
+    {
+      "gameNo": 747,
+      "home": "AMS",
+      "away": "SHAN"
+    },
+    {
+      "gameNo": 748,
+      "home": "OTT",
+      "away": "SALZ"
+    },
+    {
+      "gameNo": 749,
+      "home": "LYON",
+      "away": "MIA"
+    },
+    {
+      "gameNo": 750,
+      "home": "BER",
+      "away": "BA"
+    },
+    {
+      "gameNo": 751,
+      "home": "JOH",
+      "away": "MIA"
+    },
+    {
+      "gameNo": 752,
+      "home": "GLAS",
+      "away": "SJ"
+    },
+    {
+      "gameNo": 753,
+      "home": "ROME",
+      "away": "LON"
+    },
+    {
+      "gameNo": 754,
+      "home": "MIL",
+      "away": "EDM"
+    },
+    {
+      "gameNo": 755,
+      "home": "MOS",
+      "away": "AUS"
+    },
+    {
+      "gameNo": 756,
+      "home": "IST",
+      "away": "ATH"
+    },
+    {
+      "gameNo": 757,
+      "home": "ZAG",
+      "away": "BUD"
+    },
+    {
+      "gameNo": 758,
+      "home": "CAI",
+      "away": "OMA"
+    },
+    {
+      "gameNo": 759,
+      "home": "PAR",
+      "away": "SYD"
+    },
+    {
+      "gameNo": 760,
+      "home": "AMS",
+      "away": "MAN"
+    },
+    {
+      "gameNo": 761,
+      "home": "LAG",
+      "away": "RIO"
+    },
+    {
+      "gameNo": 762,
+      "home": "VIE",
+      "away": "MC"
+    },
+    {
+      "gameNo": 763,
+      "home": "DBA",
+      "away": "ROT"
+    },
+    {
+      "gameNo": 764,
+      "home": "EDM",
+      "away": "SALZ"
+    },
+    {
+      "gameNo": 765,
+      "home": "STO",
+      "away": "LUX"
+    },
+    {
+      "gameNo": 766,
+      "home": "CAS",
+      "away": "MUM"
+    },
+    {
+      "gameNo": 767,
+      "home": "SHAN",
+      "away": "WAR"
+    },
+    {
+      "gameNo": 768,
+      "home": "NAP",
+      "away": "LIV"
+    },
+    {
+      "gameNo": 769,
+      "home": "SHAN",
+      "away": "BRUS"
+    },
+    {
+      "gameNo": 770,
+      "home": "TOK",
+      "away": "BEL"
+    },
+    {
+      "gameNo": 771,
+      "home": "CAI",
+      "away": "TAM"
+    },
+    {
+      "gameNo": 772,
+      "home": "OSA",
+      "away": "LIV"
+    },
+    {
+      "gameNo": 773,
+      "home": "COP",
+      "away": "MAD"
+    },
+    {
+      "gameNo": 774,
+      "home": "OSL",
+      "away": "EDI"
+    },
+    {
+      "gameNo": 775,
+      "home": "LUX",
+      "away": "ACK"
+    },
+    {
+      "gameNo": 776,
+      "home": "OTT",
+      "away": "ZUR"
+    },
+    {
+      "gameNo": 777,
+      "home": "DHA",
+      "away": "JOH"
+    },
+    {
+      "gameNo": 778,
+      "home": "LON",
+      "away": "LIS"
+    },
+    {
+      "gameNo": 779,
+      "home": "FLO",
+      "away": "BEI"
+    },
+    {
+      "gameNo": 780,
+      "home": "SP",
+      "away": "TOK"
+    },
+    {
+      "gameNo": 781,
+      "home": "BARC",
+      "away": "SYD"
+    },
+    {
+      "gameNo": 782,
+      "home": "OSA",
+      "away": "WAR"
+    },
+    {
+      "gameNo": 783,
+      "home": "BEI",
+      "away": "ROT"
+    },
+    {
+      "gameNo": 784,
+      "home": "GUAD",
+      "away": "MAD"
+    },
+    {
+      "gameNo": 785,
+      "home": "BRUS",
+      "away": "SHAN"
+    },
+    {
+      "gameNo": 786,
+      "home": "MUN",
+      "away": "BUD"
+    },
+    {
+      "gameNo": 787,
+      "home": "MOS",
+      "away": "BER"
+    },
+    {
+      "gameNo": 788,
+      "home": "MIL",
+      "away": "SALZ"
+    },
+    {
+      "gameNo": 789,
+      "home": "AMS",
+      "away": "FLO"
+    },
+    {
+      "gameNo": 790,
+      "home": "LYON",
+      "away": "DHA"
+    },
+    {
+      "gameNo": 791,
+      "home": "ZAG",
+      "away": "MC"
+    },
+    {
+      "gameNo": 792,
+      "home": "LIS",
+      "away": "LON"
+    },
+    {
+      "gameNo": 793,
+      "home": "RIO",
+      "away": "SJ"
+    },
+    {
+      "gameNo": 794,
+      "home": "REC",
+      "away": "GLAS"
+    },
+    {
+      "gameNo": 795,
+      "home": "ATH",
+      "away": "REC"
+    },
+    {
+      "gameNo": 796,
+      "home": "BUD",
+      "away": "BEL"
+    },
+    {
+      "gameNo": 797,
+      "home": "MAD",
+      "away": "ZUR"
+    },
+    {
+      "gameNo": 798,
+      "home": "OSL",
+      "away": "REC"
+    },
+    {
+      "gameNo": 799,
+      "home": "MIA",
+      "away": "VIE"
+    },
+    {
+      "gameNo": 800,
+      "home": "WAR",
+      "away": "MAN"
+    },
+    {
+      "gameNo": 801,
+      "home": "TAM",
+      "away": "SJ"
+    },
+    {
+      "gameNo": 802,
+      "home": "ACK",
+      "away": "EDI"
+    },
+    {
+      "gameNo": 803,
+      "home": "FRAN",
+      "away": "REC"
+    },
+    {
+      "gameNo": 804,
+      "home": "ROME",
+      "away": "SALZ"
+    },
+    {
+      "gameNo": 805,
+      "home": "KIEV",
+      "away": "DBA"
+    },
+    {
+      "gameNo": 806,
+      "home": "BER",
+      "away": "COP"
+    },
+    {
+      "gameNo": 807,
+      "home": "ROME",
+      "away": "BA"
+    },
+    {
+      "gameNo": 808,
+      "home": "RIO",
+      "away": "OMA"
+    },
+    {
+      "gameNo": 809,
+      "home": "TAM",
+      "away": "IST"
+    },
+    {
+      "gameNo": 810,
+      "home": "GUAD",
+      "away": "AUS"
+    },
+    {
+      "gameNo": 811,
+      "home": "DUB",
+      "away": "STP"
+    },
+    {
+      "gameNo": 812,
+      "home": "SP",
+      "away": "MUN"
+    },
+    {
+      "gameNo": 813,
+      "home": "MUM",
+      "away": "MUN"
+    },
+    {
+      "gameNo": 814,
+      "home": "MIL",
+      "away": "HAM"
+    },
+    {
+      "gameNo": 815,
+      "home": "BRUS",
+      "away": "LIV"
+    },
+    {
+      "gameNo": 816,
+      "home": "LYON",
+      "away": "ZAG"
+    },
+    {
+      "gameNo": 817,
+      "home": "MIA",
+      "away": "MC"
+    },
+    {
+      "gameNo": 818,
+      "home": "LIS",
+      "away": "ROME"
+    },
+    {
+      "gameNo": 819,
+      "home": "SYD",
+      "away": "BEI"
+    },
+    {
+      "gameNo": 820,
+      "home": "MUM",
+      "away": "DHA"
+    },
+    {
+      "gameNo": 821,
+      "home": "BEL",
+      "away": "BUD"
+    },
+    {
+      "gameNo": 822,
+      "home": "KIEV",
+      "away": "PAR"
+    },
+    {
+      "gameNo": 823,
+      "home": "LIS",
+      "away": "HAM"
+    },
+    {
+      "gameNo": 824,
+      "home": "ACK",
+      "away": "SJ"
+    },
+    {
+      "gameNo": 825,
+      "home": "HAM",
+      "away": "AUS"
+    },
+    {
+      "gameNo": 826,
+      "home": "OTT",
+      "away": "AUS"
+    },
+    {
+      "gameNo": 827,
+      "home": "TOK",
+      "away": "JOH"
+    },
+    {
+      "gameNo": 828,
+      "home": "RIO",
+      "away": "GLAS"
+    },
+    {
+      "gameNo": 829,
+      "home": "BEI",
+      "away": "BARC"
+    },
+    {
+      "gameNo": 830,
+      "home": "SP",
+      "away": "CAS"
+    },
+    {
+      "gameNo": 831,
+      "home": "WAR",
+      "away": "NAP"
+    },
+    {
+      "gameNo": 832,
+      "home": "ZUR",
+      "away": "EDM"
+    },
+    {
+      "gameNo": 833,
+      "home": "NAP",
+      "away": "MAN"
+    },
+    {
+      "gameNo": 834,
+      "home": "ATH",
+      "away": "IST"
+    },
+    {
+      "gameNo": 835,
+      "home": "FRAN",
+      "away": "OSL"
+    },
+    {
+      "gameNo": 836,
+      "home": "OSA",
+      "away": "DBA"
+    },
+    {
+      "gameNo": 837,
+      "home": "EDM",
+      "away": "MOS"
+    },
+    {
+      "gameNo": 838,
+      "home": "SHAN",
+      "away": "ROT"
+    },
+    {
+      "gameNo": 839,
+      "home": "JOH",
+      "away": "VIE"
+    },
+    {
+      "gameNo": 840,
+      "home": "DUB",
+      "away": "JOH"
+    },
+    {
+      "gameNo": 841,
+      "home": "LIS",
+      "away": "BA"
+    },
+    {
+      "gameNo": 842,
+      "home": "COP",
+      "away": "MOS"
+    },
+    {
+      "gameNo": 843,
+      "home": "ACK",
+      "away": "LUX"
+    },
+    {
+      "gameNo": 844,
+      "home": "SYD",
+      "away": "FLO"
+    },
+    {
+      "gameNo": 845,
+      "home": "OMA",
+      "away": "ATH"
+    },
+    {
+      "gameNo": 846,
+      "home": "DHA",
+      "away": "MC"
+    },
+    {
+      "gameNo": 847,
+      "home": "ZAG",
+      "away": "DHA"
+    },
+    {
+      "gameNo": 848,
+      "home": "CAS",
+      "away": "MUN"
+    },
+    {
+      "gameNo": 849,
+      "home": "PAR",
+      "away": "LIV"
+    },
+    {
+      "gameNo": 850,
+      "home": "STO",
+      "away": "GLAS"
+    },
+    {
+      "gameNo": 851,
+      "home": "MUN",
+      "away": "VIE"
+    },
+    {
+      "gameNo": 852,
+      "home": "LAG",
+      "away": "LUX"
+    },
+    {
+      "gameNo": 853,
+      "home": "LON",
+      "away": "MIL"
+    },
+    {
+      "gameNo": 854,
+      "home": "MAN",
+      "away": "BEI"
+    },
+    {
+      "gameNo": 855,
+      "home": "FRAN",
+      "away": "OMA"
+    },
+    {
+      "gameNo": 856,
+      "home": "SALZ",
+      "away": "BER"
+    },
+    {
+      "gameNo": 857,
+      "home": "MAD",
+      "away": "EDM"
+    },
+    {
+      "gameNo": 858,
+      "home": "SP",
+      "away": "DHA"
+    },
+    {
+      "gameNo": 859,
+      "home": "AMS",
+      "away": "KIEV"
+    },
+    {
+      "gameNo": 860,
+      "home": "ROT",
+      "away": "FLO"
+    },
+    {
+      "gameNo": 861,
+      "home": "PAR",
+      "away": "BARC"
+    },
+    {
+      "gameNo": 862,
+      "home": "LYON",
+      "away": "SP"
+    },
+    {
+      "gameNo": 863,
+      "home": "HAM",
+      "away": "COP"
+    },
+    {
+      "gameNo": 864,
+      "home": "DUB",
+      "away": "MUM"
+    },
+    {
+      "gameNo": 865,
+      "home": "STO",
+      "away": "EDI"
+    },
+    {
+      "gameNo": 866,
+      "home": "ROT",
+      "away": "OSA"
+    },
+    {
+      "gameNo": 867,
+      "home": "DBA",
+      "away": "BRUS"
+    },
+    {
+      "gameNo": 868,
+      "home": "IST",
+      "away": "CAI"
+    },
+    {
+      "gameNo": 869,
+      "home": "MIA",
+      "away": "JOH"
+    },
+    {
+      "gameNo": 870,
+      "home": "BA",
+      "away": "BER"
+    },
+    {
+      "gameNo": 871,
+      "home": "TAM",
+      "away": "RIO"
+    },
+    {
+      "gameNo": 872,
+      "home": "ZUR",
+      "away": "MOS"
+    },
+    {
+      "gameNo": 873,
+      "home": "ROME",
+      "away": "OTT"
+    },
+    {
+      "gameNo": 874,
+      "home": "OSL",
+      "away": "OMA"
+    },
+    {
+      "gameNo": 875,
+      "home": "BEL",
+      "away": "SP"
+    },
+    {
+      "gameNo": 876,
+      "home": "SJ",
+      "away": "CAI"
+    },
+    {
+      "gameNo": 877,
+      "home": "BRUS",
+      "away": "WAR"
+    },
+    {
+      "gameNo": 878,
+      "home": "FLO",
+      "away": "LIV"
+    },
+    {
+      "gameNo": 879,
+      "home": "TAM",
+      "away": "STO"
+    },
+    {
+      "gameNo": 880,
+      "home": "TOK",
+      "away": "MIA"
+    },
+    {
+      "gameNo": 881,
+      "home": "VIE",
+      "away": "LYON"
+    },
+    {
+      "gameNo": 882,
+      "home": "COP",
+      "away": "MIL"
+    },
+    {
+      "gameNo": 883,
+      "home": "FLO",
+      "away": "AMS"
+    },
+    {
+      "gameNo": 884,
+      "home": "MUM",
+      "away": "SP"
+    },
+    {
+      "gameNo": 885,
+      "home": "NAP",
+      "away": "OSA"
+    },
+    {
+      "gameNo": 886,
+      "home": "EDI",
+      "away": "LUX"
+    },
+    {
+      "gameNo": 887,
+      "home": "FRAN",
+      "away": "SJ"
+    },
+    {
+      "gameNo": 888,
+      "home": "BEL",
+      "away": "TOK"
+    },
+    {
+      "gameNo": 889,
+      "home": "PAR",
+      "away": "MAN"
+    },
+    {
+      "gameNo": 890,
+      "home": "ZUR",
+      "away": "MAD"
+    },
+    {
+      "gameNo": 891,
+      "home": "KIEV",
+      "away": "SYD"
+    },
+    {
+      "gameNo": 892,
+      "home": "JOH",
+      "away": "ZAG"
+    },
+    {
+      "gameNo": 893,
+      "home": "GUAD",
+      "away": "OTT"
+    },
+    {
+      "gameNo": 894,
+      "home": "CAS",
+      "away": "MC"
+    },
+    {
+      "gameNo": 895,
+      "home": "FRAN",
+      "away": "GLAS"
+    },
+    {
+      "gameNo": 896,
+      "home": "MUM",
+      "away": "DUB"
+    },
+    {
+      "gameNo": 897,
+      "home": "SALZ",
+      "away": "AUS"
+    },
+    {
+      "gameNo": 898,
+      "home": "MAD",
+      "away": "BA"
+    },
+    {
+      "gameNo": 899,
+      "home": "TAM",
+      "away": "OSL"
+    },
+    {
+      "gameNo": 900,
+      "home": "AMS",
+      "away": "BARC"
+    },
+    {
+      "gameNo": 901,
+      "home": "STP",
+      "away": "MC"
+    },
+    {
+      "gameNo": 902,
+      "home": "LON",
+      "away": "AUS"
+    },
+    {
+      "gameNo": 903,
+      "home": "RIO",
+      "away": "IST"
+    },
+    {
+      "gameNo": 904,
+      "home": "ACK",
+      "away": "REC"
+    },
+    {
+      "gameNo": 905,
+      "home": "SHAN",
+      "away": "DBA"
+    },
+    {
+      "gameNo": 906,
+      "home": "DUB",
+      "away": "BUD"
+    },
+    {
+      "gameNo": 907,
+      "home": "OSL",
+      "away": "LAG"
+    },
+    {
+      "gameNo": 908,
+      "home": "ATH",
+      "away": "GLAS"
+    },
+    {
+      "gameNo": 909,
+      "home": "LIV",
+      "away": "BEI"
+    },
+    {
+      "gameNo": 910,
+      "home": "CAI",
+      "away": "LUX"
+    },
+    {
+      "gameNo": 911,
+      "home": "MAN",
+      "away": "SYD"
+    },
+    {
+      "gameNo": 912,
+      "home": "KIEV",
+      "away": "NAP"
+    },
+    {
+      "gameNo": 913,
+      "home": "OMA",
+      "away": "EDI"
+    },
+    {
+      "gameNo": 914,
+      "home": "COP",
+      "away": "OTT"
+    },
+    {
+      "gameNo": 915,
+      "home": "BRUS",
+      "away": "BARC"
+    },
+    {
+      "gameNo": 916,
+      "home": "BUD",
+      "away": "VIE"
+    },
+    {
+      "gameNo": 917,
+      "home": "SALZ",
+      "away": "MIL"
+    },
+    {
+      "gameNo": 918,
+      "home": "IST",
+      "away": "LAG"
+    },
+    {
+      "gameNo": 919,
+      "home": "STP",
+      "away": "BEL"
+    },
+    {
+      "gameNo": 920,
+      "home": "BUD",
+      "away": "LYON"
+    },
+    {
+      "gameNo": 921,
+      "home": "EDI",
+      "away": "ACK"
+    },
+    {
+      "gameNo": 922,
+      "home": "LIS",
+      "away": "AUS"
+    },
+    {
+      "gameNo": 923,
+      "home": "LIV",
+      "away": "SHAN"
+    },
+    {
+      "gameNo": 924,
+      "home": "ROME",
+      "away": "MOS"
+    },
+    {
+      "gameNo": 925,
+      "home": "ZUR",
+      "away": "LON"
+    },
+    {
+      "gameNo": 926,
+      "home": "EDM",
+      "away": "LON"
+    },
+    {
+      "gameNo": 927,
+      "home": "PAR",
+      "away": "OSA"
+    },
+    {
+      "gameNo": 928,
+      "home": "ROT",
+      "away": "SYD"
+    },
+    {
+      "gameNo": 929,
+      "home": "SALZ",
+      "away": "GUAD"
+    },
+    {
+      "gameNo": 930,
+      "home": "HAM",
+      "away": "BA"
+    },
+    {
+      "gameNo": 931,
+      "home": "ZAG",
+      "away": "MIA"
+    },
+    {
+      "gameNo": 932,
+      "home": "ATH",
+      "away": "OMA"
+    },
+    {
+      "gameNo": 933,
+      "home": "MAD",
+      "away": "BER"
+    },
+    {
+      "gameNo": 934,
+      "home": "WAR",
+      "away": "DBA"
+    },
+    {
+      "gameNo": 935,
+      "home": "CAS",
+      "away": "DHA"
+    },
+    {
+      "gameNo": 936,
+      "home": "ROT",
+      "away": "AMS"
+    },
+    {
+      "gameNo": 937,
+      "home": "VIE",
+      "away": "CAS"
+    },
+    {
+      "gameNo": 938,
+      "home": "BEL",
+      "away": "LYON"
+    },
+    {
+      "gameNo": 939,
+      "home": "OSL",
+      "away": "RIO"
+    },
+    {
+      "gameNo": 940,
+      "home": "ACK",
+      "away": "TAM"
+    },
+    {
+      "gameNo": 941,
+      "home": "STO",
+      "away": "REC"
+    },
+    {
+      "gameNo": 942,
+      "home": "BRUS",
+      "away": "OSA"
+    },
+    {
+      "gameNo": 943,
+      "home": "MAN",
+      "away": "NAP"
+    },
+    {
+      "gameNo": 944,
+      "home": "ATH",
+      "away": "LAG"
+    },
+    {
+      "gameNo": 945,
+      "home": "GUAD",
+      "away": "MIL"
+    },
+    {
+      "gameNo": 946,
+      "home": "BA",
+      "away": "HAM"
+    },
+    {
+      "gameNo": 947,
+      "home": "CAI",
+      "away": "GLAS"
+    },
+    {
+      "gameNo": 948,
+      "home": "FRAN",
+      "away": "LUX"
+    },
+    {
+      "gameNo": 949,
+      "home": "DUB",
+      "away": "MIA"
+    },
+    {
+      "gameNo": 950,
+      "home": "IST",
+      "away": "SJ"
+    },
+    {
+      "gameNo": 951,
+      "home": "EDM",
+      "away": "OTT"
+    },
+    {
+      "gameNo": 952,
+      "home": "FLO",
+      "away": "BARC"
+    },
+    {
+      "gameNo": 953,
+      "home": "MUM",
+      "away": "MC"
+    },
+    {
+      "gameNo": 954,
+      "home": "STP",
+      "away": "ZAG"
+    },
+    {
+      "gameNo": 955,
+      "home": "BEI",
+      "away": "KIEV"
+    },
+    {
+      "gameNo": 956,
+      "home": "TOK",
+      "away": "MUN"
+    },
+    {
+      "gameNo": 957,
+      "home": "LIS",
+      "away": "COP"
+    },
+    {
+      "gameNo": 958,
+      "home": "BER",
+      "away": "MOS"
+    },
+    {
+      "gameNo": 959,
+      "home": "WAR",
+      "away": "SHAN"
+    },
+    {
+      "gameNo": 960,
+      "home": "ZUR",
+      "away": "ROME"
+    }
+  ],
+  "pauses": []
+}

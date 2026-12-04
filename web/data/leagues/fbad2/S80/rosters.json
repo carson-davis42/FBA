@@ -9,35 +9,35 @@
         "position": "PG",
         "rating": 75,
         "age": 31,
-        "points": 0
+        "points": 338
       },
       {
         "playerId": "p00164",
         "position": "SG",
         "rating": 72,
         "age": 27,
-        "points": 0
+        "points": 220
       },
       {
         "playerId": "p00165",
         "position": "SF",
         "rating": 76,
         "age": 28,
-        "points": 0
+        "points": 396
       },
       {
         "playerId": "p00166",
         "position": "PF",
         "rating": 93,
         "age": 23,
-        "points": 0
+        "points": 996
       },
       {
         "playerId": "p00167",
         "position": "C",
         "rating": 82,
         "age": 26,
-        "points": 0
+        "points": 612
       }
     ],
     "ATH": [
@@ -46,35 +46,35 @@
         "position": "PG",
         "rating": 83,
         "age": 25,
-        "points": 0
+        "points": 932
       },
       {
         "playerId": "p00169",
         "position": "SG",
         "rating": 68,
         "age": 26,
-        "points": 0
+        "points": 222
       },
       {
         "playerId": "p01397",
         "position": "SF",
         "rating": 76,
         "age": 22,
-        "points": 0
+        "points": 613
       },
       {
         "playerId": "p00331",
         "position": "PF",
         "rating": 65,
         "age": 24,
-        "points": 0
+        "points": 143
       },
       {
         "playerId": "p00172",
         "position": "C",
         "rating": 68,
         "age": 26,
-        "points": 0
+        "points": 263
       }
     ],
     "ACK": [
@@ -83,35 +83,35 @@
         "position": "PG",
         "rating": 75,
         "age": 23,
-        "points": 0
+        "points": 507
       },
       {
         "playerId": "p00174",
         "position": "SG",
         "rating": 77,
         "age": 24,
-        "points": 0
+        "points": 496
       },
       {
         "playerId": "p00175",
         "position": "SF",
         "rating": 70,
         "age": 30,
-        "points": 0
+        "points": 264
       },
       {
         "playerId": "p00176",
         "position": "PF",
         "rating": 75,
         "age": 30,
-        "points": 0
+        "points": 476
       },
       {
         "playerId": "p00177",
         "position": "C",
         "rating": 76,
         "age": 27,
-        "points": 0
+        "points": 462
       }
     ],
     "AUS": [
@@ -120,35 +120,35 @@
         "position": "PG",
         "rating": 94,
         "age": 30,
-        "points": 0
+        "points": 790
       },
       {
         "playerId": "p00179",
         "position": "SG",
         "rating": 71,
         "age": 30,
-        "points": 0
+        "points": 159
       },
       {
         "playerId": "p00180",
         "position": "SF",
         "rating": 90,
         "age": 25,
-        "points": 0
+        "points": 653
       },
       {
         "playerId": "p00181",
         "position": "PF",
         "rating": 82,
         "age": 25,
-        "points": 0
+        "points": 402
       },
       {
         "playerId": "p00182",
         "position": "C",
         "rating": 92,
         "age": 30,
-        "points": 0
+        "points": 694
       }
     ],
     "BARC": [
@@ -157,35 +157,35 @@
         "position": "PG",
         "rating": 81,
         "age": 26,
-        "points": 0
+        "points": 603
       },
       {
         "playerId": "p00833",
         "position": "SG",
         "rating": 73,
         "age": 23,
-        "points": 0
+        "points": 322
       },
       {
         "playerId": "p00184",
         "position": "SF",
         "rating": 81,
         "age": 31,
-        "points": 0
+        "points": 625
       },
       {
         "playerId": "p00185",
         "position": "PF",
         "rating": 89,
         "age": 28,
-        "points": 0
+        "points": 864
       },
       {
         "playerId": "p01884",
         "position": "C",
         "rating": 66,
         "age": 31,
-        "points": 0
+        "points": 123
       }
     ],
     "BEL": [
@@ -194,35 +194,35 @@
         "position": "PG",
         "rating": 90,
         "age": 29,
-        "points": 0
+        "points": 802
       },
       {
         "playerId": "p00798",
         "position": "SG",
         "rating": 87,
         "age": 22,
-        "points": 0
+        "points": 667
       },
       {
         "playerId": "p00189",
         "position": "SF",
         "rating": 74,
         "age": 30,
-        "points": 0
+        "points": 308
       },
       {
         "playerId": "p00190",
         "position": "PF",
         "rating": 87,
         "age": 29,
-        "points": 0
+        "points": 585
       },
       {
         "playerId": "p00191",
         "position": "C",
         "rating": 74,
         "age": 28,
-        "points": 0
+        "points": 269
       }
     ],
     "BER": [
@@ -231,35 +231,35 @@
         "position": "PG",
         "rating": 71,
         "age": 25,
-        "points": 0
+        "points": 188
       },
       {
         "playerId": "p00193",
         "position": "SG",
         "rating": 96,
         "age": 32,
-        "points": 0
+        "points": 921
       },
       {
         "playerId": "p00194",
         "position": "SF",
         "rating": 97,
         "age": 31,
-        "points": 0
+        "points": 836
       },
       {
         "playerId": "p00195",
         "position": "PF",
         "rating": 86,
         "age": 27,
-        "points": 0
+        "points": 640
       },
       {
         "playerId": "p00600",
         "position": "C",
         "rating": 67,
         "age": 22,
-        "points": 0
+        "points": 96
       }
     ],
     "BEI": [
@@ -268,35 +268,35 @@
         "position": "PG",
         "rating": 65,
         "age": 22,
-        "points": 0
+        "points": 101
       },
       {
         "playerId": "p00198",
         "position": "SG",
         "rating": 95,
         "age": 27,
-        "points": 0
+        "points": 1170
       },
       {
         "playerId": "p00199",
         "position": "SF",
         "rating": 80,
         "age": 30,
-        "points": 0
+        "points": 652
       },
       {
         "playerId": "p01427",
         "position": "PF",
         "rating": 73,
         "age": 22,
-        "points": 0
+        "points": 317
       },
       {
         "playerId": "p00630",
         "position": "C",
         "rating": 69,
         "age": 23,
-        "points": 0
+        "points": 197
       }
     ],
     "BRUS": [
@@ -305,35 +305,35 @@
         "position": "PG",
         "rating": 66,
         "age": 22,
-        "points": 0
+        "points": 116
       },
       {
         "playerId": "p00203",
         "position": "SG",
         "rating": 95,
         "age": 25,
-        "points": 0
+        "points": 1234
       },
       {
         "playerId": "p00663",
         "position": "SF",
         "rating": 66,
         "age": 23,
-        "points": 0
+        "points": 124
       },
       {
         "playerId": "p00204",
         "position": "PF",
         "rating": 74,
         "age": 24,
-        "points": 0
+        "points": 404
       },
       {
         "playerId": "p00205",
         "position": "C",
         "rating": 77,
         "age": 26,
-        "points": 0
+        "points": 525
       }
     ],
     "BUD": [
@@ -342,35 +342,35 @@
         "position": "PG",
         "rating": 92,
         "age": 30,
-        "points": 0
+        "points": 878
       },
       {
         "playerId": "p00207",
         "position": "SG",
         "rating": 71,
         "age": 29,
-        "points": 0
+        "points": 187
       },
       {
         "playerId": "p00208",
         "position": "SF",
         "rating": 78,
         "age": 25,
-        "points": 0
+        "points": 414
       },
       {
         "playerId": "p00209",
         "position": "PF",
         "rating": 91,
         "age": 24,
-        "points": 0
+        "points": 792
       },
       {
         "playerId": "p00210",
         "position": "C",
         "rating": 74,
         "age": 24,
-        "points": 0
+        "points": 300
       }
     ],
     "BA": [
@@ -379,35 +379,35 @@
         "position": "PG",
         "rating": 68,
         "age": 25,
-        "points": 0
+        "points": 141
       },
       {
         "playerId": "p00212",
         "position": "SG",
         "rating": 85,
         "age": 31,
-        "points": 0
+        "points": 530
       },
       {
         "playerId": "p00213",
         "position": "SF",
         "rating": 94,
         "age": 32,
-        "points": 0
+        "points": 945
       },
       {
         "playerId": "p00214",
         "position": "PF",
         "rating": 75,
         "age": 32,
-        "points": 0
+        "points": 293
       },
       {
         "playerId": "p00215",
         "position": "C",
         "rating": 86,
         "age": 32,
-        "points": 0
+        "points": 656
       }
     ],
     "CAI": [
@@ -416,35 +416,35 @@
         "position": "PG",
         "rating": 66,
         "age": 24,
-        "points": 0
+        "points": 128
       },
       {
         "playerId": "p00217",
         "position": "SG",
         "rating": 88,
         "age": 29,
-        "points": 0
+        "points": 1035
       },
       {
         "playerId": "p00218",
         "position": "SF",
         "rating": 77,
         "age": 27,
-        "points": 0
+        "points": 536
       },
       {
         "playerId": "p00219",
         "position": "PF",
         "rating": 68,
         "age": 31,
-        "points": 0
+        "points": 235
       },
       {
         "playerId": "p00220",
         "position": "C",
         "rating": 73,
         "age": 29,
-        "points": 0
+        "points": 413
       }
     ],
     "CAS": [
@@ -453,35 +453,35 @@
         "position": "PG",
         "rating": 89,
         "age": 25,
-        "points": 0
+        "points": 746
       },
       {
         "playerId": "p00222",
         "position": "SG",
         "rating": 91,
         "age": 26,
-        "points": 0
+        "points": 867
       },
       {
         "playerId": "p00223",
         "position": "SF",
         "rating": 71,
         "age": 25,
-        "points": 0
+        "points": 166
       },
       {
         "playerId": "p00224",
         "position": "PF",
         "rating": 85,
         "age": 30,
-        "points": 0
+        "points": 680
       },
       {
         "playerId": "p00225",
         "position": "C",
         "rating": 69,
         "age": 24,
-        "points": 0
+        "points": 159
       }
     ],
     "COP": [
@@ -490,35 +490,35 @@
         "position": "PG",
         "rating": 86,
         "age": 32,
-        "points": 0
+        "points": 543
       },
       {
         "playerId": "p00227",
         "position": "SG",
         "rating": 96,
         "age": 30,
-        "points": 0
+        "points": 839
       },
       {
         "playerId": "p00228",
         "position": "SF",
         "rating": 90,
         "age": 26,
-        "points": 0
+        "points": 709
       },
       {
         "playerId": "p00229",
         "position": "PF",
         "rating": 70,
         "age": 32,
-        "points": 0
+        "points": 152
       },
       {
         "playerId": "p00230",
         "position": "C",
         "rating": 78,
         "age": 25,
-        "points": 0
+        "points": 313
       }
     ],
     "DHA": [
@@ -527,35 +527,35 @@
         "position": "PG",
         "rating": 74,
         "age": 29,
-        "points": 0
+        "points": 236
       },
       {
         "playerId": "p00012",
         "position": "SG",
         "rating": 99,
         "age": 29,
-        "points": 0
+        "points": 908
       },
       {
         "playerId": "p00233",
         "position": "SF",
         "rating": 88,
         "age": 28,
-        "points": 0
+        "points": 576
       },
       {
         "playerId": "p00234",
         "position": "PF",
         "rating": 78,
         "age": 29,
-        "points": 0
+        "points": 347
       },
       {
         "playerId": "p00235",
         "position": "C",
         "rating": 85,
         "age": 30,
-        "points": 0
+        "points": 575
       }
     ],
     "DBA": [
@@ -564,35 +564,35 @@
         "position": "PG",
         "rating": 84,
         "age": 30,
-        "points": 0
+        "points": 707
       },
       {
         "playerId": "p00237",
         "position": "SG",
         "rating": 81,
         "age": 25,
-        "points": 0
+        "points": 472
       },
       {
         "playerId": "p00238",
         "position": "SF",
         "rating": 69,
         "age": 30,
-        "points": 0
+        "points": 179
       },
       {
         "playerId": "p00239",
         "position": "PF",
         "rating": 85,
         "age": 30,
-        "points": 0
+        "points": 528
       },
       {
         "playerId": "p00240",
         "position": "C",
         "rating": 84,
         "age": 30,
-        "points": 0
+        "points": 654
       }
     ],
     "DUB": [
@@ -601,35 +601,35 @@
         "position": "PG",
         "rating": 72,
         "age": 22,
-        "points": 0
+        "points": 209
       },
       {
         "playerId": "p00242",
         "position": "SG",
         "rating": 97,
         "age": 26,
-        "points": 0
+        "points": 1113
       },
       {
         "playerId": "p00673",
         "position": "SF",
         "rating": 72,
         "age": 22,
-        "points": 0
+        "points": 241
       },
       {
         "playerId": "p00244",
         "position": "PF",
         "rating": 90,
         "age": 26,
-        "points": 0
+        "points": 756
       },
       {
         "playerId": "p00245",
         "position": "C",
         "rating": 71,
         "age": 25,
-        "points": 0
+        "points": 211
       }
     ],
     "EDI": [
@@ -638,35 +638,35 @@
         "position": "PG",
         "rating": 80,
         "age": 25,
-        "points": 0
+        "points": 642
       },
       {
         "playerId": "p00699",
         "position": "SG",
         "rating": 66,
         "age": 23,
-        "points": 0
+        "points": 111
       },
       {
         "playerId": "p00248",
         "position": "SF",
         "rating": 67,
         "age": 30,
-        "points": 0
+        "points": 142
       },
       {
         "playerId": "p00249",
         "position": "PF",
         "rating": 84,
         "age": 27,
-        "points": 0
+        "points": 715
       },
       {
         "playerId": "p00250",
         "position": "C",
         "rating": 87,
         "age": 24,
-        "points": 0
+        "points": 887
       }
     ],
     "EDM": [
@@ -675,35 +675,35 @@
         "position": "PG",
         "rating": 67,
         "age": 28,
-        "points": 0
+        "points": 170
       },
       {
         "playerId": "p00252",
         "position": "SG",
         "rating": 93,
         "age": 24,
-        "points": 0
+        "points": 1165
       },
       {
         "playerId": "p00253",
         "position": "SF",
         "rating": 80,
         "age": 24,
-        "points": 0
+        "points": 595
       },
       {
         "playerId": "p00697",
         "position": "PF",
         "rating": 72,
         "age": 22,
-        "points": 0
+        "points": 284
       },
       {
         "playerId": "p01891",
         "position": "C",
         "rating": 65,
         "age": 24,
-        "points": 0
+        "points": 87
       }
     ],
     "FLO": [
@@ -712,35 +712,35 @@
         "position": "PG",
         "rating": 70,
         "age": 30,
-        "points": 0
+        "points": 186
       },
       {
         "playerId": "p00257",
         "position": "SG",
         "rating": 79,
         "age": 30,
-        "points": 0
+        "points": 380
       },
       {
         "playerId": "p00258",
         "position": "SF",
         "rating": 83,
         "age": 25,
-        "points": 0
+        "points": 538
       },
       {
         "playerId": "p00259",
         "position": "PF",
         "rating": 92,
         "age": 28,
-        "points": 0
+        "points": 792
       },
       {
         "playerId": "p00260",
         "position": "C",
         "rating": 94,
         "age": 25,
-        "points": 0
+        "points": 879
       }
     ],
     "FRAN": [
@@ -749,35 +749,35 @@
         "position": "PG",
         "rating": 75,
         "age": 27,
-        "points": 0
+        "points": 366
       },
       {
         "playerId": "p00262",
         "position": "SG",
         "rating": 86,
         "age": 25,
-        "points": 0
+        "points": 782
       },
       {
         "playerId": "p00263",
         "position": "SF",
         "rating": 83,
         "age": 31,
-        "points": 0
+        "points": 594
       },
       {
         "playerId": "p00590",
         "position": "PF",
         "rating": 78,
         "age": 23,
-        "points": 0
+        "points": 554
       },
       {
         "playerId": "p01380",
         "position": "C",
         "rating": 67,
         "age": 22,
-        "points": 0
+        "points": 161
       }
     ],
     "GLAS": [
@@ -786,35 +786,35 @@
         "position": "PG",
         "rating": 80,
         "age": 31,
-        "points": 0
+        "points": 486
       },
       {
         "playerId": "p00267",
         "position": "SG",
         "rating": 82,
         "age": 28,
-        "points": 0
+        "points": 538
       },
       {
         "playerId": "p00268",
         "position": "SF",
         "rating": 87,
         "age": 27,
-        "points": 0
+        "points": 657
       },
       {
         "playerId": "p00269",
         "position": "PF",
         "rating": 84,
         "age": 24,
-        "points": 0
+        "points": 591
       },
       {
         "playerId": "p00841",
         "position": "C",
         "rating": 78,
         "age": 23,
-        "points": 0
+        "points": 428
       }
     ],
     "GUAD": [
@@ -823,35 +823,35 @@
         "position": "PG",
         "rating": 99,
         "age": 25,
-        "points": 0
+        "points": 957
       },
       {
         "playerId": "p00271",
         "position": "SG",
         "rating": 86,
         "age": 25,
-        "points": 0
+        "points": 471
       },
       {
         "playerId": "p00272",
         "position": "SF",
         "rating": 85,
         "age": 32,
-        "points": 0
+        "points": 516
       },
       {
         "playerId": "p00273",
         "position": "PF",
         "rating": 66,
         "age": 25,
-        "points": 0
+        "points": 78
       },
       {
         "playerId": "p00274",
         "position": "C",
         "rating": 90,
         "age": 32,
-        "points": 0
+        "points": 673
       }
     ],
     "HAM": [
@@ -860,35 +860,35 @@
         "position": "PG",
         "rating": 82,
         "age": 24,
-        "points": 0
+        "points": 446
       },
       {
         "playerId": "p00276",
         "position": "SG",
         "rating": 79,
         "age": 27,
-        "points": 0
+        "points": 341
       },
       {
         "playerId": "p01840",
         "position": "SF",
         "rating": 68,
         "age": 30,
-        "points": 0
+        "points": 124
       },
       {
         "playerId": "p00277",
         "position": "PF",
         "rating": 96,
         "age": 25,
-        "points": 0
+        "points": 943
       },
       {
         "playerId": "p00278",
         "position": "C",
         "rating": 90,
         "age": 26,
-        "points": 0
+        "points": 714
       }
     ],
     "IST": [
@@ -897,35 +897,35 @@
         "position": "PG",
         "rating": 69,
         "age": 23,
-        "points": 0
+        "points": 223
       },
       {
         "playerId": "p00279",
         "position": "SG",
         "rating": 74,
         "age": 25,
-        "points": 0
+        "points": 482
       },
       {
         "playerId": "p00628",
         "position": "SF",
         "rating": 82,
         "age": 23,
-        "points": 0
+        "points": 813
       },
       {
         "playerId": "p00556",
         "position": "PF",
         "rating": 67,
         "age": 22,
-        "points": 0
+        "points": 189
       },
       {
         "playerId": "p00281",
         "position": "C",
         "rating": 73,
         "age": 24,
-        "points": 0
+        "points": 437
       }
     ],
     "JOH": [
@@ -934,35 +934,35 @@
         "position": "PG",
         "rating": 72,
         "age": 24,
-        "points": 0
+        "points": 201
       },
       {
         "playerId": "p00588",
         "position": "SG",
         "rating": 85,
         "age": 23,
-        "points": 0
+        "points": 667
       },
       {
         "playerId": "p00284",
         "position": "SF",
         "rating": 89,
         "age": 31,
-        "points": 0
+        "points": 770
       },
       {
         "playerId": "p00285",
         "position": "PF",
         "rating": 88,
         "age": 31,
-        "points": 0
+        "points": 733
       },
       {
         "playerId": "p00286",
         "position": "C",
         "rating": 70,
         "age": 31,
-        "points": 0
+        "points": 221
       }
     ],
     "KIEV": [
@@ -971,35 +971,35 @@
         "position": "PG",
         "rating": 74,
         "age": 27,
-        "points": 0
+        "points": 242
       },
       {
         "playerId": "p00288",
         "position": "SG",
         "rating": 86,
         "age": 25,
-        "points": 0
+        "points": 618
       },
       {
         "playerId": "p00289",
         "position": "SF",
         "rating": 94,
         "age": 28,
-        "points": 0
+        "points": 922
       },
       {
         "playerId": "p00290",
         "position": "PF",
         "rating": 66,
         "age": 31,
-        "points": 0
+        "points": 92
       },
       {
         "playerId": "p00291",
         "position": "C",
         "rating": 88,
         "age": 24,
-        "points": 0
+        "points": 692
       }
     ],
     "LAG": [
@@ -1008,35 +1008,35 @@
         "position": "PG",
         "rating": 65,
         "age": 32,
-        "points": 0
+        "points": 96
       },
       {
         "playerId": "p00293",
         "position": "SG",
         "rating": 76,
         "age": 32,
-        "points": 0
+        "points": 356
       },
       {
         "playerId": "p00294",
         "position": "SF",
         "rating": 89,
         "age": 24,
-        "points": 0
+        "points": 845
       },
       {
         "playerId": "p00295",
         "position": "PF",
         "rating": 85,
         "age": 32,
-        "points": 0
+        "points": 668
       },
       {
         "playerId": "p00296",
         "position": "C",
         "rating": 83,
         "age": 32,
-        "points": 0
+        "points": 661
       }
     ],
     "LIS": [
@@ -1045,35 +1045,35 @@
         "position": "PG",
         "rating": 85,
         "age": 27,
-        "points": 0
+        "points": 550
       },
       {
         "playerId": "p00690",
         "position": "SG",
         "rating": 87,
         "age": 23,
-        "points": 0
+        "points": 534
       },
       {
         "playerId": "p00298",
         "position": "SF",
         "rating": 93,
         "age": 28,
-        "points": 0
+        "points": 718
       },
       {
         "playerId": "p00770",
         "position": "PF",
         "rating": 73,
         "age": 23,
-        "points": 0
+        "points": 166
       },
       {
         "playerId": "p00300",
         "position": "C",
         "rating": 90,
         "age": 31,
-        "points": 0
+        "points": 667
       }
     ],
     "LIV": [
@@ -1082,35 +1082,35 @@
         "position": "PG",
         "rating": 77,
         "age": 32,
-        "points": 0
+        "points": 470
       },
       {
         "playerId": "p00302",
         "position": "SG",
         "rating": 84,
         "age": 31,
-        "points": 0
+        "points": 694
       },
       {
         "playerId": "p00303",
         "position": "SF",
         "rating": 70,
         "age": 32,
-        "points": 0
+        "points": 239
       },
       {
         "playerId": "p00304",
         "position": "PF",
         "rating": 74,
         "age": 32,
-        "points": 0
+        "points": 365
       },
       {
         "playerId": "p00305",
         "position": "C",
         "rating": 80,
         "age": 24,
-        "points": 0
+        "points": 527
       }
     ],
     "LON": [
@@ -1119,35 +1119,35 @@
         "position": "PG",
         "rating": 79,
         "age": 23,
-        "points": 0
+        "points": 353
       },
       {
         "playerId": "p00306",
         "position": "SG",
         "rating": 92,
         "age": 26,
-        "points": 0
+        "points": 801
       },
       {
         "playerId": "p00307",
         "position": "SF",
         "rating": 79,
         "age": 26,
-        "points": 0
+        "points": 410
       },
       {
         "playerId": "p00308",
         "position": "PF",
         "rating": 92,
         "age": 28,
-        "points": 0
+        "points": 731
       },
       {
         "playerId": "p00309",
         "position": "C",
         "rating": 81,
         "age": 27,
-        "points": 0
+        "points": 384
       }
     ],
     "LUX": [
@@ -1156,35 +1156,35 @@
         "position": "PG",
         "rating": 73,
         "age": 28,
-        "points": 0
+        "points": 319
       },
       {
         "playerId": "p00311",
         "position": "SG",
         "rating": 82,
         "age": 25,
-        "points": 0
+        "points": 669
       },
       {
         "playerId": "p00312",
         "position": "SF",
         "rating": 78,
         "age": 30,
-        "points": 0
+        "points": 485
       },
       {
         "playerId": "p00313",
         "position": "PF",
         "rating": 70,
         "age": 29,
-        "points": 0
+        "points": 302
       },
       {
         "playerId": "p00314",
         "position": "C",
         "rating": 77,
         "age": 25,
-        "points": 0
+        "points": 534
       }
     ],
     "LYON": [
@@ -1193,35 +1193,35 @@
         "position": "PG",
         "rating": 84,
         "age": 29,
-        "points": 0
+        "points": 633
       },
       {
         "playerId": "p00316",
         "position": "SG",
         "rating": 78,
         "age": 25,
-        "points": 0
+        "points": 478
       },
       {
         "playerId": "p00317",
         "position": "SF",
         "rating": 65,
         "age": 32,
-        "points": 0
+        "points": 94
       },
       {
         "playerId": "p00318",
         "position": "PF",
         "rating": 96,
         "age": 27,
-        "points": 0
+        "points": 1154
       },
       {
         "playerId": "p00319",
         "position": "C",
         "rating": 66,
         "age": 26,
-        "points": 0
+        "points": 137
       }
     ],
     "MAD": [
@@ -1230,35 +1230,35 @@
         "position": "PG",
         "rating": 97,
         "age": 31,
-        "points": 0
+        "points": 904
       },
       {
         "playerId": "p00321",
         "position": "SG",
         "rating": 67,
         "age": 28,
-        "points": 0
+        "points": 107
       },
       {
         "playerId": "p00322",
         "position": "SF",
         "rating": 86,
         "age": 25,
-        "points": 0
+        "points": 565
       },
       {
         "playerId": "p00323",
         "position": "PF",
         "rating": 86,
         "age": 27,
-        "points": 0
+        "points": 576
       },
       {
         "playerId": "p00324",
         "position": "C",
         "rating": 87,
         "age": 26,
-        "points": 0
+        "points": 590
       }
     ],
     "MAN": [
@@ -1267,35 +1267,35 @@
         "position": "PG",
         "rating": 72,
         "age": 23,
-        "points": 0
+        "points": 236
       },
       {
         "playerId": "p00156",
         "position": "SG",
         "rating": 98,
         "age": 27,
-        "points": 0
+        "points": 964
       },
       {
         "playerId": "p00326",
         "position": "SF",
         "rating": 67,
         "age": 28,
-        "points": 0
+        "points": 87
       },
       {
         "playerId": "p00575",
         "position": "PF",
         "rating": 89,
         "age": 23,
-        "points": 0
+        "points": 717
       },
       {
         "playerId": "p00327",
         "position": "C",
         "rating": 86,
         "age": 29,
-        "points": 0
+        "points": 679
       }
     ],
     "MC": [
@@ -1304,35 +1304,35 @@
         "position": "PG",
         "rating": 68,
         "age": 27,
-        "points": 0
+        "points": 159
       },
       {
         "playerId": "p00329",
         "position": "SG",
         "rating": 89,
         "age": 32,
-        "points": 0
+        "points": 1003
       },
       {
         "playerId": "p00330",
         "position": "SF",
         "rating": 72,
         "age": 26,
-        "points": 0
+        "points": 331
       },
       {
         "playerId": "p00649",
         "position": "PF",
         "rating": 82,
         "age": 23,
-        "points": 0
+        "points": 775
       },
       {
         "playerId": "p01898",
         "position": "C",
         "rating": 65,
         "age": 24,
-        "points": 0
+        "points": 117
       }
     ],
     "MIA": [
@@ -1341,35 +1341,35 @@
         "position": "PG",
         "rating": 76,
         "age": 27,
-        "points": 0
+        "points": 320
       },
       {
         "playerId": "p00334",
         "position": "SG",
         "rating": 98,
         "age": 25,
-        "points": 0
+        "points": 878
       },
       {
         "playerId": "p00335",
         "position": "SF",
         "rating": 88,
         "age": 29,
-        "points": 0
+        "points": 613
       },
       {
         "playerId": "p00336",
         "position": "PF",
         "rating": 83,
         "age": 26,
-        "points": 0
+        "points": 470
       },
       {
         "playerId": "p00337",
         "position": "C",
         "rating": 76,
         "age": 30,
-        "points": 0
+        "points": 300
       }
     ],
     "MIL": [
@@ -1378,35 +1378,35 @@
         "position": "PG",
         "rating": 86,
         "age": 24,
-        "points": 0
+        "points": 485
       },
       {
         "playerId": "p00339",
         "position": "SG",
         "rating": 89,
         "age": 24,
-        "points": 0
+        "points": 563
       },
       {
         "playerId": "p00340",
         "position": "SF",
         "rating": 82,
         "age": 26,
-        "points": 0
+        "points": 410
       },
       {
         "playerId": "p00341",
         "position": "PF",
         "rating": 97,
         "age": 28,
-        "points": 0
+        "points": 934
       },
       {
         "playerId": "p00721",
         "position": "C",
         "rating": 75,
         "age": 22,
-        "points": 0
+        "points": 263
       }
     ],
     "MOS": [
@@ -1415,35 +1415,35 @@
         "position": "PG",
         "rating": 79,
         "age": 22,
-        "points": 0
+        "points": 370
       },
       {
         "playerId": "p00738",
         "position": "SG",
         "rating": 70,
         "age": 23,
-        "points": 0
+        "points": 147
       },
       {
         "playerId": "p00344",
         "position": "SF",
         "rating": 96,
         "age": 25,
-        "points": 0
+        "points": 878
       },
       {
         "playerId": "p00345",
         "position": "PF",
         "rating": 95,
         "age": 25,
-        "points": 0
+        "points": 789
       },
       {
         "playerId": "p00346",
         "position": "C",
         "rating": 88,
         "age": 26,
-        "points": 0
+        "points": 571
       }
     ],
     "MUM": [
@@ -1452,35 +1452,35 @@
         "position": "PG",
         "rating": 77,
         "age": 23,
-        "points": 0
+        "points": 396
       },
       {
         "playerId": "p00347",
         "position": "SG",
         "rating": 83,
         "age": 29,
-        "points": 0
+        "points": 593
       },
       {
         "playerId": "p00348",
         "position": "SF",
         "rating": 79,
         "age": 24,
-        "points": 0
+        "points": 384
       },
       {
         "playerId": "p00349",
         "position": "PF",
         "rating": 87,
         "age": 29,
-        "points": 0
+        "points": 616
       },
       {
         "playerId": "p00350",
         "position": "C",
         "rating": 89,
         "age": 32,
-        "points": 0
+        "points": 682
       }
     ],
     "MUN": [
@@ -1489,35 +1489,35 @@
         "position": "PG",
         "rating": 88,
         "age": 32,
-        "points": 0
+        "points": 717
       },
       {
         "playerId": "p00352",
         "position": "SG",
         "rating": 88,
         "age": 25,
-        "points": 0
+        "points": 701
       },
       {
         "playerId": "p00353",
         "position": "SF",
         "rating": 75,
         "age": 24,
-        "points": 0
+        "points": 283
       },
       {
         "playerId": "p00531",
         "position": "PF",
         "rating": 75,
         "age": 23,
-        "points": 0
+        "points": 288
       },
       {
         "playerId": "p00537",
         "position": "C",
         "rating": 82,
         "age": 22,
-        "points": 0
+        "points": 526
       }
     ],
     "NAP": [
@@ -1526,35 +1526,35 @@
         "position": "PG",
         "rating": 85,
         "age": 31,
-        "points": 0
+        "points": 864
       },
       {
         "playerId": "p00356",
         "position": "SG",
         "rating": 77,
         "age": 30,
-        "points": 0
+        "points": 440
       },
       {
         "playerId": "p00874",
         "position": "SF",
         "rating": 80,
         "age": 23,
-        "points": 0
+        "points": 588
       },
       {
         "playerId": "p00357",
         "position": "PF",
         "rating": 71,
         "age": 30,
-        "points": 0
+        "points": 225
       },
       {
         "playerId": "p00358",
         "position": "C",
         "rating": 71,
         "age": 27,
-        "points": 0
+        "points": 252
       }
     ],
     "OMA": [
@@ -1563,35 +1563,35 @@
         "position": "PG",
         "rating": 70,
         "age": 26,
-        "points": 0
+        "points": 271
       },
       {
         "playerId": "p00708",
         "position": "SG",
         "rating": 72,
         "age": 22,
-        "points": 0
+        "points": 354
       },
       {
         "playerId": "p00696",
         "position": "SF",
         "rating": 84,
         "age": 22,
-        "points": 0
+        "points": 953
       },
       {
         "playerId": "p00362",
         "position": "PF",
         "rating": 72,
         "age": 27,
-        "points": 0
+        "points": 330
       },
       {
         "playerId": "p00610",
         "position": "C",
         "rating": 72,
         "age": 23,
-        "points": 0
+        "points": 316
       }
     ],
     "OSA": [
@@ -1600,35 +1600,35 @@
         "position": "PG",
         "rating": 76,
         "age": 25,
-        "points": 0
+        "points": 346
       },
       {
         "playerId": "p00365",
         "position": "SG",
         "rating": 76,
         "age": 31,
-        "points": 0
+        "points": 364
       },
       {
         "playerId": "p00366",
         "position": "SF",
         "rating": 81,
         "age": 29,
-        "points": 0
+        "points": 454
       },
       {
         "playerId": "p00367",
         "position": "PF",
         "rating": 76,
         "age": 30,
-        "points": 0
+        "points": 358
       },
       {
         "playerId": "p00368",
         "position": "C",
         "rating": 91,
         "age": 27,
-        "points": 0
+        "points": 940
       }
     ],
     "OSL": [
@@ -1637,35 +1637,35 @@
         "position": "PG",
         "rating": 83,
         "age": 30,
-        "points": 0
+        "points": 848
       },
       {
         "playerId": "p00370",
         "position": "SG",
         "rating": 65,
         "age": 29,
-        "points": 0
+        "points": 124
       },
       {
         "playerId": "p00371",
         "position": "SF",
         "rating": 71,
         "age": 29,
-        "points": 0
+        "points": 278
       },
       {
         "playerId": "p00372",
         "position": "PF",
         "rating": 67,
         "age": 24,
-        "points": 0
+        "points": 190
       },
       {
         "playerId": "p00373",
         "position": "C",
         "rating": 90,
         "age": 25,
-        "points": 0
+        "points": 1042
       }
     ],
     "OTT": [
@@ -1674,35 +1674,35 @@
         "position": "PG",
         "rating": 81,
         "age": 23,
-        "points": 0
+        "points": 439
       },
       {
         "playerId": "p00788",
         "position": "SG",
         "rating": 75,
         "age": 22,
-        "points": 0
+        "points": 247
       },
       {
         "playerId": "p00375",
         "position": "SF",
         "rating": 91,
         "age": 26,
-        "points": 0
+        "points": 792
       },
       {
         "playerId": "p00376",
         "position": "PF",
         "rating": 83,
         "age": 31,
-        "points": 0
+        "points": 507
       },
       {
         "playerId": "p00377",
         "position": "C",
         "rating": 82,
         "age": 26,
-        "points": 0
+        "points": 471
       }
     ],
     "PAR": [
@@ -1711,35 +1711,35 @@
         "position": "PG",
         "rating": 91,
         "age": 22,
-        "points": 0
+        "points": 887
       },
       {
         "playerId": "p00379",
         "position": "SG",
         "rating": 78,
         "age": 26,
-        "points": 0
+        "points": 358
       },
       {
         "playerId": "p00574",
         "position": "SF",
         "rating": 69,
         "age": 22,
-        "points": 0
+        "points": 161
       },
       {
         "playerId": "p00381",
         "position": "PF",
         "rating": 76,
         "age": 28,
-        "points": 0
+        "points": 349
       },
       {
         "playerId": "p00930",
         "position": "C",
         "rating": 95,
         "age": 22,
-        "points": 0
+        "points": 935
       }
     ],
     "REC": [
@@ -1748,35 +1748,35 @@
         "position": "PG",
         "rating": 82,
         "age": 25,
-        "points": 0
+        "points": 617
       },
       {
         "playerId": "p00384",
         "position": "SG",
         "rating": 81,
         "age": 31,
-        "points": 0
+        "points": 614
       },
       {
         "playerId": "p00385",
         "position": "SF",
         "rating": 73,
         "age": 31,
-        "points": 0
+        "points": 379
       },
       {
         "playerId": "p00386",
         "position": "PF",
         "rating": 71,
         "age": 25,
-        "points": 0
+        "points": 226
       },
       {
         "playerId": "p00387",
         "position": "C",
         "rating": 79,
         "age": 28,
-        "points": 0
+        "points": 539
       }
     ],
     "RIO": [
@@ -1785,35 +1785,35 @@
         "position": "PG",
         "rating": 73,
         "age": 32,
-        "points": 0
+        "points": 297
       },
       {
         "playerId": "p00389",
         "position": "SG",
         "rating": 84,
         "age": 32,
-        "points": 0
+        "points": 660
       },
       {
         "playerId": "p00390",
         "position": "SF",
         "rating": 73,
         "age": 25,
-        "points": 0
+        "points": 337
       },
       {
         "playerId": "p00391",
         "position": "PF",
         "rating": 81,
         "age": 31,
-        "points": 0
+        "points": 602
       },
       {
         "playerId": "p00392",
         "position": "C",
         "rating": 79,
         "age": 31,
-        "points": 0
+        "points": 486
       }
     ],
     "ROME": [
@@ -1822,35 +1822,35 @@
         "position": "PG",
         "rating": 89,
         "age": 24,
-        "points": 0
+        "points": 641
       },
       {
         "playerId": "p00147",
         "position": "SG",
         "rating": 99,
         "age": 28,
-        "points": 0
+        "points": 935
       },
       {
         "playerId": "p00394",
         "position": "SF",
         "rating": 75,
         "age": 28,
-        "points": 0
+        "points": 212
       },
       {
         "playerId": "p00395",
         "position": "PF",
         "rating": 92,
         "age": 31,
-        "points": 0
+        "points": 642
       },
       {
         "playerId": "p00693",
         "position": "C",
         "rating": 76,
         "age": 23,
-        "points": 0
+        "points": 273
       }
     ],
     "ROT": [
@@ -1859,35 +1859,35 @@
         "position": "PG",
         "rating": 68,
         "age": 22,
-        "points": 0
+        "points": 174
       },
       {
         "playerId": "p00397",
         "position": "SG",
         "rating": 75,
         "age": 29,
-        "points": 0
+        "points": 409
       },
       {
         "playerId": "p00398",
         "position": "SF",
         "rating": 84,
         "age": 24,
-        "points": 0
+        "points": 798
       },
       {
         "playerId": "p00399",
         "position": "PF",
         "rating": 77,
         "age": 29,
-        "points": 0
+        "points": 410
       },
       {
         "playerId": "p00400",
         "position": "C",
         "rating": 74,
         "age": 30,
-        "points": 0
+        "points": 367
       }
     ],
     "STP": [
@@ -1896,35 +1896,35 @@
         "position": "PG",
         "rating": 78,
         "age": 23,
-        "points": 0
+        "points": 654
       },
       {
         "playerId": "p00402",
         "position": "SG",
         "rating": 67,
         "age": 24,
-        "points": 0
+        "points": 179
       },
       {
         "playerId": "p01841",
         "position": "SF",
         "rating": 65,
         "age": 27,
-        "points": 0
+        "points": 172
       },
       {
         "playerId": "p00404",
         "position": "PF",
         "rating": 68,
         "age": 27,
-        "points": 0
+        "points": 228
       },
       {
         "playerId": "p00405",
         "position": "C",
         "rating": 84,
         "age": 30,
-        "points": 0
+        "points": 978
       }
     ],
     "SALZ": [
@@ -1933,35 +1933,35 @@
         "position": "PG",
         "rating": 92,
         "age": 26,
-        "points": 0
+        "points": 758
       },
       {
         "playerId": "p01287",
         "position": "SG",
         "rating": 68,
         "age": 22,
-        "points": 0
+        "points": 124
       },
       {
         "playerId": "p00408",
         "position": "SF",
         "rating": 95,
         "age": 32,
-        "points": 0
+        "points": 863
       },
       {
         "playerId": "p00516",
         "position": "PF",
         "rating": 87,
         "age": 22,
-        "points": 0
+        "points": 603
       },
       {
         "playerId": "p00517",
         "position": "C",
         "rating": 75,
         "age": 23,
-        "points": 0
+        "points": 292
       }
     ],
     "SJ": [
@@ -1970,35 +1970,35 @@
         "position": "PG",
         "rating": 96,
         "age": 26,
-        "points": 0
+        "points": 1170
       },
       {
         "playerId": "p00411",
         "position": "SG",
         "rating": 66,
         "age": 25,
-        "points": 0
+        "points": 102
       },
       {
         "playerId": "p00412",
         "position": "SF",
         "rating": 68,
         "age": 24,
-        "points": 0
+        "points": 152
       },
       {
         "playerId": "p00413",
         "position": "PF",
         "rating": 79,
         "age": 31,
-        "points": 0
+        "points": 517
       },
       {
         "playerId": "p00414",
         "position": "C",
         "rating": 81,
         "age": 25,
-        "points": 0
+        "points": 581
       }
     ],
     "SP": [
@@ -2007,35 +2007,35 @@
         "position": "PG",
         "rating": 78,
         "age": 29,
-        "points": 0
+        "points": 528
       },
       {
         "playerId": "p00416",
         "position": "SG",
         "rating": 70,
         "age": 24,
-        "points": 0
+        "points": 266
       },
       {
         "playerId": "p00417",
         "position": "SF",
         "rating": 75,
         "age": 24,
-        "points": 0
+        "points": 444
       },
       {
         "playerId": "p00880",
         "position": "PF",
         "rating": 81,
         "age": 22,
-        "points": 0
+        "points": 674
       },
       {
         "playerId": "p00650",
         "position": "C",
         "rating": 71,
         "age": 22,
-        "points": 0
+        "points": 274
       }
     ],
     "SHAN": [
@@ -2044,35 +2044,35 @@
         "position": "PG",
         "rating": 69,
         "age": 25,
-        "points": 0
+        "points": 208
       },
       {
         "playerId": "p00718",
         "position": "SG",
         "rating": 85,
         "age": 23,
-        "points": 0
+        "points": 843
       },
       {
         "playerId": "p00565",
         "position": "SF",
         "rating": 66,
         "age": 22,
-        "points": 0
+        "points": 178
       },
       {
         "playerId": "p00422",
         "position": "PF",
         "rating": 69,
         "age": 32,
-        "points": 0
+        "points": 252
       },
       {
         "playerId": "p00423",
         "position": "C",
         "rating": 85,
         "age": 32,
-        "points": 0
+        "points": 820
       }
     ],
     "STO": [
@@ -2081,35 +2081,35 @@
         "position": "PG",
         "rating": 71,
         "age": 25,
-        "points": 0
+        "points": 276
       },
       {
         "playerId": "p00425",
         "position": "SG",
         "rating": 83,
         "age": 26,
-        "points": 0
+        "points": 724
       },
       {
         "playerId": "p00426",
         "position": "SF",
         "rating": 95,
         "age": 26,
-        "points": 0
+        "points": 1142
       },
       {
         "playerId": "p00427",
         "position": "PF",
         "rating": 69,
         "age": 31,
-        "points": 0
+        "points": 181
       },
       {
         "playerId": "p00428",
         "position": "C",
         "rating": 68,
         "age": 32,
-        "points": 0
+        "points": 224
       }
     ],
     "SYD": [
@@ -2118,35 +2118,35 @@
         "position": "PG",
         "rating": 78,
         "age": 31,
-        "points": 0
+        "points": 410
       },
       {
         "playerId": "p00430",
         "position": "SG",
         "rating": 73,
         "age": 31,
-        "points": 0
+        "points": 275
       },
       {
         "playerId": "p00431",
         "position": "SF",
         "rating": 87,
         "age": 31,
-        "points": 0
+        "points": 728
       },
       {
         "playerId": "p00720",
         "position": "PF",
         "rating": 88,
         "age": 23,
-        "points": 0
+        "points": 827
       },
       {
         "playerId": "p00432",
         "position": "C",
         "rating": 72,
         "age": 31,
-        "points": 0
+        "points": 204
       }
     ],
     "TAM": [
@@ -2155,35 +2155,35 @@
         "position": "PG",
         "rating": 85,
         "age": 23,
-        "points": 0
+        "points": 709
       },
       {
         "playerId": "p00713",
         "position": "SG",
         "rating": 80,
         "age": 22,
-        "points": 0
+        "points": 504
       },
       {
         "playerId": "p00653",
         "position": "SF",
         "rating": 85,
         "age": 23,
-        "points": 0
+        "points": 699
       },
       {
         "playerId": "p00434",
         "position": "PF",
         "rating": 80,
         "age": 26,
-        "points": 0
+        "points": 515
       },
       {
         "playerId": "p00435",
         "position": "C",
         "rating": 68,
         "age": 28,
-        "points": 0
+        "points": 162
       }
     ],
     "TOK": [
@@ -2192,35 +2192,35 @@
         "position": "PG",
         "rating": 87,
         "age": 30,
-        "points": 0
+        "points": 838
       },
       {
         "playerId": "p00437",
         "position": "SG",
         "rating": 69,
         "age": 31,
-        "points": 0
+        "points": 167
       },
       {
         "playerId": "p00438",
         "position": "SF",
         "rating": 70,
         "age": 32,
-        "points": 0
+        "points": 256
       },
       {
         "playerId": "p00536",
         "position": "PF",
         "rating": 77,
         "age": 22,
-        "points": 0
+        "points": 475
       },
       {
         "playerId": "p00440",
         "position": "C",
         "rating": 80,
         "age": 25,
-        "points": 0
+        "points": 490
       }
     ],
     "VIE": [
@@ -2229,35 +2229,35 @@
         "position": "PG",
         "rating": 82,
         "age": 22,
-        "points": 0
+        "points": 644
       },
       {
         "playerId": "p00442",
         "position": "SG",
         "rating": 69,
         "age": 27,
-        "points": 0
+        "points": 214
       },
       {
         "playerId": "p00443",
         "position": "SF",
         "rating": 77,
         "age": 29,
-        "points": 0
+        "points": 482
       },
       {
         "playerId": "p00444",
         "position": "PF",
         "rating": 85,
         "age": 31,
-        "points": 0
+        "points": 732
       },
       {
         "playerId": "p00688",
         "position": "C",
         "rating": 70,
         "age": 22,
-        "points": 0
+        "points": 228
       }
     ],
     "WAR": [
@@ -2266,35 +2266,35 @@
         "position": "PG",
         "rating": 86,
         "age": 22,
-        "points": 0
+        "points": 796
       },
       {
         "playerId": "p00447",
         "position": "SG",
         "rating": 74,
         "age": 25,
-        "points": 0
+        "points": 308
       },
       {
         "playerId": "p00448",
         "position": "SF",
         "rating": 74,
         "age": 25,
-        "points": 0
+        "points": 314
       },
       {
         "playerId": "p00449",
         "position": "PF",
         "rating": 79,
         "age": 29,
-        "points": 0
+        "points": 501
       },
       {
         "playerId": "p00450",
         "position": "C",
         "rating": 79,
         "age": 30,
-        "points": 0
+        "points": 470
       }
     ],
     "ZAG": [
@@ -2303,35 +2303,35 @@
         "position": "PG",
         "rating": 67,
         "age": 26,
-        "points": 0
+        "points": 115
       },
       {
         "playerId": "p00452",
         "position": "SG",
         "rating": 80,
         "age": 31,
-        "points": 0
+        "points": 448
       },
       {
         "playerId": "p00453",
         "position": "SF",
         "rating": 85,
         "age": 32,
-        "points": 0
+        "points": 554
       },
       {
         "playerId": "p00454",
         "position": "PF",
         "rating": 80,
         "age": 24,
-        "points": 0
+        "points": 503
       },
       {
         "playerId": "p00151",
         "position": "C",
         "rating": 96,
         "age": 31,
-        "points": 0
+        "points": 941
       }
     ],
     "ZUR": [
@@ -2340,35 +2340,35 @@
         "position": "PG",
         "rating": 96,
         "age": 32,
-        "points": 0
+        "points": 1047
       },
       {
         "playerId": "p00421",
         "position": "SG",
         "rating": 65,
         "age": 24,
-        "points": 0
+        "points": 86
       },
       {
         "playerId": "p00700",
         "position": "SF",
         "rating": 92,
         "age": 22,
-        "points": 0
+        "points": 816
       },
       {
         "playerId": "p00458",
         "position": "PF",
         "rating": 65,
         "age": 25,
-        "points": 0
+        "points": 67
       },
       {
         "playerId": "p00746",
         "position": "C",
         "rating": 83,
         "age": 23,
-        "points": 0
+        "points": 580
       }
     ]
   }

@@ -502,13 +502,13 @@
         "classYear": "Sr"
       },
       {
-        "playerId": null,
+        "playerId": "p02440",
         "position": "PF",
-        "rating": null,
+        "rating": 86,
         "age": null,
         "points": 0,
-        "stars": null,
-        "classYear": null
+        "stars": 5,
+        "classYear": "Fr"
       },
       {
         "playerId": null,
@@ -860,12 +860,12 @@
         "classYear": "Fr"
       },
       {
-        "playerId": "p02466",
+        "playerId": "p02377",
         "position": "SG",
-        "rating": 78,
+        "rating": 87,
         "age": null,
         "points": 0,
-        "stars": null,
+        "stars": 4,
         "classYear": "So"
       },
       {
@@ -2015,24 +2015,24 @@
         "classYear": null
       },
       {
-        "playerId": "p02497",
+        "playerId": "p02428",
         "position": "C",
-        "rating": 65,
+        "rating": 85,
         "age": null,
         "points": 0,
-        "stars": null,
-        "classYear": "So"
+        "stars": 5,
+        "classYear": "Fr"
       }
     ],
     "MISSST": [
       {
-        "playerId": null,
+        "playerId": "p00490",
         "position": "PG",
-        "rating": null,
+        "rating": 87,
         "age": null,
         "points": 0,
         "stars": null,
-        "classYear": null
+        "classYear": "Sr"
       },
       {
         "playerId": "p02498",
@@ -2270,13 +2270,13 @@
         "classYear": null
       },
       {
-        "playerId": null,
+        "playerId": "p02423",
         "position": "SG",
-        "rating": null,
+        "rating": 85,
         "age": null,
         "points": 0,
-        "stars": null,
-        "classYear": null
+        "stars": 4,
+        "classYear": "Fr"
       },
       {
         "playerId": "p02504",
@@ -3407,13 +3407,13 @@
         "classYear": "Sr"
       },
       {
-        "playerId": null,
+        "playerId": "p02437",
         "position": "SF",
-        "rating": null,
+        "rating": 85,
         "age": null,
         "points": 0,
-        "stars": null,
-        "classYear": null
+        "stars": 4,
+        "classYear": "Fr"
       },
       {
         "playerId": "p00840",

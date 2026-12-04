@@ -26,7 +26,7 @@
       "stars": 4,
       "consensus": 89.8,
       "projections": {},
-      "committedTo": null
+      "committedTo": "ILL"
     },
     {
       "playerId": "p02424",
@@ -86,8 +86,13 @@
       "rating": 85,
       "stars": 5,
       "consensus": 90.4,
-      "projections": {},
-      "committedTo": null
+      "projections": {
+        "AUB": 1,
+        "FLO": 1,
+        "LSU": 1,
+        "MISSST": 1
+      },
+      "committedTo": "LSU"
     },
     {
       "playerId": "p02429",
@@ -181,7 +186,7 @@
       "stars": 4,
       "consensus": 89.7,
       "projections": {},
-      "committedTo": null
+      "committedTo": "ARIZ"
     },
     {
       "playerId": "p02438",
@@ -218,10 +223,9 @@
       "projections": {
         "UT": 1,
         "TTU": 1,
-        "BAY": 1,
         "UH": 1
       },
-      "committedTo": null
+      "committedTo": "TTU"
     },
     {
       "playerId": "p02441",
@@ -376,7 +380,7 @@
       "rating": 87,
       "stars": 4,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "UNC",
       "fromTeam": "ARK"
     },
     {
@@ -708,8 +712,18 @@
       "rating": 87,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "MISSST",
       "fromTeam": "BYU"
+    },
+    {
+      "playerId": "p02466",
+      "position": "SG",
+      "classYear": "So",
+      "rating": 78,
+      "stars": null,
+      "projections": {},
+      "committedTo": null,
+      "fromTeam": "UNC"
     }
   ]
 }

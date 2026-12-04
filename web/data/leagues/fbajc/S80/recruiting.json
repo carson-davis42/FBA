@@ -147,7 +147,10 @@
       "classYear": "Fr",
       "rating": null,
       "stars": null,
-      "projections": {},
+      "projections": {
+        "DUKE": 2,
+        "WF": 1
+      },
       "committedTo": null
     },
     {
@@ -165,7 +168,10 @@
       "classYear": "Fr",
       "rating": null,
       "stars": null,
-      "projections": {},
+      "projections": {
+        "GU": 1,
+        "LSU": 1
+      },
       "committedTo": null
     },
     {
@@ -174,7 +180,9 @@
       "classYear": "Fr",
       "rating": null,
       "stars": null,
-      "projections": {},
+      "projections": {
+        "CTN": 1
+      },
       "committedTo": null
     },
     {
@@ -183,7 +191,9 @@
       "classYear": "Fr",
       "rating": null,
       "stars": null,
-      "projections": {},
+      "projections": {
+        "UM": 1
+      },
       "committedTo": null
     },
     {
@@ -219,7 +229,11 @@
       "classYear": "Fr",
       "rating": null,
       "stars": null,
-      "projections": {},
+      "projections": {
+        "UT": 1,
+        "OU": 1,
+        "KU": 1
+      },
       "committedTo": null
     },
     {
@@ -228,7 +242,9 @@
       "classYear": "Fr",
       "rating": null,
       "stars": null,
-      "projections": {},
+      "projections": {
+        "KU": 1
+      },
       "committedTo": null
     },
     {
@@ -237,7 +253,13 @@
       "classYear": "Fr",
       "rating": null,
       "stars": null,
-      "projections": {},
+      "projections": {
+        "UT": 1,
+        "TTU": 1,
+        "UH": 1,
+        "BAY": 1,
+        "TAMU": 1
+      },
       "committedTo": null
     },
     {
@@ -246,7 +268,9 @@
       "classYear": "Fr",
       "rating": null,
       "stars": null,
-      "projections": {},
+      "projections": {
+        "LOU": 1
+      },
       "committedTo": null
     },
     {
@@ -255,7 +279,9 @@
       "classYear": "Fr",
       "rating": null,
       "stars": null,
-      "projections": {},
+      "projections": {
+        "MSU": 1
+      },
       "committedTo": null
     },
     {
@@ -264,7 +290,11 @@
       "classYear": "Fr",
       "rating": null,
       "stars": null,
-      "projections": {},
+      "projections": {
+        "OSU": 1,
+        "CIN": 1,
+        "OHSU": 1
+      },
       "committedTo": null
     },
     {
@@ -273,7 +303,11 @@
       "classYear": "Fr",
       "rating": null,
       "stars": null,
-      "projections": {},
+      "projections": {
+        "VIL": 1,
+        "MQ": 1,
+        "UCON": 1
+      },
       "committedTo": null
     }
   ],
