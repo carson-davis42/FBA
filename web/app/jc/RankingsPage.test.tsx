@@ -43,7 +43,7 @@ describe('RankingsPage', () => {
   it('shows the latest snapshot top 25 with change labels', async () => {
     const { s } = withSnaps();
     mount(s);
-    await screen.findByRole('combobox');
+    await screen.findByLabelText('Snapshot');
     const rows = bodyRows();
     expect(rows.length).toBe(25);
     expect(rows[0]).toContain('C00T01');
@@ -58,7 +58,7 @@ describe('RankingsPage', () => {
   it('lists the teams that dropped out', async () => {
     const { s } = withSnaps();
     mount(s);
-    await screen.findByRole('combobox');
+    await screen.findByLabelText('Snapshot');
     const line = screen.getByText(/Dropped out/);
     expect(line.textContent).toContain('C02T00 U');
   });
@@ -77,7 +77,7 @@ describe('RankingsPage', () => {
   it('Show all 216 lists the full order', async () => {
     const { s } = withSnaps();
     mount(s);
-    await screen.findByRole('combobox');
+    await screen.findByLabelText('Snapshot');
     fireEvent.click(screen.getByLabelText('Show all 216'));
     expect(bodyRows().length).toBe(216);
   });
@@ -85,14 +85,42 @@ describe('RankingsPage', () => {
   it('the preseason snapshot has -- in every change cell and no dropped line', async () => {
     const { s } = withSnaps();
     mount(s);
-    await screen.findByRole('combobox');
-    fireEvent.change(screen.getByRole('combobox'), { target: { value: '0' } });
+    await screen.findByLabelText('Snapshot');
+    fireEvent.change(screen.getByLabelText('Snapshot'), { target: { value: '0' } });
     const cells = [...document.querySelectorAll('tbody td.rk-change')].map(c => c.textContent);
     expect(cells.length).toBe(25);
     expect(cells.every(c => c === '--')).toBe(true);
     expect(screen.queryByText(/Dropped out/)).toBeNull();
     expect(screen.getByRole('option', { name: 'Preseason' })).toBeTruthy();
     expect(screen.getByRole('option', { name: 'After day 1' })).toBeTruthy();
+  });
+
+  it('shows one conference in ranking order, with its place in the conference and in the nation', async () => {
+    const { s, after1 } = withSnaps();
+    mount(s);
+    const pick = await screen.findByLabelText('Conference');
+    const conf = s.teams.teams[0].group!;
+    fireEvent.change(pick, { target: { value: conf } });
+    const mine = after1.filter(id => s.teams.teams.find(t => t.teamId === id)!.group === conf);
+    const rows = [...document.querySelectorAll('table[aria-label="Rankings"] tbody tr')];
+    expect(rows).toHaveLength(mine.length);
+    rows.forEach((r, i) => {
+      const cells = [...r.querySelectorAll('td')].map(c => c.textContent);
+      expect(cells[0]).toBe(String(i + 1));
+      expect(cells[1]).toBe(String(after1.indexOf(mine[i]) + 1));
+    });
+    expect(screen.queryByText(/Also receiving votes/)).toBeNull();
+  });
+
+  it('filters the projected rankings by conference too', async () => {
+    const s = jcUnstartedFixture();
+    mount(s);
+    const pick = await screen.findByLabelText('Conference');
+    const conf = s.teams.teams[0].group!;
+    fireEvent.change(pick, { target: { value: conf } });
+    const rows = [...document.querySelectorAll('table[aria-label="Projected rankings"] tbody tr')];
+    expect(rows).toHaveLength(s.teams.teams.filter(t => t.group === conf).length);
+    expect(rows.map(r => r.querySelector('td')!.textContent)).toEqual(rows.map((_, i) => String(i + 1)));
   });
 
   it('projects the rankings from the rosters before the season starts, open spots as average walk-ons', async () => {

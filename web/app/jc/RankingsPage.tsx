@@ -3,6 +3,7 @@ import { dropped, expectedWalkOn, projectedRankings, rankChanges, receivingVotes
 import { walkOnBase } from '../../engine/college/walkOns';
 import type { CalendarFile, RosterEntry, Team } from '../../engine/shared/types';
 import { useDoc } from '../api';
+import { groupLabel } from '../../engine/shared/leagues';
 import { PageHeader } from '../components/PageHeader';
 import { TeamName } from '../components/TeamName';
 import { jcGate } from './JcGate';
@@ -15,6 +16,7 @@ export function RankingsPage() {
   const docs = useJcDocs(season);
   const [pickedDay, setPickedDay] = useState<number | null>(null);
   const [all, setAll] = useState(false);
+  const [conf, setConf] = useState('');
   const kicker = 'Junior College';
 
   if (season === null) return <section className="jc-page"><PageHeader kicker={kicker} title="Rankings" /></section>;
@@ -44,7 +46,8 @@ export function RankingsPage() {
   const changes = new Map(rankChanges(prev, snap.order).map(c => [c.teamId, c.change]));
   const changeOf = (teamId: string, rank: number): string => (rank > 25 ? '' : prev ? changes.get(teamId) ?? '' : '--');
   const out = dropped(prev, snap.order);
-  const order = all ? snap.order : snap.order.slice(0, 25);
+  const ranked = snap.order.map((id, i) => ({ id, rank: i + 1 }));
+  const order = conf ? ranked.filter(r => byId.get(r.id)?.group === conf) : all ? ranked : ranked.slice(0, 25);
   const votes = receivingVotes(snap.order);
   const label = (afterDay: number) => (afterDay === 0 ? 'Preseason' : `After day ${afterDay}`);
 
@@ -57,21 +60,23 @@ export function RankingsPage() {
             {snaps.map(s => <option key={s.afterDay} value={s.afterDay}>{label(s.afterDay)}</option>)}
           </select>
         </label>
-        <label><input type="checkbox" checked={all} onChange={e => setAll(e.target.checked)} /> Show all 216</label>
+        <ConferencePick teams={teams} value={conf} onChange={setConf} />
+        {!conf && <label><input type="checkbox" checked={all} onChange={e => setAll(e.target.checked)} /> Show all {ranked.length}</label>}
       </div>
       <section className="card">
-        <h2>{all ? 'Full rankings' : 'Top 25'}</h2>
+        <h2>{conf ? groupLabel('fbajc', conf) : all ? 'Full rankings' : 'Top 25'}</h2>
         <div className="table-wrap">
-          <table className="standings">
-            <thead><tr><th>#</th><th>Chg</th><th>Team</th><th>Conf</th><th>W-L</th><th>Rating</th></tr></thead>
+          <table className="standings" aria-label="Rankings">
+            <thead><tr>{conf && <th>Conf</th>}<th>#</th><th>Chg</th><th>Team</th><th>Conf</th><th>W-L</th><th>Rating</th></tr></thead>
             <tbody>
-              {order.map((id, i) => {
+              {order.map(({ id, rank }, i) => {
                 const t = byId.get(id);
                 const rec = record.get(id) ?? [0, 0];
                 return (
                   <tr key={id}>
-                    <td>{i + 1}</td>
-                    <td className="rk-change">{changeOf(id, i + 1)}</td>
+                    {conf && <td>{i + 1}</td>}
+                    <td>{rank}</td>
+                    <td className="rk-change">{changeOf(id, rank)}</td>
                     <td>{t ? <TeamName team={t} season={season} to={`/league/fbajc/team/${id}`} /> : id}</td>
                     <td>{t?.group ?? ''}</td>
                     <td>{rec[0]}-{rec[1]}</td>
@@ -82,8 +87,8 @@ export function RankingsPage() {
             </tbody>
           </table>
         </div>
-        {out.length > 0 && <p className="muted">Dropped out: {out.map(id => byId.get(id)?.name ?? id).join(', ')}</p>}
-        {!all && votes.length > 0 && (
+        {!conf && out.length > 0 && <p className="muted">Dropped out: {out.map(id => byId.get(id)?.name ?? id).join(', ')}</p>}
+        {!conf && !all && votes.length > 0 && (
           <p className="muted jc-votes">
             <strong>Also receiving votes:</strong>{' '}
             {votes.map((v, i) => <span key={v.teamId}>{i > 0 && ', '}{byId.get(v.teamId)?.name ?? v.teamId} {v.votes}</span>)}
@@ -91,6 +96,19 @@ export function RankingsPage() {
         )}
       </section>
     </section>
+  );
+}
+
+/** All conferences, or one: its teams in ranking order, with their place in the conference and in the nation. */
+function ConferencePick({ teams, value, onChange }: { teams: Team[]; value: string; onChange: (conf: string) => void }) {
+  const confs = [...new Set(teams.flatMap(t => (t.group ? [t.group] : [])))].sort((a, b) => groupLabel('fbajc', a).localeCompare(groupLabel('fbajc', b)));
+  return (
+    <label className="jc-conf-pick">Conference
+      <select value={value} onChange={e => onChange(e.target.value)}>
+        <option value="">All conferences</option>
+        {confs.map(c => <option key={c} value={c}>{groupLabel('fbajc', c)}</option>)}
+      </select>
+    </label>
   );
 }
 
@@ -102,10 +120,11 @@ function ProjectedRankings({ title, kicker, season, teams, rosters }: {
   title: string; kicker: string; season: number; teams: Team[]; rosters: Record<string, RosterEntry[]>;
 }) {
   const [all, setAll] = useState(false);
+  const [conf, setConf] = useState('');
   const byId = new Map<string, Team>(teams.map(t => [t.teamId, t]));
-  const ranked = projectedRankings(teams.map(t => ({ teamId: t.teamId, base: walkOnBase(t.group) })), rosters);
+  const ranked = projectedRankings(teams.map(t => ({ teamId: t.teamId, base: walkOnBase(t.group) })), rosters).map((r, i) => ({ ...r, rank: i + 1 }));
   const open = ranked.reduce((n, r) => n + r.open, 0);
-  const order = all ? ranked : ranked.slice(0, 25);
+  const order = conf ? ranked.filter(r => byId.get(r.teamId)?.group === conf) : all ? ranked : ranked.slice(0, 25);
   return (
     <section className="jc-page">
       <PageHeader kicker={kicker} title={title} />
@@ -116,19 +135,21 @@ function ProjectedRankings({ title, kicker, season, teams, rosters }: {
         replace it when the season starts.
       </p>
       <div className="jc-actions">
-        <label><input type="checkbox" checked={all} onChange={e => setAll(e.target.checked)} /> Show all {ranked.length}</label>
+        <ConferencePick teams={teams} value={conf} onChange={setConf} />
+        {!conf && <label><input type="checkbox" checked={all} onChange={e => setAll(e.target.checked)} /> Show all {ranked.length}</label>}
       </div>
       <section className="card">
-        <h2>{all ? 'Projected rankings' : 'Projected Top 25'}</h2>
+        <h2>{conf ? `${groupLabel('fbajc', conf)} (projected)` : all ? 'Projected rankings' : 'Projected Top 25'}</h2>
         <div className="table-wrap">
           <table className="standings" aria-label="Projected rankings">
-            <thead><tr><th>#</th><th>Team</th><th>Conf</th><th>Open</th><th>Rating</th></tr></thead>
+            <thead><tr>{conf && <th>Conf</th>}<th>#</th><th>Team</th><th>Conf</th><th>Open</th><th>Rating</th></tr></thead>
             <tbody>
               {order.map((r, i) => {
                 const t = byId.get(r.teamId);
                 return (
                   <tr key={r.teamId}>
-                    <td>{i + 1}</td>
+                    {conf && <td>{i + 1}</td>}
+                    <td>{r.rank}</td>
                     <td>{t ? <TeamName team={t} season={season} to={`/league/fbajc/team/${r.teamId}`} /> : r.teamId}</td>
                     <td>{t?.group ?? ''}</td>
                     <td>{r.open || ''}</td>
