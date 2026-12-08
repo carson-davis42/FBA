@@ -17,7 +17,7 @@ const empty = (id: string, group: string | null, round: number, next: string | n
  * The NHL-style first round: the division winner with the better seed (W1) plays the second wild card, the other winner (W2) the first;
  * inside each division 2nd plays 3rd. Series 1 and 3 are W1's division, 2 and 4 W2's.
  */
-function divisionPairs(divisions: { division: string; teams: string[] }[], wildCards: string[], seeded: string[]): [string, string][] {
+export function divisionPairs(divisions: { division: string; teams: string[] }[], wildCards: string[], seeded: string[]): [string, string][] {
   const [w1, w2] = [...divisions].sort((a, b) => seeded.indexOf(a.teams[0]) - seeded.indexOf(b.teams[0]));
   return [[w1.teams[0], wildCards[1]], [w2.teams[0], wildCards[0]], [w1.teams[1], w1.teams[2]], [w2.teams[1], w2.teams[2]]];
 }

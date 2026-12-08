@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { finalsMvpCandidates, lockSeeds, pickFinalsMvp } from '../../engine/playoffs/moves';
+import { finalsMvpCandidates, lockSeeds, pickFinalsMvp, seedPreview } from '../../engine/playoffs/moves';
 import { fullD2State, fullDivisionState, fullFbaState, pickAllFinalsMvps, playPlayoffs, regularSeasonDone } from '../../engine/playoffs/testFixtures';
 import type { SeasonResult } from '../../engine/season/state';
 import { finishSeason } from '../../engine/season/wrapUp';
@@ -248,11 +248,21 @@ describe('Finals MVP card', () => {
 
 describe('PlayoffsPage with divisions', () => {
   const at80 = (state: ReturnType<typeof fullDivisionState>) => stubApi({ ...seasonDocs(state), 'meta.json': { ...META, currentSeason: 80 } });
-  it('marks how each team qualified on the seed tables', async () => {
-    at80(regularSeasonDone(fullDivisionState()));
+  it('lists each conference by division and wild card, not seeds 1-8, with the first-round matchups', async () => {
+    const state = regularSeasonDone(fullDivisionState());
+    at80(state);
     renderAt('/league/fba/playoffs');
-    expect((await screen.findAllByText(/Atlantic champion|Great Lakes champion|Pacific champion|Gulf champion/)).length).toBe(4);
-    expect(screen.getAllByText(/Wild card 1/)).toHaveLength(2);
+    const east = await screen.findByRole('table', { name: 'Eastern Conference playoff teams' });
+    const labels = [...east.querySelectorAll('tbody tr')].map(r => r.querySelector('th, td')!.textContent);
+    expect(labels.filter(l => !/^\d|^WC/.test(l ?? '')).sort()).toEqual(['Atlantic', 'Great Lakes', 'Wild card']);
+    expect(labels.filter(l => /^\d|^WC/.test(l ?? ''))).toEqual(['1', '2', '3', '1', '2', '3', 'WC1', 'WC2']);
+    const seed = seedPreview(state).find(s => s.group === 'E')!;
+    const [w1] = [...seed.divisions!].sort((a, b) => seed.teams.indexOf(a.teams[0]) - seed.teams.indexOf(b.teams[0]));
+    const firstRound = screen.getByRole('list', { name: 'Eastern Conference first round' }).querySelectorAll('li');
+    expect(firstRound).toHaveLength(4);
+    const name = (id: string) => state.teams.teams.find(t => t.teamId === id)!.name;
+    expect(firstRound[0].textContent).toContain(name(w1.teams[0]));
+    expect(firstRound[0].textContent).toContain(name(seed.wildCards![1]));
   });
   it('names round 2 the division finals once the bracket is open', async () => {
     const locked = ok(lockSeeds(regularSeasonDone(fullDivisionState()))).state;
