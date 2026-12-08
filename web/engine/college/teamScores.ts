@@ -29,7 +29,10 @@ export type ScoreKind = 'class' | 'portal' | 'combined'
 
 const empty = (): ScoreLine => ({ count: 0, points: 0, avg: null, stars: { five: 0, four: 0, three: 0 }, unrated: 0 })
 
-function lineOf(players: (Prospect | PortalPlayer)[]): ScoreLine {
+/** What scoring needs of a committed player. */
+export interface Committed { teamId: string; rating: number | null; stars: number | null }
+
+function lineOf(players: { rating: number | null; stars: number | null }[]): ScoreLine {
   const rated = players.filter(p => p.rating !== null)
   const stars = { five: 0, four: 0, three: 0 }
   for (const p of players) {
@@ -48,13 +51,20 @@ function lineOf(players: (Prospect | PortalPlayer)[]): ScoreLine {
 
 /** Every school's recruiting score from the board's commitments: the new class, the transfer portal, and both together. */
 export function teamRecruitingScores(board: RecruitingFile, teamIds: string[]): TeamRecruitingScore[] {
-  const committed = (list: (Prospect | PortalPlayer)[]) => {
-    const by = new Map<string, (Prospect | PortalPlayer)[]>()
-    for (const p of list) if (p.committedTo) by.set(p.committedTo, [...(by.get(p.committedTo) ?? []), p])
+  const committed = (list: (Prospect | PortalPlayer)[]): Committed[] =>
+    list.flatMap(p => (p.committedTo ? [{ teamId: p.committedTo, rating: p.rating, stars: p.stars }] : []))
+  return scoresFromCommits(committed(board.recruits), committed(board.portal), teamIds)
+}
+
+/** Every school's recruiting score from a class's commitments and its portal moves (a past class as the history lists it, or a board). */
+export function scoresFromCommits(classCommits: Committed[], portalCommits: Committed[], teamIds: string[]): TeamRecruitingScore[] {
+  const byTeam = (list: Committed[]) => {
+    const by = new Map<string, Committed[]>()
+    for (const p of list) by.set(p.teamId, [...(by.get(p.teamId) ?? []), p])
     return by
   }
-  const recruits = committed(board.recruits)
-  const portal = committed(board.portal)
+  const recruits = byTeam(classCommits)
+  const portal = byTeam(portalCommits)
   const ids = new Set([...teamIds, ...recruits.keys(), ...portal.keys()])
   return [...ids].map(teamId => {
     const r = recruits.get(teamId) ?? []
@@ -65,14 +75,17 @@ export function teamRecruitingScores(board: RecruitingFile, teamIds: string[]): 
 
 export interface RankedScore { score: TeamRecruitingScore; rank: number }
 
-/** Schools best first for one score: points, then average rating, then name order of the id. Equal on all three share a rank. */
+/** Points, then average rating, then players landed, then 5, 4 and 3 stars (which order a class with no ratings recorded): high first. */
+const ORDER: ((l: ScoreLine) => number)[] = [l => l.points, l => l.avg ?? -1, l => l.count, l => l.stars.five, l => l.stars.four, l => l.stars.three]
+
+/** Schools best first for one score (see ORDER), then name order of the id. Schools equal on all of ORDER share a rank. */
 export function rankScores(scores: TeamRecruitingScore[], kind: ScoreKind): RankedScore[] {
-  const sorted = [...scores].sort((a, b) =>
-    b[kind].points - a[kind].points || (b[kind].avg ?? -1) - (a[kind].avg ?? -1) || a.teamId.localeCompare(b.teamId))
+  const compare = (a: TeamRecruitingScore, b: TeamRecruitingScore) => ORDER.reduce((d, f) => d || f(b[kind]) - f(a[kind]), 0)
+  const sorted = [...scores].sort((a, b) => compare(a, b) || a.teamId.localeCompare(b.teamId))
   const out: RankedScore[] = []
   sorted.forEach((score, i) => {
     const prev = out[i - 1]
-    const same = prev && prev.score[kind].points === score[kind].points && prev.score[kind].avg === score[kind].avg
+    const same = prev && compare(prev.score, score) === 0
     out.push({ score, rank: same ? prev.rank : i + 1 })
   })
   return out

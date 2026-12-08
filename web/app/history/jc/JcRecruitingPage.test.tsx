@@ -47,6 +47,20 @@ describe('JcRecruitingPage', () => {
     expect(within(old).getByText('Old Timer')).toBeTruthy();
     expect(within(old).queryByText('Rtg')).toBeNull();
   });
+  it('scores each school for a past class: the class, the portal and both, keeping the tab when the class changes', async () => {
+    stub(true);
+    at();
+    await screen.findByRole('table', { name: 'Class of S78' });
+    fireEvent.click(screen.getByRole('tab', { name: 'Team scores' }));
+    const table = await screen.findByRole('table', { name: 'Team recruiting scores' });
+    const row = within(table).getByText('Duke').closest('tr')!;
+    // One recruit rated 94 (34 points) and one transfer rated 92 (32 points).
+    expect([...row.querySelectorAll('td')].map(td => td.textContent)).toEqual(['1', 'DUKEDuke', '1', '34', '1', '32', '2', '66', '93', '1×5★']);
+    expect(screen.queryByRole('table', { name: 'Class of S78' })).toBeNull();
+    fireEvent.change(screen.getByLabelText('Class'), { target: { value: '52' } });
+    expect(await screen.findByText(/No ratings were recorded for this class/)).toBeTruthy();
+    expect(within(screen.getByRole('table', { name: 'Team recruiting scores' })).getByText('Duke').closest('tr')!.textContent).toContain('1');
+  });
   it('adds the class the app ran after the import (a locked board) as the newest past class', async () => {
     stub(true, liveBoard(true));
     at();
