@@ -139,7 +139,7 @@
     {
       "teamId": "BRUS",
       "name": "Bruxelles BC",
-      "abbr": "BRUS",
+      "abbr": "BRUX",
       "group": "UL",
       "logoFolder": "FBAD2",
       "logoFile": "Bruxelles BC.png",
@@ -199,7 +199,7 @@
     {
       "teamId": "COP",
       "name": "Københavns BK",
-      "abbr": "COP",
+      "abbr": "KBK",
       "group": "PL",
       "logoFolder": "FBAD2",
       "logoFile": "Københavns BK.png",
@@ -289,7 +289,7 @@
     {
       "teamId": "FLO",
       "name": "US Firenze",
-      "abbr": "FLO",
+      "abbr": "FIR",
       "group": "UL",
       "logoFolder": "FBAD2",
       "logoFile": "US Firenze.png",
@@ -304,7 +304,7 @@
     {
       "teamId": "FRAN",
       "name": "Frankfurter Turngemeinde",
-      "abbr": "FRAN",
+      "abbr": "FTG",
       "group": "IL",
       "logoFolder": "FBAD2",
       "logoFile": "Frankfurter Turngemeinde.png",
@@ -394,7 +394,7 @@
     {
       "teamId": "KIEV",
       "name": "SK Kyiv",
-      "abbr": "KIEV",
+      "abbr": "KYIV",
       "group": "UL",
       "logoFolder": "FBAD2",
       "logoFile": "SK Kyiv.png",
@@ -529,7 +529,7 @@
     {
       "teamId": "MC",
       "name": "Club Capital",
-      "abbr": "MC",
+      "abbr": "CAP",
       "group": "WL",
       "logoFolder": "FBAD2",
       "logoFile": "Club Capital.png",
@@ -619,7 +619,7 @@
     {
       "teamId": "NAP",
       "name": "Partenope Napoli",
-      "abbr": "NAP",
+      "abbr": "NAPO",
       "group": "UL",
       "logoFolder": "FBAD2",
       "logoFile": "Partenope Napoli.png",
@@ -724,7 +724,7 @@
     {
       "teamId": "RIO",
       "name": "Guanabara SC",
-      "abbr": "RIO",
+      "abbr": "GSC",
       "group": "IL",
       "logoFolder": "FBAD2",
       "logoFile": "Guanabara SC.png",
@@ -739,7 +739,7 @@
     {
       "teamId": "ROME",
       "name": "Roma Pallacanestro",
-      "abbr": "ROME",
+      "abbr": "ROMA",
       "group": "PL",
       "logoFolder": "FBAD2",
       "logoFile": "Roma Pallacanestro.png",
@@ -814,7 +814,7 @@
     {
       "teamId": "SP",
       "name": "Paulistano",
-      "abbr": "SP",
+      "abbr": "PAU",
       "group": "WL",
       "logoFolder": "FBAD2",
       "logoFile": "Paulistano.png",
@@ -844,7 +844,7 @@
     {
       "teamId": "STP",
       "name": "Nevskiy",
-      "abbr": "STP",
+      "abbr": "NEV",
       "group": "WL",
       "logoFolder": "FBAD2",
       "logoFile": "Nevskiy.png",
@@ -874,7 +874,7 @@
     {
       "teamId": "TAM",
       "name": "Tampa Bay Sporting",
-      "abbr": "TAM",
+      "abbr": "TBS",
       "group": "IL",
       "logoFolder": "FBAD2",
       "logoFile": "Tampa Bay Sporting.png",
@@ -904,7 +904,7 @@
     {
       "teamId": "VIE",
       "name": "Wien SV",
-      "abbr": "VIE",
+      "abbr": "WIEN",
       "group": "WL",
       "logoFolder": "FBAD2",
       "logoFile": "Wien SV.png",
