@@ -38,7 +38,7 @@ export function FranchisePage() {
   const drafts = useDoc<DraftHistoryFile>('leagues/fba/draftHistory.json');
   const manifest = useDoc<LogoManifest>('logos/manifest.json');
   const [params, setParams] = useSearchParams();
-  const tab = params.get('tab') === 'players' ? 'players' : params.get('tab') === 'divisions' ? 'divisions' : 'overview';
+  const tab = params.get('tab') === 'players' ? 'players' : 'overview';
   const bios = useDoc<PlayerBiosFile>(tab === 'players' ? 'leagues/fba/playerBios.json' : null);
   const calendar = useDoc<CalendarFile>('calendar.json');
   const seasonFiles = useSeasonFiles(tab === 'players' ? Math.max(79, calendar.data?.season ?? 0) : null);
@@ -89,34 +89,8 @@ export function FranchisePage() {
         ]}
       />
       <EraStrip franchise={franchise} team={team} manifest={manifest.data ?? null} currentSeason={Math.max(79, calendar.data?.season ?? 0, ...seasons.map(s => s.season))} />
-      <SubNav
-        label="Franchise"
-        items={[{ id: 'overview', label: 'Overview' }, { id: 'players', label: 'Players' }, { id: 'divisions', label: 'Division titles' }]}
-        active={tab} onSelect={id => setParams(id === 'overview' ? {} : { tab: id })}
-      />
-      {tab === 'divisions' ? (
-        <div id="panel-divisions" role="tabpanel" aria-labelledby="tab-divisions">
-          <h2 className="section-title">Division titles · {c.divisionTitles.length}</h2>
-          {c.divisionTitles.length === 0 ? (
-            <p className="muted">None yet. The FBA has played in divisions since S{DIVISIONS_SEASON}; a title is recorded when that season is finished.</p>
-          ) : (
-            <div className="table-wrap">
-              <table className="stat-table" aria-label="Division titles">
-                <thead><tr><th>Season</th><th>Division</th><th className="n">Record</th></tr></thead>
-                <tbody>
-                  {[...c.divisionTitles].reverse().map(d => (
-                    <tr key={d.season}>
-                      <td><Link to={`/history/fba/season/${d.season}`}>S{d.season}</Link></td>
-                      <td>{divisionName(d.division) || d.division}</td>
-                      <td className="n">{d.w}-{d.l}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
-      ) : tab === 'players' ? (
+      <SubNav label="Franchise" items={[{ id: 'overview', label: 'Overview' }, { id: 'players', label: 'Players' }]} active={tab} onSelect={id => setParams(id === 'players' ? { tab: 'players' } : {})} />
+      {tab === 'players' ? (
         <div id="panel-players" role="tabpanel" aria-labelledby="tab-players">
           <FranchisePlayers franchise={franchise} players={playerDoc} bios={bios.data ?? null} summaries={seasons} hof={hof.data ? linkHallByName(hof.data, players.data) : null} rosters={seasonFiles?.rosters ?? []} results={seasonFiles?.results ?? null} latest={latest} />
         </div>
@@ -125,6 +99,18 @@ export function FranchisePage() {
         {chips('Championships', c.championships)}
         {chips('Finals appearances', c.finals)}
         {chips('Conference titles', c.confTitles)}
+        <div>
+          <h2 className="section-title">Division titles</h2>
+          {c.divisionTitles.length === 0 ? (
+            <p className="muted">None yet{latest < DIVISIONS_SEASON + 1 ? ` (divisions began in S${DIVISIONS_SEASON})` : ''}</p>
+          ) : (
+            <ul className="chips" aria-label="Division titles">
+              {c.divisionTitles.map(d => (
+                <li key={d.season}><Link className="chip" to={`/history/fba/season/${d.season}`} title={`${d.w}-${d.l}`}>S{d.season} {divisionName(d.division) || d.division}</Link></li>
+              ))}
+            </ul>
+          )}
+        </div>
         {chips('Tournament appearances', c.tournaments)}
         <div>
           <h2 className="section-title">Awards</h2>
