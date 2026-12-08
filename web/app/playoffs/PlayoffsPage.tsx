@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { isDivisional, roundName } from '../../engine/playoffs/bracket';
+import { divisionPairs, isDivisional, roundName } from '../../engine/playoffs/bracket';
 import { divisionName } from '../../engine/shared/divisions';
 import { lockSeeds, nextPlayoffGame, seasonStandings, seedPreview } from '../../engine/playoffs/moves';
 import { leagueStepProblem } from '../../engine/season/moves';
@@ -24,41 +24,60 @@ import '../pages/season.css';
 import './playoffs.css';
 import { PlayerName } from '../components/PlayerName';
 
-/** How a team got in under divisions: "Atlantic champion", "Great Lakes 2nd", "Wild card 1". */
-function berth(s: PlayoffsFile['seeds'][number], id: string): string {
-  const d = s.divisions?.find(x => x.teams.includes(id));
-  if (d) return `${divisionName(d.division)} ${['champion', '2nd', '3rd'][d.teams.indexOf(id)]}`;
-  const w = s.wildCards?.indexOf(id) ?? -1;
-  return w >= 0 ? `Wild card ${w + 1}` : '';
-}
+type Seed = PlayoffsFile['seeds'][number];
 
+/**
+ * One conference's playoff teams. Under divisions (S80 on) there is no 1-8 seeding: the top three of each division (the better division
+ * winner's division first) and the two wild cards, then the first-round matchups. Without divisions, the seeds 1-8.
+ */
 function SeedTables({ lg, state, seeds, teams }: { lg: SeasonLeague; state: SeasonState; seeds: PlayoffsFile['seeds']; teams: Map<string, Team> }) {
   const st = seasonStandings(state);
   return (
     <div className="grid-2">
       {seeds.map(s => {
         const rows = new Map(st.groups.find(g => g.group === s.group)?.rows.map(r => [r.teamId, r]) ?? []);
+        const team = (id: string) => { const t = teams.get(id); return t ? <TeamName team={t} season={state.season} size={20} /> : id; };
+        const row = (id: string, label: string) => {
+          const r = rows.get(id);
+          return (
+            <tr key={id}>
+              <td className="rank">{label}</td>
+              <td>{team(id)}</td>
+              <td className="n rec">{r ? `${r.w}-${r.l}` : ''}</td>
+            </tr>
+          );
+        };
+        const groupRow = (label: string) => <tr key={`h-${label}`} className="seed-group"><th colSpan={3}>{label}</th></tr>;
+        const divisional = s.divisions && s.wildCards ? { divisions: s.divisions, wildCards: s.wildCards } : null;
+        const ordered = divisional ? [...divisional.divisions].sort((x, y) => s.teams.indexOf(x.teams[0]) - s.teams.indexOf(y.teams[0])) : [];
         return (
           <div key={s.group} className="card headed">
             <div className="card-head"><h3>{groupLabel(lg, s.group)}</h3></div>
             <div className="table-wrap">
-              <table className="stat-table seed-table">
+              <table className="stat-table seed-table" aria-label={`${groupLabel(lg, s.group)} playoff teams`}>
                 <thead><tr><th className="rank">#</th><th>Team</th><th className="n">Record</th></tr></thead>
                 <tbody>
-                  {s.teams.map((id, i) => {
-                    const t = teams.get(id);
-                    const r = rows.get(id);
-                    return (
-                      <tr key={id}>
-                        <td className="rank">{i + 1}</td>
-                        <td>{t ? <TeamName team={t} season={state.season} size={20} /> : id}{berth(s, id) && <span className="muted"> · {berth(s, id)}</span>}</td>
-                        <td className="n rec">{r ? `${r.w}-${r.l}` : ''}</td>
-                      </tr>
-                    );
-                  })}
+                  {divisional
+                    ? [
+                        ...ordered.flatMap(d => [groupRow(divisionName(d.division)), ...d.teams.map((id, i) => row(id, String(i + 1)))]),
+                        groupRow('Wild card'),
+                        ...divisional.wildCards.map((id, i) => row(id, `WC${i + 1}`)),
+                      ]
+                    : s.teams.map((id, i) => row(id, String(i + 1)))}
                 </tbody>
               </table>
             </div>
+            {divisional && (
+              <div className="seed-matchups">
+                <h4>First round</h4>
+                <ul aria-label={`${groupLabel(lg, s.group)} first round`}>
+                  {divisionPairs(divisional.divisions, divisional.wildCards, s.teams).map(([a, b]) => {
+                    const [hi, lo] = s.teams.indexOf(a) < s.teams.indexOf(b) ? [a, b] : [b, a];
+                    return <li key={hi}>{team(hi)} <span className="muted">vs</span> {team(lo)}</li>;
+                  })}
+                </ul>
+              </div>
+            )}
             {s.notes.length > 0 && <ul className="tie-notes">{s.notes.map(n => <li key={n} className="muted">{n}</li>)}</ul>}
           </div>
         );

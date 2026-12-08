@@ -9,6 +9,10 @@
 /* seeds */
 .seed-table .rank { width: 1%; }
 .seed-table .rec { color: var(--muted); }
+.seed-table tr.seed-group th { padding-top: var(--s3); text-align: left; font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: none; }
+.seed-matchups { margin-top: var(--s3); }
+.seed-matchups h4 { margin: 0 0 var(--s1); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.seed-matchups ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 
 /* bracket: scrolls sideways inside its own box */
 .bracket { display: flex; gap: 28px; overflow-x: auto; max-width: 100%; padding: var(--s1) var(--s1) var(--s3); }
