@@ -1,10 +1,33 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../d2/random';
 import type { GameResult, RosterEntry } from '../shared/types';
-import { blendRankings, dropped, footballRank, frWeight, rankChanges, pollRanks, receivingVotes, teamRating } from './rankings';
+import { blendRankings, dropped, expectedWalkOn, footballRank, frWeight, projectedRankings, projectedRating, rankChanges, pollRanks, receivingVotes, teamRating } from './rankings';
 
 const g = (gameNo: number, home: string, away: string, homePts: number, awayPts: number): GameResult => ({ gameNo, home, away, homePts, awayPts });
 const entry = (rating: number | null): RosterEntry => ({ playerId: 'p', position: 'PG', rating, age: 20, points: 0 });
+
+describe('projected rankings before the season', () => {
+  const slot = (playerId: string | null, rating: number | null): RosterEntry => ({ playerId, position: 'PG', rating, age: null, points: 0 });
+  const full = (r: number) => [slot('a', r), slot('b', r), slot('c', r), slot('d', r), slot('e', r)];
+
+  it('counts each open spot as an average walk-on of the conference', () => {
+    expect(expectedWalkOn(60)).toBe(66);
+    expect(projectedRating([slot('a', 80), slot('b', 80), slot('c', 80), slot(null, null), slot(null, null)], 60)).toBeCloseTo((240 + 132) / 5);
+    expect(projectedRating(full(70), 60)).toBe(70);
+  });
+
+  it('orders teams by that rating, and moves as players join and leave', () => {
+    const teams = [{ teamId: 'AAA', base: 60 }, { teamId: 'BBB', base: 55 }];
+    const rosters = { AAA: [...full(70).slice(0, 4), slot(null, null)], BBB: full(71) };
+    expect(projectedRankings(teams, rosters).map(r => [r.teamId, r.open])).toEqual([['BBB', 0], ['AAA', 1]]);
+    // A 90 commits to AAA's open spot: AAA moves up.
+    const joined = { ...rosters, AAA: [...full(70).slice(0, 4), slot('z', 90)] };
+    expect(projectedRankings(teams, joined).map(r => r.teamId)).toEqual(['AAA', 'BBB']);
+    // A BBB player leaves: his spot counts as a 61 walk-on.
+    const left = { ...rosters, BBB: [...full(71).slice(0, 4), slot(null, null)] };
+    expect(projectedRankings(teams, left).find(r => r.teamId === 'BBB')!.rating).toBeCloseTo((71 * 4 + 61) / 5);
+  });
+});
 
 describe('teamRating', () => {
   it('averages the five starters, null as 0', () => {
