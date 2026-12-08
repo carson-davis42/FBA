@@ -93,7 +93,10 @@ export function seasonRecord(state: SeasonState, pauses: RatingPauseFile[], now?
     for (const t of [s.home, s.away]) if (t) lastRound.set(t, Math.max(lastRound.get(t) ?? 0, s.round));
   }
   const titled = new Set((pf?.outcome?.champions ?? []).map(c => c.teamId));
-  const standings = seasonStandings(state).groups.flatMap(g => g.rows.map(r => ({
+  const groups = seasonStandings(state).groups;
+  // Under divisions each team's place within its division, from the division order (its own tiebreaks).
+  const divisionOf = new Map(groups.flatMap(g => (g.divisions ?? []).flatMap(d => d.rows.map((r, i) => [r.teamId, { division: d.division, divisionRank: i + 1 }] as const))));
+  const standings = groups.flatMap(g => g.rows.map(r => ({
     teamId: r.teamId,
     name: teamName(r.teamId),
     group: g.group,
@@ -104,6 +107,7 @@ export function seasonRecord(state: SeasonState, pauses: RatingPauseFile[], now?
     confL: r.confL,
     diff: r.diff,
     marker: r.marker,
+    ...(divisionOf.get(r.teamId) ?? {}),
     seed: seedOf.get(r.teamId) ?? null,
     playoff: lastRound.has(r.teamId) ? { round: lastRound.get(r.teamId)!, champion: titled.has(r.teamId) } : null,
   })));

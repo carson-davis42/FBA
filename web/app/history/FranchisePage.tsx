@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { DIVISIONS_SEASON, divisionName } from '../../engine/shared/divisions';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { linkHallByName } from '../../engine/offseason/hallOfFame';
 import { trophyCase, TROPHY_AWARDS } from '../../engine/history/trophies';
@@ -37,7 +38,7 @@ export function FranchisePage() {
   const drafts = useDoc<DraftHistoryFile>('leagues/fba/draftHistory.json');
   const manifest = useDoc<LogoManifest>('logos/manifest.json');
   const [params, setParams] = useSearchParams();
-  const tab = params.get('tab') === 'players' ? 'players' : 'overview';
+  const tab = params.get('tab') === 'players' ? 'players' : params.get('tab') === 'divisions' ? 'divisions' : 'overview';
   const bios = useDoc<PlayerBiosFile>(tab === 'players' ? 'leagues/fba/playerBios.json' : null);
   const calendar = useDoc<CalendarFile>('calendar.json');
   const seasonFiles = useSeasonFiles(tab === 'players' ? Math.max(79, calendar.data?.season ?? 0) : null);
@@ -88,8 +89,34 @@ export function FranchisePage() {
         ]}
       />
       <EraStrip franchise={franchise} team={team} manifest={manifest.data ?? null} currentSeason={Math.max(79, calendar.data?.season ?? 0, ...seasons.map(s => s.season))} />
-      <SubNav label="Franchise" items={[{ id: 'overview', label: 'Overview' }, { id: 'players', label: 'Players' }]} active={tab} onSelect={id => setParams(id === 'players' ? { tab: 'players' } : {})} />
-      {tab === 'players' ? (
+      <SubNav
+        label="Franchise"
+        items={[{ id: 'overview', label: 'Overview' }, { id: 'players', label: 'Players' }, { id: 'divisions', label: 'Division titles' }]}
+        active={tab} onSelect={id => setParams(id === 'overview' ? {} : { tab: id })}
+      />
+      {tab === 'divisions' ? (
+        <div id="panel-divisions" role="tabpanel" aria-labelledby="tab-divisions">
+          <h2 className="section-title">Division titles · {c.divisionTitles.length}</h2>
+          {c.divisionTitles.length === 0 ? (
+            <p className="muted">None yet. The FBA has played in divisions since S{DIVISIONS_SEASON}; a title is recorded when that season is finished.</p>
+          ) : (
+            <div className="table-wrap">
+              <table className="stat-table" aria-label="Division titles">
+                <thead><tr><th>Season</th><th>Division</th><th className="n">Record</th></tr></thead>
+                <tbody>
+                  {[...c.divisionTitles].reverse().map(d => (
+                    <tr key={d.season}>
+                      <td><Link to={`/history/fba/season/${d.season}`}>S{d.season}</Link></td>
+                      <td>{divisionName(d.division) || d.division}</td>
+                      <td className="n">{d.w}-{d.l}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      ) : tab === 'players' ? (
         <div id="panel-players" role="tabpanel" aria-labelledby="tab-players">
           <FranchisePlayers franchise={franchise} players={playerDoc} bios={bios.data ?? null} summaries={seasons} hof={hof.data ? linkHallByName(hof.data, players.data) : null} rosters={seasonFiles?.rosters ?? []} results={seasonFiles?.results ?? null} latest={latest} />
         </div>
