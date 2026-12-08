@@ -3,6 +3,7 @@ import { leagueStepProblem } from '../season/moves';
 import { PAUSE_LABEL, playerName, seasonFail, seasonOver, type SeasonResult, type SeasonState } from '../season/state';
 import type { AllFbaSlot, AwardId, AwardsFile, RostersFile } from '../shared/types';
 import { AWARD_LABEL, D2_AWARDS, FBA_AWARDS, races, SLOT_POSITIONS, suggestAllFba } from './races';
+import { teamAbbr } from '../shared/teamAbbr';
 
 const LEAGUE_NAME = { fba: 'FBA', fbad2: 'D2' } as const;
 const ORDER: AwardId[] = [...FBA_AWARDS, ...D2_AWARDS];
@@ -101,7 +102,7 @@ export function lockAwards(state: SeasonState, lastSeason: RostersFile | null, c
   // Any All-FBA suggestion from before the playoffs is discarded: those teams are re-drafted after them.
   const locked: AwardsFile = { ...doc, locked: true, awards, allFba: null, ...(state.league === 'fba' ? { allFbaLocked: false } : {}) };
 
-  const who = (id: string, team: string | null) => `${playerName(state, id)} (${team ?? '?'})`;
+  const who = (id: string, team: string | null) => `${playerName(state, id)} (${team === null ? '?' : teamAbbr(state.teams, team)})`;
   const lines = [`S${state.season} ${LEAGUE_NAME[state.league]} awards: ${awards.map(a => `${AWARD_LABEL[a.award]} ${who(a.playerId, a.teamId)}`).join(', ')}`];
   const teams = [...new Set(awards.map(a => a.teamId))];
   const tx = appendTx(state.tx, ctx, 'awards', teams, lines);

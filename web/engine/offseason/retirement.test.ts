@@ -90,6 +90,14 @@ describe('retirePlayers', () => {
     expect(d2Tx.entries[0].lines).toEqual(['Retired PG-Ben Montgomery (AMS, age 32)', 'Retired PG-Kris Dyer (Reserves, age 32)']);
     expect((w['calendar.json'] as CalendarFile).steps.find(s => s.id === 'retirement')!.done).toBe(true);
   });
+  it('names a D2 club by its current abbreviation, and leaves FBA team codes as they are', () => {
+    const d2Teams = { league: 'fbad2' as const, teams: [{ teamId: 'AMS', name: 'Amsterdam BC', abbr: 'ABC', group: 'UL', logoFolder: null, badge: { bg: '#000', fg: '#fff' } }] };
+    const r = retirePlayers({ ...state(), d2Teams }, [], ctx);
+    if (!r.ok) throw new Error(r.problems.join());
+    const tx = (path: string) => (r.writes.find(w => w.path === path)!.doc as TransactionsFile).entries[0].lines;
+    expect(tx('leagues/fbad2/S79/transactions.json')).toEqual(['Retired PG-Ben Montgomery (ABC, age 32)', 'Retired PG-Kris Dyer (Reserves, age 32)']);
+    expect(tx('leagues/fba/S79/transactions.json')[0]).toBe('Retired PG-Gabriel Greenwood (BOS, age 33)');
+  });
   it('leaves untouched docs out of the writes', () => {
     const r = retirePlayers(nobodyOld(), ['p00001'], ctx);
     expect(r.ok).toBe(true);

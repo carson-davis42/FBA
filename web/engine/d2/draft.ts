@@ -5,6 +5,7 @@ import type { D2DraftFile, D2Pick, Position, ReservePlayer } from '../shared/typ
 import { compareRank } from './pool';
 import { shuffle, type Rng } from './random';
 import { d2Fail, d2Name, type D2Result, type D2State } from './state';
+import { teamAbbr } from '../shared/teamAbbr';
 
 export function onTheClock(draft: D2DraftFile | null): { pickNo: number; teamId: string } | null {
   if (!draft || draft.locked) return null;
@@ -67,8 +68,8 @@ export function makePick(state: D2State, playerId: string, ctx: MoveContext): D2
   };
   return recordPick(
     next, ctx, { teamId: clock.teamId, playerId, position: player.position },
-    `D2 Draft #${clock.pickNo}: ${clock.teamId} selects ${player.position}-${name}`,
-    `D2 draft #${clock.pickNo}: ${clock.teamId} selects ${name}`,
+    `D2 Draft #${clock.pickNo}: ${teamAbbr(state.teams, clock.teamId)} selects ${player.position}-${name}`,
+    `D2 draft #${clock.pickNo}: ${teamAbbr(state.teams, clock.teamId)} selects ${name}`,
   );
 }
 
@@ -78,8 +79,8 @@ export function skipPick(state: D2State, ctx: MoveContext): D2Result {
   if (availableFor(state, clock.teamId).length) return d2Fail(['Skip is only allowed when no eligible player is left']);
   const r = recordPick(
     state, ctx, { teamId: clock.teamId, playerId: null, position: null },
-    `D2 Draft #${clock.pickNo}: ${clock.teamId} skips (no eligible player)`,
-    `D2 draft #${clock.pickNo}: ${clock.teamId} skips`,
+    `D2 Draft #${clock.pickNo}: ${teamAbbr(state.teams, clock.teamId)} skips (no eligible player)`,
+    `D2 draft #${clock.pickNo}: ${teamAbbr(state.teams, clock.teamId)} skips`,
   );
   return { ...r, changed: r.changed.filter(k => k !== 'd2' && k !== 'reserves') };
 }

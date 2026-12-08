@@ -1,6 +1,6 @@
 import { d2DocPath, type D2DocKey, type D2State } from '../../engine/d2/state';
 import type {
-  CalendarFile, D2DraftFile, D2PoolFile, FreeAgentsFile, MetaFile, PlayersFile, RankingFile, ReservesFile, RostersFile, TransactionsFile,
+  CalendarFile, D2DraftFile, D2PoolFile, FreeAgentsFile, MetaFile, PlayersFile, RankingFile, ReservesFile, RostersFile, TeamsFile, TransactionsFile,
 } from '../../engine/shared/types';
 import { useDoc, type DocState, type Versions } from '../api';
 
@@ -19,6 +19,7 @@ export function useD2State(): { state?: D2State; versions: Versions; error?: Err
   const players = useDoc<PlayersFile>(season === undefined ? null : 'players.json');
   const prevD2 = useDoc<RostersFile>(season === undefined ? null : `leagues/fbad2/S${season - 1}/rosters.json`);
   const prevRatings = useDoc<RankingFile>(season === undefined ? null : `leagues/fbad2/S${season - 1}/ratings.json`);
+  const teams = useDoc<TeamsFile>(season === undefined ? null : 'leagues/fbad2/teams.json');
   const freeAgents = useDoc<FreeAgentsFile>(season === undefined ? null : `leagues/fba/S${season}/freeAgents.json`);
 
   const versions: Versions = {};
@@ -30,7 +31,7 @@ export function useD2State(): { state?: D2State; versions: Versions; error?: Err
   }
 
   const required: DocState<unknown>[] = [d2, reserves, d2Tx, calendar, players];
-  const optional: DocState<unknown>[] = [ratings, pool, draft, prevD2, prevRatings, freeAgents];
+  const optional: DocState<unknown>[] = [ratings, pool, draft, prevD2, prevRatings, freeAgents, teams];
   const error = meta.error ?? required.find(d => d.error)?.error ?? optional.find(d => d.error && !d.missing)?.error;
   if (season === undefined || required.some(d => !d.data) || optional.some(d => !d.data && !d.missing)) return { versions, error };
   return {
@@ -48,6 +49,7 @@ export function useD2State(): { state?: D2State; versions: Versions; error?: Err
       ratings: ratings.data ?? null,
       pool: pool.data ?? null,
       draft: draft.data ?? null,
+      teams: teams.data ?? null,
     },
   };
 }

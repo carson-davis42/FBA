@@ -49,13 +49,13 @@
         "Bumped to Reserves: C-Philip Horne (BEI)",
         "Bumped to Reserves: SG-Kofi Onyeama (EDI)",
         "Bumped to Reserves: PF-Jabari Amadi (EDM)",
-        "Bumped to Reserves: PF-Lachlan Blake (FRAN)",
+        "Bumped to Reserves: PF-Lachlan Blake (FTG)",
         "Bumped to Reserves: SG-Rami Frost (JOH)",
         "Bumped to Reserves: PF-Isaiah Wright (LIS)",
         "Bumped to Reserves: PG-Graham Santiago (MAN)",
-        "Bumped to Reserves: PF-Karl Jenkins (MC)",
+        "Bumped to Reserves: PF-Karl Jenkins (CAP)",
         "Bumped to Reserves: C-Danilo Denzel (OMA)",
-        "Bumped to Reserves: PG-Xavien Turner (STP)",
+        "Bumped to Reserves: PG-Xavien Turner (NEV)",
         "Bumped to Reserves: SG-Kyree Fields (SHAN)"
       ]
     },
@@ -67,7 +67,7 @@
         "ROME"
       ],
       "lines": [
-        "D2 Draft #1: ROME selects SG-Ezio Stanek"
+        "D2 Draft #1: ROMA selects SG-Ezio Stanek"
       ]
     },
     {
@@ -89,7 +89,7 @@
         "TAM"
       ],
       "lines": [
-        "D2 Draft #3: TAM selects PG-Zyrell Houston"
+        "D2 Draft #3: TBS selects PG-Zyrell Houston"
       ]
     },
     {
@@ -210,7 +210,7 @@
         "TAM"
       ],
       "lines": [
-        "D2 Draft #14: TAM selects SF-Nazir Karam"
+        "D2 Draft #14: TBS selects SF-Nazir Karam"
       ]
     },
     {
@@ -265,7 +265,7 @@
         "STP"
       ],
       "lines": [
-        "D2 Draft #19: STP selects PG-Brycen Holcomb"
+        "D2 Draft #19: NEV selects PG-Brycen Holcomb"
       ]
     },
     {
@@ -298,7 +298,7 @@
         "MC"
       ],
       "lines": [
-        "D2 Draft #22: MC selects PF-DeAndre Simmons"
+        "D2 Draft #22: CAP selects PF-DeAndre Simmons"
       ]
     },
     {
@@ -320,7 +320,7 @@
         "NAP"
       ],
       "lines": [
-        "D2 Draft #24: NAP selects SF-GG Baxter"
+        "D2 Draft #24: NAPO selects SF-GG Baxter"
       ]
     },
     {
@@ -342,7 +342,7 @@
         "ROME"
       ],
       "lines": [
-        "D2 Draft #26: ROME selects C-Mamadou Diagne"
+        "D2 Draft #26: ROMA selects C-Mamadou Diagne"
       ]
     },
     {
@@ -397,7 +397,7 @@
         "FRAN"
       ],
       "lines": [
-        "D2 Draft #31: FRAN selects PF-Tyreon Clark"
+        "D2 Draft #31: FTG selects PF-Tyreon Clark"
       ]
     },
     {
@@ -419,7 +419,7 @@
         "BRUS"
       ],
       "lines": [
-        "D2 Draft #33: BRUS selects SF-Kolton Ware"
+        "D2 Draft #33: BRUX selects SF-Kolton Ware"
       ]
     },
     {
@@ -539,14 +539,14 @@
         "Retired SG-Jarrett Joseph Jr (BEL, age 32)",
         "Retired C-Cory Connors (BER, age 32)",
         "Retired PF-Omari Hayes (BEI, age 32)",
-        "Retired PG-Jaydan Oakley (BRUS, age 32)",
+        "Retired PG-Jaydan Oakley (BRUX, age 32)",
         "Retired SG-Antoine Maddox (DHA, age 32)",
         "Retired PG-Kris Petty (DUB, age 32)",
         "Retired SF-Jace Calhoun (DUB, age 32)",
         "Retired C-Dominykas Hubbard (EDM, age 32)",
-        "Retired C-Mylo Silva (FRAN, age 32)",
+        "Retired C-Mylo Silva (FTG, age 32)",
         "Retired PF-Bruno Mitchell (IST, age 32)",
-        "Retired C-Teddy Soto (MC, age 32)",
+        "Retired C-Teddy Soto (CAP, age 32)",
         "Retired PG-Tate Foster (MOS, age 32)",
         "Retired C-Colby Clements (MUN, age 32)",
         "Retired SG-Kaylen Green (OMA, age 32)",
@@ -556,14 +556,14 @@
         "Retired SF-Roman Christie (PAR, age 32)",
         "Retired C-Bobbie Allen (PAR, age 32)",
         "Retired PG-Kieran Lacey (ROT, age 32)",
-        "Retired SF-Shae Valentine (STP, age 32)",
+        "Retired SF-Shae Valentine (NEV, age 32)",
         "Retired SG-Joni Fox (SALZ, age 32)",
-        "Retired PF-Tyrese Weber (SP, age 32)",
-        "Retired C-Derek King (SP, age 32)",
-        "Retired SG-Killian Crawford (TAM, age 32)",
+        "Retired PF-Tyrese Weber (PAU, age 32)",
+        "Retired C-Derek King (PAU, age 32)",
+        "Retired SG-Killian Crawford (TBS, age 32)",
         "Retired PF-Kian Koch (TOK, age 32)",
-        "Retired PG-Jevan Jones (VIE, age 32)",
-        "Retired C-Zaydan Hart (VIE, age 32)",
+        "Retired PG-Jevan Jones (WIEN, age 32)",
+        "Retired C-Zaydan Hart (WIEN, age 32)",
         "Retired PG-Haiden Mercado (WAR, age 32)",
         "Retired SG-Kealan Jansen (ZUR, age 32)",
         "Retired SF-Malik Fisher (ZUR, age 32)",

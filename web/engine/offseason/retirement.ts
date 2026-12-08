@@ -2,14 +2,15 @@ import { normalizeRoster, RETIRE_AGE } from '../roster/rules';
 import { appendTx, docPath, nameOf, withTeam, type DocKey, type MoveContext, type RosterState } from '../roster/state';
 import { calendarProblem, type WritesResult } from '../season/moves';
 import { markStepDone } from '../shared/calendar';
-import type { CalendarFile, Position, RostersFile } from '../shared/types';
+import type { CalendarFile, Position, RostersFile, TeamsFile } from '../shared/types';
+import { teamAbbr } from '../shared/teamAbbr';
 
 /** Players this age or older retire automatically. */
 export { RETIRE_AGE } from '../roster/rules';
 export const RETIREMENT_STEP = 'retirement';
 
 export interface Retiree { playerId: string; name: string; league: 'fba' | 'fbad2'; teamId: string | null; position: Position; age: number | null }
-export interface RetireState extends RosterState { calendar: CalendarFile }
+export interface RetireState extends RosterState { calendar: CalendarFile; /** The D2 clubs, so a D2 line names a club by its abbreviation. */ d2Teams?: TeamsFile | null }
 
 /** Everyone on an FBA roster, a D2 roster or D2 Reserves. Age is the season minus the birth season (null when unknown). */
 export function retirementPool(state: RosterState): Retiree[] {
@@ -65,7 +66,8 @@ export function retirePlayers(state: RetireState, early: string[], ctx: MoveCont
     const mine = retirees.filter(r => r.league === league);
     if (!mine.length) continue;
     const teams = [...new Set(mine.map(r => r.teamId).filter((t): t is string => t !== null))];
-    const lines = mine.map(r => `Retired ${r.position}-${r.name} (${r.teamId ?? 'Reserves'}${r.age === null ? '' : `, age ${r.age}`})`);
+    const club = (id: string) => (league === 'fbad2' ? teamAbbr(state.d2Teams, id) : id);
+    const lines = mine.map(r => `Retired ${r.position}-${r.name} (${r.teamId === null ? 'Reserves' : club(r.teamId)}${r.age === null ? '' : `, age ${r.age}`})`);
     docs.set(key, appendTx(state[key], ctx, 'retired', teams, lines));
   }
 
