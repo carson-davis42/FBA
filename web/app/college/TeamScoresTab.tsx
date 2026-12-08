@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { rankScores, POINTS_BASELINE, teamRecruitingScores, type ScoreKind, type ScoreLine } from '../../engine/college/teamScores';
+import { useMemo, useState, type ReactNode } from 'react';
+import { rankScores, POINTS_BASELINE, teamRecruitingScores, type ScoreKind, type ScoreLine, type TeamRecruitingScore } from '../../engine/college/teamScores';
 import type { RecruitingState } from '../../engine/college/state';
 import { School } from './School';
 
@@ -16,10 +16,15 @@ const stars = (l: ScoreLine) => [l.stars.five && `${l.stars.five}×5★`, l.star
  * the baseline in points, so a school's score is how much quality it has landed. Ranked by the score picked.
  */
 export function TeamScoresTab({ state }: { state: RecruitingState }) {
-  const [kind, setKind] = useState<ScoreKind>('combined');
-  const [all, setAll] = useState(false);
   const board = state.recruiting;
   const scores = useMemo(() => teamRecruitingScores(board, state.teams.teams.map(t => t.teamId)), [board, state.teams.teams]);
+  return <TeamScoresTable scores={scores} school={teamId => <School state={state} teamId={teamId} />} />;
+}
+
+/** The scores table with its Rank by chips, for the live board and the past classes alike. `school` draws a school from its id. */
+export function TeamScoresTable({ scores, school, note }: { scores: TeamRecruitingScore[]; school: (teamId: string) => ReactNode; note?: ReactNode }) {
+  const [kind, setKind] = useState<ScoreKind>('combined');
+  const [all, setAll] = useState(false);
   const ranked = rankScores(scores, kind);
   const shown = all ? ranked : ranked.filter(r => r.score.combined.count > 0);
   const unrated = scores.reduce((n, s) => n + s.combined.unrated, 0);
@@ -29,7 +34,7 @@ export function TeamScoresTab({ state }: { state: RecruitingState }) {
       <div className="card">
         <p className="muted">
           Each committed player earns his rating above {POINTS_BASELINE} in points (a 94 is worth {94 - POINTS_BASELINE}), so a school's score is
-          the quality it has landed, and more good players count for more. Ranked by points, then average rating.
+          the quality it has landed, and more good players count for more. Ranked by points, then average rating, then players and stars.
         </p>
         <div className="chips" role="group" aria-label="Rank by">
           {KINDS.map(k => (
@@ -37,7 +42,7 @@ export function TeamScoresTab({ state }: { state: RecruitingState }) {
           ))}
           <label className="muted"><input type="checkbox" checked={all} onChange={e => setAll(e.target.checked)} /> Show schools with no commits</label>
         </div>
-        {unrated > 0 && <p className="muted">{unrated} committed {unrated === 1 ? 'player has' : 'players have'} no rating yet (the class isn't ranked), so {unrated === 1 ? 'earns' : 'earn'} no points.</p>}
+        {note ?? (unrated > 0 && <p className="muted">{unrated} committed {unrated === 1 ? 'player has' : 'players have'} no rating yet (the class isn't ranked), so {unrated === 1 ? 'earns' : 'earn'} no points.</p>)}
       </div>
       {shown.length === 0 ? <p className="muted">No commitments yet.</p> : (
         <div className="table-wrap tall">
@@ -56,7 +61,7 @@ export function TeamScoresTab({ state }: { state: RecruitingState }) {
               {shown.map(({ score, rank }) => (
                 <tr key={score.teamId}>
                   <td className="n">{rank}</td>
-                  <td><School state={state} teamId={score.teamId} /></td>
+                  <td>{school(score.teamId)}</td>
                   {cell(score.class)}
                   {cell(score.portal)}
                   {cell(score.combined)}

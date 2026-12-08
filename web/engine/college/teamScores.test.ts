@@ -55,4 +55,9 @@ describe('rankScores', () => {
     expect(rankScores(scores, 'combined')[0].score.teamId).toBe('CCC')
     expect(rankScores(scores, 'class')[0].score.teamId).toBe('AAA')
   })
+  it('orders a class with no ratings by players landed, then stars', () => {
+    const none = board([recruit('p1', null, 3, 'AAA'), recruit('p2', null, 5, 'BBB'), recruit('p3', null, 4, 'CCC'), recruit('p4', null, 3, 'CCC'), recruit('p5', null, 5, 'DDD')], [])
+    const ranked = rankScores(teamRecruitingScores(none, []), 'class')
+    expect(ranked.map(r => [r.score.teamId, r.rank])).toEqual([['CCC', 1], ['BBB', 2], ['DDD', 2], ['AAA', 4]])
+  })
 })

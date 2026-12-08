@@ -7,6 +7,9 @@ import '../history.css';
 import { HistoryLeagueSwitch } from '../d2/HistoryLeagueSwitch';
 import { liveRecruitingClasses } from '../../../engine/history/jcLiveClasses';
 import { JcTeam, useJcLiveBoards, useJcRecruitingHistory, useJcTeams } from './useJc';
+import { Link } from 'react-router-dom';
+import { scoresFromCommits, type Committed } from '../../../engine/college/teamScores';
+import { TeamScoresTable } from '../../college/TeamScoresTab';
 
 /** Past recruiting classes and transfer portals: pick a season, see its class and its portal as the history sheet lists them. */
 export function JcRecruitingPage() {
@@ -31,6 +34,21 @@ export function JcRecruitingPage() {
   const cls = classes.find(c => c.season === asked) ?? classes[0];
   const nameOf = (id: string | null, name: string) => (id ? players.data?.players[id]?.name ?? name : name);
   const school = (teamId: string | null, name: string | null) => (name ? <JcTeam teams={teams} teamId={teamId} name={name} season={cls.season} size={18} /> : '—');
+  const tab = params.get('tab') === 'scores' ? 'scores' : 'class';
+  const tabLink = (id: 'class' | 'scores', label: string) => (
+    <Link role="tab" aria-selected={tab === id} className={tab === id ? 'active' : ''} to={`/history/fbajc/recruiting?class=${cls.season}&tab=${id}`}>{label}</Link>
+  );
+  // A school is keyed by its id, or by the name the history prints when it has none.
+  const key = (teamId: string | null, name: string | null) => teamId ?? (name ? `name:${name}` : null);
+  const commits = (list: { key: string | null; rating: number | null; stars: number | null }[]): Committed[] =>
+    list.flatMap(x => (x.key ? [{ teamId: x.key, rating: x.rating, stars: x.stars }] : []));
+  const scores = scoresFromCommits(
+    commits(cls.recruits.map(r => ({ key: key(r.teamId, r.school), rating: r.rating, stars: r.stars }))),
+    commits(cls.portal.map(t => ({ key: key(t.toTeamId, t.toSchool), rating: t.rating, stars: null }))),
+    [],
+  );
+  const nameOfKey = new Map([...cls.recruits.map(r => [key(r.teamId, r.school), r.school] as const), ...cls.portal.map(t => [key(t.toTeamId, t.toSchool), t.toSchool] as const)]);
+  const anyRating = [...cls.recruits, ...cls.portal].some(x => x.rating !== null);
   const rated = cls.recruits.some(r => r.rating !== null);
   const consensus = cls.recruits.some(r => r.consensus !== null);
   const stars = cls.recruits.some(r => r.stars !== null);
@@ -39,10 +57,19 @@ export function JcRecruitingPage() {
       {header}
       <label className="muted">
         Class{' '}
-        <select aria-label="Class" value={cls.season} onChange={e => setParams({ class: e.target.value })}>
+        <select aria-label="Class" value={cls.season} onChange={e => setParams({ class: e.target.value, ...(tab === 'scores' ? { tab } : {}) })}>
           {classes.map(c => <option key={c.season} value={c.season}>S{c.season}</option>)}
         </select>
       </label>
+      <div className="subnav" role="tablist">{tabLink('class', 'Class and portal')}{tabLink('scores', 'Team scores')}</div>
+      {tab === 'scores' ? (
+        <TeamScoresTable
+          scores={scores}
+          school={id => (id.startsWith('name:') ? id.slice(5) : school(id, nameOfKey.get(id) ?? id))}
+          note={anyRating ? undefined : <p className="muted">No ratings were recorded for this class, so every school has 0 points; schools are ranked by players landed, then stars.</p>}
+        />
+      ) : (
+      <>
       <h2 className="section-title">Class of S{cls.season} · {cls.recruits.length}</h2>
       {cls.recruits.length === 0 ? <p className="muted">No class listed.</p> : (
         <div className="table-wrap">
@@ -83,6 +110,8 @@ export function JcRecruitingPage() {
             </tbody>
           </table>
         </div>
+      )}
+      </>
       )}
     </section>
   );

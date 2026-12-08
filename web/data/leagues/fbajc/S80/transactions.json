@@ -1141,6 +1141,347 @@
       "lines": [
         "Reed Brooks (Sr PG, transfer from BYU) commits to Mississippi State"
       ]
+    },
+    {
+      "seq": 105,
+      "batchId": "bmxf4en8nvosyk",
+      "type": "commit",
+      "teams": [
+        "MEM"
+      ],
+      "lines": [
+        "Camden Sutter (Jr SG, transfer from Creighton) commits to Memphis"
+      ]
+    },
+    {
+      "seq": 106,
+      "batchId": "bmxf4hphugbigu",
+      "type": "commit",
+      "teams": [
+        "SDSU"
+      ],
+      "lines": [
+        "FJ King (4★ PG) commits to San Diego State"
+      ]
+    },
+    {
+      "seq": 107,
+      "batchId": "bmxf4secl1kj6p",
+      "type": "commit",
+      "teams": [
+        "DUKE"
+      ],
+      "lines": [
+        "Hollis Brandt (4★ SF) commits to Duke"
+      ]
+    },
+    {
+      "seq": 108,
+      "batchId": "bmxf4sssn1z6b5",
+      "type": "commit",
+      "teams": [
+        "AUB"
+      ],
+      "lines": [
+        "Tarik Obregon (Sr C, transfer from Arkansas Pine Bluff) commits to Auburn"
+      ]
+    },
+    {
+      "seq": 109,
+      "batchId": "bmxf4syuedv424",
+      "type": "commit",
+      "teams": [
+        "ALA"
+      ],
+      "lines": [
+        "CJ Redmond (4★ PG) commits to Alabama"
+      ]
+    },
+    {
+      "seq": 110,
+      "batchId": "bmxf4tamxp81pg",
+      "type": "commit",
+      "teams": [
+        "UCLA"
+      ],
+      "lines": [
+        "Dominic Machado (4★ PG) commits to UCLA"
+      ]
+    },
+    {
+      "seq": 111,
+      "batchId": "bmxf4x6so02qg7",
+      "type": "commit",
+      "teams": [
+        "IOWA"
+      ],
+      "lines": [
+        "Nikola Radovan (4★ C) commits to Iowa"
+      ]
+    },
+    {
+      "seq": 112,
+      "batchId": "bmxf4xewinr0ga",
+      "type": "commit",
+      "teams": [
+        "TAMU"
+      ],
+      "lines": [
+        "Jaxon Prewitt (4★ SG) commits to Texas A&M"
+      ]
+    },
+    {
+      "seq": 113,
+      "batchId": "bmxf4xnwxmyvqc",
+      "type": "commit",
+      "teams": [
+        "UH"
+      ],
+      "lines": [
+        "Tavion Okafor (4★ PF) commits to Houston"
+      ]
+    },
+    {
+      "seq": 114,
+      "batchId": "bmxf4xy7xbyz92",
+      "type": "commit",
+      "teams": [
+        "NEV"
+      ],
+      "lines": [
+        "Santiago Ferreyra (4★ SF) commits to Nevada"
+      ]
+    },
+    {
+      "seq": 115,
+      "batchId": "bmxf4y7h4i6toy",
+      "type": "commit",
+      "teams": [
+        "WF"
+      ],
+      "lines": [
+        "Jaren Tolliver (4★ C) commits to Wake Forest"
+      ]
+    },
+    {
+      "seq": 116,
+      "batchId": "bmxf59qzrqgirt",
+      "type": "commit",
+      "teams": [
+        "OU"
+      ],
+      "lines": [
+        "Jalen Knight (Jr PF, transfer from Georgetown) commits to Oklahoma"
+      ]
+    },
+    {
+      "seq": 117,
+      "batchId": "bmxf59whav33ud",
+      "type": "commit",
+      "teams": [
+        "TTU"
+      ],
+      "lines": [
+        "Vidal Galloway (Sr C, transfer from North Texas) commits to Texas Tech"
+      ]
+    },
+    {
+      "seq": 118,
+      "batchId": "bmxf5a91up9t8h",
+      "type": "commit",
+      "teams": [
+        "BSU"
+      ],
+      "lines": [
+        "Landon Stokes (Sr PG, transfer from Wyoming) commits to Boise State"
+      ]
+    },
+    {
+      "seq": 119,
+      "batchId": "bmxf5ao3pjrws4",
+      "type": "commit",
+      "teams": [
+        "ARIZ"
+      ],
+      "lines": [
+        "Tristan McBride (Sr C, transfer from Grand Canyon) commits to Arizona"
+      ]
+    },
+    {
+      "seq": 120,
+      "batchId": "bmxf5cdq0xjpmu",
+      "type": "commit",
+      "teams": [
+        "NCS"
+      ],
+      "lines": [
+        "Kwame Asante (4★ PF) commits to NC State"
+      ]
+    },
+    {
+      "seq": 121,
+      "batchId": "bmxf5crgj2rcux",
+      "type": "commit",
+      "teams": [
+        "PITT"
+      ],
+      "lines": [
+        "Shane Carson Jr (Jr SG, transfer from Louisville) commits to Pitt"
+      ]
+    },
+    {
+      "seq": 122,
+      "batchId": "bmxf5dbzph024b",
+      "type": "commit",
+      "teams": [
+        "NEV"
+      ],
+      "lines": [
+        "Zane Jernigan (Sr C, transfer from Kansas) commits to Nevada"
+      ]
+    },
+    {
+      "seq": 123,
+      "batchId": "bmxf5do2yxavg4",
+      "type": "commit",
+      "teams": [
+        "UCON"
+      ],
+      "lines": [
+        "Brandon Reese (Sr PG, transfer from Bryant) commits to UConn"
+      ]
+    },
+    {
+      "seq": 124,
+      "batchId": "bmxf5qf5gcvhx6",
+      "type": "commit",
+      "teams": [
+        "VIL"
+      ],
+      "lines": [
+        "Beau Fontaine (4★ SG) commits to Villanova"
+      ]
+    },
+    {
+      "seq": 125,
+      "batchId": "bmxf5qko18fccf",
+      "type": "commit",
+      "teams": [
+        "UH"
+      ],
+      "lines": [
+        "Ivo Yarber (Sr SG, transfer from Rice) commits to Houston"
+      ]
+    },
+    {
+      "seq": 126,
+      "batchId": "bmxf5qt7x293ly",
+      "type": "commit",
+      "teams": [
+        "UM"
+      ],
+      "lines": [
+        "Kwesi Lawrence (Sr SF, transfer from Chicago) commits to Michigan"
+      ]
+    },
+    {
+      "seq": 127,
+      "batchId": "bmxf5r4phii85a",
+      "type": "commit",
+      "teams": [
+        "OHSU"
+      ],
+      "lines": [
+        "Kye Houston (Sr PG, transfer from North Carolina) commits to Ohio State"
+      ]
+    },
+    {
+      "seq": 128,
+      "batchId": "bmxf5t1tfe1cd7",
+      "type": "commit",
+      "teams": [
+        "XU"
+      ],
+      "lines": [
+        "Miles Palmer (Sr SF, transfer from Winthrop) commits to Xavier"
+      ]
+    },
+    {
+      "seq": 129,
+      "batchId": "bmxf5tkhwxsrn0",
+      "type": "commit",
+      "teams": [
+        "SDSU"
+      ],
+      "lines": [
+        "Ronin Jennings (Sr SG, transfer from Wofford) commits to San Diego State"
+      ]
+    },
+    {
+      "seq": 130,
+      "batchId": "bmxf5tu1wtstul",
+      "type": "commit",
+      "teams": [
+        "UT"
+      ],
+      "lines": [
+        "Wei Ellis (Sr PG, transfer from Southern) commits to Texas"
+      ]
+    },
+    {
+      "seq": 131,
+      "batchId": "bmxf5u4cl230uy",
+      "type": "commit",
+      "teams": [
+        "ND"
+      ],
+      "lines": [
+        "Bram Ito (Jr PF, transfer from Xavier) commits to Notre Dame"
+      ]
+    },
+    {
+      "seq": 132,
+      "batchId": "bmxf5vtrxb9xhg",
+      "type": "commit",
+      "teams": [
+        "USC"
+      ],
+      "lines": [
+        "Isaac Holt (Jr SG, transfer from Fresno State) commits to USC"
+      ]
+    },
+    {
+      "seq": 133,
+      "batchId": "bmxf5w0kcq5gi0",
+      "type": "commit",
+      "teams": [
+        "UT"
+      ],
+      "lines": [
+        "Desmond Hartwell (4★ PF) commits to Texas"
+      ]
+    },
+    {
+      "seq": 134,
+      "batchId": "bmxf5w6yc6qtwu",
+      "type": "commit",
+      "teams": [
+        "AUB"
+      ],
+      "lines": [
+        "Reggie Bannerman (Jr PG, transfer from Alabama State) commits to Auburn"
+      ]
+    },
+    {
+      "seq": 135,
+      "batchId": "bmxf5whuu0tr2v",
+      "type": "commit",
+      "teams": [
+        "WF"
+      ],
+      "lines": [
+        "Royal Hayes (Jr SG, transfer from Longwood) commits to Wake Forest"
+      ]
     }
   ]
 }
