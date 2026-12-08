@@ -518,6 +518,15 @@
       "lines": [
         "S80 D2 awards: Premier League MVP Kayden Kelley (MOS), World League MVP Kip Jensen (DUB), United League MVP Sam Bussey (MAN), International League MVP Asher Wainwright (STO)"
       ]
+    },
+    {
+      "seq": 48,
+      "batchId": "bmxeboueiirjat",
+      "type": "season",
+      "teams": [],
+      "lines": [
+        "S80 D2 season finished"
+      ]
     }
   ]
 }

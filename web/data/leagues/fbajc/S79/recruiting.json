@@ -38,7 +38,7 @@
       "projections": {
         "ALA": 1
       },
-      "committedTo": null
+      "committedTo": "ALA"
     },
     {
       "playerId": "p02425",
@@ -63,7 +63,7 @@
       "stars": 4,
       "consensus": 87,
       "projections": {},
-      "committedTo": null
+      "committedTo": "TAMU"
     },
     {
       "playerId": "p02427",
@@ -112,7 +112,7 @@
       "stars": 4,
       "consensus": 82.5,
       "projections": {},
-      "committedTo": null
+      "committedTo": "VIL"
     },
     {
       "playerId": "p02431",
@@ -132,7 +132,7 @@
       "stars": 4,
       "consensus": 86.5,
       "projections": {},
-      "committedTo": null
+      "committedTo": "UH"
     },
     {
       "playerId": "p02433",
@@ -176,7 +176,7 @@
       "stars": 4,
       "consensus": 85.3,
       "projections": {},
-      "committedTo": null
+      "committedTo": "NEV"
     },
     {
       "playerId": "p02437",
@@ -198,7 +198,7 @@
       "projections": {
         "DUKE": 1
       },
-      "committedTo": null
+      "committedTo": "DUKE"
     },
     {
       "playerId": "p02439",
@@ -235,7 +235,7 @@
       "stars": 4,
       "consensus": 80.8,
       "projections": {},
-      "committedTo": null
+      "committedTo": "UT"
     },
     {
       "playerId": "p02442",
@@ -245,7 +245,7 @@
       "stars": 4,
       "consensus": 84,
       "projections": {},
-      "committedTo": null
+      "committedTo": "NCS"
     },
     {
       "playerId": "p02443",
@@ -301,7 +301,7 @@
       "stars": 4,
       "consensus": 88,
       "projections": {},
-      "committedTo": null
+      "committedTo": "IOWA"
     },
     {
       "playerId": "p02448",
@@ -311,7 +311,7 @@
       "stars": 4,
       "consensus": 84.6,
       "projections": {},
-      "committedTo": null
+      "committedTo": "WF"
     },
     {
       "playerId": "p02449",
@@ -337,7 +337,7 @@
         "UCLA": 1,
         "STAN": 1
       },
-      "committedTo": null
+      "committedTo": "UCLA"
     },
     {
       "playerId": "p02451",
@@ -349,7 +349,7 @@
       "projections": {
         "WIS": 1
       },
-      "committedTo": null
+      "committedTo": "SDSU"
     }
   ],
   "portal": [
@@ -360,7 +360,7 @@
       "rating": 79,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "AUB",
       "fromTeam": "ALST"
     },
     {
@@ -390,7 +390,7 @@
       "rating": 83,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "AUB",
       "fromTeam": "APB"
     },
     {
@@ -400,7 +400,7 @@
       "rating": 80,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "UCON",
       "fromTeam": "BRY"
     },
     {
@@ -420,7 +420,7 @@
       "rating": 80,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "UM",
       "fromTeam": "CHI"
     },
     {
@@ -480,7 +480,7 @@
       "rating": 85,
       "stars": 4,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "MEM",
       "fromTeam": "CTN"
     },
     {
@@ -490,7 +490,7 @@
       "rating": 79,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "USC",
       "fromTeam": "FRES"
     },
     {
@@ -510,7 +510,7 @@
       "rating": 82,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "OU",
       "fromTeam": "GTWN"
     },
     {
@@ -520,7 +520,7 @@
       "rating": 81,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "ARIZ",
       "fromTeam": "GCU"
     },
     {
@@ -569,7 +569,7 @@
       "rating": 79,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "WF",
       "fromTeam": "LONG"
     },
     {
@@ -579,7 +579,7 @@
       "rating": 81,
       "stars": 4,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "PITT",
       "fromTeam": "LOU"
     },
     {
@@ -589,7 +589,7 @@
       "rating": 82,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "TTU",
       "fromTeam": "UNT"
     },
     {
@@ -599,7 +599,7 @@
       "rating": 80,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "UH",
       "fromTeam": "RICE"
     },
     {
@@ -619,7 +619,7 @@
       "rating": 80,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "UT",
       "fromTeam": "SOU"
     },
     {
@@ -639,7 +639,7 @@
       "rating": 80,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "XU",
       "fromTeam": "WIN"
     },
     {
@@ -649,7 +649,7 @@
       "rating": 80,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "SDSU",
       "fromTeam": "WOF"
     },
     {
@@ -659,7 +659,7 @@
       "rating": 79,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "ND",
       "fromTeam": "XU"
     },
     {
@@ -669,7 +669,7 @@
       "rating": 81,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "BSU",
       "fromTeam": "WYO"
     },
     {
@@ -692,7 +692,7 @@
       "rating": 81,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "NEV",
       "fromTeam": "KU"
     },
     {
@@ -702,7 +702,7 @@
       "rating": 80,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "OHSU",
       "fromTeam": "UNC"
     },
     {

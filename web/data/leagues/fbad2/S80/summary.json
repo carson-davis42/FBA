@@ -1,0 +1,8111 @@
+{
+  "league": "fbad2",
+  "season": 80,
+  "locked": true,
+  "host": null,
+  "champions": [
+    {
+      "title": "Premier League Champion",
+      "champion": "Guadalajara CB",
+      "runnerUp": "Roma Pallacanestro",
+      "score": "4–2",
+      "teamId": "GUAD",
+      "runnerUpId": "ROME",
+      "group": "PL",
+      "finalsMvp": "p00270"
+    },
+    {
+      "title": "World League Champion",
+      "champion": "Belfast Athletic",
+      "runnerUp": "Union Casablanca",
+      "score": "4–3",
+      "teamId": "BEL",
+      "runnerUpId": "CAS",
+      "group": "WL",
+      "finalsMvp": "p00798"
+    },
+    {
+      "title": "United League Champion",
+      "champion": "SK Kyiv",
+      "runnerUp": "US Firenze",
+      "score": "4–1",
+      "teamId": "KIEV",
+      "runnerUpId": "FLO",
+      "group": "UL",
+      "finalsMvp": "p00289"
+    },
+    {
+      "title": "International League Champion",
+      "champion": "Frankfurter Turngemeinde",
+      "runnerUp": "Lagos Mariners",
+      "score": "4–2",
+      "teamId": "FRAN",
+      "runnerUpId": "LAG",
+      "group": "IL",
+      "finalsMvp": "p00262"
+    }
+  ],
+  "span": {
+    "opened": "2026-10-16T05:26:36.852Z",
+    "locked": "2026-12-08T06:33:08.586Z"
+  },
+  "awards": [
+    {
+      "award": "MVP-PL",
+      "playerId": "p00344",
+      "teamId": "MOS"
+    },
+    {
+      "award": "MVP-WL",
+      "playerId": "p00242",
+      "teamId": "DUB"
+    },
+    {
+      "award": "MVP-UL",
+      "playerId": "p00156",
+      "teamId": "MAN"
+    },
+    {
+      "award": "MVP-IL",
+      "playerId": "p00426",
+      "teamId": "STO"
+    }
+  ],
+  "allFba": null,
+  "allStar": null,
+  "standings": [
+    {
+      "teamId": "AUS",
+      "name": "Austin BC",
+      "group": "PL",
+      "rank": 1,
+      "w": 22,
+      "l": 8,
+      "confW": 22,
+      "confL": 8,
+      "diff": 162,
+      "marker": "*",
+      "seed": 1,
+      "playoff": {
+        "round": 1,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "MOS",
+      "name": "Moskovskiy BK",
+      "group": "PL",
+      "rank": 2,
+      "w": 21,
+      "l": 9,
+      "confW": 21,
+      "confL": 9,
+      "diff": 164,
+      "marker": "x",
+      "seed": 2,
+      "playoff": {
+        "round": 2,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "GUAD",
+      "name": "Guadalajara CB",
+      "group": "PL",
+      "rank": 3,
+      "w": 18,
+      "l": 12,
+      "confW": 18,
+      "confL": 12,
+      "diff": 159,
+      "marker": "x",
+      "seed": 3,
+      "playoff": {
+        "round": 3,
+        "champion": true
+      }
+    },
+    {
+      "teamId": "MAD",
+      "name": "Club Madrid",
+      "group": "PL",
+      "rank": 4,
+      "w": 18,
+      "l": 12,
+      "confW": 18,
+      "confL": 12,
+      "diff": 63,
+      "marker": "x",
+      "seed": 4,
+      "playoff": {
+        "round": 1,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "BER",
+      "name": "Berlin Bären BC",
+      "group": "PL",
+      "rank": 5,
+      "w": 18,
+      "l": 12,
+      "confW": 18,
+      "confL": 12,
+      "diff": 160,
+      "marker": "x",
+      "seed": 5,
+      "playoff": {
+        "round": 2,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "SALZ",
+      "name": "Salzburg BC",
+      "group": "PL",
+      "rank": 6,
+      "w": 16,
+      "l": 14,
+      "confW": 16,
+      "confL": 14,
+      "diff": 147,
+      "marker": "x",
+      "seed": 6,
+      "playoff": {
+        "round": 1,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "BA",
+      "name": "Buenos Aires BC",
+      "group": "PL",
+      "rank": 7,
+      "w": 16,
+      "l": 14,
+      "confW": 16,
+      "confL": 14,
+      "diff": -58,
+      "marker": "x",
+      "seed": 7,
+      "playoff": {
+        "round": 1,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "ROME",
+      "name": "Roma Pallacanestro",
+      "group": "PL",
+      "rank": 8,
+      "w": 16,
+      "l": 14,
+      "confW": 16,
+      "confL": 14,
+      "diff": 60,
+      "marker": "x",
+      "seed": 8,
+      "playoff": {
+        "round": 3,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "ZUR",
+      "name": "Zürich Helvetia",
+      "group": "PL",
+      "rank": 9,
+      "w": 16,
+      "l": 14,
+      "confW": 16,
+      "confL": 14,
+      "diff": -37,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "MIL",
+      "name": "Milano BC",
+      "group": "PL",
+      "rank": 10,
+      "w": 15,
+      "l": 15,
+      "confW": 15,
+      "confL": 15,
+      "diff": -4,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "LIS",
+      "name": "Atlético Lisboa",
+      "group": "PL",
+      "rank": 11,
+      "w": 15,
+      "l": 15,
+      "confW": 15,
+      "confL": 15,
+      "diff": -10,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "LON",
+      "name": "London Royal",
+      "group": "PL",
+      "rank": 12,
+      "w": 15,
+      "l": 15,
+      "confW": 15,
+      "confL": 15,
+      "diff": 98,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "HAM",
+      "name": "Hamburg Hanse",
+      "group": "PL",
+      "rank": 13,
+      "w": 12,
+      "l": 18,
+      "confW": 12,
+      "confL": 18,
+      "diff": -107,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "COP",
+      "name": "Københavns BK",
+      "group": "PL",
+      "rank": 14,
+      "w": 12,
+      "l": 18,
+      "confW": 12,
+      "confL": 18,
+      "diff": -53,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "OTT",
+      "name": "Union Ottawa",
+      "group": "PL",
+      "rank": 15,
+      "w": 7,
+      "l": 23,
+      "confW": 7,
+      "confL": 23,
+      "diff": -233,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "EDM",
+      "name": "Edmonton Aurora",
+      "group": "PL",
+      "rank": 16,
+      "w": 3,
+      "l": 27,
+      "confW": 3,
+      "confL": 27,
+      "diff": -511,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "JOH",
+      "name": "Johannesburg Gold",
+      "group": "WL",
+      "rank": 1,
+      "w": 23,
+      "l": 7,
+      "confW": 23,
+      "confL": 7,
+      "diff": 212,
+      "marker": "*",
+      "seed": 1,
+      "playoff": {
+        "round": 2,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "MUM",
+      "name": "Mumbai BC",
+      "group": "WL",
+      "rank": 2,
+      "w": 22,
+      "l": 8,
+      "confW": 22,
+      "confL": 8,
+      "diff": 223,
+      "marker": "x",
+      "seed": 2,
+      "playoff": {
+        "round": 1,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "DHA",
+      "name": "Dhaka Sporting",
+      "group": "WL",
+      "rank": 3,
+      "w": 20,
+      "l": 10,
+      "confW": 20,
+      "confL": 10,
+      "diff": 251,
+      "marker": "x",
+      "seed": 3,
+      "playoff": {
+        "round": 1,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "DUB",
+      "name": "Dublin BC",
+      "group": "WL",
+      "rank": 4,
+      "w": 20,
+      "l": 10,
+      "confW": 20,
+      "confL": 10,
+      "diff": 132,
+      "marker": "x",
+      "seed": 4,
+      "playoff": {
+        "round": 1,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "BEL",
+      "name": "Belfast Athletic",
+      "group": "WL",
+      "rank": 5,
+      "w": 19,
+      "l": 11,
+      "confW": 19,
+      "confL": 11,
+      "diff": 200,
+      "marker": "x",
+      "seed": 5,
+      "playoff": {
+        "round": 3,
+        "champion": true
+      }
+    },
+    {
+      "teamId": "ZAG",
+      "name": "Zagreb Košarka",
+      "group": "WL",
+      "rank": 6,
+      "w": 19,
+      "l": 11,
+      "confW": 19,
+      "confL": 11,
+      "diff": 104,
+      "marker": "x",
+      "seed": 6,
+      "playoff": {
+        "round": 2,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "CAS",
+      "name": "Union Casablanca",
+      "group": "WL",
+      "rank": 7,
+      "w": 19,
+      "l": 11,
+      "confW": 19,
+      "confL": 11,
+      "diff": 216,
+      "marker": "x",
+      "seed": 7,
+      "playoff": {
+        "round": 3,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "BUD",
+      "name": "Budapesti SE",
+      "group": "WL",
+      "rank": 8,
+      "w": 18,
+      "l": 12,
+      "confW": 18,
+      "confL": 12,
+      "diff": 157,
+      "marker": "x",
+      "seed": 8,
+      "playoff": {
+        "round": 1,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "MIA",
+      "name": "Miami BC",
+      "group": "WL",
+      "rank": 9,
+      "w": 17,
+      "l": 13,
+      "confW": 17,
+      "confL": 13,
+      "diff": 190,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "MUN",
+      "name": "Münchner BC",
+      "group": "WL",
+      "rank": 10,
+      "w": 17,
+      "l": 13,
+      "confW": 17,
+      "confL": 13,
+      "diff": 44,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "LYON",
+      "name": "Sporting Lyon",
+      "group": "WL",
+      "rank": 11,
+      "w": 14,
+      "l": 16,
+      "confW": 14,
+      "confL": 16,
+      "diff": -63,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "MC",
+      "name": "Club Capital",
+      "group": "WL",
+      "rank": 12,
+      "w": 9,
+      "l": 21,
+      "confW": 9,
+      "confL": 21,
+      "diff": -219,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "VIE",
+      "name": "Wien SV",
+      "group": "WL",
+      "rank": 13,
+      "w": 7,
+      "l": 23,
+      "confW": 7,
+      "confL": 23,
+      "diff": -263,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "SP",
+      "name": "Paulistano",
+      "group": "WL",
+      "rank": 14,
+      "w": 6,
+      "l": 24,
+      "confW": 6,
+      "confL": 24,
+      "diff": -361,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "TOK",
+      "name": "Tokyo BC",
+      "group": "WL",
+      "rank": 15,
+      "w": 6,
+      "l": 24,
+      "confW": 6,
+      "confL": 24,
+      "diff": -338,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "STP",
+      "name": "Nevskiy",
+      "group": "WL",
+      "rank": 16,
+      "w": 4,
+      "l": 26,
+      "confW": 4,
+      "confL": 26,
+      "diff": -485,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "FLO",
+      "name": "US Firenze",
+      "group": "UL",
+      "rank": 1,
+      "w": 25,
+      "l": 5,
+      "confW": 25,
+      "confL": 5,
+      "diff": 433,
+      "marker": "*",
+      "seed": 1,
+      "playoff": {
+        "round": 3,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "MAN",
+      "name": "Manchester Athletic",
+      "group": "UL",
+      "rank": 2,
+      "w": 23,
+      "l": 7,
+      "confW": 23,
+      "confL": 7,
+      "diff": 340,
+      "marker": "x",
+      "seed": 2,
+      "playoff": {
+        "round": 2,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "KIEV",
+      "name": "SK Kyiv",
+      "group": "UL",
+      "rank": 3,
+      "w": 23,
+      "l": 7,
+      "confW": 23,
+      "confL": 7,
+      "diff": 174,
+      "marker": "x",
+      "seed": 3,
+      "playoff": {
+        "round": 3,
+        "champion": true
+      }
+    },
+    {
+      "teamId": "BARC",
+      "name": "Barcelona Bàsquet",
+      "group": "UL",
+      "rank": 4,
+      "w": 21,
+      "l": 9,
+      "confW": 21,
+      "confL": 9,
+      "diff": 128,
+      "marker": "x",
+      "seed": 4,
+      "playoff": {
+        "round": 1,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "PAR",
+      "name": "Racing Paris",
+      "group": "UL",
+      "rank": 5,
+      "w": 20,
+      "l": 10,
+      "confW": 20,
+      "confL": 10,
+      "diff": 181,
+      "marker": "x",
+      "seed": 5,
+      "playoff": {
+        "round": 2,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "AMS",
+      "name": "Amsterdam BC",
+      "group": "UL",
+      "rank": 6,
+      "w": 18,
+      "l": 12,
+      "confW": 18,
+      "confL": 12,
+      "diff": 55,
+      "marker": "x",
+      "seed": 6,
+      "playoff": {
+        "round": 1,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "OSA",
+      "name": "Osaka BC",
+      "group": "UL",
+      "rank": 7,
+      "w": 17,
+      "l": 13,
+      "confW": 17,
+      "confL": 13,
+      "diff": 53,
+      "marker": "x",
+      "seed": 7,
+      "playoff": {
+        "round": 1,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "DBA",
+      "name": "Dubai Falcons",
+      "group": "UL",
+      "rank": 8,
+      "w": 16,
+      "l": 14,
+      "confW": 16,
+      "confL": 14,
+      "diff": 13,
+      "marker": "x",
+      "seed": 8,
+      "playoff": {
+        "round": 1,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "SYD",
+      "name": "Sydney Harbour",
+      "group": "UL",
+      "rank": 9,
+      "w": 13,
+      "l": 17,
+      "confW": 13,
+      "confL": 17,
+      "diff": 7,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "BEI",
+      "name": "Beijing Capital",
+      "group": "UL",
+      "rank": 10,
+      "w": 11,
+      "l": 19,
+      "confW": 11,
+      "confL": 19,
+      "diff": -57,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "NAP",
+      "name": "Partenope Napoli",
+      "group": "UL",
+      "rank": 11,
+      "w": 11,
+      "l": 19,
+      "confW": 11,
+      "confL": 19,
+      "diff": -162,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "WAR",
+      "name": "KS Warszawa",
+      "group": "UL",
+      "rank": 12,
+      "w": 11,
+      "l": 19,
+      "confW": 11,
+      "confL": 19,
+      "diff": -144,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "SHAN",
+      "name": "Shanghai Shencheng",
+      "group": "UL",
+      "rank": 13,
+      "w": 10,
+      "l": 20,
+      "confW": 10,
+      "confL": 20,
+      "diff": -298,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "BRUS",
+      "name": "Bruxelles BC",
+      "group": "UL",
+      "rank": 14,
+      "w": 9,
+      "l": 21,
+      "confW": 9,
+      "confL": 21,
+      "diff": -226,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "LIV",
+      "name": "Liverpool Maritime",
+      "group": "UL",
+      "rank": 15,
+      "w": 8,
+      "l": 22,
+      "confW": 8,
+      "confL": 22,
+      "diff": -157,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "ROT",
+      "name": "Rotterdam United",
+      "group": "UL",
+      "rank": 16,
+      "w": 4,
+      "l": 26,
+      "confW": 4,
+      "confL": 26,
+      "diff": -340,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "GLAS",
+      "name": "Glasgow Sporting",
+      "group": "IL",
+      "rank": 1,
+      "w": 26,
+      "l": 4,
+      "confW": 26,
+      "confL": 4,
+      "diff": 457,
+      "marker": "*",
+      "seed": 1,
+      "playoff": {
+        "round": 1,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "LAG",
+      "name": "Lagos Mariners",
+      "group": "IL",
+      "rank": 2,
+      "w": 21,
+      "l": 9,
+      "confW": 21,
+      "confL": 9,
+      "diff": 371,
+      "marker": "x",
+      "seed": 2,
+      "playoff": {
+        "round": 3,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "STO",
+      "name": "Stockholm IF",
+      "group": "IL",
+      "rank": 3,
+      "w": 21,
+      "l": 9,
+      "confW": 21,
+      "confL": 9,
+      "diff": 252,
+      "marker": "x",
+      "seed": 3,
+      "playoff": {
+        "round": 2,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "REC",
+      "name": "Atlético Recife",
+      "group": "IL",
+      "rank": 4,
+      "w": 20,
+      "l": 10,
+      "confW": 20,
+      "confL": 10,
+      "diff": 86,
+      "marker": "x",
+      "seed": 4,
+      "playoff": {
+        "round": 1,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "FRAN",
+      "name": "Frankfurter Turngemeinde",
+      "group": "IL",
+      "rank": 5,
+      "w": 19,
+      "l": 11,
+      "confW": 19,
+      "confL": 11,
+      "diff": 93,
+      "marker": "x",
+      "seed": 5,
+      "playoff": {
+        "round": 3,
+        "champion": true
+      }
+    },
+    {
+      "teamId": "TAM",
+      "name": "Tampa Bay Sporting",
+      "group": "IL",
+      "rank": 6,
+      "w": 18,
+      "l": 12,
+      "confW": 18,
+      "confL": 12,
+      "diff": 165,
+      "marker": "x",
+      "seed": 6,
+      "playoff": {
+        "round": 1,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "SJ",
+      "name": "Deportivo San Jose",
+      "group": "IL",
+      "rank": 7,
+      "w": 18,
+      "l": 12,
+      "confW": 18,
+      "confL": 12,
+      "diff": 117,
+      "marker": "x",
+      "seed": 7,
+      "playoff": {
+        "round": 1,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "EDI",
+      "name": "Edinburgh Thistle",
+      "group": "IL",
+      "rank": 8,
+      "w": 17,
+      "l": 13,
+      "confW": 17,
+      "confL": 13,
+      "diff": -11,
+      "marker": "x",
+      "seed": 8,
+      "playoff": {
+        "round": 2,
+        "champion": false
+      }
+    },
+    {
+      "teamId": "OSL",
+      "name": "Oslo Idrettslag",
+      "group": "IL",
+      "rank": 9,
+      "w": 16,
+      "l": 14,
+      "confW": 16,
+      "confL": 14,
+      "diff": 60,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "RIO",
+      "name": "Guanabara SC",
+      "group": "IL",
+      "rank": 10,
+      "w": 14,
+      "l": 16,
+      "confW": 14,
+      "confL": 16,
+      "diff": -82,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "LUX",
+      "name": "Union Luxembourg",
+      "group": "IL",
+      "rank": 11,
+      "w": 12,
+      "l": 18,
+      "confW": 12,
+      "confL": 18,
+      "diff": -78,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "CAI",
+      "name": "Cairo SC",
+      "group": "IL",
+      "rank": 12,
+      "w": 10,
+      "l": 20,
+      "confW": 10,
+      "confL": 20,
+      "diff": -115,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "OMA",
+      "name": "Omaha Union",
+      "group": "IL",
+      "rank": 13,
+      "w": 9,
+      "l": 21,
+      "confW": 9,
+      "confL": 21,
+      "diff": -249,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "IST",
+      "name": "Istanbul SK",
+      "group": "IL",
+      "rank": 14,
+      "w": 8,
+      "l": 22,
+      "confW": 8,
+      "confL": 22,
+      "diff": -300,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "ACK",
+      "name": "Auckland Rovers",
+      "group": "IL",
+      "rank": 15,
+      "w": 7,
+      "l": 23,
+      "confW": 7,
+      "confL": 23,
+      "diff": -357,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    },
+    {
+      "teamId": "ATH",
+      "name": "AO Athens",
+      "group": "IL",
+      "rank": 16,
+      "w": 4,
+      "l": 26,
+      "confW": 4,
+      "confL": 26,
+      "diff": -409,
+      "marker": "n",
+      "seed": null,
+      "playoff": null
+    }
+  ],
+  "bracket": {
+    "seeds": [
+      {
+        "group": "PL",
+        "teams": [
+          "AUS",
+          "MOS",
+          "GUAD",
+          "MAD",
+          "BER",
+          "SALZ",
+          "BA",
+          "ROME"
+        ],
+        "notes": [
+          "GUAD, MAD, BER: head-to-head 3–1, 2–2, 1–3",
+          "BA, SALZ, ROME, ZUR: head-to-head 4–2, 4–2, 2–4, 2–4",
+          "SALZ over BA: head-to-head 2–0",
+          "ROME over ZUR: point differential +60 vs -37"
+        ]
+      },
+      {
+        "group": "WL",
+        "teams": [
+          "JOH",
+          "MUM",
+          "DHA",
+          "DUB",
+          "BEL",
+          "ZAG",
+          "CAS",
+          "BUD"
+        ],
+        "notes": [
+          "DHA over DUB: head-to-head 2–0",
+          "BEL, ZAG, CAS: head-to-head 3–1, 2–2, 1–3"
+        ]
+      },
+      {
+        "group": "UL",
+        "teams": [
+          "FLO",
+          "MAN",
+          "KIEV",
+          "BARC",
+          "PAR",
+          "AMS",
+          "OSA",
+          "DBA"
+        ],
+        "notes": [
+          "MAN over KIEV: head-to-head 2–0"
+        ]
+      },
+      {
+        "group": "IL",
+        "teams": [
+          "GLAS",
+          "LAG",
+          "STO",
+          "REC",
+          "FRAN",
+          "TAM",
+          "SJ",
+          "EDI"
+        ],
+        "notes": [
+          "LAG over STO: point differential +371 vs +252",
+          "TAM over SJ: point differential +165 vs +117"
+        ]
+      }
+    ],
+    "series": [
+      {
+        "id": "PL-R1-1",
+        "group": "PL",
+        "round": 1,
+        "home": "AUS",
+        "away": "ROME",
+        "homeSeed": 1,
+        "awaySeed": 8,
+        "homeWins": 3,
+        "awayWins": 4,
+        "winner": "ROME",
+        "next": "PL-SF-1"
+      },
+      {
+        "id": "PL-R1-2",
+        "group": "PL",
+        "round": 1,
+        "home": "MOS",
+        "away": "BA",
+        "homeSeed": 2,
+        "awaySeed": 7,
+        "homeWins": 4,
+        "awayWins": 1,
+        "winner": "MOS",
+        "next": "PL-SF-2"
+      },
+      {
+        "id": "PL-R1-3",
+        "group": "PL",
+        "round": 1,
+        "home": "GUAD",
+        "away": "SALZ",
+        "homeSeed": 3,
+        "awaySeed": 6,
+        "homeWins": 4,
+        "awayWins": 2,
+        "winner": "GUAD",
+        "next": "PL-SF-2"
+      },
+      {
+        "id": "PL-R1-4",
+        "group": "PL",
+        "round": 1,
+        "home": "MAD",
+        "away": "BER",
+        "homeSeed": 4,
+        "awaySeed": 5,
+        "homeWins": 2,
+        "awayWins": 4,
+        "winner": "BER",
+        "next": "PL-SF-1"
+      },
+      {
+        "id": "PL-SF-1",
+        "group": "PL",
+        "round": 2,
+        "home": "BER",
+        "away": "ROME",
+        "homeSeed": 5,
+        "awaySeed": 8,
+        "homeWins": 2,
+        "awayWins": 4,
+        "winner": "ROME",
+        "next": "PL-F"
+      },
+      {
+        "id": "PL-SF-2",
+        "group": "PL",
+        "round": 2,
+        "home": "MOS",
+        "away": "GUAD",
+        "homeSeed": 2,
+        "awaySeed": 3,
+        "homeWins": 2,
+        "awayWins": 4,
+        "winner": "GUAD",
+        "next": "PL-F"
+      },
+      {
+        "id": "PL-F",
+        "group": "PL",
+        "round": 3,
+        "home": "GUAD",
+        "away": "ROME",
+        "homeSeed": 3,
+        "awaySeed": 8,
+        "homeWins": 4,
+        "awayWins": 2,
+        "winner": "GUAD",
+        "next": null
+      },
+      {
+        "id": "WL-R1-1",
+        "group": "WL",
+        "round": 1,
+        "home": "JOH",
+        "away": "BUD",
+        "homeSeed": 1,
+        "awaySeed": 8,
+        "homeWins": 4,
+        "awayWins": 3,
+        "winner": "JOH",
+        "next": "WL-SF-1"
+      },
+      {
+        "id": "WL-R1-2",
+        "group": "WL",
+        "round": 1,
+        "home": "MUM",
+        "away": "CAS",
+        "homeSeed": 2,
+        "awaySeed": 7,
+        "homeWins": 2,
+        "awayWins": 4,
+        "winner": "CAS",
+        "next": "WL-SF-2"
+      },
+      {
+        "id": "WL-R1-3",
+        "group": "WL",
+        "round": 1,
+        "home": "DHA",
+        "away": "ZAG",
+        "homeSeed": 3,
+        "awaySeed": 6,
+        "homeWins": 2,
+        "awayWins": 4,
+        "winner": "ZAG",
+        "next": "WL-SF-2"
+      },
+      {
+        "id": "WL-R1-4",
+        "group": "WL",
+        "round": 1,
+        "home": "DUB",
+        "away": "BEL",
+        "homeSeed": 4,
+        "awaySeed": 5,
+        "homeWins": 1,
+        "awayWins": 4,
+        "winner": "BEL",
+        "next": "WL-SF-1"
+      },
+      {
+        "id": "WL-SF-1",
+        "group": "WL",
+        "round": 2,
+        "home": "JOH",
+        "away": "BEL",
+        "homeSeed": 1,
+        "awaySeed": 5,
+        "homeWins": 2,
+        "awayWins": 4,
+        "winner": "BEL",
+        "next": "WL-F"
+      },
+      {
+        "id": "WL-SF-2",
+        "group": "WL",
+        "round": 2,
+        "home": "ZAG",
+        "away": "CAS",
+        "homeSeed": 6,
+        "awaySeed": 7,
+        "homeWins": 0,
+        "awayWins": 4,
+        "winner": "CAS",
+        "next": "WL-F"
+      },
+      {
+        "id": "WL-F",
+        "group": "WL",
+        "round": 3,
+        "home": "BEL",
+        "away": "CAS",
+        "homeSeed": 5,
+        "awaySeed": 7,
+        "homeWins": 4,
+        "awayWins": 3,
+        "winner": "BEL",
+        "next": null
+      },
+      {
+        "id": "UL-R1-1",
+        "group": "UL",
+        "round": 1,
+        "home": "FLO",
+        "away": "DBA",
+        "homeSeed": 1,
+        "awaySeed": 8,
+        "homeWins": 4,
+        "awayWins": 3,
+        "winner": "FLO",
+        "next": "UL-SF-1"
+      },
+      {
+        "id": "UL-R1-2",
+        "group": "UL",
+        "round": 1,
+        "home": "MAN",
+        "away": "OSA",
+        "homeSeed": 2,
+        "awaySeed": 7,
+        "homeWins": 4,
+        "awayWins": 0,
+        "winner": "MAN",
+        "next": "UL-SF-2"
+      },
+      {
+        "id": "UL-R1-3",
+        "group": "UL",
+        "round": 1,
+        "home": "KIEV",
+        "away": "AMS",
+        "homeSeed": 3,
+        "awaySeed": 6,
+        "homeWins": 4,
+        "awayWins": 1,
+        "winner": "KIEV",
+        "next": "UL-SF-2"
+      },
+      {
+        "id": "UL-R1-4",
+        "group": "UL",
+        "round": 1,
+        "home": "BARC",
+        "away": "PAR",
+        "homeSeed": 4,
+        "awaySeed": 5,
+        "homeWins": 1,
+        "awayWins": 4,
+        "winner": "PAR",
+        "next": "UL-SF-1"
+      },
+      {
+        "id": "UL-SF-1",
+        "group": "UL",
+        "round": 2,
+        "home": "FLO",
+        "away": "PAR",
+        "homeSeed": 1,
+        "awaySeed": 5,
+        "homeWins": 4,
+        "awayWins": 2,
+        "winner": "FLO",
+        "next": "UL-F"
+      },
+      {
+        "id": "UL-SF-2",
+        "group": "UL",
+        "round": 2,
+        "home": "MAN",
+        "away": "KIEV",
+        "homeSeed": 2,
+        "awaySeed": 3,
+        "homeWins": 2,
+        "awayWins": 4,
+        "winner": "KIEV",
+        "next": "UL-F"
+      },
+      {
+        "id": "UL-F",
+        "group": "UL",
+        "round": 3,
+        "home": "FLO",
+        "away": "KIEV",
+        "homeSeed": 1,
+        "awaySeed": 3,
+        "homeWins": 1,
+        "awayWins": 4,
+        "winner": "KIEV",
+        "next": null
+      },
+      {
+        "id": "IL-R1-1",
+        "group": "IL",
+        "round": 1,
+        "home": "GLAS",
+        "away": "EDI",
+        "homeSeed": 1,
+        "awaySeed": 8,
+        "homeWins": 3,
+        "awayWins": 4,
+        "winner": "EDI",
+        "next": "IL-SF-1"
+      },
+      {
+        "id": "IL-R1-2",
+        "group": "IL",
+        "round": 1,
+        "home": "LAG",
+        "away": "SJ",
+        "homeSeed": 2,
+        "awaySeed": 7,
+        "homeWins": 4,
+        "awayWins": 3,
+        "winner": "LAG",
+        "next": "IL-SF-2"
+      },
+      {
+        "id": "IL-R1-3",
+        "group": "IL",
+        "round": 1,
+        "home": "STO",
+        "away": "TAM",
+        "homeSeed": 3,
+        "awaySeed": 6,
+        "homeWins": 4,
+        "awayWins": 3,
+        "winner": "STO",
+        "next": "IL-SF-2"
+      },
+      {
+        "id": "IL-R1-4",
+        "group": "IL",
+        "round": 1,
+        "home": "REC",
+        "away": "FRAN",
+        "homeSeed": 4,
+        "awaySeed": 5,
+        "homeWins": 1,
+        "awayWins": 4,
+        "winner": "FRAN",
+        "next": "IL-SF-1"
+      },
+      {
+        "id": "IL-SF-1",
+        "group": "IL",
+        "round": 2,
+        "home": "FRAN",
+        "away": "EDI",
+        "homeSeed": 5,
+        "awaySeed": 8,
+        "homeWins": 4,
+        "awayWins": 2,
+        "winner": "FRAN",
+        "next": "IL-F"
+      },
+      {
+        "id": "IL-SF-2",
+        "group": "IL",
+        "round": 2,
+        "home": "LAG",
+        "away": "STO",
+        "homeSeed": 2,
+        "awaySeed": 3,
+        "homeWins": 4,
+        "awayWins": 3,
+        "winner": "LAG",
+        "next": "IL-F"
+      },
+      {
+        "id": "IL-F",
+        "group": "IL",
+        "round": 3,
+        "home": "LAG",
+        "away": "FRAN",
+        "homeSeed": 2,
+        "awaySeed": 5,
+        "homeWins": 2,
+        "awayWins": 4,
+        "winner": "FRAN",
+        "next": null
+      }
+    ]
+  },
+  "promotion": [
+    {
+      "league": "PL",
+      "promoted": [],
+      "relegated": [
+        "OTT",
+        "EDM"
+      ]
+    },
+    {
+      "league": "WL",
+      "promoted": [
+        "JOH",
+        "BEL"
+      ],
+      "relegated": [
+        "TOK",
+        "STP"
+      ]
+    },
+    {
+      "league": "UL",
+      "promoted": [
+        "FLO",
+        "KIEV"
+      ],
+      "relegated": [
+        "LIV",
+        "ROT"
+      ]
+    },
+    {
+      "league": "IL",
+      "promoted": [
+        "GLAS",
+        "FRAN"
+      ],
+      "relegated": []
+    }
+  ],
+  "players": [
+    {
+      "playerId": "p00012",
+      "teamId": "DHA",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 99,
+      "ratingEnd": 99,
+      "rs": {
+        "g": 30,
+        "pts": 908,
+        "def": 365,
+        "stops": 182,
+        "allowed": 432,
+        "exp": 50592
+      },
+      "po": {
+        "g": 6,
+        "pts": 183,
+        "def": 72,
+        "stops": 31,
+        "allowed": 94,
+        "exp": 9597
+      }
+    },
+    {
+      "playerId": "p00147",
+      "teamId": "ROME",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 99,
+      "ratingEnd": 99,
+      "rs": {
+        "g": 30,
+        "pts": 935,
+        "def": 391,
+        "stops": 199,
+        "allowed": 480,
+        "exp": 58800
+      },
+      "po": {
+        "g": 19,
+        "pts": 599,
+        "def": 281,
+        "stops": 110,
+        "allowed": 427,
+        "exp": 42930
+      }
+    },
+    {
+      "playerId": "p00151",
+      "teamId": "ZAG",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 96,
+      "ratingEnd": 96,
+      "rs": {
+        "g": 30,
+        "pts": 941,
+        "def": 273,
+        "stops": 146,
+        "allowed": 292,
+        "exp": 35523
+      },
+      "po": {
+        "g": 10,
+        "pts": 335,
+        "def": 79,
+        "stops": 40,
+        "allowed": 91,
+        "exp": 10887
+      }
+    },
+    {
+      "playerId": "p00156",
+      "teamId": "MAN",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 98,
+      "ratingEnd": 98,
+      "rs": {
+        "g": 30,
+        "pts": 964,
+        "def": 365,
+        "stops": 191,
+        "allowed": 411,
+        "exp": 49671
+      },
+      "po": {
+        "g": 10,
+        "pts": 282,
+        "def": 142,
+        "stops": 64,
+        "allowed": 187,
+        "exp": 20112
+      }
+    },
+    {
+      "playerId": "p00163",
+      "teamId": "AMS",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 75,
+      "ratingEnd": 75,
+      "rs": {
+        "g": 30,
+        "pts": 338,
+        "def": 321,
+        "stops": 135,
+        "allowed": 454,
+        "exp": 42888
+      },
+      "po": {
+        "g": 5,
+        "pts": 75,
+        "def": 41,
+        "stops": 17,
+        "allowed": 57,
+        "exp": 5310
+      }
+    },
+    {
+      "playerId": "p00164",
+      "teamId": "AMS",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 72,
+      "ratingEnd": 72,
+      "rs": {
+        "g": 30,
+        "pts": 220,
+        "def": 387,
+        "stops": 176,
+        "allowed": 525,
+        "exp": 51756
+      },
+      "po": {
+        "g": 5,
+        "pts": 40,
+        "def": 66,
+        "stops": 28,
+        "allowed": 93,
+        "exp": 9621
+      }
+    },
+    {
+      "playerId": "p00165",
+      "teamId": "AMS",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 76,
+      "ratingEnd": 76,
+      "rs": {
+        "g": 30,
+        "pts": 396,
+        "def": 359,
+        "stops": 150,
+        "allowed": 524,
+        "exp": 47799
+      },
+      "po": {
+        "g": 5,
+        "pts": 51,
+        "def": 77,
+        "stops": 37,
+        "allowed": 105,
+        "exp": 11619
+      }
+    },
+    {
+      "playerId": "p00166",
+      "teamId": "AMS",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 93,
+      "ratingEnd": 93,
+      "rs": {
+        "g": 30,
+        "pts": 996,
+        "def": 404,
+        "stops": 187,
+        "allowed": 525,
+        "exp": 55647
+      },
+      "po": {
+        "g": 5,
+        "pts": 163,
+        "def": 59,
+        "stops": 26,
+        "allowed": 87,
+        "exp": 9045
+      }
+    },
+    {
+      "playerId": "p00167",
+      "teamId": "AMS",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 82,
+      "ratingEnd": 82,
+      "rs": {
+        "g": 30,
+        "pts": 612,
+        "def": 329,
+        "stops": 133,
+        "allowed": 479,
+        "exp": 45654
+      },
+      "po": {
+        "g": 5,
+        "pts": 68,
+        "def": 62,
+        "stops": 25,
+        "allowed": 89,
+        "exp": 9324
+      }
+    },
+    {
+      "playerId": "p00168",
+      "teamId": "ATH",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 83,
+      "ratingEnd": 83,
+      "rs": {
+        "g": 30,
+        "pts": 932,
+        "def": 332,
+        "stops": 150,
+        "allowed": 438,
+        "exp": 43857
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00169",
+      "teamId": "ATH",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 68,
+      "ratingEnd": 68,
+      "rs": {
+        "g": 30,
+        "pts": 222,
+        "def": 377,
+        "stops": 147,
+        "allowed": 565,
+        "exp": 48633
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00172",
+      "teamId": "ATH",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 68,
+      "ratingEnd": 68,
+      "rs": {
+        "g": 30,
+        "pts": 263,
+        "def": 305,
+        "stops": 136,
+        "allowed": 420,
+        "exp": 38937
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00174",
+      "teamId": "ACK",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 77,
+      "ratingEnd": 77,
+      "rs": {
+        "g": 30,
+        "pts": 496,
+        "def": 404,
+        "stops": 159,
+        "allowed": 589,
+        "exp": 53583
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00175",
+      "teamId": "ACK",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 70,
+      "ratingEnd": 70,
+      "rs": {
+        "g": 30,
+        "pts": 264,
+        "def": 394,
+        "stops": 181,
+        "allowed": 543,
+        "exp": 51357
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00176",
+      "teamId": "ACK",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 75,
+      "ratingEnd": 75,
+      "rs": {
+        "g": 30,
+        "pts": 476,
+        "def": 384,
+        "stops": 164,
+        "allowed": 538,
+        "exp": 48615
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00177",
+      "teamId": "ACK",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 76,
+      "ratingEnd": 76,
+      "rs": {
+        "g": 30,
+        "pts": 462,
+        "def": 311,
+        "stops": 142,
+        "allowed": 412,
+        "exp": 39588
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00178",
+      "teamId": "AUS",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 94,
+      "ratingEnd": 94,
+      "rs": {
+        "g": 30,
+        "pts": 790,
+        "def": 334,
+        "stops": 144,
+        "allowed": 461,
+        "exp": 50292
+      },
+      "po": {
+        "g": 7,
+        "pts": 220,
+        "def": 113,
+        "stops": 45,
+        "allowed": 172,
+        "exp": 17910
+      }
+    },
+    {
+      "playerId": "p00179",
+      "teamId": "AUS",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 71,
+      "ratingEnd": 71,
+      "rs": {
+        "g": 30,
+        "pts": 159,
+        "def": 393,
+        "stops": 154,
+        "allowed": 594,
+        "exp": 57369
+      },
+      "po": {
+        "g": 7,
+        "pts": 56,
+        "def": 80,
+        "stops": 26,
+        "allowed": 138,
+        "exp": 12318
+      }
+    },
+    {
+      "playerId": "p00180",
+      "teamId": "AUS",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 90,
+      "ratingEnd": 90,
+      "rs": {
+        "g": 30,
+        "pts": 653,
+        "def": 407,
+        "stops": 168,
+        "allowed": 595,
+        "exp": 61947
+      },
+      "po": {
+        "g": 7,
+        "pts": 163,
+        "def": 91,
+        "stops": 34,
+        "allowed": 152,
+        "exp": 13632
+      }
+    },
+    {
+      "playerId": "p00181",
+      "teamId": "AUS",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 82,
+      "ratingEnd": 82,
+      "rs": {
+        "g": 30,
+        "pts": 402,
+        "def": 375,
+        "stops": 157,
+        "allowed": 531,
+        "exp": 55029
+      },
+      "po": {
+        "g": 7,
+        "pts": 80,
+        "def": 74,
+        "stops": 30,
+        "allowed": 110,
+        "exp": 10989
+      }
+    },
+    {
+      "playerId": "p00182",
+      "teamId": "AUS",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 92,
+      "ratingEnd": 92,
+      "rs": {
+        "g": 30,
+        "pts": 694,
+        "def": 291,
+        "stops": 145,
+        "allowed": 355,
+        "exp": 42561
+      },
+      "po": {
+        "g": 7,
+        "pts": 130,
+        "def": 62,
+        "stops": 27,
+        "allowed": 85,
+        "exp": 8601
+      }
+    },
+    {
+      "playerId": "p00183",
+      "teamId": "BARC",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 81,
+      "ratingEnd": 81,
+      "rs": {
+        "g": 30,
+        "pts": 603,
+        "def": 323,
+        "stops": 164,
+        "allowed": 389,
+        "exp": 43023
+      },
+      "po": {
+        "g": 5,
+        "pts": 73,
+        "def": 74,
+        "stops": 26,
+        "allowed": 126,
+        "exp": 11721
+      }
+    },
+    {
+      "playerId": "p00184",
+      "teamId": "BARC",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 81,
+      "ratingEnd": 81,
+      "rs": {
+        "g": 30,
+        "pts": 625,
+        "def": 369,
+        "stops": 173,
+        "allowed": 472,
+        "exp": 50424
+      },
+      "po": {
+        "g": 5,
+        "pts": 113,
+        "def": 59,
+        "stops": 24,
+        "allowed": 89,
+        "exp": 7461
+      }
+    },
+    {
+      "playerId": "p00185",
+      "teamId": "BARC",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 89,
+      "ratingEnd": 89,
+      "rs": {
+        "g": 30,
+        "pts": 864,
+        "def": 412,
+        "stops": 200,
+        "allowed": 515,
+        "exp": 56949
+      },
+      "po": {
+        "g": 5,
+        "pts": 162,
+        "def": 55,
+        "stops": 19,
+        "allowed": 89,
+        "exp": 7638
+      }
+    },
+    {
+      "playerId": "p00187",
+      "teamId": "BEL",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 90,
+      "ratingEnd": 90,
+      "rs": {
+        "g": 30,
+        "pts": 802,
+        "def": 326,
+        "stops": 159,
+        "allowed": 399,
+        "exp": 45102
+      },
+      "po": {
+        "g": 18,
+        "pts": 386,
+        "def": 214,
+        "stops": 96,
+        "allowed": 293,
+        "exp": 31470
+      }
+    },
+    {
+      "playerId": "p00189",
+      "teamId": "BEL",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 74,
+      "ratingEnd": 74,
+      "rs": {
+        "g": 30,
+        "pts": 308,
+        "def": 375,
+        "stops": 167,
+        "allowed": 519,
+        "exp": 50031
+      },
+      "po": {
+        "g": 18,
+        "pts": 136,
+        "def": 225,
+        "stops": 94,
+        "allowed": 334,
+        "exp": 33159
+      }
+    },
+    {
+      "playerId": "p00190",
+      "teamId": "BEL",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 87,
+      "ratingEnd": 87,
+      "rs": {
+        "g": 30,
+        "pts": 585,
+        "def": 406,
+        "stops": 203,
+        "allowed": 498,
+        "exp": 56232
+      },
+      "po": {
+        "g": 18,
+        "pts": 442,
+        "def": 222,
+        "stops": 92,
+        "allowed": 323,
+        "exp": 32004
+      }
+    },
+    {
+      "playerId": "p00191",
+      "teamId": "BEL",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 74,
+      "ratingEnd": 74,
+      "rs": {
+        "g": 30,
+        "pts": 269,
+        "def": 298,
+        "stops": 120,
+        "allowed": 452,
+        "exp": 39618
+      },
+      "po": {
+        "g": 18,
+        "pts": 165,
+        "def": 146,
+        "stops": 71,
+        "allowed": 187,
+        "exp": 18024
+      }
+    },
+    {
+      "playerId": "p00192",
+      "teamId": "BER",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 71,
+      "ratingEnd": 71,
+      "rs": {
+        "g": 30,
+        "pts": 188,
+        "def": 317,
+        "stops": 128,
+        "allowed": 475,
+        "exp": 47172
+      },
+      "po": {
+        "g": 12,
+        "pts": 87,
+        "def": 161,
+        "stops": 61,
+        "allowed": 250,
+        "exp": 25116
+      }
+    },
+    {
+      "playerId": "p00193",
+      "teamId": "BER",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 96,
+      "ratingEnd": 96,
+      "rs": {
+        "g": 30,
+        "pts": 921,
+        "def": 420,
+        "stops": 181,
+        "allowed": 585,
+        "exp": 63603
+      },
+      "po": {
+        "g": 12,
+        "pts": 330,
+        "def": 174,
+        "stops": 74,
+        "allowed": 246,
+        "exp": 26541
+      }
+    },
+    {
+      "playerId": "p00194",
+      "teamId": "BER",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 97,
+      "ratingEnd": 97,
+      "rs": {
+        "g": 30,
+        "pts": 836,
+        "def": 388,
+        "stops": 172,
+        "allowed": 517,
+        "exp": 58218
+      },
+      "po": {
+        "g": 12,
+        "pts": 366,
+        "def": 130,
+        "stops": 47,
+        "allowed": 200,
+        "exp": 19554
+      }
+    },
+    {
+      "playerId": "p00195",
+      "teamId": "BER",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 86,
+      "ratingEnd": 86,
+      "rs": {
+        "g": 30,
+        "pts": 640,
+        "def": 397,
+        "stops": 182,
+        "allowed": 539,
+        "exp": 58440
+      },
+      "po": {
+        "g": 12,
+        "pts": 221,
+        "def": 149,
+        "stops": 69,
+        "allowed": 198,
+        "exp": 22335
+      }
+    },
+    {
+      "playerId": "p00198",
+      "teamId": "BEI",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 95,
+      "ratingEnd": 95,
+      "rs": {
+        "g": 30,
+        "pts": 1170,
+        "def": 357,
+        "stops": 197,
+        "allowed": 378,
+        "exp": 48294
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00199",
+      "teamId": "BEI",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 80,
+      "ratingEnd": 80,
+      "rs": {
+        "g": 30,
+        "pts": 652,
+        "def": 415,
+        "stops": 177,
+        "allowed": 582,
+        "exp": 56361
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00203",
+      "teamId": "BRUS",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 95,
+      "ratingEnd": 95,
+      "rs": {
+        "g": 30,
+        "pts": 1234,
+        "def": 421,
+        "stops": 185,
+        "allowed": 551,
+        "exp": 57408
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00204",
+      "teamId": "BRUS",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 74,
+      "ratingEnd": 74,
+      "rs": {
+        "g": 30,
+        "pts": 404,
+        "def": 394,
+        "stops": 168,
+        "allowed": 568,
+        "exp": 53775
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00205",
+      "teamId": "BRUS",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 77,
+      "ratingEnd": 77,
+      "rs": {
+        "g": 30,
+        "pts": 525,
+        "def": 362,
+        "stops": 137,
+        "allowed": 555,
+        "exp": 50883
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00206",
+      "teamId": "BUD",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 92,
+      "ratingEnd": 92,
+      "rs": {
+        "g": 30,
+        "pts": 878,
+        "def": 343,
+        "stops": 157,
+        "allowed": 451,
+        "exp": 48300
+      },
+      "po": {
+        "g": 7,
+        "pts": 184,
+        "def": 59,
+        "stops": 30,
+        "allowed": 67,
+        "exp": 7482
+      }
+    },
+    {
+      "playerId": "p00207",
+      "teamId": "BUD",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 71,
+      "ratingEnd": 71,
+      "rs": {
+        "g": 30,
+        "pts": 187,
+        "def": 360,
+        "stops": 148,
+        "allowed": 529,
+        "exp": 49872
+      },
+      "po": {
+        "g": 7,
+        "pts": 40,
+        "def": 99,
+        "stops": 38,
+        "allowed": 155,
+        "exp": 13848
+      }
+    },
+    {
+      "playerId": "p00208",
+      "teamId": "BUD",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 78,
+      "ratingEnd": 78,
+      "rs": {
+        "g": 30,
+        "pts": 414,
+        "def": 377,
+        "stops": 169,
+        "allowed": 513,
+        "exp": 51897
+      },
+      "po": {
+        "g": 7,
+        "pts": 99,
+        "def": 106,
+        "stops": 35,
+        "allowed": 193,
+        "exp": 15936
+      }
+    },
+    {
+      "playerId": "p00209",
+      "teamId": "BUD",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 91,
+      "ratingEnd": 91,
+      "rs": {
+        "g": 30,
+        "pts": 792,
+        "def": 395,
+        "stops": 195,
+        "allowed": 492,
+        "exp": 54900
+      },
+      "po": {
+        "g": 7,
+        "pts": 202,
+        "def": 98,
+        "stops": 43,
+        "allowed": 136,
+        "exp": 14700
+      }
+    },
+    {
+      "playerId": "p00210",
+      "teamId": "BUD",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 74,
+      "ratingEnd": 74,
+      "rs": {
+        "g": 30,
+        "pts": 300,
+        "def": 330,
+        "stops": 154,
+        "allowed": 429,
+        "exp": 44349
+      },
+      "po": {
+        "g": 7,
+        "pts": 72,
+        "def": 58,
+        "stops": 28,
+        "allowed": 71,
+        "exp": 7509
+      }
+    },
+    {
+      "playerId": "p00211",
+      "teamId": "BA",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 68,
+      "ratingEnd": 68,
+      "rs": {
+        "g": 30,
+        "pts": 141,
+        "def": 335,
+        "stops": 136,
+        "allowed": 512,
+        "exp": 49395
+      },
+      "po": {
+        "g": 5,
+        "pts": 25,
+        "def": 34,
+        "stops": 18,
+        "allowed": 39,
+        "exp": 4428
+      }
+    },
+    {
+      "playerId": "p00212",
+      "teamId": "BA",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 85,
+      "ratingEnd": 85,
+      "rs": {
+        "g": 30,
+        "pts": 530,
+        "def": 389,
+        "stops": 161,
+        "allowed": 581,
+        "exp": 58617
+      },
+      "po": {
+        "g": 5,
+        "pts": 83,
+        "def": 54,
+        "stops": 18,
+        "allowed": 89,
+        "exp": 7812
+      }
+    },
+    {
+      "playerId": "p00213",
+      "teamId": "BA",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 94,
+      "ratingEnd": 94,
+      "rs": {
+        "g": 30,
+        "pts": 945,
+        "def": 402,
+        "stops": 183,
+        "allowed": 554,
+        "exp": 60675
+      },
+      "po": {
+        "g": 5,
+        "pts": 145,
+        "def": 67,
+        "stops": 23,
+        "allowed": 114,
+        "exp": 10731
+      }
+    },
+    {
+      "playerId": "p00214",
+      "teamId": "BA",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 75,
+      "ratingEnd": 75,
+      "rs": {
+        "g": 30,
+        "pts": 293,
+        "def": 348,
+        "stops": 140,
+        "allowed": 524,
+        "exp": 50175
+      },
+      "po": {
+        "g": 5,
+        "pts": 54,
+        "def": 76,
+        "stops": 25,
+        "allowed": 129,
+        "exp": 12168
+      }
+    },
+    {
+      "playerId": "p00215",
+      "teamId": "BA",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 86,
+      "ratingEnd": 86,
+      "rs": {
+        "g": 30,
+        "pts": 656,
+        "def": 331,
+        "stops": 150,
+        "allowed": 452,
+        "exp": 48723
+      },
+      "po": {
+        "g": 5,
+        "pts": 99,
+        "def": 69,
+        "stops": 25,
+        "allowed": 113,
+        "exp": 10908
+      }
+    },
+    {
+      "playerId": "p00216",
+      "teamId": "CAI",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 66,
+      "ratingEnd": 66,
+      "rs": {
+        "g": 30,
+        "pts": 128,
+        "def": 332,
+        "stops": 140,
+        "allowed": 472,
+        "exp": 42603
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00217",
+      "teamId": "CAI",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 88,
+      "ratingEnd": 88,
+      "rs": {
+        "g": 30,
+        "pts": 1035,
+        "def": 412,
+        "stops": 192,
+        "allowed": 526,
+        "exp": 54780
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00218",
+      "teamId": "CAI",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 77,
+      "ratingEnd": 77,
+      "rs": {
+        "g": 30,
+        "pts": 536,
+        "def": 418,
+        "stops": 203,
+        "allowed": 541,
+        "exp": 54027
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00219",
+      "teamId": "CAI",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 68,
+      "ratingEnd": 68,
+      "rs": {
+        "g": 30,
+        "pts": 235,
+        "def": 347,
+        "stops": 133,
+        "allowed": 515,
+        "exp": 44088
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00220",
+      "teamId": "CAI",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 73,
+      "ratingEnd": 73,
+      "rs": {
+        "g": 30,
+        "pts": 413,
+        "def": 291,
+        "stops": 127,
+        "allowed": 408,
+        "exp": 36729
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00221",
+      "teamId": "CAS",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 89,
+      "ratingEnd": 89,
+      "rs": {
+        "g": 30,
+        "pts": 746,
+        "def": 328,
+        "stops": 175,
+        "allowed": 375,
+        "exp": 45879
+      },
+      "po": {
+        "g": 17,
+        "pts": 437,
+        "def": 174,
+        "stops": 85,
+        "allowed": 217,
+        "exp": 24945
+      }
+    },
+    {
+      "playerId": "p00222",
+      "teamId": "CAS",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 91,
+      "ratingEnd": 91,
+      "rs": {
+        "g": 30,
+        "pts": 867,
+        "def": 416,
+        "stops": 192,
+        "allowed": 557,
+        "exp": 57765
+      },
+      "po": {
+        "g": 17,
+        "pts": 486,
+        "def": 216,
+        "stops": 88,
+        "allowed": 309,
+        "exp": 30753
+      }
+    },
+    {
+      "playerId": "p00223",
+      "teamId": "CAS",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 71,
+      "ratingEnd": 71,
+      "rs": {
+        "g": 30,
+        "pts": 166,
+        "def": 378,
+        "stops": 164,
+        "allowed": 533,
+        "exp": 50883
+      },
+      "po": {
+        "g": 17,
+        "pts": 108,
+        "def": 179,
+        "stops": 65,
+        "allowed": 292,
+        "exp": 25029
+      }
+    },
+    {
+      "playerId": "p00224",
+      "teamId": "CAS",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 85,
+      "ratingEnd": 85,
+      "rs": {
+        "g": 30,
+        "pts": 680,
+        "def": 389,
+        "stops": 181,
+        "allowed": 512,
+        "exp": 54111
+      },
+      "po": {
+        "g": 17,
+        "pts": 370,
+        "def": 274,
+        "stops": 123,
+        "allowed": 366,
+        "exp": 40116
+      }
+    },
+    {
+      "playerId": "p00225",
+      "teamId": "CAS",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 69,
+      "ratingEnd": 69,
+      "rs": {
+        "g": 30,
+        "pts": 159,
+        "def": 289,
+        "stops": 114,
+        "allowed": 425,
+        "exp": 38316
+      },
+      "po": {
+        "g": 17,
+        "pts": 101,
+        "def": 177,
+        "stops": 69,
+        "allowed": 274,
+        "exp": 26085
+      }
+    },
+    {
+      "playerId": "p00226",
+      "teamId": "COP",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 86,
+      "ratingEnd": 86,
+      "rs": {
+        "g": 30,
+        "pts": 543,
+        "def": 353,
+        "stops": 135,
+        "allowed": 535,
+        "exp": 52800
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00227",
+      "teamId": "COP",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 96,
+      "ratingEnd": 96,
+      "rs": {
+        "g": 30,
+        "pts": 839,
+        "def": 393,
+        "stops": 173,
+        "allowed": 541,
+        "exp": 58329
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00228",
+      "teamId": "COP",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 90,
+      "ratingEnd": 90,
+      "rs": {
+        "g": 30,
+        "pts": 709,
+        "def": 416,
+        "stops": 179,
+        "allowed": 573,
+        "exp": 62346
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00229",
+      "teamId": "COP",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 70,
+      "ratingEnd": 70,
+      "rs": {
+        "g": 30,
+        "pts": 152,
+        "def": 367,
+        "stops": 140,
+        "allowed": 584,
+        "exp": 53361
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00230",
+      "teamId": "COP",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 78,
+      "ratingEnd": 78,
+      "rs": {
+        "g": 30,
+        "pts": 313,
+        "def": 276,
+        "stops": 127,
+        "allowed": 376,
+        "exp": 40146
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00231",
+      "teamId": "DHA",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 74,
+      "ratingEnd": 74,
+      "rs": {
+        "g": 30,
+        "pts": 236,
+        "def": 345,
+        "stops": 153,
+        "allowed": 464,
+        "exp": 47478
+      },
+      "po": {
+        "g": 6,
+        "pts": 33,
+        "def": 29,
+        "stops": 10,
+        "allowed": 43,
+        "exp": 3420
+      }
+    },
+    {
+      "playerId": "p00233",
+      "teamId": "DHA",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 88,
+      "ratingEnd": 88,
+      "rs": {
+        "g": 30,
+        "pts": 576,
+        "def": 398,
+        "stops": 178,
+        "allowed": 529,
+        "exp": 55437
+      },
+      "po": {
+        "g": 6,
+        "pts": 138,
+        "def": 73,
+        "stops": 36,
+        "allowed": 91,
+        "exp": 10254
+      }
+    },
+    {
+      "playerId": "p00234",
+      "teamId": "DHA",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 78,
+      "ratingEnd": 78,
+      "rs": {
+        "g": 30,
+        "pts": 347,
+        "def": 365,
+        "stops": 150,
+        "allowed": 532,
+        "exp": 49929
+      },
+      "po": {
+        "g": 6,
+        "pts": 47,
+        "def": 95,
+        "stops": 39,
+        "allowed": 140,
+        "exp": 13896
+      }
+    },
+    {
+      "playerId": "p00235",
+      "teamId": "DHA",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 85,
+      "ratingEnd": 85,
+      "rs": {
+        "g": 30,
+        "pts": 575,
+        "def": 327,
+        "stops": 151,
+        "allowed": 434,
+        "exp": 43467
+      },
+      "po": {
+        "g": 6,
+        "pts": 94,
+        "def": 91,
+        "stops": 29,
+        "allowed": 152,
+        "exp": 14103
+      }
+    },
+    {
+      "playerId": "p00236",
+      "teamId": "DBA",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 84,
+      "ratingEnd": 84,
+      "rs": {
+        "g": 30,
+        "pts": 707,
+        "def": 333,
+        "stops": 150,
+        "allowed": 450,
+        "exp": 43686
+      },
+      "po": {
+        "g": 7,
+        "pts": 168,
+        "def": 47,
+        "stops": 23,
+        "allowed": 62,
+        "exp": 5433
+      }
+    },
+    {
+      "playerId": "p00237",
+      "teamId": "DBA",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 81,
+      "ratingEnd": 81,
+      "rs": {
+        "g": 30,
+        "pts": 472,
+        "def": 381,
+        "stops": 176,
+        "allowed": 512,
+        "exp": 51864
+      },
+      "po": {
+        "g": 7,
+        "pts": 107,
+        "def": 83,
+        "stops": 46,
+        "allowed": 91,
+        "exp": 11172
+      }
+    },
+    {
+      "playerId": "p00238",
+      "teamId": "DBA",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 69,
+      "ratingEnd": 69,
+      "rs": {
+        "g": 30,
+        "pts": 179,
+        "def": 351,
+        "stops": 150,
+        "allowed": 504,
+        "exp": 46200
+      },
+      "po": {
+        "g": 7,
+        "pts": 27,
+        "def": 76,
+        "stops": 31,
+        "allowed": 111,
+        "exp": 11082
+      }
+    },
+    {
+      "playerId": "p00239",
+      "teamId": "DBA",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 85,
+      "ratingEnd": 85,
+      "rs": {
+        "g": 30,
+        "pts": 528,
+        "def": 396,
+        "stops": 156,
+        "allowed": 589,
+        "exp": 54288
+      },
+      "po": {
+        "g": 7,
+        "pts": 129,
+        "def": 119,
+        "stops": 56,
+        "allowed": 163,
+        "exp": 18855
+      }
+    },
+    {
+      "playerId": "p00240",
+      "teamId": "DBA",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 84,
+      "ratingEnd": 84,
+      "rs": {
+        "g": 30,
+        "pts": 654,
+        "def": 344,
+        "stops": 152,
+        "allowed": 472,
+        "exp": 47709
+      },
+      "po": {
+        "g": 7,
+        "pts": 107,
+        "def": 95,
+        "stops": 38,
+        "allowed": 146,
+        "exp": 15522
+      }
+    },
+    {
+      "playerId": "p00242",
+      "teamId": "DUB",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 97,
+      "ratingEnd": 97,
+      "rs": {
+        "g": 30,
+        "pts": 1113,
+        "def": 406,
+        "stops": 190,
+        "allowed": 507,
+        "exp": 57381
+      },
+      "po": {
+        "g": 5,
+        "pts": 193,
+        "def": 78,
+        "stops": 27,
+        "allowed": 122,
+        "exp": 11832
+      }
+    },
+    {
+      "playerId": "p00244",
+      "teamId": "DUB",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 90,
+      "ratingEnd": 90,
+      "rs": {
+        "g": 30,
+        "pts": 756,
+        "def": 388,
+        "stops": 205,
+        "allowed": 452,
+        "exp": 53880
+      },
+      "po": {
+        "g": 5,
+        "pts": 141,
+        "def": 58,
+        "stops": 25,
+        "allowed": 77,
+        "exp": 8199
+      }
+    },
+    {
+      "playerId": "p00245",
+      "teamId": "DUB",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 71,
+      "ratingEnd": 71,
+      "rs": {
+        "g": 30,
+        "pts": 211,
+        "def": 288,
+        "stops": 138,
+        "allowed": 361,
+        "exp": 38001
+      },
+      "po": {
+        "g": 5,
+        "pts": 28,
+        "def": 44,
+        "stops": 16,
+        "allowed": 69,
+        "exp": 5646
+      }
+    },
+    {
+      "playerId": "p00246",
+      "teamId": "EDI",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 80,
+      "ratingEnd": 80,
+      "rs": {
+        "g": 30,
+        "pts": 642,
+        "def": 353,
+        "stops": 164,
+        "allowed": 475,
+        "exp": 46182
+      },
+      "po": {
+        "g": 13,
+        "pts": 218,
+        "def": 147,
+        "stops": 60,
+        "allowed": 211,
+        "exp": 19956
+      }
+    },
+    {
+      "playerId": "p00248",
+      "teamId": "EDI",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 67,
+      "ratingEnd": 67,
+      "rs": {
+        "g": 30,
+        "pts": 142,
+        "def": 385,
+        "stops": 143,
+        "allowed": 590,
+        "exp": 49416
+      },
+      "po": {
+        "g": 13,
+        "pts": 59,
+        "def": 172,
+        "stops": 74,
+        "allowed": 244,
+        "exp": 24372
+      }
+    },
+    {
+      "playerId": "p00249",
+      "teamId": "EDI",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 84,
+      "ratingEnd": 84,
+      "rs": {
+        "g": 30,
+        "pts": 715,
+        "def": 388,
+        "stops": 178,
+        "allowed": 501,
+        "exp": 48864
+      },
+      "po": {
+        "g": 13,
+        "pts": 329,
+        "def": 186,
+        "stops": 87,
+        "allowed": 240,
+        "exp": 25611
+      }
+    },
+    {
+      "playerId": "p00250",
+      "teamId": "EDI",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 87,
+      "ratingEnd": 87,
+      "rs": {
+        "g": 30,
+        "pts": 887,
+        "def": 282,
+        "stops": 140,
+        "allowed": 334,
+        "exp": 34914
+      },
+      "po": {
+        "g": 13,
+        "pts": 421,
+        "def": 112,
+        "stops": 48,
+        "allowed": 152,
+        "exp": 14178
+      }
+    },
+    {
+      "playerId": "p00251",
+      "teamId": "EDM",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 67,
+      "ratingEnd": 67,
+      "rs": {
+        "g": 30,
+        "pts": 170,
+        "def": 322,
+        "stops": 113,
+        "allowed": 540,
+        "exp": 48036
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00252",
+      "teamId": "EDM",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 93,
+      "ratingEnd": 93,
+      "rs": {
+        "g": 30,
+        "pts": 1165,
+        "def": 445,
+        "stops": 189,
+        "allowed": 632,
+        "exp": 68070
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00253",
+      "teamId": "EDM",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 80,
+      "ratingEnd": 80,
+      "rs": {
+        "g": 30,
+        "pts": 595,
+        "def": 375,
+        "stops": 155,
+        "allowed": 538,
+        "exp": 56295
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00256",
+      "teamId": "FLO",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 70,
+      "ratingEnd": 70,
+      "rs": {
+        "g": 30,
+        "pts": 186,
+        "def": 332,
+        "stops": 150,
+        "allowed": 450,
+        "exp": 43380
+      },
+      "po": {
+        "g": 18,
+        "pts": 98,
+        "def": 194,
+        "stops": 73,
+        "allowed": 305,
+        "exp": 27663
+      }
+    },
+    {
+      "playerId": "p00257",
+      "teamId": "FLO",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 79,
+      "ratingEnd": 79,
+      "rs": {
+        "g": 30,
+        "pts": 380,
+        "def": 396,
+        "stops": 182,
+        "allowed": 522,
+        "exp": 53670
+      },
+      "po": {
+        "g": 18,
+        "pts": 211,
+        "def": 226,
+        "stops": 102,
+        "allowed": 311,
+        "exp": 31134
+      }
+    },
+    {
+      "playerId": "p00258",
+      "teamId": "FLO",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 83,
+      "ratingEnd": 83,
+      "rs": {
+        "g": 30,
+        "pts": 538,
+        "def": 405,
+        "stops": 177,
+        "allowed": 571,
+        "exp": 53724
+      },
+      "po": {
+        "g": 18,
+        "pts": 255,
+        "def": 197,
+        "stops": 84,
+        "allowed": 277,
+        "exp": 27306
+      }
+    },
+    {
+      "playerId": "p00259",
+      "teamId": "FLO",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 92,
+      "ratingEnd": 92,
+      "rs": {
+        "g": 30,
+        "pts": 792,
+        "def": 357,
+        "stops": 176,
+        "allowed": 436,
+        "exp": 48585
+      },
+      "po": {
+        "g": 18,
+        "pts": 480,
+        "def": 231,
+        "stops": 115,
+        "allowed": 282,
+        "exp": 32505
+      }
+    },
+    {
+      "playerId": "p00260",
+      "teamId": "FLO",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 94,
+      "ratingEnd": 94,
+      "rs": {
+        "g": 30,
+        "pts": 879,
+        "def": 310,
+        "stops": 153,
+        "allowed": 363,
+        "exp": 42417
+      },
+      "po": {
+        "g": 18,
+        "pts": 499,
+        "def": 232,
+        "stops": 107,
+        "allowed": 311,
+        "exp": 34788
+      }
+    },
+    {
+      "playerId": "p00261",
+      "teamId": "FRAN",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 75,
+      "ratingEnd": 75,
+      "rs": {
+        "g": 30,
+        "pts": 366,
+        "def": 307,
+        "stops": 141,
+        "allowed": 408,
+        "exp": 39666
+      },
+      "po": {
+        "g": 17,
+        "pts": 216,
+        "def": 164,
+        "stops": 83,
+        "allowed": 195,
+        "exp": 20433
+      }
+    },
+    {
+      "playerId": "p00262",
+      "teamId": "FRAN",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 86,
+      "ratingEnd": 86,
+      "rs": {
+        "g": 30,
+        "pts": 782,
+        "def": 381,
+        "stops": 186,
+        "allowed": 472,
+        "exp": 50274
+      },
+      "po": {
+        "g": 17,
+        "pts": 475,
+        "def": 170,
+        "stops": 76,
+        "allowed": 221,
+        "exp": 21693
+      }
+    },
+    {
+      "playerId": "p00263",
+      "teamId": "FRAN",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 83,
+      "ratingEnd": 83,
+      "rs": {
+        "g": 30,
+        "pts": 594,
+        "def": 417,
+        "stops": 200,
+        "allowed": 526,
+        "exp": 54423
+      },
+      "po": {
+        "g": 17,
+        "pts": 388,
+        "def": 233,
+        "stops": 119,
+        "allowed": 280,
+        "exp": 31272
+      }
+    },
+    {
+      "playerId": "p00266",
+      "teamId": "GLAS",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 80,
+      "ratingEnd": 80,
+      "rs": {
+        "g": 30,
+        "pts": 486,
+        "def": 328,
+        "stops": 160,
+        "allowed": 406,
+        "exp": 41568
+      },
+      "po": {
+        "g": 7,
+        "pts": 120,
+        "def": 71,
+        "stops": 27,
+        "allowed": 106,
+        "exp": 8952
+      }
+    },
+    {
+      "playerId": "p00267",
+      "teamId": "GLAS",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 82,
+      "ratingEnd": 82,
+      "rs": {
+        "g": 30,
+        "pts": 538,
+        "def": 382,
+        "stops": 185,
+        "allowed": 476,
+        "exp": 49896
+      },
+      "po": {
+        "g": 7,
+        "pts": 117,
+        "def": 53,
+        "stops": 31,
+        "allowed": 54,
+        "exp": 6414
+      }
+    },
+    {
+      "playerId": "p00268",
+      "teamId": "GLAS",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 87,
+      "ratingEnd": 87,
+      "rs": {
+        "g": 30,
+        "pts": 657,
+        "def": 374,
+        "stops": 192,
+        "allowed": 445,
+        "exp": 48417
+      },
+      "po": {
+        "g": 7,
+        "pts": 178,
+        "def": 64,
+        "stops": 25,
+        "allowed": 92,
+        "exp": 7863
+      }
+    },
+    {
+      "playerId": "p00269",
+      "teamId": "GLAS",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 84,
+      "ratingEnd": 84,
+      "rs": {
+        "g": 30,
+        "pts": 591,
+        "def": 367,
+        "stops": 176,
+        "allowed": 460,
+        "exp": 46368
+      },
+      "po": {
+        "g": 7,
+        "pts": 133,
+        "def": 121,
+        "stops": 49,
+        "allowed": 178,
+        "exp": 17211
+      }
+    },
+    {
+      "playerId": "p00270",
+      "teamId": "GUAD",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 99,
+      "ratingEnd": 99,
+      "rs": {
+        "g": 30,
+        "pts": 957,
+        "def": 317,
+        "stops": 135,
+        "allowed": 438,
+        "exp": 46704
+      },
+      "po": {
+        "g": 18,
+        "pts": 596,
+        "def": 204,
+        "stops": 90,
+        "allowed": 283,
+        "exp": 31146
+      }
+    },
+    {
+      "playerId": "p00271",
+      "teamId": "GUAD",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 86,
+      "ratingEnd": 86,
+      "rs": {
+        "g": 30,
+        "pts": 471,
+        "def": 365,
+        "stops": 148,
+        "allowed": 539,
+        "exp": 54675
+      },
+      "po": {
+        "g": 18,
+        "pts": 314,
+        "def": 235,
+        "stops": 95,
+        "allowed": 350,
+        "exp": 35508
+      }
+    },
+    {
+      "playerId": "p00272",
+      "teamId": "GUAD",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 85,
+      "ratingEnd": 85,
+      "rs": {
+        "g": 30,
+        "pts": 516,
+        "def": 441,
+        "stops": 216,
+        "allowed": 555,
+        "exp": 66282
+      },
+      "po": {
+        "g": 18,
+        "pts": 318,
+        "def": 234,
+        "stops": 90,
+        "allowed": 361,
+        "exp": 36315
+      }
+    },
+    {
+      "playerId": "p00273",
+      "teamId": "GUAD",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 66,
+      "ratingEnd": 66,
+      "rs": {
+        "g": 30,
+        "pts": 78,
+        "def": 342,
+        "stops": 131,
+        "allowed": 524,
+        "exp": 50277
+      },
+      "po": {
+        "g": 18,
+        "pts": 43,
+        "def": 201,
+        "stops": 69,
+        "allowed": 337,
+        "exp": 30696
+      }
+    },
+    {
+      "playerId": "p00274",
+      "teamId": "GUAD",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 90,
+      "ratingEnd": 90,
+      "rs": {
+        "g": 30,
+        "pts": 673,
+        "def": 335,
+        "stops": 137,
+        "allowed": 480,
+        "exp": 48936
+      },
+      "po": {
+        "g": 18,
+        "pts": 411,
+        "def": 206,
+        "stops": 85,
+        "allowed": 298,
+        "exp": 29919
+      }
+    },
+    {
+      "playerId": "p00275",
+      "teamId": "HAM",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 82,
+      "ratingEnd": 82,
+      "rs": {
+        "g": 30,
+        "pts": 446,
+        "def": 362,
+        "stops": 143,
+        "allowed": 550,
+        "exp": 54126
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00276",
+      "teamId": "HAM",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 79,
+      "ratingEnd": 79,
+      "rs": {
+        "g": 30,
+        "pts": 341,
+        "def": 376,
+        "stops": 146,
+        "allowed": 590,
+        "exp": 56433
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00277",
+      "teamId": "HAM",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 96,
+      "ratingEnd": 96,
+      "rs": {
+        "g": 30,
+        "pts": 943,
+        "def": 378,
+        "stops": 165,
+        "allowed": 522,
+        "exp": 55866
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00278",
+      "teamId": "HAM",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 90,
+      "ratingEnd": 90,
+      "rs": {
+        "g": 30,
+        "pts": 714,
+        "def": 313,
+        "stops": 139,
+        "allowed": 427,
+        "exp": 45402
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00279",
+      "teamId": "IST",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 74,
+      "ratingEnd": 74,
+      "rs": {
+        "g": 30,
+        "pts": 482,
+        "def": 396,
+        "stops": 185,
+        "allowed": 516,
+        "exp": 51870
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00281",
+      "teamId": "IST",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 73,
+      "ratingEnd": 73,
+      "rs": {
+        "g": 30,
+        "pts": 437,
+        "def": 308,
+        "stops": 143,
+        "allowed": 403,
+        "exp": 39228
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00282",
+      "teamId": "JOH",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 72,
+      "ratingEnd": 72,
+      "rs": {
+        "g": 30,
+        "pts": 201,
+        "def": 344,
+        "stops": 154,
+        "allowed": 461,
+        "exp": 47439
+      },
+      "po": {
+        "g": 13,
+        "pts": 96,
+        "def": 165,
+        "stops": 71,
+        "allowed": 240,
+        "exp": 25560
+      }
+    },
+    {
+      "playerId": "p00284",
+      "teamId": "JOH",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 89,
+      "ratingEnd": 89,
+      "rs": {
+        "g": 30,
+        "pts": 770,
+        "def": 384,
+        "stops": 192,
+        "allowed": 477,
+        "exp": 52746
+      },
+      "po": {
+        "g": 13,
+        "pts": 346,
+        "def": 171,
+        "stops": 84,
+        "allowed": 212,
+        "exp": 24312
+      }
+    },
+    {
+      "playerId": "p00285",
+      "teamId": "JOH",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 88,
+      "ratingEnd": 88,
+      "rs": {
+        "g": 30,
+        "pts": 733,
+        "def": 390,
+        "stops": 181,
+        "allowed": 511,
+        "exp": 54228
+      },
+      "po": {
+        "g": 13,
+        "pts": 340,
+        "def": 178,
+        "stops": 77,
+        "allowed": 247,
+        "exp": 25566
+      }
+    },
+    {
+      "playerId": "p00286",
+      "teamId": "JOH",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 70,
+      "ratingEnd": 70,
+      "rs": {
+        "g": 30,
+        "pts": 221,
+        "def": 289,
+        "stops": 137,
+        "allowed": 375,
+        "exp": 37758
+      },
+      "po": {
+        "g": 13,
+        "pts": 73,
+        "def": 111,
+        "stops": 39,
+        "allowed": 178,
+        "exp": 14556
+      }
+    },
+    {
+      "playerId": "p00287",
+      "teamId": "KIEV",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 74,
+      "ratingEnd": 74,
+      "rs": {
+        "g": 30,
+        "pts": 242,
+        "def": 297,
+        "stops": 129,
+        "allowed": 413,
+        "exp": 38664
+      },
+      "po": {
+        "g": 16,
+        "pts": 153,
+        "def": 129,
+        "stops": 57,
+        "allowed": 182,
+        "exp": 16101
+      }
+    },
+    {
+      "playerId": "p00288",
+      "teamId": "KIEV",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 86,
+      "ratingEnd": 86,
+      "rs": {
+        "g": 30,
+        "pts": 618,
+        "def": 377,
+        "stops": 190,
+        "allowed": 461,
+        "exp": 50751
+      },
+      "po": {
+        "g": 16,
+        "pts": 334,
+        "def": 169,
+        "stops": 79,
+        "allowed": 220,
+        "exp": 22941
+      }
+    },
+    {
+      "playerId": "p00289",
+      "teamId": "KIEV",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 94,
+      "ratingEnd": 94,
+      "rs": {
+        "g": 30,
+        "pts": 922,
+        "def": 356,
+        "stops": 172,
+        "allowed": 436,
+        "exp": 48297
+      },
+      "po": {
+        "g": 16,
+        "pts": 482,
+        "def": 237,
+        "stops": 125,
+        "allowed": 276,
+        "exp": 34578
+      }
+    },
+    {
+      "playerId": "p00290",
+      "teamId": "KIEV",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 66,
+      "ratingEnd": 66,
+      "rs": {
+        "g": 30,
+        "pts": 92,
+        "def": 375,
+        "stops": 148,
+        "allowed": 564,
+        "exp": 50067
+      },
+      "po": {
+        "g": 16,
+        "pts": 58,
+        "def": 204,
+        "stops": 76,
+        "allowed": 321,
+        "exp": 30738
+      }
+    },
+    {
+      "playerId": "p00291",
+      "teamId": "KIEV",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 88,
+      "ratingEnd": 88,
+      "rs": {
+        "g": 30,
+        "pts": 692,
+        "def": 395,
+        "stops": 185,
+        "allowed": 518,
+        "exp": 54747
+      },
+      "po": {
+        "g": 16,
+        "pts": 361,
+        "def": 231,
+        "stops": 95,
+        "allowed": 347,
+        "exp": 35562
+      }
+    },
+    {
+      "playerId": "p00292",
+      "teamId": "LAG",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 65,
+      "ratingEnd": 65,
+      "rs": {
+        "g": 30,
+        "pts": 96,
+        "def": 329,
+        "stops": 135,
+        "allowed": 485,
+        "exp": 42768
+      },
+      "po": {
+        "g": 20,
+        "pts": 50,
+        "def": 232,
+        "stops": 95,
+        "allowed": 346,
+        "exp": 32358
+      }
+    },
+    {
+      "playerId": "p00293",
+      "teamId": "LAG",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 76,
+      "ratingEnd": 76,
+      "rs": {
+        "g": 30,
+        "pts": 356,
+        "def": 434,
+        "stops": 193,
+        "allowed": 588,
+        "exp": 56289
+      },
+      "po": {
+        "g": 20,
+        "pts": 237,
+        "def": 312,
+        "stops": 120,
+        "allowed": 475,
+        "exp": 43536
+      }
+    },
+    {
+      "playerId": "p00294",
+      "teamId": "LAG",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 89,
+      "ratingEnd": 89,
+      "rs": {
+        "g": 30,
+        "pts": 845,
+        "def": 365,
+        "stops": 197,
+        "allowed": 398,
+        "exp": 47445
+      },
+      "po": {
+        "g": 20,
+        "pts": 487,
+        "def": 271,
+        "stops": 122,
+        "allowed": 370,
+        "exp": 37650
+      }
+    },
+    {
+      "playerId": "p00295",
+      "teamId": "LAG",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 85,
+      "ratingEnd": 85,
+      "rs": {
+        "g": 30,
+        "pts": 668,
+        "def": 343,
+        "stops": 183,
+        "allowed": 389,
+        "exp": 42927
+      },
+      "po": {
+        "g": 20,
+        "pts": 539,
+        "def": 225,
+        "stops": 114,
+        "allowed": 272,
+        "exp": 29031
+      }
+    },
+    {
+      "playerId": "p00296",
+      "teamId": "LAG",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 83,
+      "ratingEnd": 83,
+      "rs": {
+        "g": 30,
+        "pts": 661,
+        "def": 329,
+        "stops": 165,
+        "allowed": 395,
+        "exp": 41391
+      },
+      "po": {
+        "g": 20,
+        "pts": 399,
+        "def": 160,
+        "stops": 69,
+        "allowed": 225,
+        "exp": 19251
+      }
+    },
+    {
+      "playerId": "p00297",
+      "teamId": "LIS",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 85,
+      "ratingEnd": 85,
+      "rs": {
+        "g": 30,
+        "pts": 550,
+        "def": 355,
+        "stops": 134,
+        "allowed": 554,
+        "exp": 53097
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00298",
+      "teamId": "LIS",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 93,
+      "ratingEnd": 93,
+      "rs": {
+        "g": 30,
+        "pts": 718,
+        "def": 408,
+        "stops": 180,
+        "allowed": 554,
+        "exp": 61911
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00300",
+      "teamId": "LIS",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 90,
+      "ratingEnd": 90,
+      "rs": {
+        "g": 30,
+        "pts": 667,
+        "def": 312,
+        "stops": 142,
+        "allowed": 417,
+        "exp": 45270
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00301",
+      "teamId": "LIV",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 77,
+      "ratingEnd": 77,
+      "rs": {
+        "g": 30,
+        "pts": 470,
+        "def": 314,
+        "stops": 134,
+        "allowed": 439,
+        "exp": 41958
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00302",
+      "teamId": "LIV",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 84,
+      "ratingEnd": 84,
+      "rs": {
+        "g": 30,
+        "pts": 694,
+        "def": 387,
+        "stops": 182,
+        "allowed": 498,
+        "exp": 52860
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00303",
+      "teamId": "LIV",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 70,
+      "ratingEnd": 70,
+      "rs": {
+        "g": 30,
+        "pts": 239,
+        "def": 353,
+        "stops": 142,
+        "allowed": 513,
+        "exp": 48000
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00304",
+      "teamId": "LIV",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 74,
+      "ratingEnd": 74,
+      "rs": {
+        "g": 30,
+        "pts": 365,
+        "def": 393,
+        "stops": 184,
+        "allowed": 521,
+        "exp": 53736
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00305",
+      "teamId": "LIV",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 80,
+      "ratingEnd": 80,
+      "rs": {
+        "g": 30,
+        "pts": 527,
+        "def": 353,
+        "stops": 157,
+        "allowed": 481,
+        "exp": 49095
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00306",
+      "teamId": "LON",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 92,
+      "ratingEnd": 92,
+      "rs": {
+        "g": 30,
+        "pts": 801,
+        "def": 389,
+        "stops": 164,
+        "allowed": 566,
+        "exp": 58824
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00307",
+      "teamId": "LON",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 79,
+      "ratingEnd": 79,
+      "rs": {
+        "g": 30,
+        "pts": 410,
+        "def": 374,
+        "stops": 151,
+        "allowed": 572,
+        "exp": 55485
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00308",
+      "teamId": "LON",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 92,
+      "ratingEnd": 92,
+      "rs": {
+        "g": 30,
+        "pts": 731,
+        "def": 395,
+        "stops": 201,
+        "allowed": 477,
+        "exp": 58812
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00309",
+      "teamId": "LON",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 81,
+      "ratingEnd": 81,
+      "rs": {
+        "g": 30,
+        "pts": 384,
+        "def": 296,
+        "stops": 127,
+        "allowed": 426,
+        "exp": 42900
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00310",
+      "teamId": "LUX",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 73,
+      "ratingEnd": 73,
+      "rs": {
+        "g": 30,
+        "pts": 319,
+        "def": 310,
+        "stops": 147,
+        "allowed": 405,
+        "exp": 40245
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00311",
+      "teamId": "LUX",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 82,
+      "ratingEnd": 82,
+      "rs": {
+        "g": 30,
+        "pts": 669,
+        "def": 370,
+        "stops": 181,
+        "allowed": 457,
+        "exp": 48345
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00312",
+      "teamId": "LUX",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 78,
+      "ratingEnd": 78,
+      "rs": {
+        "g": 30,
+        "pts": 485,
+        "def": 437,
+        "stops": 203,
+        "allowed": 564,
+        "exp": 57204
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00313",
+      "teamId": "LUX",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 70,
+      "ratingEnd": 70,
+      "rs": {
+        "g": 30,
+        "pts": 302,
+        "def": 342,
+        "stops": 149,
+        "allowed": 488,
+        "exp": 43614
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00314",
+      "teamId": "LUX",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 77,
+      "ratingEnd": 77,
+      "rs": {
+        "g": 30,
+        "pts": 534,
+        "def": 346,
+        "stops": 157,
+        "allowed": 473,
+        "exp": 44202
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00315",
+      "teamId": "LYON",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 84,
+      "ratingEnd": 84,
+      "rs": {
+        "g": 30,
+        "pts": 633,
+        "def": 350,
+        "stops": 166,
+        "allowed": 451,
+        "exp": 48996
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00316",
+      "teamId": "LYON",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 78,
+      "ratingEnd": 78,
+      "rs": {
+        "g": 30,
+        "pts": 478,
+        "def": 423,
+        "stops": 181,
+        "allowed": 595,
+        "exp": 59142
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00317",
+      "teamId": "LYON",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 65,
+      "ratingEnd": 65,
+      "rs": {
+        "g": 30,
+        "pts": 94,
+        "def": 380,
+        "stops": 144,
+        "allowed": 605,
+        "exp": 51852
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00318",
+      "teamId": "LYON",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 96,
+      "ratingEnd": 96,
+      "rs": {
+        "g": 30,
+        "pts": 1154,
+        "def": 354,
+        "stops": 167,
+        "allowed": 438,
+        "exp": 49440
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00319",
+      "teamId": "LYON",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 66,
+      "ratingEnd": 66,
+      "rs": {
+        "g": 30,
+        "pts": 137,
+        "def": 308,
+        "stops": 116,
+        "allowed": 470,
+        "exp": 41550
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00320",
+      "teamId": "MAD",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 97,
+      "ratingEnd": 97,
+      "rs": {
+        "g": 30,
+        "pts": 904,
+        "def": 329,
+        "stops": 151,
+        "allowed": 437,
+        "exp": 48768
+      },
+      "po": {
+        "g": 6,
+        "pts": 172,
+        "def": 54,
+        "stops": 23,
+        "allowed": 74,
+        "exp": 7383
+      }
+    },
+    {
+      "playerId": "p00321",
+      "teamId": "MAD",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 67,
+      "ratingEnd": 67,
+      "rs": {
+        "g": 30,
+        "pts": 107,
+        "def": 365,
+        "stops": 124,
+        "allowed": 603,
+        "exp": 53106
+      },
+      "po": {
+        "g": 6,
+        "pts": 16,
+        "def": 103,
+        "stops": 38,
+        "allowed": 169,
+        "exp": 15540
+      }
+    },
+    {
+      "playerId": "p00322",
+      "teamId": "MAD",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 86,
+      "ratingEnd": 86,
+      "rs": {
+        "g": 30,
+        "pts": 565,
+        "def": 387,
+        "stops": 143,
+        "allowed": 617,
+        "exp": 58518
+      },
+      "po": {
+        "g": 6,
+        "pts": 133,
+        "def": 108,
+        "stops": 48,
+        "allowed": 153,
+        "exp": 17070
+      }
+    },
+    {
+      "playerId": "p00323",
+      "teamId": "MAD",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 86,
+      "ratingEnd": 86,
+      "rs": {
+        "g": 30,
+        "pts": 576,
+        "def": 413,
+        "stops": 177,
+        "allowed": 574,
+        "exp": 61404
+      },
+      "po": {
+        "g": 6,
+        "pts": 77,
+        "def": 62,
+        "stops": 26,
+        "allowed": 91,
+        "exp": 9009
+      }
+    },
+    {
+      "playerId": "p00324",
+      "teamId": "MAD",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 87,
+      "ratingEnd": 87,
+      "rs": {
+        "g": 30,
+        "pts": 590,
+        "def": 321,
+        "stops": 138,
+        "allowed": 448,
+        "exp": 46869
+      },
+      "po": {
+        "g": 6,
+        "pts": 115,
+        "def": 38,
+        "stops": 16,
+        "allowed": 54,
+        "exp": 4980
+      }
+    },
+    {
+      "playerId": "p00326",
+      "teamId": "MAN",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 67,
+      "ratingEnd": 67,
+      "rs": {
+        "g": 30,
+        "pts": 87,
+        "def": 369,
+        "stops": 161,
+        "allowed": 524,
+        "exp": 48498
+      },
+      "po": {
+        "g": 10,
+        "pts": 47,
+        "def": 124,
+        "stops": 41,
+        "allowed": 203,
+        "exp": 18036
+      }
+    },
+    {
+      "playerId": "p00327",
+      "teamId": "MAN",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 86,
+      "ratingEnd": 86,
+      "rs": {
+        "g": 30,
+        "pts": 679,
+        "def": 373,
+        "stops": 177,
+        "allowed": 474,
+        "exp": 50832
+      },
+      "po": {
+        "g": 10,
+        "pts": 243,
+        "def": 129,
+        "stops": 57,
+        "allowed": 182,
+        "exp": 19638
+      }
+    },
+    {
+      "playerId": "p00328",
+      "teamId": "MC",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 68,
+      "ratingEnd": 68,
+      "rs": {
+        "g": 30,
+        "pts": 159,
+        "def": 319,
+        "stops": 128,
+        "allowed": 471,
+        "exp": 44214
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00329",
+      "teamId": "MC",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 89,
+      "ratingEnd": 89,
+      "rs": {
+        "g": 30,
+        "pts": 1003,
+        "def": 423,
+        "stops": 181,
+        "allowed": 604,
+        "exp": 60135
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00330",
+      "teamId": "MC",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 72,
+      "ratingEnd": 72,
+      "rs": {
+        "g": 30,
+        "pts": 331,
+        "def": 345,
+        "stops": 136,
+        "allowed": 523,
+        "exp": 46899
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00331",
+      "teamId": "ATH",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 65,
+      "ratingEnd": 65,
+      "rs": {
+        "g": 30,
+        "pts": 143,
+        "def": 388,
+        "stops": 153,
+        "allowed": 587,
+        "exp": 49707
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00333",
+      "teamId": "MIA",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 76,
+      "ratingEnd": 76,
+      "rs": {
+        "g": 30,
+        "pts": 320,
+        "def": 329,
+        "stops": 125,
+        "allowed": 512,
+        "exp": 44859
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00334",
+      "teamId": "MIA",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 98,
+      "ratingEnd": 98,
+      "rs": {
+        "g": 30,
+        "pts": 878,
+        "def": 357,
+        "stops": 179,
+        "allowed": 416,
+        "exp": 49479
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00335",
+      "teamId": "MIA",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 88,
+      "ratingEnd": 88,
+      "rs": {
+        "g": 30,
+        "pts": 613,
+        "def": 392,
+        "stops": 183,
+        "allowed": 506,
+        "exp": 53844
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00336",
+      "teamId": "MIA",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 83,
+      "ratingEnd": 83,
+      "rs": {
+        "g": 30,
+        "pts": 470,
+        "def": 413,
+        "stops": 188,
+        "allowed": 545,
+        "exp": 56172
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00337",
+      "teamId": "MIA",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 76,
+      "ratingEnd": 76,
+      "rs": {
+        "g": 30,
+        "pts": 300,
+        "def": 309,
+        "stops": 142,
+        "allowed": 412,
+        "exp": 42219
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00338",
+      "teamId": "MIL",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 86,
+      "ratingEnd": 86,
+      "rs": {
+        "g": 30,
+        "pts": 485,
+        "def": 309,
+        "stops": 123,
+        "allowed": 469,
+        "exp": 46077
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00339",
+      "teamId": "MIL",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 89,
+      "ratingEnd": 89,
+      "rs": {
+        "g": 30,
+        "pts": 563,
+        "def": 449,
+        "stops": 173,
+        "allowed": 681,
+        "exp": 67002
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00340",
+      "teamId": "MIL",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 82,
+      "ratingEnd": 82,
+      "rs": {
+        "g": 30,
+        "pts": 410,
+        "def": 373,
+        "stops": 166,
+        "allowed": 520,
+        "exp": 55875
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00341",
+      "teamId": "MIL",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 97,
+      "ratingEnd": 97,
+      "rs": {
+        "g": 30,
+        "pts": 934,
+        "def": 382,
+        "stops": 165,
+        "allowed": 532,
+        "exp": 56517
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00344",
+      "teamId": "MOS",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 96,
+      "ratingEnd": 96,
+      "rs": {
+        "g": 30,
+        "pts": 878,
+        "def": 404,
+        "stops": 173,
+        "allowed": 563,
+        "exp": 61473
+      },
+      "po": {
+        "g": 11,
+        "pts": 298,
+        "def": 147,
+        "stops": 65,
+        "allowed": 199,
+        "exp": 22131
+      }
+    },
+    {
+      "playerId": "p00345",
+      "teamId": "MOS",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 95,
+      "ratingEnd": 95,
+      "rs": {
+        "g": 30,
+        "pts": 789,
+        "def": 399,
+        "stops": 180,
+        "allowed": 541,
+        "exp": 58857
+      },
+      "po": {
+        "g": 11,
+        "pts": 277,
+        "def": 113,
+        "stops": 51,
+        "allowed": 155,
+        "exp": 16278
+      }
+    },
+    {
+      "playerId": "p00346",
+      "teamId": "MOS",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 88,
+      "ratingEnd": 88,
+      "rs": {
+        "g": 30,
+        "pts": 571,
+        "def": 282,
+        "stops": 129,
+        "allowed": 374,
+        "exp": 40425
+      },
+      "po": {
+        "g": 11,
+        "pts": 250,
+        "def": 130,
+        "stops": 52,
+        "allowed": 199,
+        "exp": 19647
+      }
+    },
+    {
+      "playerId": "p00347",
+      "teamId": "MUM",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 83,
+      "ratingEnd": 83,
+      "rs": {
+        "g": 30,
+        "pts": 593,
+        "def": 396,
+        "stops": 172,
+        "allowed": 559,
+        "exp": 55554
+      },
+      "po": {
+        "g": 6,
+        "pts": 115,
+        "def": 97,
+        "stops": 31,
+        "allowed": 167,
+        "exp": 15138
+      }
+    },
+    {
+      "playerId": "p00348",
+      "teamId": "MUM",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 79,
+      "ratingEnd": 79,
+      "rs": {
+        "g": 30,
+        "pts": 384,
+        "def": 363,
+        "stops": 150,
+        "allowed": 519,
+        "exp": 48975
+      },
+      "po": {
+        "g": 6,
+        "pts": 83,
+        "def": 79,
+        "stops": 32,
+        "allowed": 119,
+        "exp": 11262
+      }
+    },
+    {
+      "playerId": "p00349",
+      "teamId": "MUM",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 87,
+      "ratingEnd": 87,
+      "rs": {
+        "g": 30,
+        "pts": 616,
+        "def": 367,
+        "stops": 178,
+        "allowed": 457,
+        "exp": 50655
+      },
+      "po": {
+        "g": 6,
+        "pts": 136,
+        "def": 69,
+        "stops": 30,
+        "allowed": 94,
+        "exp": 9270
+      }
+    },
+    {
+      "playerId": "p00350",
+      "teamId": "MUM",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 89,
+      "ratingEnd": 89,
+      "rs": {
+        "g": 30,
+        "pts": 682,
+        "def": 317,
+        "stops": 154,
+        "allowed": 384,
+        "exp": 42075
+      },
+      "po": {
+        "g": 6,
+        "pts": 143,
+        "def": 34,
+        "stops": 21,
+        "allowed": 32,
+        "exp": 4107
+      }
+    },
+    {
+      "playerId": "p00351",
+      "teamId": "MUN",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 88,
+      "ratingEnd": 88,
+      "rs": {
+        "g": 30,
+        "pts": 717,
+        "def": 386,
+        "stops": 190,
+        "allowed": 486,
+        "exp": 54036
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00352",
+      "teamId": "MUN",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 88,
+      "ratingEnd": 88,
+      "rs": {
+        "g": 30,
+        "pts": 701,
+        "def": 400,
+        "stops": 168,
+        "allowed": 562,
+        "exp": 55626
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00353",
+      "teamId": "MUN",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 75,
+      "ratingEnd": 75,
+      "rs": {
+        "g": 30,
+        "pts": 283,
+        "def": 315,
+        "stops": 144,
+        "allowed": 431,
+        "exp": 43362
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00355",
+      "teamId": "NAP",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 85,
+      "ratingEnd": 85,
+      "rs": {
+        "g": 30,
+        "pts": 864,
+        "def": 285,
+        "stops": 131,
+        "allowed": 375,
+        "exp": 38190
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00356",
+      "teamId": "NAP",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 77,
+      "ratingEnd": 77,
+      "rs": {
+        "g": 30,
+        "pts": 440,
+        "def": 389,
+        "stops": 168,
+        "allowed": 533,
+        "exp": 51936
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00357",
+      "teamId": "NAP",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 71,
+      "ratingEnd": 71,
+      "rs": {
+        "g": 30,
+        "pts": 225,
+        "def": 387,
+        "stops": 155,
+        "allowed": 572,
+        "exp": 53430
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00358",
+      "teamId": "NAP",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 71,
+      "ratingEnd": 71,
+      "rs": {
+        "g": 30,
+        "pts": 252,
+        "def": 344,
+        "stops": 136,
+        "allowed": 522,
+        "exp": 48303
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00359",
+      "teamId": "OMA",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 70,
+      "ratingEnd": 70,
+      "rs": {
+        "g": 30,
+        "pts": 271,
+        "def": 328,
+        "stops": 145,
+        "allowed": 452,
+        "exp": 42843
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00362",
+      "teamId": "OMA",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 72,
+      "ratingEnd": 72,
+      "rs": {
+        "g": 30,
+        "pts": 330,
+        "def": 350,
+        "stops": 144,
+        "allowed": 505,
+        "exp": 44727
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00364",
+      "teamId": "OSA",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 76,
+      "ratingEnd": 76,
+      "rs": {
+        "g": 30,
+        "pts": 346,
+        "def": 345,
+        "stops": 159,
+        "allowed": 448,
+        "exp": 46668
+      },
+      "po": {
+        "g": 4,
+        "pts": 40,
+        "def": 35,
+        "stops": 14,
+        "allowed": 57,
+        "exp": 4623
+      }
+    },
+    {
+      "playerId": "p00365",
+      "teamId": "OSA",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 76,
+      "ratingEnd": 76,
+      "rs": {
+        "g": 30,
+        "pts": 364,
+        "def": 367,
+        "stops": 152,
+        "allowed": 532,
+        "exp": 50145
+      },
+      "po": {
+        "g": 4,
+        "pts": 45,
+        "def": 42,
+        "stops": 16,
+        "allowed": 63,
+        "exp": 6339
+      }
+    },
+    {
+      "playerId": "p00366",
+      "teamId": "OSA",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 81,
+      "ratingEnd": 81,
+      "rs": {
+        "g": 30,
+        "pts": 454,
+        "def": 366,
+        "stops": 168,
+        "allowed": 500,
+        "exp": 50358
+      },
+      "po": {
+        "g": 4,
+        "pts": 75,
+        "def": 39,
+        "stops": 11,
+        "allowed": 64,
+        "exp": 5925
+      }
+    },
+    {
+      "playerId": "p00367",
+      "teamId": "OSA",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 76,
+      "ratingEnd": 76,
+      "rs": {
+        "g": 30,
+        "pts": 358,
+        "def": 391,
+        "stops": 185,
+        "allowed": 509,
+        "exp": 52470
+      },
+      "po": {
+        "g": 4,
+        "pts": 33,
+        "def": 63,
+        "stops": 29,
+        "allowed": 89,
+        "exp": 9246
+      }
+    },
+    {
+      "playerId": "p00368",
+      "teamId": "OSA",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 91,
+      "ratingEnd": 91,
+      "rs": {
+        "g": 30,
+        "pts": 940,
+        "def": 336,
+        "stops": 162,
+        "allowed": 420,
+        "exp": 46542
+      },
+      "po": {
+        "g": 4,
+        "pts": 132,
+        "def": 61,
+        "stops": 23,
+        "allowed": 95,
+        "exp": 9261
+      }
+    },
+    {
+      "playerId": "p00369",
+      "teamId": "OSL",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 83,
+      "ratingEnd": 83,
+      "rs": {
+        "g": 30,
+        "pts": 848,
+        "def": 370,
+        "stops": 188,
+        "allowed": 446,
+        "exp": 48120
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00370",
+      "teamId": "OSL",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 65,
+      "ratingEnd": 65,
+      "rs": {
+        "g": 30,
+        "pts": 124,
+        "def": 391,
+        "stops": 157,
+        "allowed": 580,
+        "exp": 50583
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00371",
+      "teamId": "OSL",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 71,
+      "ratingEnd": 71,
+      "rs": {
+        "g": 30,
+        "pts": 278,
+        "def": 383,
+        "stops": 157,
+        "allowed": 571,
+        "exp": 49713
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00372",
+      "teamId": "OSL",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 67,
+      "ratingEnd": 67,
+      "rs": {
+        "g": 30,
+        "pts": 190,
+        "def": 358,
+        "stops": 162,
+        "allowed": 499,
+        "exp": 44652
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00373",
+      "teamId": "OSL",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 90,
+      "ratingEnd": 90,
+      "rs": {
+        "g": 30,
+        "pts": 1042,
+        "def": 298,
+        "stops": 162,
+        "allowed": 326,
+        "exp": 37737
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00375",
+      "teamId": "OTT",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 91,
+      "ratingEnd": 91,
+      "rs": {
+        "g": 30,
+        "pts": 792,
+        "def": 449,
+        "stops": 187,
+        "allowed": 655,
+        "exp": 68142
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00376",
+      "teamId": "OTT",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 83,
+      "ratingEnd": 83,
+      "rs": {
+        "g": 30,
+        "pts": 507,
+        "def": 367,
+        "stops": 158,
+        "allowed": 522,
+        "exp": 54336
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00377",
+      "teamId": "OTT",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 82,
+      "ratingEnd": 82,
+      "rs": {
+        "g": 30,
+        "pts": 471,
+        "def": 304,
+        "stops": 120,
+        "allowed": 461,
+        "exp": 44532
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00379",
+      "teamId": "PAR",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 78,
+      "ratingEnd": 78,
+      "rs": {
+        "g": 30,
+        "pts": 358,
+        "def": 384,
+        "stops": 177,
+        "allowed": 525,
+        "exp": 51201
+      },
+      "po": {
+        "g": 11,
+        "pts": 162,
+        "def": 123,
+        "stops": 51,
+        "allowed": 166,
+        "exp": 15807
+      }
+    },
+    {
+      "playerId": "p00381",
+      "teamId": "PAR",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 76,
+      "ratingEnd": 76,
+      "rs": {
+        "g": 30,
+        "pts": 349,
+        "def": 403,
+        "stops": 175,
+        "allowed": 554,
+        "exp": 54456
+      },
+      "po": {
+        "g": 11,
+        "pts": 110,
+        "def": 179,
+        "stops": 69,
+        "allowed": 280,
+        "exp": 27135
+      }
+    },
+    {
+      "playerId": "p00383",
+      "teamId": "REC",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 82,
+      "ratingEnd": 82,
+      "rs": {
+        "g": 30,
+        "pts": 617,
+        "def": 341,
+        "stops": 169,
+        "allowed": 424,
+        "exp": 43845
+      },
+      "po": {
+        "g": 5,
+        "pts": 94,
+        "def": 63,
+        "stops": 22,
+        "allowed": 96,
+        "exp": 8082
+      }
+    },
+    {
+      "playerId": "p00384",
+      "teamId": "REC",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 81,
+      "ratingEnd": 81,
+      "rs": {
+        "g": 30,
+        "pts": 614,
+        "def": 418,
+        "stops": 209,
+        "allowed": 513,
+        "exp": 54723
+      },
+      "po": {
+        "g": 5,
+        "pts": 83,
+        "def": 86,
+        "stops": 37,
+        "allowed": 122,
+        "exp": 12039
+      }
+    },
+    {
+      "playerId": "p00385",
+      "teamId": "REC",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 73,
+      "ratingEnd": 73,
+      "rs": {
+        "g": 30,
+        "pts": 379,
+        "def": 353,
+        "stops": 167,
+        "allowed": 461,
+        "exp": 45312
+      },
+      "po": {
+        "g": 5,
+        "pts": 60,
+        "def": 58,
+        "stops": 26,
+        "allowed": 78,
+        "exp": 7728
+      }
+    },
+    {
+      "playerId": "p00386",
+      "teamId": "REC",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 71,
+      "ratingEnd": 71,
+      "rs": {
+        "g": 30,
+        "pts": 226,
+        "def": 370,
+        "stops": 179,
+        "allowed": 465,
+        "exp": 46131
+      },
+      "po": {
+        "g": 5,
+        "pts": 61,
+        "def": 52,
+        "stops": 17,
+        "allowed": 84,
+        "exp": 6618
+      }
+    },
+    {
+      "playerId": "p00387",
+      "teamId": "REC",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 79,
+      "ratingEnd": 79,
+      "rs": {
+        "g": 30,
+        "pts": 539,
+        "def": 323,
+        "stops": 150,
+        "allowed": 426,
+        "exp": 41043
+      },
+      "po": {
+        "g": 5,
+        "pts": 82,
+        "def": 41,
+        "stops": 21,
+        "allowed": 48,
+        "exp": 4626
+      }
+    },
+    {
+      "playerId": "p00388",
+      "teamId": "RIO",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 73,
+      "ratingEnd": 73,
+      "rs": {
+        "g": 30,
+        "pts": 297,
+        "def": 323,
+        "stops": 139,
+        "allowed": 456,
+        "exp": 41334
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00389",
+      "teamId": "RIO",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 84,
+      "ratingEnd": 84,
+      "rs": {
+        "g": 30,
+        "pts": 660,
+        "def": 425,
+        "stops": 199,
+        "allowed": 551,
+        "exp": 56481
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00390",
+      "teamId": "RIO",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 73,
+      "ratingEnd": 73,
+      "rs": {
+        "g": 30,
+        "pts": 337,
+        "def": 370,
+        "stops": 147,
+        "allowed": 547,
+        "exp": 47502
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00391",
+      "teamId": "RIO",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 81,
+      "ratingEnd": 81,
+      "rs": {
+        "g": 30,
+        "pts": 602,
+        "def": 375,
+        "stops": 169,
+        "allowed": 492,
+        "exp": 47250
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00392",
+      "teamId": "RIO",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 79,
+      "ratingEnd": 79,
+      "rs": {
+        "g": 30,
+        "pts": 486,
+        "def": 312,
+        "stops": 139,
+        "allowed": 418,
+        "exp": 39156
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00393",
+      "teamId": "ROME",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 89,
+      "ratingEnd": 89,
+      "rs": {
+        "g": 30,
+        "pts": 641,
+        "def": 337,
+        "stops": 139,
+        "allowed": 491,
+        "exp": 49539
+      },
+      "po": {
+        "g": 19,
+        "pts": 387,
+        "def": 240,
+        "stops": 96,
+        "allowed": 358,
+        "exp": 37005
+      }
+    },
+    {
+      "playerId": "p00394",
+      "teamId": "ROME",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 75,
+      "ratingEnd": 75,
+      "rs": {
+        "g": 30,
+        "pts": 212,
+        "def": 341,
+        "stops": 120,
+        "allowed": 577,
+        "exp": 51231
+      },
+      "po": {
+        "g": 19,
+        "pts": 151,
+        "def": 216,
+        "stops": 89,
+        "allowed": 320,
+        "exp": 32304
+      }
+    },
+    {
+      "playerId": "p00395",
+      "teamId": "ROME",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 92,
+      "ratingEnd": 92,
+      "rs": {
+        "g": 30,
+        "pts": 642,
+        "def": 398,
+        "stops": 165,
+        "allowed": 576,
+        "exp": 60120
+      },
+      "po": {
+        "g": 19,
+        "pts": 440,
+        "def": 236,
+        "stops": 93,
+        "allowed": 358,
+        "exp": 35346
+      }
+    },
+    {
+      "playerId": "p00397",
+      "teamId": "ROT",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 75,
+      "ratingEnd": 75,
+      "rs": {
+        "g": 30,
+        "pts": 409,
+        "def": 384,
+        "stops": 170,
+        "allowed": 522,
+        "exp": 51534
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00398",
+      "teamId": "ROT",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 84,
+      "ratingEnd": 84,
+      "rs": {
+        "g": 30,
+        "pts": 798,
+        "def": 378,
+        "stops": 167,
+        "allowed": 514,
+        "exp": 51954
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00399",
+      "teamId": "ROT",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 77,
+      "ratingEnd": 77,
+      "rs": {
+        "g": 30,
+        "pts": 410,
+        "def": 368,
+        "stops": 168,
+        "allowed": 502,
+        "exp": 51180
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00400",
+      "teamId": "ROT",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 74,
+      "ratingEnd": 74,
+      "rs": {
+        "g": 30,
+        "pts": 367,
+        "def": 357,
+        "stops": 163,
+        "allowed": 485,
+        "exp": 50394
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00402",
+      "teamId": "STP",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 67,
+      "ratingEnd": 67,
+      "rs": {
+        "g": 30,
+        "pts": 179,
+        "def": 394,
+        "stops": 162,
+        "allowed": 570,
+        "exp": 55488
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00404",
+      "teamId": "STP",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 68,
+      "ratingEnd": 68,
+      "rs": {
+        "g": 30,
+        "pts": 228,
+        "def": 358,
+        "stops": 137,
+        "allowed": 564,
+        "exp": 48885
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00405",
+      "teamId": "STP",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 84,
+      "ratingEnd": 84,
+      "rs": {
+        "g": 30,
+        "pts": 978,
+        "def": 323,
+        "stops": 135,
+        "allowed": 456,
+        "exp": 43974
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00406",
+      "teamId": "SALZ",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 92,
+      "ratingEnd": 92,
+      "rs": {
+        "g": 30,
+        "pts": 758,
+        "def": 361,
+        "stops": 176,
+        "allowed": 453,
+        "exp": 54018
+      },
+      "po": {
+        "g": 6,
+        "pts": 154,
+        "def": 108,
+        "stops": 42,
+        "allowed": 171,
+        "exp": 17103
+      }
+    },
+    {
+      "playerId": "p00408",
+      "teamId": "SALZ",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 95,
+      "ratingEnd": 95,
+      "rs": {
+        "g": 30,
+        "pts": 863,
+        "def": 405,
+        "stops": 189,
+        "allowed": 530,
+        "exp": 61434
+      },
+      "po": {
+        "g": 6,
+        "pts": 202,
+        "def": 53,
+        "stops": 26,
+        "allowed": 67,
+        "exp": 7716
+      }
+    },
+    {
+      "playerId": "p00410",
+      "teamId": "SJ",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 96,
+      "ratingEnd": 96,
+      "rs": {
+        "g": 30,
+        "pts": 1170,
+        "def": 343,
+        "stops": 181,
+        "allowed": 380,
+        "exp": 43932
+      },
+      "po": {
+        "g": 7,
+        "pts": 298,
+        "def": 31,
+        "stops": 19,
+        "allowed": 27,
+        "exp": 3564
+      }
+    },
+    {
+      "playerId": "p00411",
+      "teamId": "SJ",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 66,
+      "ratingEnd": 66,
+      "rs": {
+        "g": 30,
+        "pts": 102,
+        "def": 376,
+        "stops": 151,
+        "allowed": 564,
+        "exp": 48900
+      },
+      "po": {
+        "g": 7,
+        "pts": 10,
+        "def": 67,
+        "stops": 31,
+        "allowed": 85,
+        "exp": 8856
+      }
+    },
+    {
+      "playerId": "p00412",
+      "teamId": "SJ",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 68,
+      "ratingEnd": 68,
+      "rs": {
+        "g": 30,
+        "pts": 152,
+        "def": 391,
+        "stops": 168,
+        "allowed": 562,
+        "exp": 50955
+      },
+      "po": {
+        "g": 7,
+        "pts": 27,
+        "def": 92,
+        "stops": 29,
+        "allowed": 161,
+        "exp": 13449
+      }
+    },
+    {
+      "playerId": "p00413",
+      "teamId": "SJ",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 79,
+      "ratingEnd": 79,
+      "rs": {
+        "g": 30,
+        "pts": 517,
+        "def": 379,
+        "stops": 182,
+        "allowed": 473,
+        "exp": 48021
+      },
+      "po": {
+        "g": 7,
+        "pts": 105,
+        "def": 135,
+        "stops": 43,
+        "allowed": 223,
+        "exp": 19608
+      }
+    },
+    {
+      "playerId": "p00414",
+      "teamId": "SJ",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 81,
+      "ratingEnd": 81,
+      "rs": {
+        "g": 30,
+        "pts": 581,
+        "def": 321,
+        "stops": 144,
+        "allowed": 426,
+        "exp": 40332
+      },
+      "po": {
+        "g": 7,
+        "pts": 145,
+        "def": 95,
+        "stops": 36,
+        "allowed": 147,
+        "exp": 13569
+      }
+    },
+    {
+      "playerId": "p00415",
+      "teamId": "SP",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 78,
+      "ratingEnd": 78,
+      "rs": {
+        "g": 30,
+        "pts": 528,
+        "def": 360,
+        "stops": 154,
+        "allowed": 514,
+        "exp": 50862
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00416",
+      "teamId": "SP",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 70,
+      "ratingEnd": 70,
+      "rs": {
+        "g": 30,
+        "pts": 266,
+        "def": 392,
+        "stops": 181,
+        "allowed": 542,
+        "exp": 55074
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00417",
+      "teamId": "SP",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 75,
+      "ratingEnd": 75,
+      "rs": {
+        "g": 30,
+        "pts": 444,
+        "def": 353,
+        "stops": 133,
+        "allowed": 536,
+        "exp": 48177
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00420",
+      "teamId": "SHAN",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 69,
+      "ratingEnd": 69,
+      "rs": {
+        "g": 30,
+        "pts": 208,
+        "def": 292,
+        "stops": 130,
+        "allowed": 401,
+        "exp": 38751
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00421",
+      "teamId": "ZUR",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 65,
+      "ratingEnd": 65,
+      "rs": {
+        "g": 30,
+        "pts": 86,
+        "def": 339,
+        "stops": 117,
+        "allowed": 553,
+        "exp": 49971
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00422",
+      "teamId": "SHAN",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 69,
+      "ratingEnd": 69,
+      "rs": {
+        "g": 30,
+        "pts": 252,
+        "def": 398,
+        "stops": 167,
+        "allowed": 580,
+        "exp": 54213
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00423",
+      "teamId": "SHAN",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 85,
+      "ratingEnd": 85,
+      "rs": {
+        "g": 30,
+        "pts": 820,
+        "def": 353,
+        "stops": 147,
+        "allowed": 508,
+        "exp": 49614
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00424",
+      "teamId": "STO",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 71,
+      "ratingEnd": 71,
+      "rs": {
+        "g": 30,
+        "pts": 276,
+        "def": 302,
+        "stops": 141,
+        "allowed": 393,
+        "exp": 39195
+      },
+      "po": {
+        "g": 14,
+        "pts": 129,
+        "def": 119,
+        "stops": 54,
+        "allowed": 164,
+        "exp": 15738
+      }
+    },
+    {
+      "playerId": "p00425",
+      "teamId": "STO",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 83,
+      "ratingEnd": 83,
+      "rs": {
+        "g": 30,
+        "pts": 724,
+        "def": 417,
+        "stops": 204,
+        "allowed": 511,
+        "exp": 54297
+      },
+      "po": {
+        "g": 14,
+        "pts": 314,
+        "def": 211,
+        "stops": 92,
+        "allowed": 286,
+        "exp": 28989
+      }
+    },
+    {
+      "playerId": "p00426",
+      "teamId": "STO",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 95,
+      "ratingEnd": 95,
+      "rs": {
+        "g": 30,
+        "pts": 1142,
+        "def": 324,
+        "stops": 163,
+        "allowed": 385,
+        "exp": 41850
+      },
+      "po": {
+        "g": 14,
+        "pts": 526,
+        "def": 196,
+        "stops": 98,
+        "allowed": 229,
+        "exp": 28038
+      }
+    },
+    {
+      "playerId": "p00427",
+      "teamId": "STO",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 69,
+      "ratingEnd": 69,
+      "rs": {
+        "g": 30,
+        "pts": 181,
+        "def": 400,
+        "stops": 201,
+        "allowed": 506,
+        "exp": 49986
+      },
+      "po": {
+        "g": 14,
+        "pts": 109,
+        "def": 201,
+        "stops": 76,
+        "allowed": 304,
+        "exp": 28035
+      }
+    },
+    {
+      "playerId": "p00428",
+      "teamId": "STO",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 68,
+      "ratingEnd": 68,
+      "rs": {
+        "g": 30,
+        "pts": 224,
+        "def": 357,
+        "stops": 160,
+        "allowed": 500,
+        "exp": 45246
+      },
+      "po": {
+        "g": 14,
+        "pts": 70,
+        "def": 113,
+        "stops": 50,
+        "allowed": 156,
+        "exp": 15129
+      }
+    },
+    {
+      "playerId": "p00429",
+      "teamId": "SYD",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 78,
+      "ratingEnd": 78,
+      "rs": {
+        "g": 30,
+        "pts": 410,
+        "def": 306,
+        "stops": 137,
+        "allowed": 422,
+        "exp": 41349
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00430",
+      "teamId": "SYD",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 73,
+      "ratingEnd": 73,
+      "rs": {
+        "g": 30,
+        "pts": 275,
+        "def": 380,
+        "stops": 153,
+        "allowed": 561,
+        "exp": 51219
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00431",
+      "teamId": "SYD",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 87,
+      "ratingEnd": 87,
+      "rs": {
+        "g": 30,
+        "pts": 728,
+        "def": 389,
+        "stops": 186,
+        "allowed": 487,
+        "exp": 52728
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00432",
+      "teamId": "SYD",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 72,
+      "ratingEnd": 72,
+      "rs": {
+        "g": 30,
+        "pts": 204,
+        "def": 327,
+        "stops": 135,
+        "allowed": 489,
+        "exp": 44787
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00434",
+      "teamId": "TAM",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 80,
+      "ratingEnd": 80,
+      "rs": {
+        "g": 30,
+        "pts": 515,
+        "def": 394,
+        "stops": 188,
+        "allowed": 497,
+        "exp": 49593
+      },
+      "po": {
+        "g": 7,
+        "pts": 96,
+        "def": 61,
+        "stops": 25,
+        "allowed": 87,
+        "exp": 7938
+      }
+    },
+    {
+      "playerId": "p00435",
+      "teamId": "TAM",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 68,
+      "ratingEnd": 68,
+      "rs": {
+        "g": 30,
+        "pts": 162,
+        "def": 309,
+        "stops": 127,
+        "allowed": 458,
+        "exp": 38871
+      },
+      "po": {
+        "g": 7,
+        "pts": 35,
+        "def": 44,
+        "stops": 19,
+        "allowed": 56,
+        "exp": 4518
+      }
+    },
+    {
+      "playerId": "p00436",
+      "teamId": "TOK",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 87,
+      "ratingEnd": 87,
+      "rs": {
+        "g": 30,
+        "pts": 838,
+        "def": 387,
+        "stops": 163,
+        "allowed": 552,
+        "exp": 54270
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00437",
+      "teamId": "TOK",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 69,
+      "ratingEnd": 69,
+      "rs": {
+        "g": 30,
+        "pts": 167,
+        "def": 336,
+        "stops": 142,
+        "allowed": 493,
+        "exp": 47277
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00438",
+      "teamId": "TOK",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 70,
+      "ratingEnd": 70,
+      "rs": {
+        "g": 30,
+        "pts": 256,
+        "def": 360,
+        "stops": 149,
+        "allowed": 519,
+        "exp": 49710
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00440",
+      "teamId": "TOK",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 80,
+      "ratingEnd": 80,
+      "rs": {
+        "g": 30,
+        "pts": 490,
+        "def": 308,
+        "stops": 151,
+        "allowed": 396,
+        "exp": 40431
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00442",
+      "teamId": "VIE",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 69,
+      "ratingEnd": 69,
+      "rs": {
+        "g": 30,
+        "pts": 214,
+        "def": 396,
+        "stops": 177,
+        "allowed": 551,
+        "exp": 55173
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00443",
+      "teamId": "VIE",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 77,
+      "ratingEnd": 77,
+      "rs": {
+        "g": 30,
+        "pts": 482,
+        "def": 350,
+        "stops": 158,
+        "allowed": 461,
+        "exp": 47637
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00444",
+      "teamId": "VIE",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 85,
+      "ratingEnd": 85,
+      "rs": {
+        "g": 30,
+        "pts": 732,
+        "def": 407,
+        "stops": 170,
+        "allowed": 585,
+        "exp": 57198
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00447",
+      "teamId": "WAR",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 74,
+      "ratingEnd": 74,
+      "rs": {
+        "g": 30,
+        "pts": 308,
+        "def": 392,
+        "stops": 174,
+        "allowed": 534,
+        "exp": 52062
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00448",
+      "teamId": "WAR",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 74,
+      "ratingEnd": 74,
+      "rs": {
+        "g": 30,
+        "pts": 314,
+        "def": 375,
+        "stops": 152,
+        "allowed": 553,
+        "exp": 50937
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00449",
+      "teamId": "WAR",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 79,
+      "ratingEnd": 79,
+      "rs": {
+        "g": 30,
+        "pts": 501,
+        "def": 384,
+        "stops": 154,
+        "allowed": 563,
+        "exp": 52539
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00450",
+      "teamId": "WAR",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 79,
+      "ratingEnd": 79,
+      "rs": {
+        "g": 30,
+        "pts": 470,
+        "def": 342,
+        "stops": 149,
+        "allowed": 468,
+        "exp": 47550
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00451",
+      "teamId": "ZAG",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 67,
+      "ratingEnd": 67,
+      "rs": {
+        "g": 30,
+        "pts": 115,
+        "def": 323,
+        "stops": 120,
+        "allowed": 519,
+        "exp": 45396
+      },
+      "po": {
+        "g": 10,
+        "pts": 30,
+        "def": 88,
+        "stops": 33,
+        "allowed": 141,
+        "exp": 13377
+      }
+    },
+    {
+      "playerId": "p00452",
+      "teamId": "ZAG",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 80,
+      "ratingEnd": 80,
+      "rs": {
+        "g": 30,
+        "pts": 448,
+        "def": 426,
+        "stops": 191,
+        "allowed": 582,
+        "exp": 59823
+      },
+      "po": {
+        "g": 10,
+        "pts": 143,
+        "def": 170,
+        "stops": 71,
+        "allowed": 242,
+        "exp": 25842
+      }
+    },
+    {
+      "playerId": "p00453",
+      "teamId": "ZAG",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 85,
+      "ratingEnd": 85,
+      "rs": {
+        "g": 30,
+        "pts": 554,
+        "def": 354,
+        "stops": 154,
+        "allowed": 489,
+        "exp": 48729
+      },
+      "po": {
+        "g": 10,
+        "pts": 183,
+        "def": 142,
+        "stops": 55,
+        "allowed": 211,
+        "exp": 21000
+      }
+    },
+    {
+      "playerId": "p00454",
+      "teamId": "ZAG",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 80,
+      "ratingEnd": 80,
+      "rs": {
+        "g": 30,
+        "pts": 503,
+        "def": 424,
+        "stops": 190,
+        "allowed": 575,
+        "exp": 57771
+      },
+      "po": {
+        "g": 10,
+        "pts": 142,
+        "def": 121,
+        "stops": 56,
+        "allowed": 156,
+        "exp": 16935
+      }
+    },
+    {
+      "playerId": "p00455",
+      "teamId": "ZUR",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 96,
+      "ratingEnd": 96,
+      "rs": {
+        "g": 30,
+        "pts": 1047,
+        "def": 355,
+        "stops": 154,
+        "allowed": 486,
+        "exp": 52443
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00458",
+      "teamId": "ZUR",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 65,
+      "ratingEnd": 65,
+      "rs": {
+        "g": 30,
+        "pts": 67,
+        "def": 323,
+        "stops": 137,
+        "allowed": 477,
+        "exp": 47571
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00516",
+      "teamId": "SALZ",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 87,
+      "ratingEnd": 87,
+      "rs": {
+        "g": 30,
+        "pts": 603,
+        "def": 416,
+        "stops": 182,
+        "allowed": 586,
+        "exp": 61878
+      },
+      "po": {
+        "g": 6,
+        "pts": 120,
+        "def": 55,
+        "stops": 25,
+        "allowed": 76,
+        "exp": 8403
+      }
+    },
+    {
+      "playerId": "p00517",
+      "teamId": "SALZ",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 75,
+      "ratingEnd": 75,
+      "rs": {
+        "g": 30,
+        "pts": 292,
+        "def": 274,
+        "stops": 112,
+        "allowed": 411,
+        "exp": 39483
+      },
+      "po": {
+        "g": 6,
+        "pts": 57,
+        "def": 63,
+        "stops": 22,
+        "allowed": 103,
+        "exp": 9759
+      }
+    },
+    {
+      "playerId": "p00531",
+      "teamId": "MUN",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 75,
+      "ratingEnd": 75,
+      "rs": {
+        "g": 30,
+        "pts": 288,
+        "def": 367,
+        "stops": 153,
+        "allowed": 537,
+        "exp": 50061
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00536",
+      "teamId": "TOK",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 77,
+      "ratingEnd": 77,
+      "rs": {
+        "g": 30,
+        "pts": 475,
+        "def": 414,
+        "stops": 172,
+        "allowed": 604,
+        "exp": 57252
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00537",
+      "teamId": "MUN",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 82,
+      "ratingEnd": 82,
+      "rs": {
+        "g": 30,
+        "pts": 526,
+        "def": 332,
+        "stops": 146,
+        "allowed": 455,
+        "exp": 44820
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00553",
+      "teamId": "OTT",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 81,
+      "ratingEnd": 81,
+      "rs": {
+        "g": 30,
+        "pts": 439,
+        "def": 328,
+        "stops": 143,
+        "allowed": 457,
+        "exp": 48576
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00556",
+      "teamId": "IST",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 67,
+      "ratingEnd": 67,
+      "rs": {
+        "g": 30,
+        "pts": 189,
+        "def": 369,
+        "stops": 157,
+        "allowed": 534,
+        "exp": 47034
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00565",
+      "teamId": "SHAN",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 66,
+      "ratingEnd": 66,
+      "rs": {
+        "g": 30,
+        "pts": 178,
+        "def": 359,
+        "stops": 134,
+        "allowed": 570,
+        "exp": 47391
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00574",
+      "teamId": "PAR",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 69,
+      "ratingEnd": 69,
+      "rs": {
+        "g": 30,
+        "pts": 161,
+        "def": 371,
+        "stops": 133,
+        "allowed": 594,
+        "exp": 49932
+      },
+      "po": {
+        "g": 11,
+        "pts": 56,
+        "def": 138,
+        "stops": 54,
+        "allowed": 211,
+        "exp": 19674
+      }
+    },
+    {
+      "playerId": "p00575",
+      "teamId": "MAN",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 89,
+      "ratingEnd": 89,
+      "rs": {
+        "g": 30,
+        "pts": 717,
+        "def": 365,
+        "stops": 161,
+        "allowed": 498,
+        "exp": 50325
+      },
+      "po": {
+        "g": 10,
+        "pts": 238,
+        "def": 123,
+        "stops": 55,
+        "allowed": 164,
+        "exp": 17934
+      }
+    },
+    {
+      "playerId": "p00588",
+      "teamId": "JOH",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 85,
+      "ratingEnd": 85,
+      "rs": {
+        "g": 30,
+        "pts": 667,
+        "def": 393,
+        "stops": 165,
+        "allowed": 556,
+        "exp": 55857
+      },
+      "po": {
+        "g": 13,
+        "pts": 241,
+        "def": 155,
+        "stops": 66,
+        "allowed": 223,
+        "exp": 22857
+      }
+    },
+    {
+      "playerId": "p00590",
+      "teamId": "FRAN",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 78,
+      "ratingEnd": 78,
+      "rs": {
+        "g": 30,
+        "pts": 554,
+        "def": 388,
+        "stops": 173,
+        "allowed": 518,
+        "exp": 49188
+      },
+      "po": {
+        "g": 17,
+        "pts": 259,
+        "def": 242,
+        "stops": 102,
+        "allowed": 341,
+        "exp": 33108
+      }
+    },
+    {
+      "playerId": "p00597",
+      "teamId": "WAR",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 86,
+      "ratingEnd": 86,
+      "rs": {
+        "g": 30,
+        "pts": 796,
+        "def": 317,
+        "stops": 149,
+        "allowed": 415,
+        "exp": 42549
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00600",
+      "teamId": "BER",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 67,
+      "ratingEnd": 67,
+      "rs": {
+        "g": 30,
+        "pts": 96,
+        "def": 278,
+        "stops": 116,
+        "allowed": 405,
+        "exp": 39936
+      },
+      "po": {
+        "g": 12,
+        "pts": 44,
+        "def": 111,
+        "stops": 50,
+        "allowed": 157,
+        "exp": 15858
+      }
+    },
+    {
+      "playerId": "p00610",
+      "teamId": "OMA",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 72,
+      "ratingEnd": 72,
+      "rs": {
+        "g": 30,
+        "pts": 316,
+        "def": 317,
+        "stops": 141,
+        "allowed": 441,
+        "exp": 40335
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00626",
+      "teamId": "PAR",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 91,
+      "ratingEnd": 91,
+      "rs": {
+        "g": 30,
+        "pts": 887,
+        "def": 285,
+        "stops": 134,
+        "allowed": 364,
+        "exp": 37539
+      },
+      "po": {
+        "g": 11,
+        "pts": 320,
+        "def": 77,
+        "stops": 46,
+        "allowed": 76,
+        "exp": 9693
+      }
+    },
+    {
+      "playerId": "p00628",
+      "teamId": "IST",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 82,
+      "ratingEnd": 82,
+      "rs": {
+        "g": 30,
+        "pts": 813,
+        "def": 389,
+        "stops": 193,
+        "allowed": 483,
+        "exp": 51174
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00630",
+      "teamId": "BEI",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 69,
+      "ratingEnd": 69,
+      "rs": {
+        "g": 30,
+        "pts": 197,
+        "def": 300,
+        "stops": 124,
+        "allowed": 422,
+        "exp": 41850
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00646",
+      "teamId": "MUM",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 77,
+      "ratingEnd": 77,
+      "rs": {
+        "g": 30,
+        "pts": 396,
+        "def": 357,
+        "stops": 145,
+        "allowed": 529,
+        "exp": 49584
+      },
+      "po": {
+        "g": 6,
+        "pts": 76,
+        "def": 81,
+        "stops": 32,
+        "allowed": 129,
+        "exp": 12918
+      }
+    },
+    {
+      "playerId": "p00649",
+      "teamId": "MC",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 82,
+      "ratingEnd": 82,
+      "rs": {
+        "g": 30,
+        "pts": 775,
+        "def": 413,
+        "stops": 186,
+        "allowed": 556,
+        "exp": 56889
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00650",
+      "teamId": "SP",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 71,
+      "ratingEnd": 71,
+      "rs": {
+        "g": 30,
+        "pts": 274,
+        "def": 282,
+        "stops": 122,
+        "allowed": 400,
+        "exp": 38136
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00653",
+      "teamId": "TAM",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 85,
+      "ratingEnd": 85,
+      "rs": {
+        "g": 30,
+        "pts": 699,
+        "def": 400,
+        "stops": 204,
+        "allowed": 489,
+        "exp": 52080
+      },
+      "po": {
+        "g": 7,
+        "pts": 139,
+        "def": 123,
+        "stops": 56,
+        "allowed": 172,
+        "exp": 18234
+      }
+    },
+    {
+      "playerId": "p00663",
+      "teamId": "BRUS",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 66,
+      "ratingEnd": 66,
+      "rs": {
+        "g": 30,
+        "pts": 124,
+        "def": 343,
+        "stops": 136,
+        "allowed": 512,
+        "exp": 45810
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00666",
+      "teamId": "IST",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 69,
+      "ratingEnd": 69,
+      "rs": {
+        "g": 30,
+        "pts": 223,
+        "def": 338,
+        "stops": 135,
+        "allowed": 508,
+        "exp": 43962
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00673",
+      "teamId": "DUB",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 72,
+      "ratingEnd": 72,
+      "rs": {
+        "g": 30,
+        "pts": 241,
+        "def": 381,
+        "stops": 145,
+        "allowed": 581,
+        "exp": 51597
+      },
+      "po": {
+        "g": 5,
+        "pts": 29,
+        "def": 56,
+        "stops": 19,
+        "allowed": 100,
+        "exp": 7938
+      }
+    },
+    {
+      "playerId": "p00685",
+      "teamId": "VIE",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 82,
+      "ratingEnd": 82,
+      "rs": {
+        "g": 30,
+        "pts": 644,
+        "def": 356,
+        "stops": 149,
+        "allowed": 518,
+        "exp": 49938
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00688",
+      "teamId": "VIE",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 70,
+      "ratingEnd": 70,
+      "rs": {
+        "g": 30,
+        "pts": 228,
+        "def": 296,
+        "stops": 118,
+        "allowed": 448,
+        "exp": 39945
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00690",
+      "teamId": "LIS",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 87,
+      "ratingEnd": 87,
+      "rs": {
+        "g": 30,
+        "pts": 534,
+        "def": 401,
+        "stops": 149,
+        "allowed": 628,
+        "exp": 59613
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00693",
+      "teamId": "ROME",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 76,
+      "ratingEnd": 76,
+      "rs": {
+        "g": 30,
+        "pts": 273,
+        "def": 333,
+        "stops": 126,
+        "allowed": 519,
+        "exp": 47748
+      },
+      "po": {
+        "g": 19,
+        "pts": 179,
+        "def": 167,
+        "stops": 68,
+        "allowed": 240,
+        "exp": 25248
+      }
+    },
+    {
+      "playerId": "p00696",
+      "teamId": "OMA",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 84,
+      "ratingEnd": 84,
+      "rs": {
+        "g": 30,
+        "pts": 953,
+        "def": 406,
+        "stops": 199,
+        "allowed": 498,
+        "exp": 52941
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00697",
+      "teamId": "EDM",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 72,
+      "ratingEnd": 72,
+      "rs": {
+        "g": 30,
+        "pts": 284,
+        "def": 361,
+        "stops": 128,
+        "allowed": 593,
+        "exp": 53448
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00699",
+      "teamId": "EDI",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 66,
+      "ratingEnd": 66,
+      "rs": {
+        "g": 30,
+        "pts": 111,
+        "def": 397,
+        "stops": 155,
+        "allowed": 608,
+        "exp": 51090
+      },
+      "po": {
+        "g": 13,
+        "pts": 68,
+        "def": 163,
+        "stops": 60,
+        "allowed": 260,
+        "exp": 22842
+      }
+    },
+    {
+      "playerId": "p00700",
+      "teamId": "ZUR",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 92,
+      "ratingEnd": 92,
+      "rs": {
+        "g": 30,
+        "pts": 816,
+        "def": 434,
+        "stops": 200,
+        "allowed": 579,
+        "exp": 65967
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00708",
+      "teamId": "OMA",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 72,
+      "ratingEnd": 72,
+      "rs": {
+        "g": 30,
+        "pts": 354,
+        "def": 404,
+        "stops": 169,
+        "allowed": 577,
+        "exp": 52398
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00712",
+      "teamId": "DUB",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 72,
+      "ratingEnd": 72,
+      "rs": {
+        "g": 30,
+        "pts": 209,
+        "def": 347,
+        "stops": 143,
+        "allowed": 497,
+        "exp": 47415
+      },
+      "po": {
+        "g": 5,
+        "pts": 35,
+        "def": 64,
+        "stops": 29,
+        "allowed": 93,
+        "exp": 9945
+      }
+    },
+    {
+      "playerId": "p00713",
+      "teamId": "TAM",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 80,
+      "ratingEnd": 80,
+      "rs": {
+        "g": 30,
+        "pts": 504,
+        "def": 380,
+        "stops": 165,
+        "allowed": 537,
+        "exp": 49239
+      },
+      "po": {
+        "g": 7,
+        "pts": 124,
+        "def": 131,
+        "stops": 55,
+        "allowed": 190,
+        "exp": 18228
+      }
+    },
+    {
+      "playerId": "p00718",
+      "teamId": "SHAN",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 85,
+      "ratingEnd": 85,
+      "rs": {
+        "g": 30,
+        "pts": 843,
+        "def": 403,
+        "stops": 178,
+        "allowed": 540,
+        "exp": 55245
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00720",
+      "teamId": "SYD",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 88,
+      "ratingEnd": 88,
+      "rs": {
+        "g": 30,
+        "pts": 827,
+        "def": 398,
+        "stops": 201,
+        "allowed": 478,
+        "exp": 54621
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00721",
+      "teamId": "MIL",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 75,
+      "ratingEnd": 75,
+      "rs": {
+        "g": 30,
+        "pts": 263,
+        "def": 287,
+        "stops": 105,
+        "allowed": 457,
+        "exp": 41112
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00737",
+      "teamId": "MAN",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 72,
+      "ratingEnd": 72,
+      "rs": {
+        "g": 30,
+        "pts": 236,
+        "def": 328,
+        "stops": 147,
+        "allowed": 436,
+        "exp": 43248
+      },
+      "po": {
+        "g": 10,
+        "pts": 84,
+        "def": 87,
+        "stops": 38,
+        "allowed": 121,
+        "exp": 11085
+      }
+    },
+    {
+      "playerId": "p00738",
+      "teamId": "MOS",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 70,
+      "ratingEnd": 70,
+      "rs": {
+        "g": 30,
+        "pts": 147,
+        "def": 363,
+        "stops": 134,
+        "allowed": 577,
+        "exp": 53997
+      },
+      "po": {
+        "g": 11,
+        "pts": 49,
+        "def": 145,
+        "stops": 51,
+        "allowed": 237,
+        "exp": 21600
+      }
+    },
+    {
+      "playerId": "p00746",
+      "teamId": "ZUR",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 83,
+      "ratingEnd": 83,
+      "rs": {
+        "g": 30,
+        "pts": 580,
+        "def": 354,
+        "stops": 135,
+        "allowed": 538,
+        "exp": 51525
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00767",
+      "teamId": "ROT",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 68,
+      "ratingEnd": 68,
+      "rs": {
+        "g": 30,
+        "pts": 174,
+        "def": 313,
+        "stops": 119,
+        "allowed": 475,
+        "exp": 41874
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00770",
+      "teamId": "LIS",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 73,
+      "ratingEnd": 73,
+      "rs": {
+        "g": 30,
+        "pts": 166,
+        "def": 329,
+        "stops": 132,
+        "allowed": 492,
+        "exp": 48006
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00788",
+      "teamId": "OTT",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 75,
+      "ratingEnd": 75,
+      "rs": {
+        "g": 30,
+        "pts": 247,
+        "def": 362,
+        "stops": 125,
+        "allowed": 594,
+        "exp": 53220
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00798",
+      "teamId": "BEL",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 87,
+      "ratingEnd": 87,
+      "rs": {
+        "g": 30,
+        "pts": 667,
+        "def": 400,
+        "stops": 171,
+        "allowed": 563,
+        "exp": 55773
+      },
+      "po": {
+        "g": 18,
+        "pts": 427,
+        "def": 273,
+        "stops": 124,
+        "allowed": 378,
+        "exp": 40914
+      }
+    },
+    {
+      "playerId": "p00833",
+      "teamId": "BARC",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 73,
+      "ratingEnd": 73,
+      "rs": {
+        "g": 30,
+        "pts": 322,
+        "def": 383,
+        "stops": 157,
+        "allowed": 549,
+        "exp": 51969
+      },
+      "po": {
+        "g": 5,
+        "pts": 41,
+        "def": 54,
+        "stops": 28,
+        "allowed": 64,
+        "exp": 7437
+      }
+    },
+    {
+      "playerId": "p00837",
+      "teamId": "MOS",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 79,
+      "ratingEnd": 79,
+      "rs": {
+        "g": 30,
+        "pts": 370,
+        "def": 352,
+        "stops": 135,
+        "allowed": 536,
+        "exp": 52536
+      },
+      "po": {
+        "g": 11,
+        "pts": 125,
+        "def": 125,
+        "stops": 54,
+        "allowed": 182,
+        "exp": 18711
+      }
+    },
+    {
+      "playerId": "p00841",
+      "teamId": "GLAS",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 78,
+      "ratingEnd": 78,
+      "rs": {
+        "g": 30,
+        "pts": 428,
+        "def": 349,
+        "stops": 165,
+        "allowed": 456,
+        "exp": 43440
+      },
+      "po": {
+        "g": 7,
+        "pts": 78,
+        "def": 111,
+        "stops": 40,
+        "allowed": 183,
+        "exp": 16257
+      }
+    },
+    {
+      "playerId": "p00857",
+      "teamId": "STP",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 78,
+      "ratingEnd": 78,
+      "rs": {
+        "g": 30,
+        "pts": 654,
+        "def": 369,
+        "stops": 155,
+        "allowed": 543,
+        "exp": 51927
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00862",
+      "teamId": "ACK",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 75,
+      "ratingEnd": 75,
+      "rs": {
+        "g": 30,
+        "pts": 507,
+        "def": 317,
+        "stops": 126,
+        "allowed": 480,
+        "exp": 41469
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00872",
+      "teamId": "TAM",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 85,
+      "ratingEnd": 85,
+      "rs": {
+        "g": 30,
+        "pts": 709,
+        "def": 322,
+        "stops": 139,
+        "allowed": 443,
+        "exp": 41367
+      },
+      "po": {
+        "g": 7,
+        "pts": 180,
+        "def": 61,
+        "stops": 31,
+        "allowed": 72,
+        "exp": 7518
+      }
+    },
+    {
+      "playerId": "p00874",
+      "teamId": "NAP",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 80,
+      "ratingEnd": 80,
+      "rs": {
+        "g": 30,
+        "pts": 588,
+        "def": 395,
+        "stops": 182,
+        "allowed": 529,
+        "exp": 54060
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00880",
+      "teamId": "SP",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 81,
+      "ratingEnd": 81,
+      "rs": {
+        "g": 30,
+        "pts": 674,
+        "def": 413,
+        "stops": 184,
+        "allowed": 555,
+        "exp": 58002
+      },
+      "po": null
+    },
+    {
+      "playerId": "p00930",
+      "teamId": "PAR",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 95,
+      "ratingEnd": 95,
+      "rs": {
+        "g": 30,
+        "pts": 935,
+        "def": 357,
+        "stops": 164,
+        "allowed": 472,
+        "exp": 49692
+      },
+      "po": {
+        "g": 11,
+        "pts": 322,
+        "def": 143,
+        "stops": 59,
+        "allowed": 210,
+        "exp": 22557
+      }
+    },
+    {
+      "playerId": "p00976",
+      "teamId": "BEI",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 65,
+      "ratingEnd": 65,
+      "rs": {
+        "g": 30,
+        "pts": 101,
+        "def": 336,
+        "stops": 123,
+        "allowed": 524,
+        "exp": 44109
+      },
+      "po": null
+    },
+    {
+      "playerId": "p01287",
+      "teamId": "SALZ",
+      "stint": 1,
+      "position": "SG",
+      "ratingStart": 68,
+      "ratingEnd": 68,
+      "rs": {
+        "g": 30,
+        "pts": 124,
+        "def": 344,
+        "stops": 136,
+        "allowed": 513,
+        "exp": 50208
+      },
+      "po": {
+        "g": 6,
+        "pts": 20,
+        "def": 81,
+        "stops": 23,
+        "allowed": 152,
+        "exp": 12264
+      }
+    },
+    {
+      "playerId": "p01380",
+      "teamId": "FRAN",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 67,
+      "ratingEnd": 67,
+      "rs": {
+        "g": 30,
+        "pts": 161,
+        "def": 307,
+        "stops": 129,
+        "allowed": 440,
+        "exp": 38265
+      },
+      "po": {
+        "g": 17,
+        "pts": 103,
+        "def": 211,
+        "stops": 78,
+        "allowed": 329,
+        "exp": 29268
+      }
+    },
+    {
+      "playerId": "p01386",
+      "teamId": "LON",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 79,
+      "ratingEnd": 79,
+      "rs": {
+        "g": 30,
+        "pts": 353,
+        "def": 351,
+        "stops": 135,
+        "allowed": 540,
+        "exp": 52044
+      },
+      "po": null
+    },
+    {
+      "playerId": "p01397",
+      "teamId": "ATH",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 76,
+      "ratingEnd": 76,
+      "rs": {
+        "g": 30,
+        "pts": 613,
+        "def": 408,
+        "stops": 178,
+        "allowed": 572,
+        "exp": 53241
+      },
+      "po": null
+    },
+    {
+      "playerId": "p01427",
+      "teamId": "BEI",
+      "stint": 1,
+      "position": "PF",
+      "ratingStart": 73,
+      "ratingEnd": 73,
+      "rs": {
+        "g": 30,
+        "pts": 317,
+        "def": 392,
+        "stops": 157,
+        "allowed": 588,
+        "exp": 53916
+      },
+      "po": null
+    },
+    {
+      "playerId": "p01544",
+      "teamId": "BRUS",
+      "stint": 1,
+      "position": "PG",
+      "ratingStart": 66,
+      "ratingEnd": 66,
+      "rs": {
+        "g": 30,
+        "pts": 116,
+        "def": 285,
+        "stops": 111,
+        "allowed": 443,
+        "exp": 37272
+      },
+      "po": null
+    },
+    {
+      "playerId": "p01840",
+      "teamId": "HAM",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 68,
+      "ratingEnd": 68,
+      "rs": {
+        "g": 30,
+        "pts": 124,
+        "def": 371,
+        "stops": 139,
+        "allowed": 586,
+        "exp": 55434
+      },
+      "po": null
+    },
+    {
+      "playerId": "p01841",
+      "teamId": "STP",
+      "stint": 1,
+      "position": "SF",
+      "ratingStart": 65,
+      "ratingEnd": 65,
+      "rs": {
+        "g": 30,
+        "pts": 172,
+        "def": 356,
+        "stops": 132,
+        "allowed": 563,
+        "exp": 50004
+      },
+      "po": null
+    },
+    {
+      "playerId": "p01884",
+      "teamId": "BARC",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 66,
+      "ratingEnd": 66,
+      "rs": {
+        "g": 30,
+        "pts": 123,
+        "def": 323,
+        "stops": 131,
+        "allowed": 484,
+        "exp": 44328
+      },
+      "po": {
+        "g": 5,
+        "pts": 7,
+        "def": 58,
+        "stops": 26,
+        "allowed": 79,
+        "exp": 8934
+      }
+    },
+    {
+      "playerId": "p01891",
+      "teamId": "EDM",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 65,
+      "ratingEnd": 65,
+      "rs": {
+        "g": 30,
+        "pts": 87,
+        "def": 307,
+        "stops": 106,
+        "allowed": 509,
+        "exp": 45027
+      },
+      "po": null
+    },
+    {
+      "playerId": "p01898",
+      "teamId": "MC",
+      "stint": 1,
+      "position": "C",
+      "ratingStart": 65,
+      "ratingEnd": 65,
+      "rs": {
+        "g": 30,
+        "pts": 117,
+        "def": 305,
+        "stops": 122,
+        "allowed": 450,
+        "exp": 40596
+      },
+      "po": null
+    }
+  ]
+}

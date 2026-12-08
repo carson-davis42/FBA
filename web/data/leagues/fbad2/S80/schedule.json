@@ -1,7 +1,7 @@
 {
   "league": "fbad2",
   "season": 80,
-  "locked": false,
+  "locked": true,
   "games": [
     {
       "gameNo": 1,
