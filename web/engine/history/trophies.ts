@@ -5,6 +5,8 @@ export const TROPHY_AWARDS = ['MVP', 'ROTY', 'PPK', 'LP', 'MC', 'DPOY', 'MIP'] a
 
 export interface TrophyCase {
   championships: number[]; finals: number[]; confTitles: number[]; tournaments: number[];
+  /** Regular-season division champions (S80 on): the season, the division and the record. */
+  divisionTitles: { season: number; division: string; w: number; l: number }[];
   awards: { award: string; playerId: string; season: number }[];
   hallOfFamers: { name: string; playerId: string | null; season: string }[];
 }
@@ -23,6 +25,7 @@ export function trophyCase(teamId: string, input: TrophyInput): TrophyCase {
   const confTitles: number[] = [];
   const tournaments: number[] = [];
   const awards: TrophyCase['awards'] = [];
+  const divisionTitles: TrophyCase['divisionTitles'] = [];
 
   for (const s of input.summaries.filter(x => x.league === 'fba')) {
     const final = s.champions.find(c => c.title === 'FBA Champion');
@@ -38,6 +41,10 @@ export function trophyCase(teamId: string, input: TrophyInput): TrophyCase {
       if ([s.confChampions.E, s.confChampions.W].some(n => idOf(input, n, s.season) === teamId)) confTitles.push(s.season);
     } else if ((s.standings ?? []).some(r => r.rank === 1 && idOf(input, r.name, s.season, r.teamId) === teamId)) {
       confTitles.push(s.season);
+    }
+
+    for (const r of s.standings ?? []) {
+      if (r.divisionRank === 1 && r.division && idOf(input, r.name, s.season, r.teamId) === teamId) divisionTitles.push({ season: s.season, division: r.division, w: r.w, l: r.l });
     }
 
     const played = (s.standings ?? []).filter(r => r.playoff !== null);
@@ -77,6 +84,7 @@ export function trophyCase(teamId: string, input: TrophyInput): TrophyCase {
     finals: uniqueAscending(finals),
     confTitles: uniqueAscending(confTitles),
     tournaments: uniqueAscending(tournaments),
+    divisionTitles: divisionTitles.sort((a, b) => a.season - b.season),
     awards,
     hallOfFamers,
   };

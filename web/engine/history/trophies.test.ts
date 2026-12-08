@@ -41,7 +41,7 @@ const input: TrophyInput = { summaries: [s79, s20, s60], teams, franchises, hall
 describe('trophyCase', () => {
   it('derives the San Antonio case', () => {
     expect(trophyCase('SAS', input)).toEqual({
-      championships: [20, 79], finals: [20, 79], confTitles: [20, 79], tournaments: [60, 79],
+      championships: [20, 79], finals: [20, 79], confTitles: [20, 79], tournaments: [60, 79], divisionTitles: [],
       awards: [{ award: 'MVP', playerId: 'p00001', season: 20 }],
       hallOfFamers: [{ name: 'Old Timer', playerId: null, season: 'S30' }],
     });
@@ -63,6 +63,18 @@ describe('trophyCase', () => {
     const s = { ...base, season: 70, champions: [], bracket: { seeds: [{ seed: 1, teams: ['MON'] }], series: [] } } as unknown as SummaryFile;
     expect(trophyCase('MON', { ...input, summaries: [s] }).tournaments).toEqual([70]);
     expect(trophyCase('SAS', { ...input, summaries: [s] }).tournaments).toEqual([]);
+  });
+
+  it('lists the regular-season division titles from the division places the summaries record', () => {
+    const row = (teamId: string, name: string, division: string, divisionRank: number, w: number) =>
+      ({ teamId, name, group: 'W', rank: divisionRank, w, l: 84 - w, confW: null, confL: null, diff: null, marker: null, division, divisionRank, seed: null, playoff: null });
+    const s80 = { ...base, season: 80, champions: [], standings: [row('SAS', 'San Antonio Spirits', 'GU', 1, 60), row('MON', 'Montreal Chevaliers', 'AT', 2, 50)] } as SummaryFile;
+    const s81 = { ...base, season: 81, champions: [], standings: [row('SAS', 'San Antonio Spirits', 'GU', 1, 58)] } as SummaryFile;
+    expect(trophyCase('SAS', { ...input, summaries: [s81, s80, s79] }).divisionTitles).toEqual([
+      { season: 80, division: 'GU', w: 60, l: 24 }, { season: 81, division: 'GU', w: 58, l: 26 },
+    ]);
+    expect(trophyCase('MON', { ...input, summaries: [s80] }).divisionTitles).toEqual([]);
+    expect(trophyCase('SAS', input).divisionTitles).toEqual([]);
   });
 
   it('ignores a rank-1 standing when conference champions are recorded', () => {

@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { seasonDefense } from '../awards/defense';
 import { mulberry32 } from '../d2/random';
 import { FINALS } from '../playoffs/bracket';
-import { finalsMvpCandidates, lockSeeds, pickFinalsMvp } from '../playoffs/moves';
-import { pickAllFinalsMvps, fullD2State, fullFbaState, playPlayoffs, regularSeasonDone } from '../playoffs/testFixtures';
+import { finalsMvpCandidates, lockSeeds, pickFinalsMvp, seasonStandings } from '../playoffs/moves';
+import { pickAllFinalsMvps, fullD2State, fullDivisionState, fullFbaState, playPlayoffs, regularSeasonDone } from '../playoffs/testFixtures';
 import { SummaryFile, type AllStarFile, type GameResult, type RatingPauseFile, type RostersFile } from '../shared/types';
 import { recordGames, simNextGames } from './moves';
 import { seasonWrites, type SeasonResult, type SeasonState } from './state';
@@ -110,6 +110,24 @@ describe('seasonRecord', () => {
     // regularSeasonDone saves no box scores, so every line comes from the 16 playoff teams' games.
     expect(rec.players).toHaveLength(80);
     expect(rec.players!.every(p => p.rs.g === 0 && p.po !== null && p.po.g > 0)).toBe(true);
+  });
+
+  it("records each team's division and finishing place there once the FBA plays in divisions", () => {
+    const plain = seasonRecord(fbaDone(), []);
+    expect(plain.standings!.some(r => r.division !== undefined)).toBe(false);
+    const s = pickAllFinalsMvps(playPlayoffs(ok(lockSeeds(regularSeasonDone(fullDivisionState()))).state, 5));
+    const rec = seasonRecord(s, []);
+    expect(SummaryFile.safeParse(rec).success).toBe(true);
+    const rows = rec.standings!;
+    expect(rows.every(r => r.division && r.divisionRank)).toBe(true);
+    const divisions = [...new Set(rows.map(r => r.division))];
+    expect(divisions).toHaveLength(4);
+    for (const d of divisions) {
+      const mine = rows.filter(r => r.division === d).map(r => r.divisionRank).sort((a, b) => a! - b!);
+      expect(mine).toEqual(Array.from({ length: mine.length }, (_, i) => i + 1));
+    }
+    // The champion of each division is its first team in the division standings.
+    for (const g of seasonStandings(s).groups) for (const d of g.divisions!) expect(rows.find(r => r.teamId === d.rows[0].teamId)!.divisionRank).toBe(1);
   });
 
   it('copies the All-Star results (FBA)', () => {

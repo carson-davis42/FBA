@@ -1250,6 +1250,9 @@ export const SummaryStanding = z.object({
   confL: pts.nullable(),
   diff: int.nullable(),
   marker: z.enum(['*', 'x', 'n']).nullable(),
+  /** FBA from S80: the team's division and its finishing place there (1 = the division's regular-season champion). */
+  division: z.string().min(1).optional(),
+  divisionRank: int.positive().optional(),
   seed: int.min(1).max(8).nullable(),
   /** The last round the team played; null = missed the playoffs. */
   playoff: z.object({ round: int.min(1).max(4), champion: z.boolean() }).strict().nullable(),
