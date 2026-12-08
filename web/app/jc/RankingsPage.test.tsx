@@ -95,8 +95,17 @@ describe('RankingsPage', () => {
     expect(screen.getByRole('option', { name: 'After day 1' })).toBeTruthy();
   });
 
-  it('says so when there are no rankings yet', async () => {
-    mount(jcUnstartedFixture());
-    expect(await screen.findByText('No rankings yet')).toBeTruthy();
+  it('projects the rankings from the rosters before the season starts, open spots as average walk-ons', async () => {
+    const s = jcUnstartedFixture();
+    const [first] = Object.keys(s.rosters.teams);
+    s.rosters.teams[first] = s.rosters.teams[first].map((e, i) => (i === 0 ? { ...e, playerId: null, rating: null } : { ...e, rating: 99 }));
+    mount(s);
+    expect(await screen.findByText(/Projected preseason rankings/)).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Projected Top 25' })).toBeTruthy();
+    const top = document.querySelector('table[aria-label="Projected rankings"] tbody tr')!;
+    expect(top.textContent).toContain(s.teams.teams.find(t => t.teamId === first)!.name);
+    expect(bodyRows()).toHaveLength(25);
+    fireEvent.click(screen.getByRole('checkbox'));
+    expect(bodyRows()).toHaveLength(s.teams.teams.length);
   });
 });

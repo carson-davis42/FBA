@@ -137,3 +137,21 @@ export function pollRanks(snapshots: { order: string[] }[] | undefined | null, t
   const latest = snapshots?.[snapshots.length - 1];
   return new Map((latest?.order ?? []).slice(0, top).map((teamId, i) => [teamId, i + 1]));
 }
+
+/** What an open spot is expected to be worth: the conference's walk-on base plus the middle of its 0-12 roll. */
+export const expectedWalkOn = (base: number): number => base + 6;
+
+/** A team's rating with each open spot counted as an average walk-on of its conference (`base`, see walkOnBase). */
+export function projectedRating(roster: RosterEntry[], base: number): number {
+  return teamRating(roster.map(e => (e.playerId === null ? { ...e, rating: expectedWalkOn(base) } : e)));
+}
+
+/**
+ * Before the season starts (no poll yet): every team best first by `projectedRating`, ties by team id. Worked out from the rosters as they
+ * stand, so it moves whenever a player joins or leaves a team; the open spots are filled with walk-ons when the season starts.
+ */
+export function projectedRankings(teams: { teamId: string; base: number }[], rosters: Record<string, RosterEntry[]>): { teamId: string; rating: number; open: number }[] {
+  return teams
+    .map(t => ({ teamId: t.teamId, rating: projectedRating(rosters[t.teamId] ?? [], t.base), open: (rosters[t.teamId] ?? []).filter(e => e.playerId === null).length }))
+    .sort((a, b) => b.rating - a.rating || a.teamId.localeCompare(b.teamId));
+}

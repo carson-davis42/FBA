@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { dropped, rankChanges, receivingVotes, teamRating } from '../../engine/jc/rankings';
-import type { CalendarFile, Team } from '../../engine/shared/types';
+import { dropped, expectedWalkOn, projectedRankings, rankChanges, receivingVotes, teamRating } from '../../engine/jc/rankings';
+import { walkOnBase } from '../../engine/college/walkOns';
+import type { CalendarFile, RosterEntry, Team } from '../../engine/shared/types';
 import { useDoc } from '../api';
 import { PageHeader } from '../components/PageHeader';
 import { TeamName } from '../components/TeamName';
@@ -23,7 +24,7 @@ export function RankingsPage() {
   const title = state.schedule ? `S${season} FBAJC` : 'Rankings';
 
   const snaps = state.rankings?.snapshots ?? [];
-  if (snaps.length === 0) return <section className="jc-page"><PageHeader kicker={kicker} title={title} /><p className="muted">No rankings yet</p></section>;
+  if (snaps.length === 0) return <ProjectedRankings title={title} kicker={kicker} season={season} teams={state.teams.teams} rosters={state.rosters.teams} />;
 
   const idx = pickedDay !== null && snaps.some(s => s.afterDay === pickedDay) ? snaps.findIndex(s => s.afterDay === pickedDay) : snaps.length - 1;
   const snap = snaps[idx];
@@ -88,6 +89,56 @@ export function RankingsPage() {
             {votes.map((v, i) => <span key={v.teamId}>{i > 0 && ', '}{byId.get(v.teamId)?.name ?? v.teamId} {v.votes}</span>)}
           </p>
         )}
+      </section>
+    </section>
+  );
+}
+
+/**
+ * Before the FBAJC season starts there is no poll: a projection from the rosters as they stand, each open spot counted as an average
+ * walk-on of the team's conference. It follows every commit and departure, and gives way to the real preseason poll when the season starts.
+ */
+function ProjectedRankings({ title, kicker, season, teams, rosters }: {
+  title: string; kicker: string; season: number; teams: Team[]; rosters: Record<string, RosterEntry[]>;
+}) {
+  const [all, setAll] = useState(false);
+  const byId = new Map<string, Team>(teams.map(t => [t.teamId, t]));
+  const ranked = projectedRankings(teams.map(t => ({ teamId: t.teamId, base: walkOnBase(t.group) })), rosters);
+  const open = ranked.reduce((n, r) => n + r.open, 0);
+  const order = all ? ranked : ranked.slice(0, 25);
+  return (
+    <section className="jc-page">
+      <PageHeader kicker={kicker} title={title} />
+      <p className="muted">
+        Projected preseason rankings. The season hasn't started, so {open === 1 ? '1 open spot counts' : `${open} open spots count`} as an average
+        walk-on of the conference ({expectedWalkOn(walkOnBase('B12'))} in the Big 12, ACC, Big East, SEC, Big Ten and Pac-12, {expectedWalkOn(walkOnBase('AAC'))} in
+        the AAC, A10 and MWC, {expectedWalkOn(walkOnBase(null))} elsewhere). The order moves as players join and leave teams, and the real rankings
+        replace it when the season starts.
+      </p>
+      <div className="jc-actions">
+        <label><input type="checkbox" checked={all} onChange={e => setAll(e.target.checked)} /> Show all {ranked.length}</label>
+      </div>
+      <section className="card">
+        <h2>{all ? 'Projected rankings' : 'Projected Top 25'}</h2>
+        <div className="table-wrap">
+          <table className="standings" aria-label="Projected rankings">
+            <thead><tr><th>#</th><th>Team</th><th>Conf</th><th>Open</th><th>Rating</th></tr></thead>
+            <tbody>
+              {order.map((r, i) => {
+                const t = byId.get(r.teamId);
+                return (
+                  <tr key={r.teamId}>
+                    <td>{i + 1}</td>
+                    <td>{t ? <TeamName team={t} season={season} to={`/league/fbajc/team/${r.teamId}`} /> : r.teamId}</td>
+                    <td>{t?.group ?? ''}</td>
+                    <td>{r.open || ''}</td>
+                    <td>{r.rating.toFixed(1)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </section>
     </section>
   );
