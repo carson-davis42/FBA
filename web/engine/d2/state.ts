@@ -1,5 +1,5 @@
 import type {
-  CalendarFile, D2DraftFile, D2PoolFile, PlayersFile, Position, RankingFile, ReservesFile, RostersFile, TransactionsFile,
+  CalendarFile, D2DraftFile, D2PoolFile, PlayersFile, Position, RankingFile, ReservesFile, RostersFile, TeamsFile, TransactionsFile,
 } from '../shared/types';
 
 /** Everything the D2 ratings reset, pool, and draft read and write for one season. */
@@ -20,6 +20,8 @@ export interface D2State {
   prevRatings: RankingFile | null;
   pool: D2PoolFile | null;
   draft: D2DraftFile | null;
+  /** The D2 clubs (read-only): transaction lines name a club by its abbreviation. Left out where it isn't loaded (then the id). */
+  teams?: TeamsFile | null;
 }
 
 export type D2DocKey = 'd2' | 'reserves' | 'd2Tx' | 'calendar' | 'ratings' | 'pool' | 'draft';

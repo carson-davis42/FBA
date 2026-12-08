@@ -3,22 +3,24 @@ import {
   autoRetirees, RETIRE_AGE, RETIREMENT_STEP, retirePlayers, retirementPool, unknownAges, type Retiree,
 } from '../../engine/offseason/retirement';
 import { calendarProblem } from '../../engine/season/moves';
-import type { CalendarFile } from '../../engine/shared/types';
+import type { CalendarFile, TeamsFile } from '../../engine/shared/types';
 import { useDoc, useSaving } from '../api';
 import { PageHeader } from '../components/PageHeader';
 import { commitDocs, newBatchId } from '../roster/commit';
 import { useRosterState } from '../roster/useRosterState';
 import './offseason.css';
 import { PlayerName } from '../components/PlayerName';
+import { teamAbbr } from '../../engine/shared/teamAbbr';
 
 const MIN_QUERY = 3;
 const MAX_RESULTS = 20;
-const place = (r: Retiree) => r.teamId ?? 'Reserves';
 const leagueName = (r: Retiree) => (r.league === 'fba' ? 'FBA' : 'D2');
 
 export function RetirementPage() {
   const { state, versions, error } = useRosterState();
   const calendar = useDoc<CalendarFile>('calendar.json');
+  const d2Teams = useDoc<TeamsFile>('leagues/fbad2/teams.json');
+  const place = (r: Retiree) => (r.teamId === null ? 'Reserves' : r.league === 'fbad2' ? teamAbbr(d2Teams.data, r.teamId) : r.teamId);
   const saving = useSaving();
   const [early, setEarly] = useState<string[]>([]);
   const [query, setQuery] = useState('');
@@ -49,7 +51,7 @@ export function RetirementPage() {
   const remove = (id: string) => setEarly(list => list.filter(x => x !== id));
   const retire = async () => {
     setActionError('');
-    const result = retirePlayers({ ...state, calendar: cal }, early, { batchId: newBatchId() });
+    const result = retirePlayers({ ...state, calendar: cal, d2Teams: d2Teams.data ?? null }, early, { batchId: newBatchId() });
     if (!result.ok) {
       setActionError(result.problems.join('; '));
       return;

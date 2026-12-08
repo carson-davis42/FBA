@@ -5,7 +5,7 @@ import {
 } from '../../engine/offseason/hallOfFame';
 import { calendarProblem, type WritesResult } from '../../engine/season/moves';
 import { rankCandidates } from '../../engine/offseason/deserving';
-import type { AwardCountsFile, CalendarFile, HallOfFameFile, HofCard, MetaFile, PlayerBiosFile, PlayersFile, TransactionsFile } from '../../engine/shared/types';
+import type { AwardCountsFile, CalendarFile, HallOfFameFile, HofCard, MetaFile, PlayerBiosFile, PlayersFile, TransactionsFile, TeamsFile } from '../../engine/shared/types';
 import { useDoc, useHistory, useSaving } from '../api';
 import { PageHeader } from '../components/PageHeader';
 import { SkippedWarning } from '../history/PlayerLink';
@@ -47,6 +47,7 @@ export function HallOfFamePage() {
   const tx = useDoc<TransactionsFile>(txPath);
   const bios = useDoc<PlayerBiosFile>('leagues/fba/playerBios.json');
   const counts = useDoc<AwardCountsFile>('leagues/fba/awardCounts.json');
+  const d2Teams = useDoc<TeamsFile>('leagues/fbad2/teams.json');
   const history = useHistory('fba');
   const saving = useSaving();
   const [picked, setPicked] = useState<string[]>([]);
@@ -147,7 +148,7 @@ export function HallOfFamePage() {
         <>
           <ul className="plain-list" aria-label="Candidates">
             {ranked.map(({ candidate: c, score }) => {
-              const card = prefillCard(c, summaries, bioOf(c.playerId), doc);
+              const card = prefillCard(c, summaries, bioOf(c.playerId), doc, d2Teams.data ?? null);
               return (
                 <li key={c.playerId}>
                   <label><input type="checkbox" aria-label={`Select ${c.name}`} checked={picked.includes(c.playerId)} onChange={() => toggle(picked, setPicked, c.playerId)} /> <strong>{c.name}</strong></label>{' '}
@@ -160,7 +161,7 @@ export function HallOfFamePage() {
           </ul>
           <p>
             <button className="btn" disabled={saving || picked.length === 0} onClick={() => {
-              const cards = ranked.filter(r => picked.includes(r.candidate.playerId)).map(r => prefillCard(r.candidate, summaries, bioOf(r.candidate.playerId), doc));
+              const cards = ranked.filter(r => picked.includes(r.candidate.playerId)).map(r => prefillCard(r.candidate, summaries, bioOf(r.candidate.playerId), doc, d2Teams.data ?? null));
               void run(addNominees(doc, cards)).then(ok => { if (ok) settle(); });
             }}>Add selected</button>
           </p>

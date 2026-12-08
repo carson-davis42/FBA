@@ -3,7 +3,8 @@ import { appendTx, type MoveContext } from '../roster/state';
 import { calendarProblem, type WritesResult } from '../season/moves';
 import { markStepDone } from '../shared/calendar';
 import { idForName, uniqueNameIndex } from '../shared/playerNames';
-import type { CalendarFile, HallOfFameFile, HofCard, PlayerBio, PlayersFile, RetiredInfo, SummaryFile, TransactionsFile } from '../shared/types';
+import type { CalendarFile, HallOfFameFile, HofCard, PlayerBio, PlayersFile, RetiredInfo, SummaryFile, TransactionsFile, TeamsFile } from '../shared/types';
+import { teamAbbr } from '../shared/teamAbbr';
 
 /** D17: the nominee list never holds more than this. */
 export const NOMINEE_CAP = 15;
@@ -58,9 +59,9 @@ export function candidates(hof: HallOfFameFile, players: PlayersFile): Candidate
  * Hall of Fame). With no career on record it falls back to the last team as "TEAM: …-S79", the start left for the
  * commissioner to fill in. A retiree with no bio also gets an "S<n> <award>" line per S1-S78 summary award.
  */
-export function prefillCard(c: Candidate, summaries: SummaryFile[], bio: PlayerBio | null, hof: HallOfFameFile | null): HofCard {
+export function prefillCard(c: Candidate, summaries: SummaryFile[], bio: PlayerBio | null, hof: HallOfFameFile | null, d2Teams: TeamsFile | null = null): HofCard {
   const { retired } = c;
-  const team = retired.league === 'fba' ? retired.teamId ?? '?' : `D2 ${retired.teamId ?? 'Reserves'}`;
+  const team = retired.league === 'fba' ? retired.teamId ?? '?' : `D2 ${retired.teamId === null ? 'Reserves' : teamAbbr(d2Teams, retired.teamId)}`;
   const lines = careerLines(liveCareer(bio, c.playerId, summaries, hof));
   if (lines.length === 0) lines.push(`${team}: …-S${retired.season}`);
   if (bio === null) {

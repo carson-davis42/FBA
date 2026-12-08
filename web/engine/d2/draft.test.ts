@@ -43,6 +43,14 @@ describe('makePick', () => {
     expect(onTheClock(r.state.draft)).toEqual({ pickNo: 2, teamId: 'BER' });
   });
 
+  it("names the club by its current abbreviation in the log", () => {
+    const teams = { league: 'fbad2' as const, teams: [{ teamId: 'BER', name: 'Berlin Bären BC', abbr: 'BBC', group: 'PL', logoFolder: null, badge: { bg: '#000', fg: '#fff' } }] };
+    const r = ok(makePick({ ...d2LockedState(), teams }, 'p00041', ctx));
+    expect(r.state.d2Tx.entries.at(-1)!.lines).toEqual(['D2 Draft #1: BBC selects SG-Kyron Smart']);
+    expect(r.label).toBe('D2 draft #1: BBC selects Kyron Smart');
+    expect(r.state.draft!.picks[0].teamId).toBe('BER');
+  });
+
   it("refuses a player the team can't take", () => {
     expect(makePick(d2LockedState(), 'p00044', ctx)).toEqual({
       ok: false, problems: ["Brycen Holcomb can't be drafted by BER: not in the draft pool at a position they need"],

@@ -4,6 +4,7 @@ import { markStepDone } from '../shared/calendar';
 import { D2_POSITION_SPOTS, type D2DraftFile, type D2PoolFile, type Position, type RosterEntry } from '../shared/types';
 import { shuffle, type Rng } from './random';
 import { d2Fail, d2Name, poolMembers, type D2Result, type D2State } from './state';
+import { teamAbbr } from '../shared/teamAbbr';
 
 /** The top this many at each position make the D2. */
 export const POOL_CUTOFF = D2_POSITION_SPOTS;
@@ -138,7 +139,7 @@ export function lockPool(state: D2State, ctx: MoveContext, rng: Rng, cutoff = PO
   const draft: D2DraftFile = { league: 'fbad2', season: state.season, locked: done, tickets, pool: draftPool, picks: [] };
   const d2Tx = appendTx(state.d2Tx, ctx, 'd2-pool', [...new Set(bumped.map(b => b.teamId))], [
     `D2 pool locked: ${draftPool.length} in the draft pool, ${bumped.length} bumped`,
-    ...bumped.map(b => `Bumped to Reserves: ${b.entry.position}-${d2Name(state, b.entry.playerId!)} (${b.teamId})`),
+    ...bumped.map(b => `Bumped to Reserves: ${b.entry.position}-${d2Name(state, b.entry.playerId!)} (${teamAbbr(state.teams, b.teamId)})`),
   ]);
   return {
     ok: true,
