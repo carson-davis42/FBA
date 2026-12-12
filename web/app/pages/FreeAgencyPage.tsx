@@ -25,6 +25,7 @@ import { useRosterState } from '../roster/useRosterState';
 import { useSeasonPhase } from '../season/useSeasonPhase';
 import './roster.css';
 import { PlayerName } from '../components/PlayerName';
+import { byName } from '../../engine/shared/teamAbbr';
 
 const TYPES: MarketType[] = ['FA', 'Rookie', 'D2', 'Expired'];
 
@@ -159,7 +160,7 @@ export function FreeAgencyPage() {
         <label>Team
           <select value={teamId} onChange={e => setTeamId(e.target.value)}>
             <option value="">All teams</option>
-            {teams.teams.map(t => <option key={t.teamId} value={t.teamId}>{t.name}</option>)}
+            {byName(teams.teams).map(t => <option key={t.teamId} value={t.teamId}>{t.name}</option>)}
           </select>
         </label>
         <label>Position

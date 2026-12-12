@@ -13,6 +13,7 @@ import { teamTheme, teamVars } from './teamColors';
 import { TeamName } from './TeamName';
 import { commitMove, newBatchId } from '../roster/commit';
 import { PlayerName } from './PlayerName';
+import { byName } from '../../engine/shared/teamAbbr';
 
 export function SignPanel({ state, teams, playerId, defaultTeam, onClose, versions, phase, interest }: {
   state: RosterState; teams: TeamsFile; playerId: string; defaultTeam: string; onClose: () => void; versions: Versions; phase?: SeasonPhase;
@@ -61,7 +62,7 @@ export function SignPanel({ state, teams, playerId, defaultTeam, onClose, versio
         <label>Team
           <select value={teamId} onChange={e => setTeamId(e.target.value)}>
             <option value="">Choose…</option>
-            {teams.teams.map(t => <option key={t.teamId} value={t.teamId}>{t.name} (${payroll(state.fba.teams[t.teamId] ?? [], state.season)})</option>)}
+            {byName(teams.teams).map(t => <option key={t.teamId} value={t.teamId}>{t.name} (${payroll(state.fba.teams[t.teamId] ?? [], state.season)})</option>)}
           </select>
         </label>
         {chosen && <span className="picked-team"><TeamName team={chosen} season={state.season} /></span>}
