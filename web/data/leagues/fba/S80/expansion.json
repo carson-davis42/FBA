@@ -155,12 +155,12 @@
   },
   "order": [
     "PHI",
-    "LAL",
-    "LAL",
+    "BOI",
+    "BOI",
     "PHI",
     "PHI",
-    "LAL",
-    "LAL",
+    "BOI",
+    "BOI",
     "PHI"
   ],
   "picks": [
@@ -173,14 +173,14 @@
     },
     {
       "n": 2,
-      "teamId": "LAL",
+      "teamId": "BOI",
       "fromTeamId": "MW",
       "playerId": "p00064",
       "position": "SG"
     },
     {
       "n": 3,
-      "teamId": "LAL",
+      "teamId": "BOI",
       "fromTeamId": "LA",
       "playerId": "p00109",
       "position": "SF"
@@ -201,14 +201,14 @@
     },
     {
       "n": 6,
-      "teamId": "LAL",
+      "teamId": "BOI",
       "fromTeamId": "CGG",
       "playerId": "p00053",
       "position": "C"
     },
     {
       "n": 7,
-      "teamId": "LAL",
+      "teamId": "BOI",
       "fromTeamId": "CAR",
       "playerId": "p00014",
       "position": "PF"

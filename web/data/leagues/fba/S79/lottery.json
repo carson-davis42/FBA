@@ -12,7 +12,7 @@
       "pct": 14
     },
     {
-      "teamId": "LAL",
+      "teamId": "BOI",
       "slot": 2,
       "w": 0,
       "l": 0,
@@ -123,7 +123,7 @@
     "LA",
     "PHI",
     "TOR",
-    "LAL",
+    "BOI",
     "OV",
     "FLO",
     "STL",
@@ -141,7 +141,7 @@
     "LA",
     "PHI",
     "TOR",
-    "LAL",
+    "BOI",
     "OV",
     "FLO",
     "STL",
@@ -207,8 +207,8 @@
     },
     {
       "slot": 6,
-      "originalTeam": "LAL",
-      "owner": "LAL",
+      "originalTeam": "BOI",
+      "owner": "BOI",
       "obligationId": null,
       "flag": null
     },

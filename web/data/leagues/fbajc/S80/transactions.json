@@ -1482,6 +1482,193 @@
       "lines": [
         "Royal Hayes (Jr SG, transfer from Longwood) commits to Wake Forest"
       ]
+    },
+    {
+      "seq": 136,
+      "batchId": "bmxf6a2xxfodq5",
+      "type": "commit",
+      "teams": [
+        "IU"
+      ],
+      "lines": [
+        "Cameron Vail (Sr C, transfer from Lipscomb) commits to Indiana"
+      ]
+    },
+    {
+      "seq": 137,
+      "batchId": "bmxf6bf5af4crc",
+      "type": "commit",
+      "teams": [
+        "BSU"
+      ],
+      "lines": [
+        "Marquis Dunbar (4★ SG) commits to Boise State"
+      ]
+    },
+    {
+      "seq": 138,
+      "batchId": "bmxf6buowwlpkw",
+      "type": "commit",
+      "teams": [
+        "FLO"
+      ],
+      "lines": [
+        "Connor Haskins (So SG, transfer from FAU) commits to Florida"
+      ]
+    },
+    {
+      "seq": 139,
+      "batchId": "bmxf6efqhv5j2e",
+      "type": "commit",
+      "teams": [
+        "SMU"
+      ],
+      "lines": [
+        "Lars Eriksen (3★ SF) commits to SMU"
+      ]
+    },
+    {
+      "seq": 140,
+      "batchId": "bmxf6ezciqtjlg",
+      "type": "commit",
+      "teams": [
+        "ALA"
+      ],
+      "lines": [
+        "Daichi Barrett (Jr PF, transfer from Samford) commits to Alabama"
+      ]
+    },
+    {
+      "seq": 141,
+      "batchId": "bmxf6fbl6onvsy",
+      "type": "commit",
+      "teams": [
+        "FSU"
+      ],
+      "lines": [
+        "Gareth Bouchard (So SG, transfer from North Carolina) commits to Florida State"
+      ]
+    },
+    {
+      "seq": 142,
+      "batchId": "bmxf6fx7k4nxdl",
+      "type": "commit",
+      "teams": [
+        "VIL"
+      ],
+      "lines": [
+        "Garrett Simmons (Jr PG, transfer from Furman) commits to Villanova"
+      ]
+    },
+    {
+      "seq": 143,
+      "batchId": "bmxf6ga8yxx4uv",
+      "type": "commit",
+      "teams": [
+        "ILL"
+      ],
+      "lines": [
+        "Malik Becker (Jr PF, transfer from Delaware State) commits to Illinois"
+      ]
+    },
+    {
+      "seq": 144,
+      "batchId": "bmxf6kd55dz1wt",
+      "type": "commit",
+      "teams": [
+        "KU"
+      ],
+      "lines": [
+        "Rhett Ashworth (3★ SG) commits to Kansas"
+      ]
+    },
+    {
+      "seq": 145,
+      "batchId": "bmxf6kjv7vo5si",
+      "type": "commit",
+      "teams": [
+        "MQ"
+      ],
+      "lines": [
+        "Zavier Lennox (3★ C) commits to Marquette"
+      ]
+    },
+    {
+      "seq": 146,
+      "batchId": "bmxf6lhcb0epio",
+      "type": "commit",
+      "teams": [
+        "UTAH"
+      ],
+      "lines": [
+        "Wiley Echeverria (Jr SG, transfer from East Carolina) commits to Utah"
+      ]
+    },
+    {
+      "seq": 147,
+      "batchId": "bmxf6lqq7k4xoz",
+      "type": "commit",
+      "teams": [
+        "BYU"
+      ],
+      "lines": [
+        "Elric Ueda (So SF, transfer from Butler) commits to BYU"
+      ]
+    },
+    {
+      "seq": 148,
+      "batchId": "bmxf6oaa8bck9f",
+      "type": "commit",
+      "teams": [
+        "UCON"
+      ],
+      "lines": [
+        "Tunde Burns (So SG, transfer from Air Force) commits to UConn"
+      ]
+    },
+    {
+      "seq": 149,
+      "batchId": "bmxknxvtie6sol",
+      "type": "commit",
+      "teams": [
+        "PITT"
+      ],
+      "lines": [
+        "Shane Carson Jr decommits from Pitt"
+      ]
+    },
+    {
+      "seq": 150,
+      "batchId": "bmxkny80b8of94",
+      "type": "commit",
+      "teams": [
+        "MISSST"
+      ],
+      "lines": [
+        "Shane Carson Jr (Jr SG, transfer from Louisville) commits to Mississippi State"
+      ]
+    },
+    {
+      "seq": 151,
+      "batchId": "bmxko155yr1z06",
+      "type": "commit",
+      "teams": [
+        "SMU"
+      ],
+      "lines": [
+        "Lars Eriksen decommits from SMU"
+      ]
+    },
+    {
+      "seq": 152,
+      "batchId": "bmxko19uqtnvqq",
+      "type": "commit",
+      "teams": [
+        "UT"
+      ],
+      "lines": [
+        "Lars Eriksen (3★ SF) commits to Texas"
+      ]
     }
   ]
 }

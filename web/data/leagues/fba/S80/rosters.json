@@ -7,36 +7,36 @@
       {
         "playerId": "p00001",
         "position": "PG",
-        "rating": 81,
+        "rating": 79,
         "age": 24,
-        "points": 0,
+        "points": 677,
         "contractEnd": 81,
         "contractAmount": 6
       },
       {
         "playerId": "p00002",
         "position": "SG",
-        "rating": 77,
+        "rating": 79,
         "age": 23,
-        "points": 0,
+        "points": 620,
         "contractEnd": 80,
         "contractAmount": 4
       },
       {
         "playerId": "p00003",
         "position": "SF",
-        "rating": 81,
+        "rating": 79,
         "age": 23,
-        "points": 0,
+        "points": 643,
         "contractEnd": 81,
         "contractAmount": 4
       },
       {
         "playerId": "p00004",
         "position": "PF",
-        "rating": 77,
+        "rating": 78,
         "age": 21,
-        "points": 0,
+        "points": 628,
         "contractEnd": 81,
         "contractAmount": 4,
         "restricted": false
@@ -44,9 +44,9 @@
       {
         "playerId": "p00005",
         "position": "C",
-        "rating": 86,
+        "rating": 85,
         "age": 27,
-        "points": 0,
+        "points": 957,
         "contractEnd": 81,
         "contractAmount": 7
       }
@@ -55,9 +55,9 @@
       {
         "playerId": "p00006",
         "position": "PG",
-        "rating": 94,
+        "rating": 95,
         "age": 29,
-        "points": 0,
+        "points": 1188,
         "contractEnd": 83,
         "contractAmount": 8
       },
@@ -66,26 +66,25 @@
         "position": "SG",
         "rating": 91,
         "age": 29,
-        "points": 0,
+        "points": 1147,
         "contractEnd": 81,
         "contractAmount": 7
       },
       {
-        "playerId": "p00008",
+        "playerId": "p00133",
         "position": "SF",
-        "rating": 66,
-        "age": 26,
-        "points": 0,
+        "rating": 73,
+        "age": 27,
+        "points": 455,
         "contractEnd": 80,
-        "contractAmount": 1,
-        "restricted": false
+        "contractAmount": 3
       },
       {
         "playerId": "p00409",
         "position": "PF",
-        "rating": 66,
+        "rating": 67,
         "age": 32,
-        "points": 0,
+        "points": 168,
         "contractEnd": 80,
         "contractAmount": 1,
         "restricted": false
@@ -95,7 +94,7 @@
         "position": "C",
         "rating": 93,
         "age": 28,
-        "points": 0,
+        "points": 1152,
         "contractEnd": 84,
         "contractAmount": 8
       }
@@ -104,9 +103,9 @@
       {
         "playerId": "p00011",
         "position": "PG",
-        "rating": 92,
+        "rating": 93,
         "age": 25,
-        "points": 0,
+        "points": 1348,
         "contractEnd": 82,
         "contractAmount": 8
       },
@@ -115,7 +114,7 @@
         "position": "SG",
         "rating": 70,
         "age": 30,
-        "points": 0,
+        "points": 244,
         "contractEnd": 80,
         "contractAmount": 1,
         "restricted": false
@@ -125,16 +124,16 @@
         "position": "SF",
         "rating": 95,
         "age": 24,
-        "points": 0,
+        "points": 1338,
         "contractEnd": 84,
         "contractAmount": 8
       },
       {
         "playerId": "p00028",
         "position": "PF",
-        "rating": 73,
+        "rating": 74,
         "age": 30,
-        "points": 0,
+        "points": 363,
         "contractEnd": 82,
         "contractAmount": 4,
         "restricted": false
@@ -142,9 +141,9 @@
       {
         "playerId": "p00135",
         "position": "C",
-        "rating": 74,
+        "rating": 73,
         "age": 29,
-        "points": 0,
+        "points": 374,
         "contractEnd": 80,
         "contractAmount": 4
       }
@@ -153,9 +152,9 @@
       {
         "playerId": "p00015",
         "position": "PG",
-        "rating": 73,
+        "rating": 75,
         "age": 23,
-        "points": 0,
+        "points": 504,
         "contractEnd": 82,
         "contractAmount": 4,
         "restricted": false
@@ -163,28 +162,28 @@
       {
         "playerId": "p00016",
         "position": "SG",
-        "rating": 81,
+        "rating": 78,
         "age": 24,
-        "points": 0,
+        "points": 856,
         "contractEnd": 80,
         "contractAmount": 6
       },
       {
-        "playerId": "p00085",
+        "playerId": "p00114",
         "position": "SF",
-        "rating": 71,
-        "age": 25,
-        "points": 0,
-        "contractEnd": 82,
-        "contractAmount": 4,
+        "rating": 66,
+        "age": 31,
+        "points": 147,
+        "contractEnd": 80,
+        "contractAmount": 2,
         "restricted": false
       },
       {
         "playerId": "p00018",
         "position": "PF",
-        "rating": 71,
+        "rating": 73,
         "age": 20,
-        "points": 0,
+        "points": 470,
         "contractEnd": 80,
         "contractAmount": 2,
         "restricted": true
@@ -192,9 +191,9 @@
       {
         "playerId": "p00498",
         "position": "C",
-        "rating": 79,
+        "rating": 77,
         "age": 21,
-        "points": 0,
+        "points": 735,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": true
@@ -206,7 +205,7 @@
         "position": "PG",
         "rating": 78,
         "age": 27,
-        "points": 0,
+        "points": 775,
         "contractEnd": 81,
         "contractAmount": 6
       },
@@ -215,16 +214,16 @@
         "position": "SG",
         "rating": 96,
         "age": 25,
-        "points": 0,
+        "points": 1694,
         "contractEnd": 81,
         "contractAmount": 8
       },
       {
         "playerId": "p00027",
         "position": "SF",
-        "rating": 69,
+        "rating": 71,
         "age": 31,
-        "points": 0,
+        "points": 272,
         "contractEnd": 81,
         "contractAmount": 4,
         "restricted": false
@@ -232,9 +231,9 @@
       {
         "playerId": "p00502",
         "position": "PF",
-        "rating": 65,
+        "rating": 66,
         "age": 23,
-        "points": 0,
+        "points": 150,
         "contractEnd": 80,
         "contractAmount": 1,
         "restricted": false
@@ -242,9 +241,9 @@
       {
         "playerId": "p00024",
         "position": "C",
-        "rating": 79,
+        "rating": 77,
         "age": 25,
-        "points": 0,
+        "points": 633,
         "contractEnd": 82,
         "contractAmount": 6
       }
@@ -253,9 +252,9 @@
       {
         "playerId": "p00025",
         "position": "PG",
-        "rating": 71,
+        "rating": 73,
         "age": 28,
-        "points": 0,
+        "points": 484,
         "contractEnd": 80,
         "contractAmount": 4
       },
@@ -264,16 +263,16 @@
         "position": "SG",
         "rating": 93,
         "age": 32,
-        "points": 0,
+        "points": 1551,
         "contractEnd": 80,
         "contractAmount": 8
       },
       {
         "playerId": "p00017",
         "position": "SF",
-        "rating": 73,
+        "rating": 72,
         "age": 32,
-        "points": 0,
+        "points": 460,
         "contractEnd": 80,
         "contractAmount": 4
       },
@@ -282,7 +281,7 @@
         "position": "PF",
         "rating": 68,
         "age": 29,
-        "points": 0,
+        "points": 242,
         "contractEnd": 81,
         "contractAmount": 4,
         "restricted": false
@@ -292,7 +291,7 @@
         "position": "C",
         "rating": 73,
         "age": 32,
-        "points": 0,
+        "points": 502,
         "contractEnd": 80,
         "contractAmount": 5
       }
@@ -303,7 +302,7 @@
         "position": "PG",
         "rating": 88,
         "age": 28,
-        "points": 0,
+        "points": 1030,
         "contractEnd": 83,
         "contractAmount": 7
       },
@@ -312,35 +311,35 @@
         "position": "SG",
         "rating": 93,
         "age": 30,
-        "points": 0,
+        "points": 1241,
         "contractEnd": 82,
         "contractAmount": 8
       },
       {
-        "playerId": "p00114",
+        "playerId": "p00085",
         "position": "SF",
-        "rating": 67,
-        "age": 31,
-        "points": 0,
-        "contractEnd": 80,
-        "contractAmount": 2,
+        "rating": 72,
+        "age": 25,
+        "points": 458,
+        "contractEnd": 82,
+        "contractAmount": 4,
         "restricted": false
       },
       {
         "playerId": "p00033",
         "position": "PF",
-        "rating": 89,
+        "rating": 91,
         "age": 31,
-        "points": 0,
+        "points": 1203,
         "contractEnd": 81,
         "contractAmount": 7
       },
       {
         "playerId": "p00072",
         "position": "C",
-        "rating": 69,
+        "rating": 70,
         "age": 31,
-        "points": 0,
+        "points": 286,
         "contractEnd": 80,
         "contractAmount": 1,
         "restricted": false
@@ -350,18 +349,18 @@
       {
         "playerId": "p00034",
         "position": "PG",
-        "rating": 82,
+        "rating": 80,
         "age": 26,
-        "points": 0,
+        "points": 721,
         "contractEnd": 81,
         "contractAmount": 5
       },
       {
         "playerId": "p00035",
         "position": "SG",
-        "rating": 87,
+        "rating": 86,
         "age": 25,
-        "points": 0,
+        "points": 1102,
         "contractEnd": 82,
         "contractAmount": 6
       },
@@ -370,16 +369,16 @@
         "position": "SF",
         "rating": 75,
         "age": 31,
-        "points": 0,
+        "points": 441,
         "contractEnd": 81,
         "contractAmount": 5
       },
       {
         "playerId": "p00037",
         "position": "PF",
-        "rating": 72,
+        "rating": 70,
         "age": 24,
-        "points": 0,
+        "points": 294,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": false
@@ -389,7 +388,7 @@
         "position": "C",
         "rating": 82,
         "age": 23,
-        "points": 0,
+        "points": 819,
         "contractEnd": 81,
         "contractAmount": 6
       }
@@ -398,9 +397,9 @@
       {
         "playerId": "p00049",
         "position": "PG",
-        "rating": 68,
+        "rating": 70,
         "age": 29,
-        "points": 0,
+        "points": 234,
         "contractEnd": 80,
         "contractAmount": 1,
         "restricted": false
@@ -410,7 +409,7 @@
         "position": "SG",
         "rating": 71,
         "age": 24,
-        "points": 0,
+        "points": 281,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": false
@@ -420,25 +419,25 @@
         "position": "SF",
         "rating": 95,
         "age": 23,
-        "points": 0,
+        "points": 1310,
         "contractEnd": 82,
         "contractAmount": 8
       },
       {
         "playerId": "p00042",
         "position": "PF",
-        "rating": 81,
+        "rating": 79,
         "age": 26,
-        "points": 0,
+        "points": 663,
         "contractEnd": 82,
         "contractAmount": 6
       },
       {
         "playerId": "p00043",
         "position": "C",
-        "rating": 88,
+        "rating": 87,
         "age": 28,
-        "points": 0,
+        "points": 1059,
         "contractEnd": 82,
         "contractAmount": 8
       }
@@ -449,16 +448,16 @@
         "position": "PG",
         "rating": 84,
         "age": 26,
-        "points": 0,
+        "points": 848,
         "contractEnd": 82,
         "contractAmount": 6
       },
       {
         "playerId": "p00045",
         "position": "SG",
-        "rating": 72,
+        "rating": 71,
         "age": 27,
-        "points": 0,
+        "points": 285,
         "contractEnd": 80,
         "contractAmount": 2,
         "restricted": false
@@ -468,7 +467,7 @@
         "position": "SF",
         "rating": 95,
         "age": 29,
-        "points": 0,
+        "points": 1214,
         "contractEnd": 81,
         "contractAmount": 8
       },
@@ -477,16 +476,16 @@
         "position": "PF",
         "rating": 71,
         "age": 28,
-        "points": 0,
+        "points": 269,
         "contractEnd": 81,
         "contractAmount": 2
       },
       {
         "playerId": "p00048",
         "position": "C",
-        "rating": 87,
+        "rating": 86,
         "age": 25,
-        "points": 0,
+        "points": 886,
         "contractEnd": 81,
         "contractAmount": 7
       }
@@ -495,9 +494,9 @@
       {
         "playerId": "p00694",
         "position": "PG",
-        "rating": 69,
+        "rating": 68,
         "age": 22,
-        "points": 0,
+        "points": 240,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": true
@@ -505,9 +504,9 @@
       {
         "playerId": "p00050",
         "position": "SG",
-        "rating": 81,
+        "rating": 83,
         "age": 21,
-        "points": 0,
+        "points": 1010,
         "contractEnd": 83,
         "contractAmount": 6,
         "restricted": false
@@ -515,9 +514,9 @@
       {
         "playerId": "p00051",
         "position": "SF",
-        "rating": 77,
+        "rating": 79,
         "age": 28,
-        "points": 0,
+        "points": 739,
         "contractEnd": 82,
         "contractAmount": 5
       },
@@ -526,7 +525,7 @@
         "position": "PF",
         "rating": 78,
         "age": 22,
-        "points": 0,
+        "points": 740,
         "contractEnd": 82,
         "contractAmount": 4,
         "restricted": true
@@ -534,9 +533,9 @@
       {
         "playerId": "p00019",
         "position": "C",
-        "rating": 74,
+        "rating": 76,
         "age": 25,
-        "points": 0,
+        "points": 630,
         "contractEnd": 82,
         "contractAmount": 5,
         "restricted": false
@@ -548,7 +547,7 @@
         "position": "PG",
         "rating": 73,
         "age": 28,
-        "points": 0,
+        "points": 402,
         "contractEnd": 80,
         "contractAmount": 3
       },
@@ -557,16 +556,16 @@
         "position": "SG",
         "rating": 96,
         "age": 29,
-        "points": 0,
+        "points": 1476,
         "contractEnd": 83,
         "contractAmount": 8
       },
       {
         "playerId": "p00056",
         "position": "SF",
-        "rating": 77,
+        "rating": 78,
         "age": 30,
-        "points": 0,
+        "points": 637,
         "contractEnd": 81,
         "contractAmount": 5
       },
@@ -575,16 +574,16 @@
         "position": "PF",
         "rating": 85,
         "age": 32,
-        "points": 0,
+        "points": 981,
         "contractEnd": 80,
         "contractAmount": 7
       },
       {
         "playerId": "p00342",
         "position": "C",
-        "rating": 65,
+        "rating": 67,
         "age": 26,
-        "points": 0,
+        "points": 174,
         "contractEnd": 80,
         "contractAmount": 1,
         "restricted": false
@@ -596,25 +595,25 @@
         "position": "PG",
         "rating": 80,
         "age": 23,
-        "points": 0,
+        "points": 777,
         "contractEnd": 81,
         "contractAmount": 5
       },
       {
         "playerId": "p00060",
         "position": "SG",
-        "rating": 84,
+        "rating": 82,
         "age": 28,
-        "points": 0,
+        "points": 825,
         "contractEnd": 81,
         "contractAmount": 6
       },
       {
         "playerId": "p00061",
         "position": "SF",
-        "rating": 72,
+        "rating": 71,
         "age": 22,
-        "points": 0,
+        "points": 383,
         "contractEnd": 81,
         "contractAmount": 3,
         "restricted": false
@@ -622,18 +621,18 @@
       {
         "playerId": "p00062",
         "position": "PF",
-        "rating": 82,
+        "rating": 84,
         "age": 29,
-        "points": 0,
+        "points": 845,
         "contractEnd": 80,
         "contractAmount": 6
       },
       {
         "playerId": "p00063",
         "position": "C",
-        "rating": 74,
+        "rating": 71,
         "age": 23,
-        "points": 0,
+        "points": 434,
         "contractEnd": 80,
         "contractAmount": 2,
         "restricted": true
@@ -645,7 +644,7 @@
         "position": "PG",
         "rating": 97,
         "age": 26,
-        "points": 0,
+        "points": 1327,
         "contractEnd": 83,
         "contractAmount": 8,
         "restricted": false
@@ -653,9 +652,9 @@
       {
         "playerId": "p00074",
         "position": "SG",
-        "rating": 72,
+        "rating": 73,
         "age": 27,
-        "points": 0,
+        "points": 356,
         "contractEnd": 80,
         "contractAmount": 2,
         "restricted": false
@@ -663,18 +662,18 @@
       {
         "playerId": "p00065",
         "position": "SF",
-        "rating": 85,
+        "rating": 86,
         "age": 24,
-        "points": 0,
+        "points": 842,
         "contractEnd": 81,
         "contractAmount": 6
       },
       {
         "playerId": "p00047",
         "position": "PF",
-        "rating": 68,
+        "rating": 69,
         "age": 32,
-        "points": 0,
+        "points": 184,
         "contractEnd": 80,
         "contractAmount": 1,
         "restricted": false
@@ -684,7 +683,7 @@
         "position": "C",
         "rating": 90,
         "age": 22,
-        "points": 0,
+        "points": 1034,
         "contractEnd": 84,
         "contractAmount": 8
       }
@@ -695,16 +694,16 @@
         "position": "PG",
         "rating": 90,
         "age": 28,
-        "points": 0,
+        "points": 1031,
         "contractEnd": 81,
         "contractAmount": 7
       },
       {
         "playerId": "p00069",
         "position": "SG",
-        "rating": 73,
+        "rating": 76,
         "age": 22,
-        "points": 0,
+        "points": 476,
         "contractEnd": 80,
         "contractAmount": 2,
         "restricted": true
@@ -712,27 +711,27 @@
       {
         "playerId": "p00070",
         "position": "SF",
-        "rating": 83,
+        "rating": 84,
         "age": 26,
-        "points": 0,
+        "points": 796,
         "contractEnd": 81,
         "contractAmount": 7
       },
       {
         "playerId": "p00071",
         "position": "PF",
-        "rating": 88,
+        "rating": 87,
         "age": 26,
-        "points": 0,
+        "points": 1108,
         "contractEnd": 81,
         "contractAmount": 7
       },
       {
         "playerId": "p00382",
         "position": "C",
-        "rating": 69,
+        "rating": 72,
         "age": 27,
-        "points": 0,
+        "points": 283,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": false
@@ -742,9 +741,9 @@
       {
         "playerId": "p00112",
         "position": "PG",
-        "rating": 69,
+        "rating": 66,
         "age": 24,
-        "points": 0,
+        "points": 275,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": false
@@ -752,9 +751,9 @@
       {
         "playerId": "p00583",
         "position": "SG",
-        "rating": 70,
+        "rating": 71,
         "age": 22,
-        "points": 0,
+        "points": 409,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": true
@@ -764,7 +763,7 @@
         "position": "SF",
         "rating": 68,
         "age": 22,
-        "points": 0,
+        "points": 348,
         "contractEnd": 80,
         "contractAmount": 2,
         "restricted": true
@@ -774,16 +773,16 @@
         "position": "PF",
         "rating": 83,
         "age": 22,
-        "points": 0,
+        "points": 1234,
         "contractEnd": 81,
         "contractAmount": 6
       },
       {
         "playerId": "p00077",
         "position": "C",
-        "rating": 76,
+        "rating": 75,
         "age": 27,
-        "points": 0,
+        "points": 728,
         "contractEnd": 80,
         "contractAmount": 6
       }
@@ -792,36 +791,36 @@
       {
         "playerId": "p00078",
         "position": "PG",
-        "rating": 75,
+        "rating": 73,
         "age": 28,
-        "points": 0,
+        "points": 473,
         "contractEnd": 81,
         "contractAmount": 5
       },
       {
         "playerId": "p00079",
         "position": "SG",
-        "rating": 86,
+        "rating": 85,
         "age": 23,
-        "points": 0,
+        "points": 1161,
         "contractEnd": 81,
         "contractAmount": 7
       },
       {
         "playerId": "p00080",
         "position": "SF",
-        "rating": 71,
+        "rating": 74,
         "age": 25,
-        "points": 0,
+        "points": 469,
         "contractEnd": 80,
         "contractAmount": 5
       },
       {
         "playerId": "p00740",
         "position": "PF",
-        "rating": 73,
+        "rating": 72,
         "age": 22,
-        "points": 0,
+        "points": 459,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": true
@@ -829,9 +828,9 @@
       {
         "playerId": "p00082",
         "position": "C",
-        "rating": 77,
+        "rating": 80,
         "age": 26,
-        "points": 0,
+        "points": 751,
         "contractEnd": 80,
         "contractAmount": 5
       }
@@ -840,9 +839,9 @@
       {
         "playerId": "p00083",
         "position": "PG",
-        "rating": 83,
+        "rating": 81,
         "age": 20,
-        "points": 0,
+        "points": 819,
         "contractEnd": 82,
         "contractAmount": 5,
         "restricted": true
@@ -850,27 +849,28 @@
       {
         "playerId": "p00084",
         "position": "SG",
-        "rating": 88,
+        "rating": 85,
         "age": 27,
-        "points": 0,
+        "points": 1103,
         "contractEnd": 82,
         "contractAmount": 7
       },
       {
-        "playerId": "p00133",
+        "playerId": "p00008",
         "position": "SF",
-        "rating": 71,
-        "age": 27,
-        "points": 0,
+        "rating": 66,
+        "age": 26,
+        "points": 134,
         "contractEnd": 80,
-        "contractAmount": 3
+        "contractAmount": 1,
+        "restricted": false
       },
       {
         "playerId": "p00086",
         "position": "PF",
         "rating": 71,
         "age": 30,
-        "points": 0,
+        "points": 327,
         "contractEnd": 80,
         "contractAmount": 5,
         "restricted": false
@@ -880,7 +880,7 @@
         "position": "C",
         "rating": 80,
         "age": 21,
-        "points": 0,
+        "points": 784,
         "contractEnd": 82,
         "contractAmount": 5,
         "restricted": false
@@ -890,9 +890,9 @@
       {
         "playerId": "p00088",
         "position": "PG",
-        "rating": 70,
+        "rating": 69,
         "age": 24,
-        "points": 0,
+        "points": 255,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": false
@@ -900,9 +900,9 @@
       {
         "playerId": "p00089",
         "position": "SG",
-        "rating": 73,
+        "rating": 74,
         "age": 28,
-        "points": 0,
+        "points": 409,
         "contractEnd": 81,
         "contractAmount": 5
       },
@@ -911,7 +911,7 @@
         "position": "SF",
         "rating": 97,
         "age": 27,
-        "points": 0,
+        "points": 1611,
         "contractEnd": 81,
         "contractAmount": 8
       },
@@ -920,28 +920,27 @@
         "position": "PF",
         "rating": 92,
         "age": 24,
-        "points": 0,
+        "points": 1349,
         "contractEnd": 83,
         "contractAmount": 8
       },
       {
-        "playerId": "p00145",
+        "playerId": "p00130",
         "position": "C",
-        "rating": 69,
-        "age": 32,
-        "points": 0,
-        "contractEnd": 80,
-        "contractAmount": 2,
-        "restricted": false
+        "rating": 72,
+        "age": 26,
+        "points": 499,
+        "contractEnd": 81,
+        "contractAmount": 4
       }
     ],
     "NY": [
       {
         "playerId": "p00092",
         "position": "PG",
-        "rating": 76,
+        "rating": 75,
         "age": 25,
-        "points": 0,
+        "points": 587,
         "contractEnd": 82,
         "contractAmount": 6,
         "restricted": false
@@ -949,18 +948,18 @@
       {
         "playerId": "p00093",
         "position": "SG",
-        "rating": 83,
+        "rating": 84,
         "age": 26,
-        "points": 0,
+        "points": 1052,
         "contractEnd": 80,
         "contractAmount": 6
       },
       {
         "playerId": "p00094",
         "position": "SF",
-        "rating": 68,
+        "rating": 69,
         "age": 20,
-        "points": 0,
+        "points": 275,
         "contractEnd": 80,
         "contractAmount": 2,
         "restricted": true
@@ -968,9 +967,9 @@
       {
         "playerId": "p00095",
         "position": "PF",
-        "rating": 75,
+        "rating": 76,
         "age": 24,
-        "points": 0,
+        "points": 607,
         "contractEnd": 81,
         "contractAmount": 4,
         "restricted": false
@@ -978,9 +977,9 @@
       {
         "playerId": "p00096",
         "position": "C",
-        "rating": 77,
+        "rating": 79,
         "age": 27,
-        "points": 0,
+        "points": 744,
         "contractEnd": 82,
         "contractAmount": 5
       }
@@ -989,9 +988,9 @@
       {
         "playerId": "p00097",
         "position": "PG",
-        "rating": 70,
+        "rating": 71,
         "age": 22,
-        "points": 0,
+        "points": 301,
         "contractEnd": 80,
         "contractAmount": 2,
         "restricted": true
@@ -999,18 +998,18 @@
       {
         "playerId": "p00098",
         "position": "SG",
-        "rating": 78,
+        "rating": 79,
         "age": 28,
-        "points": 0,
+        "points": 611,
         "contractEnd": 81,
         "contractAmount": 5
       },
       {
         "playerId": "p00099",
         "position": "SF",
-        "rating": 85,
+        "rating": 84,
         "age": 26,
-        "points": 0,
+        "points": 965,
         "contractEnd": 82,
         "contractAmount": 7
       },
@@ -1019,16 +1018,16 @@
         "position": "PF",
         "rating": 97,
         "age": 28,
-        "points": 0,
+        "points": 1525,
         "contractEnd": 81,
         "contractAmount": 8
       },
       {
         "playerId": "p00101",
         "position": "C",
-        "rating": 69,
+        "rating": 67,
         "age": 29,
-        "points": 0,
+        "points": 211,
         "contractEnd": 80,
         "contractAmount": 2,
         "restricted": false
@@ -1038,9 +1037,9 @@
       {
         "playerId": "p00102",
         "position": "PG",
-        "rating": 73,
+        "rating": 72,
         "age": 22,
-        "points": 0,
+        "points": 364,
         "contractEnd": 81,
         "contractAmount": 4
       },
@@ -1049,7 +1048,7 @@
         "position": "SG",
         "rating": 83,
         "age": 20,
-        "points": 0,
+        "points": 897,
         "contractEnd": 82,
         "contractAmount": 5,
         "restricted": true
@@ -1057,9 +1056,9 @@
       {
         "playerId": "p00104",
         "position": "SF",
-        "rating": 78,
+        "rating": 80,
         "age": 21,
-        "points": 0,
+        "points": 828,
         "contractEnd": 82,
         "contractAmount": 5,
         "restricted": false
@@ -1067,9 +1066,9 @@
       {
         "playerId": "p00105",
         "position": "PF",
-        "rating": 81,
+        "rating": 78,
         "age": 25,
-        "points": 0,
+        "points": 745,
         "contractEnd": 81,
         "contractAmount": 5
       },
@@ -1078,7 +1077,7 @@
         "position": "C",
         "rating": 72,
         "age": 20,
-        "points": 0,
+        "points": 434,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": true
@@ -1090,16 +1089,16 @@
         "position": "PG",
         "rating": 78,
         "age": 25,
-        "points": 0,
+        "points": 554,
         "contractEnd": 81,
         "contractAmount": 5
       },
       {
         "playerId": "p01410",
         "position": "SG",
-        "rating": 80,
+        "rating": 79,
         "age": 22,
-        "points": 0,
+        "points": 621,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": true
@@ -1107,9 +1106,9 @@
       {
         "playerId": "p00854",
         "position": "SF",
-        "rating": 68,
+        "rating": 71,
         "age": 20,
-        "points": 0,
+        "points": 248,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": true
@@ -1119,7 +1118,7 @@
         "position": "PF",
         "rating": 85,
         "age": 26,
-        "points": 0,
+        "points": 836,
         "contractEnd": 83,
         "contractAmount": 7,
         "restricted": false
@@ -1129,7 +1128,7 @@
         "position": "C",
         "rating": 95,
         "age": 24,
-        "points": 0,
+        "points": 1326,
         "contractEnd": 81,
         "contractAmount": 8
       }
@@ -1138,9 +1137,9 @@
       {
         "playerId": "p00131",
         "position": "PG",
-        "rating": 78,
+        "rating": 76,
         "age": 31,
-        "points": 0,
+        "points": 630,
         "contractEnd": 81,
         "contractAmount": 5,
         "restricted": false
@@ -1148,38 +1147,38 @@
       {
         "playerId": "p00113",
         "position": "SG",
-        "rating": 80,
+        "rating": 81,
         "age": 30,
-        "points": 0,
+        "points": 851,
         "contractEnd": 81,
         "contractAmount": 6
       },
       {
         "playerId": "p00032",
         "position": "SF",
-        "rating": 68,
+        "rating": 70,
         "age": 30,
-        "points": 0,
+        "points": 297,
         "contractEnd": 81,
         "contractAmount": 4,
         "restricted": false
       },
       {
-        "playerId": "p01412",
+        "playerId": "p00153",
         "position": "PF",
-        "rating": 65,
-        "age": 22,
-        "points": 0,
+        "rating": 70,
+        "age": 25,
+        "points": 350,
         "contractEnd": 80,
-        "contractAmount": 1,
-        "restricted": true
+        "contractAmount": 2,
+        "restricted": false
       },
       {
         "playerId": "p00116",
         "position": "C",
         "rating": 96,
         "age": 29,
-        "points": 0,
+        "points": 1586,
         "contractEnd": 81,
         "contractAmount": 8
       }
@@ -1188,9 +1187,9 @@
       {
         "playerId": "p00117",
         "position": "PG",
-        "rating": 88,
+        "rating": 87,
         "age": 21,
-        "points": 0,
+        "points": 1042,
         "contractEnd": 83,
         "contractAmount": 7,
         "restricted": false
@@ -1198,18 +1197,18 @@
       {
         "playerId": "p00118",
         "position": "SG",
-        "rating": 83,
+        "rating": 81,
         "age": 27,
-        "points": 0,
+        "points": 824,
         "contractEnd": 80,
         "contractAmount": 7
       },
       {
         "playerId": "p00119",
         "position": "SF",
-        "rating": 83,
+        "rating": 84,
         "age": 28,
-        "points": 0,
+        "points": 936,
         "contractEnd": 80,
         "contractAmount": 7
       },
@@ -1218,7 +1217,7 @@
         "position": "PF",
         "rating": 72,
         "age": 19,
-        "points": 0,
+        "points": 396,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": true
@@ -1226,9 +1225,9 @@
       {
         "playerId": "p00856",
         "position": "C",
-        "rating": 67,
+        "rating": 64,
         "age": 22,
-        "points": 0,
+        "points": 127,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": true
@@ -1240,7 +1239,7 @@
         "position": "PG",
         "rating": 78,
         "age": 23,
-        "points": 0,
+        "points": 647,
         "contractEnd": 81,
         "contractAmount": 5
       },
@@ -1249,7 +1248,7 @@
         "position": "SG",
         "rating": 77,
         "age": 20,
-        "points": 0,
+        "points": 669,
         "contractEnd": 80,
         "contractAmount": 2,
         "restricted": true
@@ -1257,9 +1256,9 @@
       {
         "playerId": "p02365",
         "position": "SF",
-        "rating": 69,
+        "rating": 71,
         "age": 19,
-        "points": 0,
+        "points": 346,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": true
@@ -1267,18 +1266,18 @@
       {
         "playerId": "p00125",
         "position": "PF",
-        "rating": 81,
+        "rating": 80,
         "age": 23,
-        "points": 0,
+        "points": 847,
         "contractEnd": 81,
         "contractAmount": 5
       },
       {
         "playerId": "p00126",
         "position": "C",
-        "rating": 81,
+        "rating": 80,
         "age": 23,
-        "points": 0,
+        "points": 849,
         "contractEnd": 83,
         "contractAmount": 6,
         "restricted": false
@@ -1290,25 +1289,25 @@
         "position": "PG",
         "rating": 91,
         "age": 30,
-        "points": 0,
+        "points": 1375,
         "contractEnd": 81,
         "contractAmount": 8
       },
       {
         "playerId": "p00128",
         "position": "SG",
-        "rating": 79,
+        "rating": 76,
         "age": 25,
-        "points": 0,
+        "points": 570,
         "contractEnd": 80,
         "contractAmount": 6
       },
       {
         "playerId": "p00686",
         "position": "SF",
-        "rating": 66,
+        "rating": 68,
         "age": 23,
-        "points": 0,
+        "points": 196,
         "contractEnd": 80,
         "contractAmount": 1,
         "restricted": false
@@ -1318,7 +1317,7 @@
         "position": "PF",
         "rating": 86,
         "age": 32,
-        "points": 0,
+        "points": 1196,
         "contractEnd": 80,
         "contractAmount": 8
       },
@@ -1327,7 +1326,7 @@
         "position": "C",
         "rating": 68,
         "age": 29,
-        "points": 0,
+        "points": 209,
         "contractEnd": 80,
         "contractAmount": 2,
         "restricted": false
@@ -1339,7 +1338,7 @@
         "position": "PG",
         "rating": 75,
         "age": 21,
-        "points": 0,
+        "points": 693,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": true
@@ -1347,18 +1346,18 @@
       {
         "playerId": "p00132",
         "position": "SG",
-        "rating": 72,
+        "rating": 70,
         "age": 31,
-        "points": 0,
+        "points": 536,
         "contractEnd": 80,
         "contractAmount": 5
       },
       {
         "playerId": "p00162",
         "position": "SF",
-        "rating": 70,
+        "rating": 69,
         "age": 29,
-        "points": 0,
+        "points": 399,
         "contractEnd": 82,
         "contractAmount": 4,
         "restricted": false
@@ -1366,9 +1365,9 @@
       {
         "playerId": "p00134",
         "position": "PF",
-        "rating": 77,
+        "rating": 76,
         "age": 26,
-        "points": 0,
+        "points": 823,
         "contractEnd": 80,
         "contractAmount": 6
       },
@@ -1377,7 +1376,7 @@
         "position": "C",
         "rating": 70,
         "age": 28,
-        "points": 0,
+        "points": 401,
         "contractEnd": 80,
         "contractAmount": 2,
         "restricted": false
@@ -1389,7 +1388,7 @@
         "position": "PG",
         "rating": 81,
         "age": 26,
-        "points": 0,
+        "points": 830,
         "contractEnd": 80,
         "contractAmount": 6
       },
@@ -1398,16 +1397,16 @@
         "position": "SG",
         "rating": 81,
         "age": 24,
-        "points": 0,
+        "points": 1006,
         "contractEnd": 81,
         "contractAmount": 6
       },
       {
         "playerId": "p00124",
         "position": "SF",
-        "rating": 68,
+        "rating": 70,
         "age": 28,
-        "points": 0,
+        "points": 300,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": false
@@ -1415,9 +1414,9 @@
       {
         "playerId": "p00139",
         "position": "PF",
-        "rating": 74,
+        "rating": 73,
         "age": 25,
-        "points": 0,
+        "points": 538,
         "contractEnd": 80,
         "contractAmount": 3
       },
@@ -1426,7 +1425,7 @@
         "position": "C",
         "rating": 73,
         "age": 23,
-        "points": 0,
+        "points": 521,
         "contractEnd": 80,
         "contractAmount": 2,
         "restricted": true
@@ -1436,47 +1435,47 @@
       {
         "playerId": "p00141",
         "position": "PG",
-        "rating": 79,
+        "rating": 78,
         "age": 27,
-        "points": 0,
+        "points": 713,
         "contractEnd": 80,
         "contractAmount": 6
       },
       {
         "playerId": "p00142",
         "position": "SG",
-        "rating": 73,
+        "rating": 74,
         "age": 32,
-        "points": 0,
+        "points": 536,
         "contractEnd": 80,
         "contractAmount": 5
       },
       {
         "playerId": "p02361",
         "position": "SF",
-        "rating": 81,
+        "rating": 79,
         "age": 19,
-        "points": 0,
+        "points": 857,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": true
       },
       {
-        "playerId": "p00153",
+        "playerId": "p01412",
         "position": "PF",
-        "rating": 72,
-        "age": 25,
-        "points": 0,
+        "rating": 63,
+        "age": 22,
+        "points": 128,
         "contractEnd": 80,
-        "contractAmount": 2,
-        "restricted": false
+        "contractAmount": 1,
+        "restricted": true
       },
       {
         "playerId": "p00121",
         "position": "C",
-        "rating": 76,
+        "rating": 79,
         "age": 26,
-        "points": 0,
+        "points": 716,
         "contractEnd": 82,
         "contractAmount": 5,
         "restricted": false
@@ -1486,18 +1485,18 @@
       {
         "playerId": "p00039",
         "position": "PG",
-        "rating": 75,
+        "rating": 71,
         "age": 22,
-        "points": 0,
+        "points": 459,
         "contractEnd": 81,
         "contractAmount": 4
       },
       {
         "playerId": "p02364",
         "position": "SG",
-        "rating": 78,
+        "rating": 79,
         "age": 19,
-        "points": 0,
+        "points": 791,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": true
@@ -1505,38 +1504,39 @@
       {
         "playerId": "p00138",
         "position": "SF",
-        "rating": 73,
+        "rating": 70,
         "age": 22,
-        "points": 0,
+        "points": 438,
         "contractEnd": 81,
         "contractAmount": 3
       },
       {
         "playerId": "p00023",
         "position": "PF",
-        "rating": 76,
+        "rating": 75,
         "age": 26,
-        "points": 0,
+        "points": 683,
         "contractEnd": 82,
         "contractAmount": 5
       },
       {
-        "playerId": "p00130",
+        "playerId": "p00145",
         "position": "C",
-        "rating": 71,
-        "age": 26,
-        "points": 0,
-        "contractEnd": 81,
-        "contractAmount": 4
+        "rating": 68,
+        "age": 32,
+        "points": 234,
+        "contractEnd": 80,
+        "contractAmount": 2,
+        "restricted": false
       }
     ],
-    "LAL": [
+    "BOI": [
       {
         "playerId": "p02362",
         "position": "PG",
-        "rating": 74,
+        "rating": 75,
         "age": 19,
-        "points": 0,
+        "points": 587,
         "contractEnd": 81,
         "contractAmount": 2,
         "restricted": true
@@ -1544,9 +1544,9 @@
       {
         "playerId": "p00064",
         "position": "SG",
-        "rating": 80,
+        "rating": 81,
         "age": 26,
-        "points": 0,
+        "points": 913,
         "contractEnd": 80,
         "contractAmount": 6
       },
@@ -1555,7 +1555,7 @@
         "position": "SF",
         "rating": 77,
         "age": 26,
-        "points": 0,
+        "points": 704,
         "contractEnd": 81,
         "contractAmount": 5
       },
@@ -1564,16 +1564,16 @@
         "position": "PF",
         "rating": 74,
         "age": 30,
-        "points": 0,
+        "points": 568,
         "contractEnd": 80,
         "contractAmount": 7
       },
       {
         "playerId": "p00053",
         "position": "C",
-        "rating": 73,
+        "rating": 72,
         "age": 22,
-        "points": 0,
+        "points": 457,
         "contractEnd": 81,
         "contractAmount": 3
       }

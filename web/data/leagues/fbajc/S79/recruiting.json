@@ -102,7 +102,7 @@
       "stars": 4,
       "consensus": 80,
       "projections": {},
-      "committedTo": null
+      "committedTo": "BSU"
     },
     {
       "playerId": "p02430",
@@ -122,7 +122,7 @@
       "stars": 3,
       "consensus": 78.4,
       "projections": {},
-      "committedTo": null
+      "committedTo": "KU"
     },
     {
       "playerId": "p02432",
@@ -166,7 +166,7 @@
       "stars": 3,
       "consensus": 78.6,
       "projections": {},
-      "committedTo": null
+      "committedTo": "UT"
     },
     {
       "playerId": "p02436",
@@ -291,7 +291,7 @@
       "stars": 3,
       "consensus": 78.1,
       "projections": {},
-      "committedTo": null
+      "committedTo": "MQ"
     },
     {
       "playerId": "p02447",
@@ -370,7 +370,7 @@
       "rating": 76,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "UCON",
       "fromTeam": "AF"
     },
     {
@@ -410,7 +410,7 @@
       "rating": 76,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "BYU",
       "fromTeam": "UB"
     },
     {
@@ -450,7 +450,7 @@
       "rating": 78,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "ILL",
       "fromTeam": "DSU"
     },
     {
@@ -460,7 +460,7 @@
       "rating": 78,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "UTAH",
       "fromTeam": "ECU"
     },
     {
@@ -470,7 +470,7 @@
       "rating": 78,
       "stars": 3,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "FLO",
       "fromTeam": "FAU"
     },
     {
@@ -500,7 +500,7 @@
       "rating": 78,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "VIL",
       "fromTeam": "FUR"
     },
     {
@@ -559,7 +559,7 @@
       "rating": 78,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "IU",
       "fromTeam": "LIP"
     },
     {
@@ -579,7 +579,7 @@
       "rating": 81,
       "stars": 4,
       "projections": {},
-      "committedTo": "PITT",
+      "committedTo": "MISSST",
       "fromTeam": "LOU"
     },
     {
@@ -609,7 +609,7 @@
       "rating": 78,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "ALA",
       "fromTeam": "SAM"
     },
     {
@@ -722,7 +722,7 @@
       "rating": 78,
       "stars": null,
       "projections": {},
-      "committedTo": null,
+      "committedTo": "FSU",
       "fromTeam": "UNC"
     }
   ]
