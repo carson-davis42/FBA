@@ -39,7 +39,7 @@ describe('a 32-team S80 with divisions', () => {
       league: 'fba',
       teams: DIVISION_LAYOUT.flatMap(d => d.teams.map(teamId => ({
         teamId, name: teamId, abbr: teamId, group: teamId === 'ATL' ? 'E' : teamId === 'STL' ? 'W' : d.group, logoFolder: null, badge,
-        ...(teamId === 'PHI' || teamId === 'LAL' ? { fromSeason: 80 } : {}),
+        ...(teamId === 'PHI' || teamId === 'BOI' ? { fromSeason: 80 } : {}),
       }))),
     };
     const s79 = teamsInSeason(applyDivisions(old), 79).teams;

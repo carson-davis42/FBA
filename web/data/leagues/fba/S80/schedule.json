@@ -101,7 +101,7 @@
     {
       "gameNo": 20,
       "home": "DET",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 21,
@@ -141,7 +141,7 @@
     {
       "gameNo": 28,
       "home": "SEA",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 29,
@@ -225,7 +225,7 @@
     },
     {
       "gameNo": 45,
-      "home": "LAL",
+      "home": "BOI",
       "away": "TEX"
     },
     {
@@ -351,7 +351,7 @@
     {
       "gameNo": 70,
       "home": "ATL",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 71,
@@ -406,7 +406,7 @@
     {
       "gameNo": 81,
       "home": "VAN",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 82,
@@ -500,7 +500,7 @@
     },
     {
       "gameNo": 100,
-      "home": "LAL",
+      "home": "BOI",
       "away": "VEG"
     },
     {
@@ -566,7 +566,7 @@
     {
       "gameNo": 113,
       "home": "LA",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 114,
@@ -661,7 +661,7 @@
     {
       "gameNo": 132,
       "home": "PHI",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 133,
@@ -675,7 +675,7 @@
     },
     {
       "gameNo": 135,
-      "home": "LAL",
+      "home": "BOI",
       "away": "CP"
     },
     {
@@ -706,7 +706,7 @@
     {
       "gameNo": 141,
       "home": "NY",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 142,
@@ -851,7 +851,7 @@
     {
       "gameNo": 170,
       "home": "MEM",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 171,
@@ -991,7 +991,7 @@
     {
       "gameNo": 198,
       "home": "MEM",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 199,
@@ -1011,7 +1011,7 @@
     {
       "gameNo": 202,
       "home": "OV",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 203,
@@ -1135,7 +1135,7 @@
     },
     {
       "gameNo": 227,
-      "home": "LAL",
+      "home": "BOI",
       "away": "PHI"
     },
     {
@@ -1170,7 +1170,7 @@
     },
     {
       "gameNo": 234,
-      "home": "LAL",
+      "home": "BOI",
       "away": "CIN"
     },
     {
@@ -1190,7 +1190,7 @@
     },
     {
       "gameNo": 238,
-      "home": "LAL",
+      "home": "BOI",
       "away": "MEM"
     },
     {
@@ -1350,7 +1350,7 @@
     },
     {
       "gameNo": 270,
-      "home": "LAL",
+      "home": "BOI",
       "away": "MW"
     },
     {
@@ -1460,7 +1460,7 @@
     },
     {
       "gameNo": 292,
-      "home": "LAL",
+      "home": "BOI",
       "away": "BOS"
     },
     {
@@ -1546,7 +1546,7 @@
     {
       "gameNo": 309,
       "home": "PHX",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 310,
@@ -1565,7 +1565,7 @@
     },
     {
       "gameNo": 313,
-      "home": "LAL",
+      "home": "BOI",
       "away": "HON"
     },
     {
@@ -1586,7 +1586,7 @@
     {
       "gameNo": 317,
       "home": "OAK",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 318,
@@ -1765,7 +1765,7 @@
     },
     {
       "gameNo": 353,
-      "home": "LAL",
+      "home": "BOI",
       "away": "NY"
     },
     {
@@ -1781,7 +1781,7 @@
     {
       "gameNo": 356,
       "home": "CGG",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 357,
@@ -1950,7 +1950,7 @@
     },
     {
       "gameNo": 390,
-      "home": "LAL",
+      "home": "BOI",
       "away": "CGG"
     },
     {
@@ -2011,7 +2011,7 @@
     {
       "gameNo": 402,
       "home": "NO",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 403,
@@ -2100,7 +2100,7 @@
     },
     {
       "gameNo": 420,
-      "home": "LAL",
+      "home": "BOI",
       "away": "MON"
     },
     {
@@ -2125,7 +2125,7 @@
     },
     {
       "gameNo": 425,
-      "home": "LAL",
+      "home": "BOI",
       "away": "MAN"
     },
     {
@@ -2191,7 +2191,7 @@
     {
       "gameNo": 438,
       "home": "CP",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 439,
@@ -2200,7 +2200,7 @@
     },
     {
       "gameNo": 440,
-      "home": "LAL",
+      "home": "BOI",
       "away": "MIL"
     },
     {
@@ -2210,7 +2210,7 @@
     },
     {
       "gameNo": 442,
-      "home": "LAL",
+      "home": "BOI",
       "away": "PHX"
     },
     {
@@ -2371,7 +2371,7 @@
     {
       "gameNo": 474,
       "home": "TOR",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 475,
@@ -2411,7 +2411,7 @@
     {
       "gameNo": 482,
       "home": "FLO",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 483,
@@ -2460,7 +2460,7 @@
     },
     {
       "gameNo": 492,
-      "home": "LAL",
+      "home": "BOI",
       "away": "SEA"
     },
     {
@@ -2606,7 +2606,7 @@
     {
       "gameNo": 521,
       "home": "MAN",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 522,
@@ -2760,7 +2760,7 @@
     },
     {
       "gameNo": 552,
-      "home": "LAL",
+      "home": "BOI",
       "away": "DCB"
     },
     {
@@ -2916,7 +2916,7 @@
     {
       "gameNo": 583,
       "home": "DCB",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 584,
@@ -2956,7 +2956,7 @@
     {
       "gameNo": 591,
       "home": "MON",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 592,
@@ -3036,7 +3036,7 @@
     {
       "gameNo": 607,
       "home": "DEN",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 608,
@@ -3080,7 +3080,7 @@
     },
     {
       "gameNo": 616,
-      "home": "LAL",
+      "home": "BOI",
       "away": "VEG"
     },
     {
@@ -3121,7 +3121,7 @@
     {
       "gameNo": 624,
       "home": "TEX",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 625,
@@ -3175,7 +3175,7 @@
     },
     {
       "gameNo": 635,
-      "home": "LAL",
+      "home": "BOI",
       "away": "LA"
     },
     {
@@ -3225,7 +3225,7 @@
     },
     {
       "gameNo": 645,
-      "home": "LAL",
+      "home": "BOI",
       "away": "SEA"
     },
     {
@@ -3326,7 +3326,7 @@
     {
       "gameNo": 665,
       "home": "MW",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 666,
@@ -3401,7 +3401,7 @@
     {
       "gameNo": 680,
       "home": "VAN",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 681,
@@ -3520,7 +3520,7 @@
     },
     {
       "gameNo": 704,
-      "home": "LAL",
+      "home": "BOI",
       "away": "DET"
     },
     {
@@ -3540,7 +3540,7 @@
     },
     {
       "gameNo": 708,
-      "home": "LAL",
+      "home": "BOI",
       "away": "OV"
     },
     {
@@ -3606,7 +3606,7 @@
     {
       "gameNo": 721,
       "home": "CHI",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 722,
@@ -3626,7 +3626,7 @@
     {
       "gameNo": 725,
       "home": "TEX",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 726,
@@ -3686,7 +3686,7 @@
     {
       "gameNo": 737,
       "home": "STL",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 738,
@@ -3790,7 +3790,7 @@
     },
     {
       "gameNo": 758,
-      "home": "LAL",
+      "home": "BOI",
       "away": "LA"
     },
     {
@@ -3815,7 +3815,7 @@
     },
     {
       "gameNo": 763,
-      "home": "LAL",
+      "home": "BOI",
       "away": "CAR"
     },
     {
@@ -4086,12 +4086,12 @@
     {
       "gameNo": 817,
       "home": "DEN",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 818,
       "home": "MIL",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 819,
@@ -4120,7 +4120,7 @@
     },
     {
       "gameNo": 824,
-      "home": "LAL",
+      "home": "BOI",
       "away": "OAK"
     },
     {
@@ -4145,7 +4145,7 @@
     },
     {
       "gameNo": 829,
-      "home": "LAL",
+      "home": "BOI",
       "away": "SAS"
     },
     {
@@ -4525,7 +4525,7 @@
     },
     {
       "gameNo": 905,
-      "home": "LAL",
+      "home": "BOI",
       "away": "FLO"
     },
     {
@@ -4551,7 +4551,7 @@
     {
       "gameNo": 910,
       "home": "VEG",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 911,
@@ -4660,7 +4660,7 @@
     },
     {
       "gameNo": 932,
-      "home": "LAL",
+      "home": "BOI",
       "away": "OAK"
     },
     {
@@ -4691,7 +4691,7 @@
     {
       "gameNo": 938,
       "home": "SEA",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 939,
@@ -4791,7 +4791,7 @@
     {
       "gameNo": 958,
       "home": "ATL",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 959,
@@ -4871,7 +4871,7 @@
     {
       "gameNo": 974,
       "home": "VEG",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 975,
@@ -4905,7 +4905,7 @@
     },
     {
       "gameNo": 981,
-      "home": "LAL",
+      "home": "BOI",
       "away": "HON"
     },
     {
@@ -4960,7 +4960,7 @@
     },
     {
       "gameNo": 992,
-      "home": "LAL",
+      "home": "BOI",
       "away": "ATL"
     },
     {
@@ -5010,7 +5010,7 @@
     },
     {
       "gameNo": 1002,
-      "home": "LAL",
+      "home": "BOI",
       "away": "PHX"
     },
     {
@@ -5191,7 +5191,7 @@
     {
       "gameNo": 1038,
       "home": "HON",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 1039,
@@ -5271,7 +5271,7 @@
     {
       "gameNo": 1054,
       "home": "CGG",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 1055,
@@ -5380,7 +5380,7 @@
     },
     {
       "gameNo": 1076,
-      "home": "LAL",
+      "home": "BOI",
       "away": "DEN"
     },
     {
@@ -5451,7 +5451,7 @@
     {
       "gameNo": 1090,
       "home": "CIN",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 1091,
@@ -5530,7 +5530,7 @@
     },
     {
       "gameNo": 1106,
-      "home": "LAL",
+      "home": "BOI",
       "away": "TOR"
     },
     {
@@ -5570,7 +5570,7 @@
     },
     {
       "gameNo": 1114,
-      "home": "LAL",
+      "home": "BOI",
       "away": "SAS"
     },
     {
@@ -5671,7 +5671,7 @@
     {
       "gameNo": 1134,
       "home": "BOS",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 1135,
@@ -5780,7 +5780,7 @@
     },
     {
       "gameNo": 1156,
-      "home": "LAL",
+      "home": "BOI",
       "away": "VAN"
     },
     {
@@ -5836,7 +5836,7 @@
     {
       "gameNo": 1167,
       "home": "CAR",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 1168,
@@ -5900,7 +5900,7 @@
     },
     {
       "gameNo": 1180,
-      "home": "LAL",
+      "home": "BOI",
       "away": "FLO"
     },
     {
@@ -5991,7 +5991,7 @@
     {
       "gameNo": 1198,
       "home": "OAK",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 1199,
@@ -6090,7 +6090,7 @@
     },
     {
       "gameNo": 1218,
-      "home": "LAL",
+      "home": "BOI",
       "away": "CHI"
     },
     {
@@ -6116,7 +6116,7 @@
     {
       "gameNo": 1223,
       "home": "HON",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 1224,
@@ -6271,7 +6271,7 @@
     {
       "gameNo": 1254,
       "home": "SAS",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 1255,
@@ -6295,7 +6295,7 @@
     },
     {
       "gameNo": 1259,
-      "home": "LAL",
+      "home": "BOI",
       "away": "DEN"
     },
     {
@@ -6405,7 +6405,7 @@
     },
     {
       "gameNo": 1281,
-      "home": "LAL",
+      "home": "BOI",
       "away": "NO"
     },
     {
@@ -6415,7 +6415,7 @@
     },
     {
       "gameNo": 1283,
-      "home": "LAL",
+      "home": "BOI",
       "away": "STL"
     },
     {
@@ -6510,7 +6510,7 @@
     },
     {
       "gameNo": 1302,
-      "home": "LAL",
+      "home": "BOI",
       "away": "NO"
     },
     {
@@ -6610,7 +6610,7 @@
     },
     {
       "gameNo": 1322,
-      "home": "LAL",
+      "home": "BOI",
       "away": "VAN"
     },
     {
@@ -6626,7 +6626,7 @@
     {
       "gameNo": 1325,
       "home": "LA",
-      "away": "LAL"
+      "away": "BOI"
     },
     {
       "gameNo": 1326,
@@ -6728,12 +6728,12 @@
     {
       "afterGame": 336,
       "kind": "ratings",
-      "done": false
+      "done": true
     },
     {
       "afterGame": 672,
       "kind": "ratings",
-      "done": false
+      "done": true
     },
     {
       "afterGame": 672,

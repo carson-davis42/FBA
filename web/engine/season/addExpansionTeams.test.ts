@@ -19,7 +19,7 @@ describe('addExpansionTeams', () => {
     const r = addExpansionTeams(state(), { batchId: 'b' });
     if (!r.ok) throw new Error(r.problems.join('; '));
     const teams = r.writes.find(w => w.path === 'leagues/fba/teams.json')!.doc as TeamsFile;
-    expect(teams.teams.map(t => t.teamId)).toEqual(['A', 'PHI', 'LAL']);
+    expect(teams.teams.map(t => t.teamId)).toEqual(['A', 'PHI', 'BOI']);
     const tx = r.writes.find(w => w.path === 'leagues/fba/S79/transactions.json')!.doc as TransactionsFile;
     expect(tx.entries[0].type).toBe('expansion');
     const cal = r.writes.find(w => w.path === 'calendar.json')!.doc as { steps: { id: string; done: boolean }[] };

@@ -112,7 +112,7 @@
       "batchId": "bmvsy148imjauj",
       "type": "drafted",
       "teams": [
-        "LAL"
+        "BOI"
       ],
       "lines": [
         "S80 Draft #6: Boise Talons selects Zain Moxy (PG, Arizona)"
@@ -441,7 +441,7 @@
       "type": "expansion",
       "teams": [
         "PHI",
-        "LAL"
+        "BOI"
       ],
       "lines": [
         "The S80 expansion draft starts: 8 picks"
@@ -464,7 +464,7 @@
       "batchId": "bmvt1e26bjv0aw",
       "type": "expansion",
       "teams": [
-        "LAL",
+        "BOI",
         "MW"
       ],
       "lines": [
@@ -476,7 +476,7 @@
       "batchId": "bmvt1embk4h4s9",
       "type": "expansion",
       "teams": [
-        "LAL",
+        "BOI",
         "LA"
       ],
       "lines": [
@@ -512,7 +512,7 @@
       "batchId": "bmvt1nyj805n33",
       "type": "expansion",
       "teams": [
-        "LAL",
+        "BOI",
         "CGG"
       ],
       "lines": [
@@ -524,7 +524,7 @@
       "batchId": "bmvt1oezbr5rrj",
       "type": "expansion",
       "teams": [
-        "LAL",
+        "BOI",
         "CAR"
       ],
       "lines": [
@@ -549,7 +549,7 @@
       "type": "expansion",
       "teams": [
         "PHI",
-        "LAL"
+        "BOI"
       ],
       "lines": [
         "The S80 expansion draft is finished"
@@ -1658,7 +1658,7 @@
       "batchId": "bmwxti807syjfc",
       "type": "extended",
       "teams": [
-        "LAL"
+        "BOI"
       ],
       "lines": [
         "Extended SF-Uriel Murray: contract end S80→S81, amount $4→$5 (2/$5)"
@@ -1713,7 +1713,7 @@
       "batchId": "bmwxtnbp0hrpn9",
       "type": "extended",
       "teams": [
-        "LAL"
+        "BOI"
       ],
       "lines": [
         "Extended C-Landon Love: contract end S80→S81, amount $2→$3 (2/$3)"
@@ -1803,6 +1803,2053 @@
       "teams": [],
       "lines": [
         "Free agency closed: 10 unsigned players moved to D2 Reserves"
+      ]
+    },
+    {
+      "seq": 164,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "ATL"
+      ],
+      "lines": [
+        "Rating PG-Cassius Blackwell: 81→80 (in-season)"
+      ]
+    },
+    {
+      "seq": 165,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "ATL"
+      ],
+      "lines": [
+        "Rating SG-LaMarr Sutton: 77→78 (in-season)"
+      ]
+    },
+    {
+      "seq": 166,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "ATL"
+      ],
+      "lines": [
+        "Rating SF-Jaden Stokes: 81→79 (in-season)"
+      ]
+    },
+    {
+      "seq": 167,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "ATL"
+      ],
+      "lines": [
+        "Rating PF-Rakeem Holloway: 77→78 (in-season)"
+      ]
+    },
+    {
+      "seq": 168,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "ATL"
+      ],
+      "lines": [
+        "Rating C-Issa Cisse: 86→85 (in-season)"
+      ]
+    },
+    {
+      "seq": 169,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "BOS"
+      ],
+      "lines": [
+        "Rating PF-Darien Shepherd: 66→67 (in-season)"
+      ]
+    },
+    {
+      "seq": 170,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "CAR"
+      ],
+      "lines": [
+        "Rating SG-Nadeem Akers: 70→69 (in-season)"
+      ]
+    },
+    {
+      "seq": 171,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "CAR"
+      ],
+      "lines": [
+        "Rating C-Kenneth Nkuna: 74→73 (in-season)"
+      ]
+    },
+    {
+      "seq": 172,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "CHI"
+      ],
+      "lines": [
+        "Rating PG-Jalen Carter: 73→74 (in-season)"
+      ]
+    },
+    {
+      "seq": 173,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "CHI"
+      ],
+      "lines": [
+        "Rating SG-Kenyon Rush Jr: 81→80 (in-season)"
+      ]
+    },
+    {
+      "seq": 174,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "CHI"
+      ],
+      "lines": [
+        "Rating PF-Luke Tennyson: 71→72 (in-season)"
+      ]
+    },
+    {
+      "seq": 175,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "CHI"
+      ],
+      "lines": [
+        "Rating C-Jaden Mahonee: 79→77 (in-season)"
+      ]
+    },
+    {
+      "seq": 176,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "CIN"
+      ],
+      "lines": [
+        "Rating PG-Angel Wilson: 78→79 (in-season)"
+      ]
+    },
+    {
+      "seq": 177,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "CIN"
+      ],
+      "lines": [
+        "Rating C-Grant Ogden: 79→77 (in-season)"
+      ]
+    },
+    {
+      "seq": 178,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "CP"
+      ],
+      "lines": [
+        "Rating PG-Kabelo Ayodele: 71→73 (in-season)"
+      ]
+    },
+    {
+      "seq": 179,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "CP"
+      ],
+      "lines": [
+        "Rating SF-Xavier Harwood: 73→72 (in-season)"
+      ]
+    },
+    {
+      "seq": 180,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "CP"
+      ],
+      "lines": [
+        "Rating C-Bryson Kirkland: 73→74 (in-season)"
+      ]
+    },
+    {
+      "seq": 181,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "CGG"
+      ],
+      "lines": [
+        "Rating PG-Ramiro Mateus: 88→89 (in-season)"
+      ]
+    },
+    {
+      "seq": 182,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "CGG"
+      ],
+      "lines": [
+        "Rating SF-Duke Simons: 67→66 (in-season)"
+      ]
+    },
+    {
+      "seq": 183,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "CGG"
+      ],
+      "lines": [
+        "Rating PF-Kwame Koppel: 89→91 (in-season)"
+      ]
+    },
+    {
+      "seq": 184,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "CGG"
+      ],
+      "lines": [
+        "Rating C-Kiri Camacho: 69→70 (in-season)"
+      ]
+    },
+    {
+      "seq": 185,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "DCB"
+      ],
+      "lines": [
+        "Rating PG-Kyler Crest: 82→80 (in-season)"
+      ]
+    },
+    {
+      "seq": 186,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "DCB"
+      ],
+      "lines": [
+        "Rating SG-Kendall Hatfield: 87→86 (in-season)"
+      ]
+    },
+    {
+      "seq": 187,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "DCB"
+      ],
+      "lines": [
+        "Rating PF-Dior Freeman: 72→71 (in-season)"
+      ]
+    },
+    {
+      "seq": 188,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "DEN"
+      ],
+      "lines": [
+        "Rating PG-Willy Jacobs: 68→69 (in-season)"
+      ]
+    },
+    {
+      "seq": 189,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "DEN"
+      ],
+      "lines": [
+        "Rating PF-Ronan Langford: 81→80 (in-season)"
+      ]
+    },
+    {
+      "seq": 190,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "DET"
+      ],
+      "lines": [
+        "Rating SG-Uzoma Okorie: 72→71 (in-season)"
+      ]
+    },
+    {
+      "seq": 191,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "FLO"
+      ],
+      "lines": [
+        "Rating PG-Koen Smits: 69→68 (in-season)"
+      ]
+    },
+    {
+      "seq": 192,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "FLO"
+      ],
+      "lines": [
+        "Rating SG-Kamil Novakovic: 81→82 (in-season)"
+      ]
+    },
+    {
+      "seq": 193,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "FLO"
+      ],
+      "lines": [
+        "Rating SF-AJ Krause: 77→79 (in-season)"
+      ]
+    },
+    {
+      "seq": 194,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "FLO"
+      ],
+      "lines": [
+        "Rating C-Ivan Petrovich: 74→76 (in-season)"
+      ]
+    },
+    {
+      "seq": 195,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "HON"
+      ],
+      "lines": [
+        "Rating PG-Cam Clark: 73→74 (in-season)"
+      ]
+    },
+    {
+      "seq": 196,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "HON"
+      ],
+      "lines": [
+        "Rating SF-Makenzie Bell: 77→76 (in-season)"
+      ]
+    },
+    {
+      "seq": 197,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "HON"
+      ],
+      "lines": [
+        "Rating PF-Kodi Bates: 85→86 (in-season)"
+      ]
+    },
+    {
+      "seq": 198,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "HON"
+      ],
+      "lines": [
+        "Rating C-Dennis Lofton: 65→66 (in-season)"
+      ]
+    },
+    {
+      "seq": 199,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "LA"
+      ],
+      "lines": [
+        "Rating SG-Avery Wilkins: 84→82 (in-season)"
+      ]
+    },
+    {
+      "seq": 200,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "LA"
+      ],
+      "lines": [
+        "Rating SF-Jalen Hall: 72→71 (in-season)"
+      ]
+    },
+    {
+      "seq": 201,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "LA"
+      ],
+      "lines": [
+        "Rating PF-Jayce Jackson-Peters: 82→83 (in-season)"
+      ]
+    },
+    {
+      "seq": 202,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "LA"
+      ],
+      "lines": [
+        "Rating C-Isaiah Freeman: 74→72 (in-season)"
+      ]
+    },
+    {
+      "seq": 203,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "MAN"
+      ],
+      "lines": [
+        "Rating SG-Rylan Rush: 73→75 (in-season)"
+      ]
+    },
+    {
+      "seq": 204,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "MAN"
+      ],
+      "lines": [
+        "Rating PF-Denver Bruner: 88→87 (in-season)"
+      ]
+    },
+    {
+      "seq": 205,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "MAN"
+      ],
+      "lines": [
+        "Rating C-Ignacio Cain: 69→70 (in-season)"
+      ]
+    },
+    {
+      "seq": 206,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "MEM"
+      ],
+      "lines": [
+        "Rating PG-Jimmy Joyce: 69→67 (in-season)"
+      ]
+    },
+    {
+      "seq": 207,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "MEM"
+      ],
+      "lines": [
+        "Rating SF-Zykeem Bellamy: 68→69 (in-season)"
+      ]
+    },
+    {
+      "seq": 208,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "MEM"
+      ],
+      "lines": [
+        "Rating C-Kilian Leclair: 76→75 (in-season)"
+      ]
+    },
+    {
+      "seq": 209,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "MIL"
+      ],
+      "lines": [
+        "Rating PG-Wesley Knight: 75→74 (in-season)"
+      ]
+    },
+    {
+      "seq": 210,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "MIL"
+      ],
+      "lines": [
+        "Rating SG-Cooper Wells: 86→84 (in-season)"
+      ]
+    },
+    {
+      "seq": 211,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "MIL"
+      ],
+      "lines": [
+        "Rating SF-Dominic Mercer: 71→73 (in-season)"
+      ]
+    },
+    {
+      "seq": 212,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "MIL"
+      ],
+      "lines": [
+        "Rating PF-Kobe Livingston: 73→72 (in-season)"
+      ]
+    },
+    {
+      "seq": 213,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "MIL"
+      ],
+      "lines": [
+        "Rating C-Malik Locke: 77→79 (in-season)"
+      ]
+    },
+    {
+      "seq": 214,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "MON"
+      ],
+      "lines": [
+        "Rating PG-Milo Lawrenz: 83→82 (in-season)"
+      ]
+    },
+    {
+      "seq": 215,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "MON"
+      ],
+      "lines": [
+        "Rating SG-Justin Green: 88→86 (in-season)"
+      ]
+    },
+    {
+      "seq": 216,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "MON"
+      ],
+      "lines": [
+        "Rating SF-Terrance Barnett: 71→73 (in-season)"
+      ]
+    },
+    {
+      "seq": 217,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "MON"
+      ],
+      "lines": [
+        "Rating PF-JJ Peterson: 71→70 (in-season)"
+      ]
+    },
+    {
+      "seq": 218,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "MON"
+      ],
+      "lines": [
+        "Rating C-Duke Chudnovsky: 80→79 (in-season)"
+      ]
+    },
+    {
+      "seq": 219,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "NO"
+      ],
+      "lines": [
+        "Rating PG-Liam Mercado: 70→69 (in-season)"
+      ]
+    },
+    {
+      "seq": 220,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "NO"
+      ],
+      "lines": [
+        "Rating C-Damion Bradley: 69→68 (in-season)"
+      ]
+    },
+    {
+      "seq": 221,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "NY"
+      ],
+      "lines": [
+        "Rating SG-Harley Hamlin: 83→82 (in-season)"
+      ]
+    },
+    {
+      "seq": 222,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "NY"
+      ],
+      "lines": [
+        "Rating SF-Jakoby Henderson: 68→69 (in-season)"
+      ]
+    },
+    {
+      "seq": 223,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "NY"
+      ],
+      "lines": [
+        "Rating PF-Darius Bruner: 75→76 (in-season)"
+      ]
+    },
+    {
+      "seq": 224,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "NY"
+      ],
+      "lines": [
+        "Rating C-Nikolas Papadopoulos: 77→78 (in-season)"
+      ]
+    },
+    {
+      "seq": 225,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "OAK"
+      ],
+      "lines": [
+        "Rating PG-Camden Giles: 70→71 (in-season)"
+      ]
+    },
+    {
+      "seq": 226,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "OAK"
+      ],
+      "lines": [
+        "Rating SF-Scottie Riley: 85→86 (in-season)"
+      ]
+    },
+    {
+      "seq": 227,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "OV"
+      ],
+      "lines": [
+        "Rating PG-Kymari Rivers: 73→72 (in-season)"
+      ]
+    },
+    {
+      "seq": 228,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "OV"
+      ],
+      "lines": [
+        "Rating SF-Kai Richardson: 78→80 (in-season)"
+      ]
+    },
+    {
+      "seq": 229,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "OV"
+      ],
+      "lines": [
+        "Rating PF-Jamar Williams: 81→80 (in-season)"
+      ]
+    },
+    {
+      "seq": 230,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "OV"
+      ],
+      "lines": [
+        "Rating C-Amare Thornhill: 72→73 (in-season)"
+      ]
+    },
+    {
+      "seq": 231,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "PHX"
+      ],
+      "lines": [
+        "Rating SG-Christian Flores: 80→79 (in-season)"
+      ]
+    },
+    {
+      "seq": 232,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "PHX"
+      ],
+      "lines": [
+        "Rating SF-Isaiah Montclair: 68→69 (in-season)"
+      ]
+    },
+    {
+      "seq": 233,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "SAS"
+      ],
+      "lines": [
+        "Rating PG-Rhett Blackwell II: 78→76 (in-season)"
+      ]
+    },
+    {
+      "seq": 234,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "SAS"
+      ],
+      "lines": [
+        "Rating SF-Griffin Correa: 68→69 (in-season)"
+      ]
+    },
+    {
+      "seq": 235,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "SEA"
+      ],
+      "lines": [
+        "Rating SG-Baylor Whittaker: 83→82 (in-season)"
+      ]
+    },
+    {
+      "seq": 236,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "SEA"
+      ],
+      "lines": [
+        "Rating PF-Kylor Ashbourne: 72→73 (in-season)"
+      ]
+    },
+    {
+      "seq": 237,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "SEA"
+      ],
+      "lines": [
+        "Rating C-Anthony Wells: 67→65 (in-season)"
+      ]
+    },
+    {
+      "seq": 238,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "STL"
+      ],
+      "lines": [
+        "Rating PG-Amari Phillips: 78→77 (in-season)"
+      ]
+    },
+    {
+      "seq": 239,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "STL"
+      ],
+      "lines": [
+        "Rating SF-Aziel Vandenberg: 69→70 (in-season)"
+      ]
+    },
+    {
+      "seq": 240,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "STL"
+      ],
+      "lines": [
+        "Rating PF-Romello Cain: 81→80 (in-season)"
+      ]
+    },
+    {
+      "seq": 241,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "TEX"
+      ],
+      "lines": [
+        "Rating SG-Jalen Adams: 79→77 (in-season)"
+      ]
+    },
+    {
+      "seq": 242,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "TEX"
+      ],
+      "lines": [
+        "Rating PF-Jamari Odom: 86→87 (in-season)"
+      ]
+    },
+    {
+      "seq": 243,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "TEX"
+      ],
+      "lines": [
+        "Rating C-Ifa Fukui: 68→66 (in-season)"
+      ]
+    },
+    {
+      "seq": 244,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "TOR"
+      ],
+      "lines": [
+        "Rating SF-Mubiru Okeke: 70→69 (in-season)"
+      ]
+    },
+    {
+      "seq": 245,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "VAN"
+      ],
+      "lines": [
+        "Rating PG-Quinn Ellwood: 81→80 (in-season)"
+      ]
+    },
+    {
+      "seq": 246,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "VAN"
+      ],
+      "lines": [
+        "Rating SG-Mani Varela: 81→83 (in-season)"
+      ]
+    },
+    {
+      "seq": 247,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "VAN"
+      ],
+      "lines": [
+        "Rating SF-Xavier Rose: 68→70 (in-season)"
+      ]
+    },
+    {
+      "seq": 248,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "VEG"
+      ],
+      "lines": [
+        "Rating PG-Kris Winter: 79→78 (in-season)"
+      ]
+    },
+    {
+      "seq": 249,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "VEG"
+      ],
+      "lines": [
+        "Rating SF-Kylan Whitemore: 81→80 (in-season)"
+      ]
+    },
+    {
+      "seq": 250,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "VEG"
+      ],
+      "lines": [
+        "Rating PF-Ethan Leitner: 72→71 (in-season)"
+      ]
+    },
+    {
+      "seq": 251,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "VEG"
+      ],
+      "lines": [
+        "Rating C-Thiago Costa: 76→77 (in-season)"
+      ]
+    },
+    {
+      "seq": 252,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "PHI"
+      ],
+      "lines": [
+        "Rating PG-Beau Riley: 75→73 (in-season)"
+      ]
+    },
+    {
+      "seq": 253,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "PHI"
+      ],
+      "lines": [
+        "Rating SF-Emmanuel Green: 73→72 (in-season)"
+      ]
+    },
+    {
+      "seq": 254,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "PHI"
+      ],
+      "lines": [
+        "Rating PF-Rhys Creed: 76→77 (in-season)"
+      ]
+    },
+    {
+      "seq": 255,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "PHI"
+      ],
+      "lines": [
+        "Rating C-Kaelan Kingsley: 71→72 (in-season)"
+      ]
+    },
+    {
+      "seq": 256,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "BOI"
+      ],
+      "lines": [
+        "Rating PG-Zain Moxy: 74→75 (in-season)"
+      ]
+    },
+    {
+      "seq": 257,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "BOI"
+      ],
+      "lines": [
+        "Rating SG-Micah Akers: 80→81 (in-season)"
+      ]
+    },
+    {
+      "seq": 258,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "BOI"
+      ],
+      "lines": [
+        "Rating SF-Uriel Murray: 77→76 (in-season)"
+      ]
+    },
+    {
+      "seq": 259,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "BOI"
+      ],
+      "lines": [
+        "Rating PF-Kya Emery: 74→76 (in-season)"
+      ]
+    },
+    {
+      "seq": 260,
+      "batchId": "bmxfa6hce8fm3r",
+      "type": "edit",
+      "teams": [
+        "BOI"
+      ],
+      "lines": [
+        "Rating C-Landon Love: 73→72 (in-season)"
+      ]
+    },
+    {
+      "seq": 261,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "ATL"
+      ],
+      "lines": [
+        "Rating PG-Cassius Blackwell: 80→79 (in-season)"
+      ]
+    },
+    {
+      "seq": 262,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "ATL"
+      ],
+      "lines": [
+        "Rating SG-LaMarr Sutton: 78→79 (in-season)"
+      ]
+    },
+    {
+      "seq": 263,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "BOS"
+      ],
+      "lines": [
+        "Rating PG-Gabriel Greenwood: 94→95 (in-season)"
+      ]
+    },
+    {
+      "seq": 264,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "CAR"
+      ],
+      "lines": [
+        "Rating PG-Jelani Soweto: 92→93 (in-season)"
+      ]
+    },
+    {
+      "seq": 265,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "CAR"
+      ],
+      "lines": [
+        "Rating SG-Nadeem Akers: 69→70 (in-season)"
+      ]
+    },
+    {
+      "seq": 266,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "CAR"
+      ],
+      "lines": [
+        "Rating PF-Trace Garnett: 73→74 (in-season)"
+      ]
+    },
+    {
+      "seq": 267,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "CHI"
+      ],
+      "lines": [
+        "Rating PG-Jalen Carter: 74→75 (in-season)"
+      ]
+    },
+    {
+      "seq": 268,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "CHI"
+      ],
+      "lines": [
+        "Rating SG-Kenyon Rush Jr: 80→78 (in-season)"
+      ]
+    },
+    {
+      "seq": 269,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "CHI"
+      ],
+      "lines": [
+        "Rating SF-Alexei Romano: 71→72 (in-season)"
+      ]
+    },
+    {
+      "seq": 270,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "CHI"
+      ],
+      "lines": [
+        "Rating PF-Luke Tennyson: 72→73 (in-season)"
+      ]
+    },
+    {
+      "seq": 271,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "CIN"
+      ],
+      "lines": [
+        "Rating PG-Angel Wilson: 79→78 (in-season)"
+      ]
+    },
+    {
+      "seq": 272,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "CIN"
+      ],
+      "lines": [
+        "Rating SF-Akeel Moody: 69→71 (in-season)"
+      ]
+    },
+    {
+      "seq": 273,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "CIN"
+      ],
+      "lines": [
+        "Rating PF-Youssef El-Sayed: 65→66 (in-season)"
+      ]
+    },
+    {
+      "seq": 274,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "CP"
+      ],
+      "lines": [
+        "Rating C-Bryson Kirkland: 74→73 (in-season)"
+      ]
+    },
+    {
+      "seq": 275,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "CGG"
+      ],
+      "lines": [
+        "Rating PG-Ramiro Mateus: 89→88 (in-season)"
+      ]
+    },
+    {
+      "seq": 276,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "DCB"
+      ],
+      "lines": [
+        "Rating PF-Dior Freeman: 71→70 (in-season)"
+      ]
+    },
+    {
+      "seq": 277,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "DEN"
+      ],
+      "lines": [
+        "Rating PG-Willy Jacobs: 69→70 (in-season)"
+      ]
+    },
+    {
+      "seq": 278,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "DEN"
+      ],
+      "lines": [
+        "Rating PF-Ronan Langford: 80→79 (in-season)"
+      ]
+    },
+    {
+      "seq": 279,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "DEN"
+      ],
+      "lines": [
+        "Rating C-Bello Olumide: 88→87 (in-season)"
+      ]
+    },
+    {
+      "seq": 280,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "DET"
+      ],
+      "lines": [
+        "Rating C-JJ Eaton: 87→86 (in-season)"
+      ]
+    },
+    {
+      "seq": 281,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "FLO"
+      ],
+      "lines": [
+        "Rating SG-Kamil Novakovic: 82→83 (in-season)"
+      ]
+    },
+    {
+      "seq": 282,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "HON"
+      ],
+      "lines": [
+        "Rating PG-Cam Clark: 74→73 (in-season)"
+      ]
+    },
+    {
+      "seq": 283,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "HON"
+      ],
+      "lines": [
+        "Rating SF-Makenzie Bell: 76→78 (in-season)"
+      ]
+    },
+    {
+      "seq": 284,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "HON"
+      ],
+      "lines": [
+        "Rating PF-Kodi Bates: 86→85 (in-season)"
+      ]
+    },
+    {
+      "seq": 285,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "HON"
+      ],
+      "lines": [
+        "Rating C-Dennis Lofton: 66→67 (in-season)"
+      ]
+    },
+    {
+      "seq": 286,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "LA"
+      ],
+      "lines": [
+        "Rating PF-Jayce Jackson-Peters: 83→84 (in-season)"
+      ]
+    },
+    {
+      "seq": 287,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "LA"
+      ],
+      "lines": [
+        "Rating C-Isaiah Freeman: 72→71 (in-season)"
+      ]
+    },
+    {
+      "seq": 288,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MW"
+      ],
+      "lines": [
+        "Rating SG-Carmelo Brunnell: 72→73 (in-season)"
+      ]
+    },
+    {
+      "seq": 289,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MW"
+      ],
+      "lines": [
+        "Rating SF-D'Andre Holliday: 85→86 (in-season)"
+      ]
+    },
+    {
+      "seq": 290,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MW"
+      ],
+      "lines": [
+        "Rating PF-Jimi Jackson: 68→69 (in-season)"
+      ]
+    },
+    {
+      "seq": 291,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MAN"
+      ],
+      "lines": [
+        "Rating SG-Rylan Rush: 75→76 (in-season)"
+      ]
+    },
+    {
+      "seq": 292,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MAN"
+      ],
+      "lines": [
+        "Rating SF-Ollie Frye: 83→84 (in-season)"
+      ]
+    },
+    {
+      "seq": 293,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MAN"
+      ],
+      "lines": [
+        "Rating C-Ignacio Cain: 70→72 (in-season)"
+      ]
+    },
+    {
+      "seq": 294,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MEM"
+      ],
+      "lines": [
+        "Rating PG-Jimmy Joyce: 67→66 (in-season)"
+      ]
+    },
+    {
+      "seq": 295,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MEM"
+      ],
+      "lines": [
+        "Rating SG-Kiyan Lovelace: 70→71 (in-season)"
+      ]
+    },
+    {
+      "seq": 296,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MEM"
+      ],
+      "lines": [
+        "Rating SF-Zykeem Bellamy: 69→68 (in-season)"
+      ]
+    },
+    {
+      "seq": 297,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MIL"
+      ],
+      "lines": [
+        "Rating PG-Wesley Knight: 74→73 (in-season)"
+      ]
+    },
+    {
+      "seq": 298,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MIL"
+      ],
+      "lines": [
+        "Rating SG-Cooper Wells: 84→85 (in-season)"
+      ]
+    },
+    {
+      "seq": 299,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MIL"
+      ],
+      "lines": [
+        "Rating SF-Dominic Mercer: 73→74 (in-season)"
+      ]
+    },
+    {
+      "seq": 300,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MIL"
+      ],
+      "lines": [
+        "Rating C-Malik Locke: 79→80 (in-season)"
+      ]
+    },
+    {
+      "seq": 301,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MON"
+      ],
+      "lines": [
+        "Rating PG-Milo Lawrenz: 82→81 (in-season)"
+      ]
+    },
+    {
+      "seq": 302,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MON"
+      ],
+      "lines": [
+        "Rating SG-Justin Green: 86→85 (in-season)"
+      ]
+    },
+    {
+      "seq": 303,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MON"
+      ],
+      "lines": [
+        "Rating PF-JJ Peterson: 70→71 (in-season)"
+      ]
+    },
+    {
+      "seq": 304,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "MON"
+      ],
+      "lines": [
+        "Rating C-Duke Chudnovsky: 79→80 (in-season)"
+      ]
+    },
+    {
+      "seq": 305,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "NO"
+      ],
+      "lines": [
+        "Rating SG-Luca Rossi: 73→74 (in-season)"
+      ]
+    },
+    {
+      "seq": 306,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "NY"
+      ],
+      "lines": [
+        "Rating PG-SJ Herring: 76→75 (in-season)"
+      ]
+    },
+    {
+      "seq": 307,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "NY"
+      ],
+      "lines": [
+        "Rating SG-Harley Hamlin: 82→84 (in-season)"
+      ]
+    },
+    {
+      "seq": 308,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "NY"
+      ],
+      "lines": [
+        "Rating C-Nikolas Papadopoulos: 78→79 (in-season)"
+      ]
+    },
+    {
+      "seq": 309,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "OAK"
+      ],
+      "lines": [
+        "Rating SG-Kai Switzer: 78→79 (in-season)"
+      ]
+    },
+    {
+      "seq": 310,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "OAK"
+      ],
+      "lines": [
+        "Rating SF-Scottie Riley: 86→84 (in-season)"
+      ]
+    },
+    {
+      "seq": 311,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "OAK"
+      ],
+      "lines": [
+        "Rating C-Artyom Kovalchuk: 69→67 (in-season)"
+      ]
+    },
+    {
+      "seq": 312,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "OV"
+      ],
+      "lines": [
+        "Rating PF-Jamar Williams: 80→78 (in-season)"
+      ]
+    },
+    {
+      "seq": 313,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "OV"
+      ],
+      "lines": [
+        "Rating C-Amare Thornhill: 73→72 (in-season)"
+      ]
+    },
+    {
+      "seq": 314,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "PHX"
+      ],
+      "lines": [
+        "Rating SF-Isaiah Montclair: 69→71 (in-season)"
+      ]
+    },
+    {
+      "seq": 315,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "SAS"
+      ],
+      "lines": [
+        "Rating SG-Riley Shannon: 80→81 (in-season)"
+      ]
+    },
+    {
+      "seq": 316,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "SAS"
+      ],
+      "lines": [
+        "Rating SF-Griffin Correa: 69→70 (in-season)"
+      ]
+    },
+    {
+      "seq": 317,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "SAS"
+      ],
+      "lines": [
+        "Rating PF-Dalen Tucker: 65→63 (in-season)"
+      ]
+    },
+    {
+      "seq": 318,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "SEA"
+      ],
+      "lines": [
+        "Rating PG-Soren Lindberg: 88→87 (in-season)"
+      ]
+    },
+    {
+      "seq": 319,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "SEA"
+      ],
+      "lines": [
+        "Rating SG-Baylor Whittaker: 82→81 (in-season)"
+      ]
+    },
+    {
+      "seq": 320,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "SEA"
+      ],
+      "lines": [
+        "Rating SF-Izayah Hilliard: 83→84 (in-season)"
+      ]
+    },
+    {
+      "seq": 321,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "SEA"
+      ],
+      "lines": [
+        "Rating PF-Kylor Ashbourne: 73→72 (in-season)"
+      ]
+    },
+    {
+      "seq": 322,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "SEA"
+      ],
+      "lines": [
+        "Rating C-Anthony Wells: 65→64 (in-season)"
+      ]
+    },
+    {
+      "seq": 323,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "STL"
+      ],
+      "lines": [
+        "Rating PG-Amari Phillips: 77→78 (in-season)"
+      ]
+    },
+    {
+      "seq": 324,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "STL"
+      ],
+      "lines": [
+        "Rating SF-Aziel Vandenberg: 70→71 (in-season)"
+      ]
+    },
+    {
+      "seq": 325,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "STL"
+      ],
+      "lines": [
+        "Rating C-Samuel Adeyemi: 81→80 (in-season)"
+      ]
+    },
+    {
+      "seq": 326,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "TEX"
+      ],
+      "lines": [
+        "Rating SG-Jalen Adams: 77→76 (in-season)"
+      ]
+    },
+    {
+      "seq": 327,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "TEX"
+      ],
+      "lines": [
+        "Rating SF-Caleb Ingram: 66→68 (in-season)"
+      ]
+    },
+    {
+      "seq": 328,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "TEX"
+      ],
+      "lines": [
+        "Rating PF-Jamari Odom: 87→86 (in-season)"
+      ]
+    },
+    {
+      "seq": 329,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "TEX"
+      ],
+      "lines": [
+        "Rating C-Ifa Fukui: 66→68 (in-season)"
+      ]
+    },
+    {
+      "seq": 330,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "TOR"
+      ],
+      "lines": [
+        "Rating SG-Kyan Mathews: 72→70 (in-season)"
+      ]
+    },
+    {
+      "seq": 331,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "TOR"
+      ],
+      "lines": [
+        "Rating PF-Kamil Bauer: 77→76 (in-season)"
+      ]
+    },
+    {
+      "seq": 332,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "VAN"
+      ],
+      "lines": [
+        "Rating PG-Quinn Ellwood: 80→81 (in-season)"
+      ]
+    },
+    {
+      "seq": 333,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "VAN"
+      ],
+      "lines": [
+        "Rating SG-Mani Varela: 83→81 (in-season)"
+      ]
+    },
+    {
+      "seq": 334,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "VAN"
+      ],
+      "lines": [
+        "Rating PF-Dennis Metcalf: 74→73 (in-season)"
+      ]
+    },
+    {
+      "seq": 335,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "VEG"
+      ],
+      "lines": [
+        "Rating SG-Nadir Jacobs: 73→74 (in-season)"
+      ]
+    },
+    {
+      "seq": 336,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "VEG"
+      ],
+      "lines": [
+        "Rating SF-Kylan Whitemore: 80→79 (in-season)"
+      ]
+    },
+    {
+      "seq": 337,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "VEG"
+      ],
+      "lines": [
+        "Rating PF-Ethan Leitner: 71→70 (in-season)"
+      ]
+    },
+    {
+      "seq": 338,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "VEG"
+      ],
+      "lines": [
+        "Rating C-Thiago Costa: 77→79 (in-season)"
+      ]
+    },
+    {
+      "seq": 339,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "PHI"
+      ],
+      "lines": [
+        "Rating PG-Beau Riley: 73→71 (in-season)"
+      ]
+    },
+    {
+      "seq": 340,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "PHI"
+      ],
+      "lines": [
+        "Rating SG-Rylee Werner: 78→79 (in-season)"
+      ]
+    },
+    {
+      "seq": 341,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "PHI"
+      ],
+      "lines": [
+        "Rating SF-Emmanuel Green: 72→70 (in-season)"
+      ]
+    },
+    {
+      "seq": 342,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "PHI"
+      ],
+      "lines": [
+        "Rating PF-Rhys Creed: 77→75 (in-season)"
+      ]
+    },
+    {
+      "seq": 343,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "BOI"
+      ],
+      "lines": [
+        "Rating SF-Uriel Murray: 76→77 (in-season)"
+      ]
+    },
+    {
+      "seq": 344,
+      "batchId": "bmxfqlv383uch9",
+      "type": "edit",
+      "teams": [
+        "BOI"
+      ],
+      "lines": [
+        "Rating PF-Kya Emery: 76→74 (in-season)"
+      ]
+    },
+    {
+      "seq": 345,
+      "batchId": "bmxkof76ya3m85",
+      "type": "trade",
+      "teams": [
+        "MON",
+        "BOS"
+      ],
+      "lines": [
+        "->BOS SF-Terrance Barnett",
+        "->MON SF-Koa'e Keano",
+        "->MON S82 Draft Pick(via SAS)(8P)"
+      ]
+    },
+    {
+      "seq": 346,
+      "batchId": "bmxkomkt3shvpz",
+      "type": "trade",
+      "teams": [
+        "CGG",
+        "CHI"
+      ],
+      "lines": [
+        "->CGG SF-Alexei Romano",
+        "->CHI SF-Duke Simons",
+        "->CHI S84 Draft Pick(via CGG)(10P)"
+      ]
+    },
+    {
+      "seq": 347,
+      "batchId": "bmxkorub7y50us",
+      "type": "trade",
+      "teams": [
+        "NO",
+        "PHI"
+      ],
+      "lines": [
+        "->PHI C-Damion Bradley",
+        "->NO C-Kaelan Kingsley",
+        "->PHI S83 Draft Pick(via NO)(LP)"
+      ]
+    },
+    {
+      "seq": 348,
+      "batchId": "bmxkovtcxr0ovj",
+      "type": "trade",
+      "teams": [
+        "SAS",
+        "VEG"
+      ],
+      "lines": [
+        "->VEG PF-Dalen Tucker",
+        "->SAS PF-Ethan Leitner",
+        "->VEG S84 Draft Pick(via SAS)(12P)"
       ]
     }
   ]

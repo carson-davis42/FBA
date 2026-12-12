@@ -41,7 +41,7 @@ const drafting = (over: Partial<ExpansionState> = {}) => {
   return apply(s, lockProtections(s, ctx));
 };
 
-/** PHI and LAL snake order: PHI, LAL, LAL, PHI, PHI, LAL, LAL, PHI. One donor team and one distinct position per taker each time. */
+/** PHI and BOI snake order: PHI, BOI, BOI, PHI, PHI, BOI, BOI, PHI. One donor team and one distinct position per taker each time. */
 const FULL_DRAFT: [string, Position][] = [
   ['A', 'PG'], ['B', 'PG'], ['C', 'SG'], ['D', 'SG'], ['E', 'SF'], ['F', 'SF'], ['G', 'PF'], ['H', 'PF'],
 ];
@@ -62,10 +62,10 @@ const allCRestricted = () => {
 
 describe('expansionOrder', () => {
   it('orders the picks as a snake', () => {
-    expect(expansionOrder(['PHI', 'LAL'], 4)).toEqual(['PHI', 'LAL', 'LAL', 'PHI', 'PHI', 'LAL', 'LAL', 'PHI']);
+    expect(expansionOrder(['PHI', 'BOI'], 4)).toEqual(['PHI', 'BOI', 'BOI', 'PHI', 'PHI', 'BOI', 'BOI', 'PHI']);
   });
   it('defaults to four picks each', () => {
-    expect(expansionOrder(['PHI', 'LAL'])).toHaveLength(8);
+    expect(expansionOrder(['PHI', 'BOI'])).toHaveLength(8);
   });
 });
 
@@ -78,11 +78,11 @@ describe('startExpansion', () => {
     const doc = r.writes.find(w => w.path === 'leagues/fba/S80/expansion.json')!.doc as ExpansionFile;
     expect(doc).toEqual({
       league: 'fba', season: 80, phase: 'protect', protections: {},
-      order: ['PHI', 'LAL', 'LAL', 'PHI', 'PHI', 'LAL', 'LAL', 'PHI'], picks: [],
+      order: ['PHI', 'BOI', 'BOI', 'PHI', 'PHI', 'BOI', 'BOI', 'PHI'], picks: [],
     });
     const tx = r.writes.find(w => w.path === 'leagues/fba/S80/transactions.json')!.doc as ExpansionState['tx'];
     expect(tx.entries).toHaveLength(1);
-    expect(tx.entries[0]).toMatchObject({ type: 'expansion', teams: ['PHI', 'LAL'], lines: ['The S80 expansion draft starts: 8 picks'] });
+    expect(tx.entries[0]).toMatchObject({ type: 'expansion', teams: ['PHI', 'BOI'], lines: ['The S80 expansion draft starts: 8 picks'] });
     expect(r.writes).toHaveLength(2);
   });
 
@@ -138,7 +138,7 @@ describe('exposedPlayers', () => {
     expect(ids).not.toContain(pid('A', 'PG'));
     for (const t of ['A', 'C', 'E', 'G']) expect(ids).not.toContain(pid(t, 'C'));
     expect(ids).toContain(pid('B', 'C'));
-    expect(exposedPlayers(s).some(e => e.teamId === 'PHI' || e.teamId === 'LAL')).toBe(false);
+    expect(exposedPlayers(s).some(e => e.teamId === 'PHI' || e.teamId === 'BOI')).toBe(false);
     // 8 teams x 5 players, 4 restricted, 1 protected
     expect(ids).toHaveLength(40 - 4 - 1);
     expect(exposedPlayers(s).find(e => e.playerId === pid('B', 'SG'))).toEqual({
@@ -299,7 +299,7 @@ describe('expansionPick', () => {
     const next = apply(s, r);
 
     expect(next.expansion!.picks).toEqual([{ n: 1, teamId: 'PHI', fromTeamId: 'A', playerId: pid('A', 'PG'), position: 'PG' }]);
-    expect(onTheClock(next.expansion!)).toBe('LAL');
+    expect(onTheClock(next.expansion!)).toBe('BOI');
 
     const phi = next.fba.teams.PHI;
     expect(phi).toHaveLength(5);
@@ -335,7 +335,7 @@ describe('expansionPick', () => {
   });
 
   it('refuses a position the expansion team already holds (Review Focus 2)', () => {
-    const s = pickAll(drafting(), 3); // PHI A PG, LAL B PG, LAL C SG: PHI is on the clock again
+    const s = pickAll(drafting(), 3); // PHI A PG, BOI B PG, BOI C SG: PHI is on the clock again
     expect(onTheClock(s.expansion!)).toBe('PHI');
     expect(pickProblems(s, pid('D', 'PG'))).toEqual(['Philly Phantoms already has a PG']);
     expect(problemsOf(expansionPick(s, pid('D', 'PG'), ctx))).toEqual(['Philly Phantoms already has a PG']);
@@ -458,14 +458,14 @@ describe('finishExpansion', () => {
       pick: 1, teamId: 'PHI', teamName: 'Philly Phantoms', viaTeamId: null, name: 'A PG', playerId: pid('A', 'PG'),
       pos: 'PG', detail: '25', college: null,
     });
-    expect(entry.picks[1]).toMatchObject({ pick: 2, teamId: 'LAL', teamName: 'Boise Talons', name: 'B PG' });
+    expect(entry.picks[1]).toMatchObject({ pick: 2, teamId: 'BOI', teamName: 'Boise Talons', name: 'B PG' });
     expect(done.history.drafts.find(d => d.season === 79)).toBeDefined();
     expect(DraftHistoryFile.safeParse(done.history).success).toBe(true);
 
     expect(done.tx.entries.at(-1)).toMatchObject({ type: 'expansion', lines: ['The S80 expansion draft is finished'] });
     // the final rosters: every taker holds four players
     expect(done.fba.teams.PHI.filter(e => e.playerId !== null)).toHaveLength(4);
-    expect(done.fba.teams.LAL.filter(e => e.playerId !== null)).toHaveLength(4);
+    expect(done.fba.teams.BOI.filter(e => e.playerId !== null)).toHaveLength(4);
   });
 
   it('sorts the history by season, with the draft before the expansion draft', () => {

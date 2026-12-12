@@ -77,19 +77,19 @@ describe('the S80 expansion, end to end', () => {
     expect(lottery.order).toHaveLength(32);
     expect(new Set(lottery.order).size).toBe(32);
     expect(lottery.picks).toHaveLength(32);
-    expect(lottery.lottery).toEqual(expect.arrayContaining(['PHI', 'LAL']));
+    expect(lottery.lottery).toEqual(expect.arrayContaining(['PHI', 'BOI']));
 
     // S80 draft: the lottery's 32 picks become 32 draft picks.
     const base = fbaDraftState();
     const draft = startDraft(
-      { ...base, lottery, fbaTeams: teams32, fba: { ...base.fba, teams: { ...base.fba.teams, PHI: [], LAL: [] } } },
+      { ...base, lottery, fbaTeams: teams32, fba: { ...base.fba, teams: { ...base.fba.teams, PHI: [], BOI: [] } } },
       ctx,
     );
     if (!draft.ok) throw new Error(draft.problems.join('; '));
     const draftDoc = draft.writes.find(w => w.path === 'leagues/fba/S80/draft.json')!.doc as { picks: unknown[] };
     expect(draftDoc.picks).toHaveLength(32);
 
-    // Go to next season: PHI and LAL get empty rosters.
+    // Go to next season: PHI and BOI get empty rosters.
     const d2 = fullD2State();
     const cal = calendarFor(79);
     const input: NextSeasonInput = {

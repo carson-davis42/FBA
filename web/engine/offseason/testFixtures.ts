@@ -15,7 +15,7 @@ export const teamsFile = (): TeamsFile => ({
   league: 'fba',
   teams: ids.map((teamId, i) => ({ teamId, name: teamId, abbr: teamId, group: i % 2 === 0 ? 'E' : 'W', logoFolder: null, badge: { bg: '#000', fg: '#fff' } })),
 });
-/** The 30-team fixture plus PHI and LAL (fromSeason 80), as teams.json holds them once the teams are added. */
+/** The 30-team fixture plus PHI and BOI (fromSeason 80), as teams.json holds them once the teams are added. */
 export const teamsFile32 = (): TeamsFile => {
   const f = teamsFile();
   return { ...f, teams: [...f.teams, ...EXPANSION_TEAMS] };
@@ -292,7 +292,7 @@ export const expansionTeamIds = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
 /**
  * Teams A-H hold five players each, one per position: ids p10001... (A: p10001-p10005, B: p10006-p10010, ... H: p10036-p10040), ratings 70-90,
- * $3 through S82; the C of teams A, C, E and G is restricted. PHI and LAL (fromSeason 80) have empty rosters.
+ * $3 through S82; the C of teams A, C, E and G is restricted. PHI and BOI (fromSeason 80) have empty rosters.
  * Calendar: everything before s80-expansion-draft is done. draftHistory has an S79 draft only.
  */
 export const expansionState = (over: Partial<ExpansionState> = {}): ExpansionState => {

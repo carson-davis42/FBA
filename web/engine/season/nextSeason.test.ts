@@ -61,7 +61,7 @@ describe('nextSeasonDocs', () => {
     const input = ready();
     const r = run({ ...input, fbaTeams: { league: 'fba', teams: EXPANSION_TEAMS } });
     const next = r.writes.find(w => w.path === 'leagues/fba/S80/rosters.json')!.doc as RostersFile;
-    for (const id of ['PHI', 'LAL']) {
+    for (const id of ['PHI', 'BOI']) {
       expect(next.teams[id].map(e => e.position)).toEqual(['PG', 'SG', 'SF', 'PF', 'C']);
       expect(next.teams[id].every(e => e.playerId === null)).toBe(true);
     }

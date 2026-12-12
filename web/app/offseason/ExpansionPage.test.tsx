@@ -29,7 +29,7 @@ const draftDocs = (expansion: ExpansionFile | null, over: Partial<ExpansionState
   return out;
 };
 const file = (over: Partial<ExpansionFile> = {}): ExpansionFile => ({
-  league: 'fba', season: 80, phase: 'protect', protections: {}, order: expansionOrder(['PHI', 'LAL']), picks: [], ...over,
+  league: 'fba', season: 80, phase: 'protect', protections: {}, order: expansionOrder(['PHI', 'BOI']), picks: [], ...over,
 });
 const enabled = async (name: string) => {
   const b = await screen.findByRole('button', { name }) as HTMLButtonElement;
@@ -178,7 +178,7 @@ describe('ExpansionPage', () => {
   it('protect mode: Lock protections shows the refusal when no legal 8 picks exist', async () => {
     const protections: Record<string, string[]> = {};
     for (const [t, ids] of Object.entries(expansionState().fba.teams)) {
-      if (['PHI', 'LAL'].includes(t)) continue;
+      if (['PHI', 'BOI'].includes(t)) continue;
       protections[t] = ids.filter(e => e.position !== 'PG' && !e.restricted).map(e => e.playerId!);
     }
     stubApi(draftDocs(file({ protections })));

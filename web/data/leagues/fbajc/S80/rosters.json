@@ -70,13 +70,13 @@
         "classYear": "Jr"
       },
       {
-        "playerId": null,
+        "playerId": "p02477",
         "position": "SF",
-        "rating": null,
+        "rating": 76,
         "age": null,
         "points": 0,
         "stars": null,
-        "classYear": null
+        "classYear": "So"
       },
       {
         "playerId": "p00493",
@@ -202,13 +202,13 @@
         "classYear": "So"
       },
       {
-        "playerId": "p02455",
+        "playerId": "p02431",
         "position": "SG",
-        "rating": 67,
+        "rating": 76,
         "age": null,
         "points": 0,
-        "stars": null,
-        "classYear": "So"
+        "stars": 3,
+        "classYear": "Fr"
       },
       {
         "playerId": "p00643",
@@ -446,13 +446,13 @@
         "classYear": "So"
       },
       {
-        "playerId": null,
+        "playerId": "p02435",
         "position": "SF",
-        "rating": null,
+        "rating": 76,
         "age": null,
         "points": 0,
-        "stars": null,
-        "classYear": null
+        "stars": 3,
+        "classYear": "Fr"
       },
       {
         "playerId": "p02441",
@@ -672,13 +672,13 @@
         "classYear": null
       },
       {
-        "playerId": null,
+        "playerId": "p02466",
         "position": "SG",
-        "rating": null,
+        "rating": 78,
         "age": null,
         "points": 0,
         "stars": null,
-        "classYear": null
+        "classYear": "So"
       },
       {
         "playerId": null,
@@ -1404,13 +1404,13 @@
         "classYear": null
       },
       {
-        "playerId": "p02483",
+        "playerId": "p02446",
         "position": "C",
-        "rating": 63,
+        "rating": 76,
         "age": null,
         "points": 0,
-        "stars": null,
-        "classYear": "So"
+        "stars": 3,
+        "classYear": "Fr"
       }
     ],
     "PROV": [
@@ -1565,9 +1565,9 @@
         "classYear": "Sr"
       },
       {
-        "playerId": "p02489",
+        "playerId": "p02692",
         "position": "SG",
-        "rating": 72,
+        "rating": 76,
         "age": null,
         "points": 0,
         "stars": null,
@@ -1603,13 +1603,13 @@
     ],
     "VIL": [
       {
-        "playerId": "p00651",
+        "playerId": "p01281",
         "position": "PG",
-        "rating": 74,
+        "rating": 78,
         "age": null,
         "points": 0,
         "stars": null,
-        "classYear": "Sr"
+        "classYear": "Jr"
       },
       {
         "playerId": "p02430",
@@ -1724,9 +1724,9 @@
         "classYear": null
       },
       {
-        "playerId": "p00664",
+        "playerId": "p01224",
         "position": "PF",
-        "rating": 67,
+        "rating": 78,
         "age": null,
         "points": 0,
         "stars": null,
@@ -1847,13 +1847,13 @@
         "classYear": "So"
       },
       {
-        "playerId": null,
+        "playerId": "p02388",
         "position": "SG",
-        "rating": null,
+        "rating": 78,
         "age": null,
         "points": 0,
-        "stars": null,
-        "classYear": null
+        "stars": 3,
+        "classYear": "So"
       },
       {
         "playerId": "p00678",
@@ -2035,13 +2035,13 @@
         "classYear": "Sr"
       },
       {
-        "playerId": "p02498",
+        "playerId": "p00559",
         "position": "SG",
-        "rating": 74,
+        "rating": 81,
         "age": null,
         "points": 0,
-        "stars": null,
-        "classYear": "So"
+        "stars": 4,
+        "classYear": "Jr"
       },
       {
         "playerId": null,
@@ -2288,13 +2288,13 @@
         "classYear": "So"
       },
       {
-        "playerId": "p02505",
+        "playerId": "p01029",
         "position": "PF",
-        "rating": 74,
+        "rating": 78,
         "age": null,
         "points": 0,
         "stars": null,
-        "classYear": "So"
+        "classYear": "Jr"
       },
       {
         "playerId": null,
@@ -2344,13 +2344,13 @@
         "classYear": "So"
       },
       {
-        "playerId": null,
+        "playerId": "p01518",
         "position": "C",
-        "rating": null,
+        "rating": 78,
         "age": null,
         "points": 0,
         "stars": null,
-        "classYear": null
+        "classYear": "Sr"
       }
     ],
     "IOWA": [
@@ -3821,13 +3821,13 @@
         "classYear": "So"
       },
       {
-        "playerId": null,
+        "playerId": "p00912",
         "position": "SG",
-        "rating": null,
+        "rating": 78,
         "age": null,
         "points": 0,
         "stars": null,
-        "classYear": null
+        "classYear": "Jr"
       },
       {
         "playerId": "p00883",
@@ -4244,13 +4244,13 @@
         "classYear": "So"
       },
       {
-        "playerId": "p00559",
+        "playerId": null,
         "position": "SG",
-        "rating": 81,
+        "rating": null,
         "age": null,
         "points": 0,
-        "stars": 4,
-        "classYear": "Jr"
+        "stars": null,
+        "classYear": null
       },
       {
         "playerId": "p00928",
@@ -8521,13 +8521,13 @@
         "classYear": "Sr"
       },
       {
-        "playerId": "p01382",
+        "playerId": "p02429",
         "position": "SG",
-        "rating": 69,
+        "rating": 78,
         "age": null,
         "points": 0,
-        "stars": null,
-        "classYear": "Jr"
+        "stars": 4,
+        "classYear": "Fr"
       },
       {
         "playerId": "p00691",

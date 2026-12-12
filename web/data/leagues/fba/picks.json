@@ -73,7 +73,7 @@
       "id": "imp-S82-SAS-1",
       "season": 82,
       "originalTeam": "SAS",
-      "owner": "BOS",
+      "owner": "MON",
       "condition": {
         "kind": "top",
         "n": 8
@@ -309,6 +309,58 @@
         "n": 10
       },
       "originSeason": 82,
+      "priority": 1,
+      "rolls": [],
+      "note": ""
+    },
+    {
+      "id": "bmxkomkt3shvpz-1",
+      "season": 84,
+      "originalTeam": "CGG",
+      "owner": "CHI",
+      "condition": {
+        "kind": "top",
+        "n": 10
+      },
+      "originalCondition": {
+        "kind": "top",
+        "n": 10
+      },
+      "originSeason": 84,
+      "priority": 1,
+      "rolls": [],
+      "note": ""
+    },
+    {
+      "id": "bmxkorub7y50us-1",
+      "season": 83,
+      "originalTeam": "NO",
+      "owner": "PHI",
+      "condition": {
+        "kind": "lottery"
+      },
+      "originalCondition": {
+        "kind": "lottery"
+      },
+      "originSeason": 83,
+      "priority": 1,
+      "rolls": [],
+      "note": ""
+    },
+    {
+      "id": "bmxkovtcxr0ovj-1",
+      "season": 84,
+      "originalTeam": "SAS",
+      "owner": "VEG",
+      "condition": {
+        "kind": "top",
+        "n": 12
+      },
+      "originalCondition": {
+        "kind": "top",
+        "n": 12
+      },
+      "originSeason": 84,
       "priority": 1,
       "rolls": [],
       "note": ""
