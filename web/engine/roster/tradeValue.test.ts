@@ -78,6 +78,20 @@ describe('assessTrade', () => {
     expect(r.sides.reduce((n, x) => n + x.net, 0)).toBeCloseTo(0, 6);
     expect(r.sides).toHaveLength(3);
   });
+  it('checks each team on its own: one team can come up short even when no team gains much', () => {
+    const r = assessTrade(s, { teams: ['BOS', 'CAR', 'MON'], assets: [
+      { kind: 'player', playerId: 'p00001', from: 'BOS', to: 'CAR' }, { kind: 'player', playerId: 'p00007', from: 'CAR', to: 'BOS' },
+    ] })!;
+    for (const x of r.sides) expect(x.share).toBeCloseTo(x.net / r.moved, 9);
+    expect(r.sides.find(x => x.teamId === 'MON')).toMatchObject({ net: 0, fair: true });
+    expect(r.sides.find(x => x.teamId === 'BOS')!.fair).toBe(false);
+    expect(r.imbalance).toBeCloseTo(Math.max(...r.sides.map(x => Math.abs(x.share))), 9);
+    const down = assessTrade(s, { teams: ['BOS', 'CAR', 'MON'], assets: [
+      { kind: 'player', playerId: 'p00005', from: 'BOS', to: 'CAR' }, { kind: 'player', playerId: 'p00008', from: 'CAR', to: 'MON' }, { kind: 'player', playerId: 'p00013', from: 'MON', to: 'BOS' },
+    ] })!;
+    expect(down.sides.every(x => x.fair)).toBe(down.verdict === 'fair');
+    expect(down.favoured === null && down.shortchanged === null).toBe(down.verdict === 'fair');
+  });
   it('values picks, with a weak teams pick worth more than a strong one', () => {
     const weak = assessTrade(s, { teams: ['MON', 'CAR'], assets: [{ kind: 'ownPick', season: 80, from: 'MON', to: 'CAR', condition: { kind: 'none' } }] })!;
     const strong = assessTrade(s, { teams: ['MON', 'CAR'], assets: [{ kind: 'ownPick', season: 80, from: 'CAR', to: 'MON', condition: { kind: 'none' } }] })!;

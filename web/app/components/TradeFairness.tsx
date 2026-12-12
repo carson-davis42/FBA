@@ -6,8 +6,8 @@ const signed = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(Mat
 
 /** How even a trade is: a bar tipping toward the team that comes out ahead (two teams), a verdict, and what each team receives and gives. */
 export function TradeFairness({ assessment, nameOf }: { assessment: TradeAssessment; nameOf: (teamId: string) => string }) {
-  const { sides, favoured, verdict, imbalance } = assessment;
-  const text = favoured === null ? WORDS.fair : `${WORDS[verdict]} ${nameOf(favoured)}`;
+  const { sides, favoured, shortchanged, verdict, imbalance } = assessment;
+  const text = favoured !== null ? `${WORDS[verdict]} ${nameOf(favoured)}` : shortchanged !== null ? `${nameOf(shortchanged)} comes up short` : WORDS.fair;
   // Two teams: the marker sits left of centre when the first team comes out ahead, right when the second does.
   const tilt = sides.length === 2 && assessment.moved > 0 ? (sides[1].net - sides[0].net) / 2 / assessment.moved : 0;
   return (
@@ -29,7 +29,7 @@ export function TradeFairness({ assessment, nameOf }: { assessment: TradeAssessm
       <ul className="fairness-sides">
         {sides.map(s => (
           <li key={s.teamId}>
-            <b>{nameOf(s.teamId)}</b> receives {Math.round(s.receives)}, gives {Math.round(s.gives)} <span className={s.net > 0 ? 'delta-up' : s.net < 0 ? 'delta-down' : 'muted'}>({signed(s.net)})</span>
+            <b>{nameOf(s.teamId)}</b> receives {Math.round(s.receives)}, gives {Math.round(s.gives)} <span className={s.net > 0 ? 'delta-up' : s.net < 0 ? 'delta-down' : 'muted'}>({signed(s.net)})</span> <span className={s.fair ? 'muted' : 'delta-down'}>{s.fair ? '✓ even' : s.net > 0 ? 'ahead' : 'short'}</span>
           </li>
         ))}
       </ul>
