@@ -21,7 +21,7 @@ describe('fairProposals', () => {
       { kind: 'player', playerId: 'p00003', from: 'BOS', to: 'CAR' }, { kind: 'player', playerId: 'p00007', from: 'CAR', to: 'BOS' },
     ] as TradeAsset[] };
     expect(assessTrade(s, even)!.verdict).toBe('fair');
-    expect(fairProposals(s, even)).toEqual({ proposals: [], reachesFair: false, from: null, to: null });
+    expect(fairProposals(s, even)).toEqual({ proposals: [], reachesFair: false, givers: [] });
   });
 
   it('has the team that comes out ahead send picks to the other, found with the fairness meter', () => {
@@ -29,7 +29,7 @@ describe('fairProposals', () => {
     const input = gift();
     expect(assessTrade(s, input)!.favoured).toBe('MON');
     const r = fairProposals(s, input);
-    expect([r.from, r.to]).toEqual(['MON', 'BOS']);
+    expect(r.givers).toEqual(['MON']);
     expect(r.proposals.length).toBeGreaterThan(1);
     for (const p of r.proposals) {
       expect(p.picks.length).toBeGreaterThanOrEqual(1);
@@ -79,6 +79,25 @@ describe('fairProposals', () => {
     // MON has traded every season of its own picks away, so nothing is left to send.
     s.picks = { ...s.picks, obligations: [80, 81, 82, 83].map(season => owed({ id: `x${season}`, season, originalTeam: 'MON', owner: 'CAR' })) };
     expect(fairProposals(s, gift()).proposals).toEqual([]);
+  });
+
+  it('works for three teams: the teams ahead send picks to the teams behind', () => {
+    const s = baseState();
+    // BOS sends its star to MON, CAR sends nothing: MON is ahead, BOS is behind, CAR is even.
+    const input = { teams: ['BOS', 'CAR', 'MON'], assets: gift().assets };
+    const r = fairProposals(s, input);
+    expect(r.givers).toEqual(['MON']);
+    expect(r.proposals.length).toBeGreaterThan(1);
+    for (const p of r.proposals) expect(p.picks.every(a => a.from === 'MON' && a.to === 'BOS')).toBe(true);
+    // Two teams ahead: each can give.
+    const two = { teams: ['BOS', 'CAR', 'MON'], assets: [
+      { kind: 'player', playerId: 'p00001', from: 'BOS', to: 'MON' }, { kind: 'player', playerId: 'p00005', from: 'BOS', to: 'CAR' },
+    ] as TradeAsset[] };
+    const r2 = fairProposals(s, two);
+    expect([...r2.givers].sort()).toEqual(['CAR', 'MON']);
+    expect(r2.proposals.every(p => p.picks.every(a => a.from !== 'BOS' && a.to === 'BOS' || a.to === 'CAR' || a.to === 'MON'))).toBe(true);
+    const m = makeTrade(s, { league: 'fba', teams: input.teams, assets: [...input.assets, ...r.proposals[0].picks] }, ctx);
+    expect(m.ok).toBe(true);
   });
 
   it('adds picks the trade accepts', () => {
