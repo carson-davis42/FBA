@@ -102,10 +102,19 @@ describe('makeTrade', () => {
     expect(r.state.fbaTx.entries.at(-1)!.lines).toEqual(['->BOS S81 Draft Pick(via MON)(LP)']);
   });
 
-  it('adds a second obligation on an already-owed pick at the next priority', () => {
+  it('refuses a pick that is already owed to another team, protected or not, until it is the next season', () => {
     const first = ok(makeTrade(baseState(), { league: 'fba', teams: ['MON', 'CAR'], assets: [{ kind: 'ownPick', season: 80, from: 'MON', to: 'CAR', condition: { kind: 'top', n: 9 } }] }, ctx));
-    const r = ok(makeTrade(first.state, { league: 'fba', teams: ['MON', 'BOS'], assets: [{ kind: 'ownPick', season: 80, from: 'MON', to: 'BOS', condition: { kind: 'top', n: 11 } }] }, { batchId: 'bV' }));
-    expect(r.state.picks.obligations.map(o => [o.owner, o.priority])).toEqual([['CAR', 1], ['BOS', 2]]);
+    const again = (season: number, from = 'MON', to = 'BOS') => makeTrade(first.state, { league: 'fba', teams: [from, to], assets: [{ kind: 'ownPick', season, from, to, condition: { kind: 'none' } }] }, { batchId: 'bV' });
+    expect(problems(again(80))).toEqual(["MON's S80 pick is already owed to CAR"]);
+    // Other seasons and other teams are unaffected, and the owner can still pass the owed pick on.
+    expect(again(81).ok).toBe(true);
+    expect(again(80, 'BOS', 'MON').ok).toBe(true);
+    // The same pick twice in one trade is refused too.
+    const twice = makeTrade(baseState(), { league: 'fba', teams: ['MON', 'CAR'], assets: [
+      { kind: 'ownPick', season: 81, from: 'MON', to: 'CAR', condition: { kind: 'none' } },
+      { kind: 'ownPick', season: 81, from: 'MON', to: 'CAR', condition: { kind: 'lottery' } },
+    ] }, ctx);
+    expect(problems(twice)).toEqual(["MON's S81 pick is already owed to CAR"]);
   });
 
   it('validates assets', () => {

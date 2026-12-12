@@ -52,6 +52,24 @@ describe('TradePage', () => {
     expect(posted!.writes.map(w => w.path).sort()).toEqual(['leagues/fba/S79/rosters.json', 'leagues/fba/S79/transactions.json', 'leagues/fba/picks.json']);
   });
 
+  it("doesn't offer a pick the team has already traded away, protected or not", async () => {
+    setupFetch(st => {
+      st.picks = { ...st.picks, obligations: [{ id: 'o1', season: 81, originalTeam: 'MON', owner: 'CAR', condition: { kind: 'top', n: 4 }, originalCondition: { kind: 'top', n: 4 }, originSeason: 81, priority: 1, rolls: [], note: '' }] };
+    });
+    render(
+      <MemoryRouter initialEntries={['/trade/fba?team=CAR']}>
+        <Routes><Route path="/trade/:league" element={<TradePage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.change(await screen.findByLabelText('Add team'), { target: { value: 'MON' } });
+    const mon = screen.getByRole('region', { name: 'MON Team' });
+    expect(within(mon).queryByText('S81 own pick')).toBeNull();
+    expect(within(mon).queryByText(/owed:/)).toBeNull();
+    expect(within(mon).getByText('S82 own pick')).toBeTruthy();
+    // CAR holds MON's S81 pick, so CAR can still send it on.
+    expect(within(screen.getByRole('region', { name: 'CAR Team' })).getByText('S81 Draft Pick(via MON)(4P)')).toBeTruthy();
+  });
+
   describe('fairness meter', () => {
     const renderTrade = () => render(
       <MemoryRouter initialEntries={['/trade/fba?team=BOS']}>
