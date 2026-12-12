@@ -62,7 +62,7 @@ describe('makeSchedules', () => {
     const badge = { bg: 'hsl(1 55% 36%)', fg: '#ffffff' };
     const mk = (id: string, group: string, division: string, fromSeason?: number) => ({ teamId: id, name: id, abbr: id, group, division, logoFolder: null, badge, ...(fromSeason ? { fromSeason } : {}) });
     const base = Array.from({ length: 30 }, (_, k) => mk(`T${k}`, k < 15 ? 'East' : 'West', k < 8 ? 'AT' : k < 15 ? 'GL' : k < 23 ? 'PA' : 'GU'));
-    const teams = { league: 'fba' as const, teams: [...base, mk('PHI', 'East', 'GL', 80), mk('LAL', 'West', 'GU', 80)] };
+    const teams = { league: 'fba' as const, teams: [...base, mk('PHI', 'East', 'GL', 80), mk('BOI', 'West', 'GU', 80)] };
     const f = fbaSeasonState();
     const d = d2SeasonState();
     const run = (season: number) => {

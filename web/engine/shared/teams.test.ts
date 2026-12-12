@@ -30,8 +30,8 @@ describe('schema and definition', () => {
     expect(Team.safeParse({ ...t('A'), extra: 1 }).success).toBe(false);
     expect(Team.safeParse({ ...t('A'), fromSeason: 0 }).success).toBe(false);
   });
-  it('defines PHI (East) and LAL (West) from S80, valid as a TeamsFile', () => {
-    expect(EXPANSION_TEAMS.map(x => [x.teamId, x.group, x.fromSeason])).toEqual([['PHI', 'E', 80], ['LAL', 'W', 80]]);
+  it('defines PHI (East) and BOI (West) from S80, valid as a TeamsFile', () => {
+    expect(EXPANSION_TEAMS.map(x => [x.teamId, x.group, x.fromSeason])).toEqual([['PHI', 'E', 80], ['BOI', 'W', 80]]);
     expect(TeamsFile.safeParse({ league: 'fba', teams: EXPANSION_TEAMS }).success).toBe(true);
     const lal = EXPANSION_TEAMS[1];
     expect([lal.name, lal.abbr, lal.logoFolder, lal.logoFile]).toEqual(['Boise Talons', 'BOI', 'Boise Talons', undefined]);

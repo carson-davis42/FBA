@@ -127,7 +127,7 @@ describe('runLottery', () => {
 
 describe('16-team lottery with 2 expansion teams', () => {
   const real = Array.from({ length: 14 }, (_, i) => team(i, i, 80 - i));
-  const exp = [{ teamId: 'PHI', w: 0, l: 0, expansion: true }, { teamId: 'LAL', w: 0, l: 0, expansion: true }];
+  const exp = [{ teamId: 'PHI', w: 0, l: 0, expansion: true }, { teamId: 'BOI', w: 0, l: 0, expansion: true }];
 
   it('derives the table: 14, 14, then the S74 table scaled to 72%', () => {
     const t = oddsTable(14, 2)!;
@@ -140,7 +140,7 @@ describe('16-team lottery with 2 expansion teams', () => {
   it('puts the expansion teams in slots 1 and 2 even when listed last, and averages ties only among real teams', () => {
     const r = lotteryOdds([...real, ...exp]);
     if (!r.ok) throw new Error(r.problem);
-    expect(r.odds.slice(0, 2).map(o => [o.teamId, o.slot, o.pct])).toEqual([['PHI', 1, 14], ['LAL', 2, 14]]);
+    expect(r.odds.slice(0, 2).map(o => [o.teamId, o.slot, o.pct])).toEqual([['PHI', 1, 14], ['BOI', 2, 14]]);
     expect(r.odds[2]).toMatchObject({ teamId: 'T0', slot: 3 });
     expect(r.odds.reduce((s, o) => s + o.pct, 0)).toBeCloseTo(100, 10);
   });
@@ -163,7 +163,7 @@ describe('runLottery with expansion teams in teams.json', () => {
     const preview = lotteryPreview(s);
     if (!preview.ok) throw new Error(preview.problem);
     expect(preview.odds).toHaveLength(16);
-    expect(preview.odds.slice(0, 2).map(o => o.teamId)).toEqual(['PHI', 'LAL']);
+    expect(preview.odds.slice(0, 2).map(o => o.teamId)).toEqual(['PHI', 'BOI']);
     const r = runLottery(s, mulberry32(7), ctx);
     if (!r.ok) throw new Error(r.problems.join('; '));
     const doc = r.writes.find(w => w.path === 'leagues/fba/S79/lottery.json')!.doc as { lottery: string[]; order: string[] };

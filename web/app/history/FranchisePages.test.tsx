@@ -84,7 +84,7 @@ describe('Franchise pages', () => {
       franchises: [
         ...franchises.franchises,
         { teamId: 'PHI', eras: [{ name: 'Philly Phantoms', abbr: 'PHI', city: 'Philadelphia, Pennsylvania', from: 80, to: null }] },
-        { teamId: 'LAL', eras: [{ name: 'Boise Talons', abbr: 'BOI', city: 'Boise, Idaho', from: 80, to: null }] },
+        { teamId: 'BOI', eras: [{ name: 'Boise Talons', abbr: 'BOI', city: 'Boise, Idaho', from: 80, to: null }] },
       ],
     };
     stub({
@@ -102,9 +102,9 @@ describe('Franchise pages', () => {
     // expansion teams use their definitions: PHI's logo folder, and the Boise Talons' own logo folder
     expect(within(card('PHI')).getByRole('img').getAttribute('src')).toBe(logoUrl('Philly Phantoms', 80));
     expect(card('PHI').textContent).toContain('Philly Phantoms');
-    expect(within(card('LAL')).getByRole('img').getAttribute('src')).toBe(logoUrl('Boise Talons', 80));
-    expect(card('LAL').textContent).toContain('Boise Talons');
-    expect(card('LAL').textContent).not.toContain('Labradors');
+    expect(within(card('BOI')).getByRole('img').getAttribute('src')).toBe(logoUrl('Boise Talons', 80));
+    expect(card('BOI').textContent).toContain('Boise Talons');
+    expect(card('BOI').textContent).not.toContain('Labradors');
   });
 
   it('shows the franchise hero, era tiles and championship chips', async () => {

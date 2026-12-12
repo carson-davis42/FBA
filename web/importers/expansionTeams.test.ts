@@ -11,7 +11,7 @@ describe('refreshExpansionTeams', () => {
     const renamed = { ...old(EXPANSION_TEAMS[1]), name: 'Boise Talons', abbr: 'BOI' };
     const file = { league: 'fba', teams: [base, old(EXPANSION_TEAMS[0]), renamed] } as TeamsFile;
     const out = refreshExpansionTeams(file);
-    expect(out.changed).toEqual(['PHI', 'LAL']);
+    expect(out.changed).toEqual(['PHI', 'BOI']);
     const [sas, phi, lal] = out.teams.teams;
     expect(sas).toEqual(base);
     expect(phi).toMatchObject({ logoFolder: EXPANSION_TEAMS[0].logoFolder, badge: EXPANSION_TEAMS[0].badge, name: 'Philly Phantoms' });
@@ -23,7 +23,7 @@ describe('refreshExpansionTeams', () => {
   it('renames the Team 32 placeholder to the definition, but only the placeholder', () => {
     const placeholder = { ...old(EXPANSION_TEAMS[1]), name: 'Team 32', abbr: 'T32' };
     const out = refreshExpansionTeams({ league: 'fba', teams: [placeholder] } as TeamsFile);
-    expect(out.teams.teams[0]).toMatchObject({ teamId: 'LAL', name: 'Boise Talons', abbr: 'BOI', logoFolder: 'Boise Talons' });
+    expect(out.teams.teams[0]).toMatchObject({ teamId: 'BOI', name: 'Boise Talons', abbr: 'BOI', logoFolder: 'Boise Talons' });
   });
   it('changes nothing when the teams are not there or already current', () => {
     const none = { league: 'fba', teams: [base] } as TeamsFile;
