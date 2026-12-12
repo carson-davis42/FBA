@@ -4,6 +4,7 @@ import { useDoc } from '../api';
 import { PageHeader } from '../components/PageHeader';
 import { TeamName } from '../components/TeamName';
 import './offseason.css';
+import { byName } from '../../engine/shared/teamAbbr';
 
 export function conditionText(c: PickCondition): string {
   switch (c.kind) {
@@ -56,7 +57,7 @@ export function DraftPicksPage() {
           Team{' '}
           <select value={team} onChange={e => setTeam(e.target.value)} aria-label="Team">
             <option value="">All teams</option>
-            {teams.data.teams.map(t => <option key={t.teamId} value={t.teamId}>{t.name}</option>)}
+            {byName(teams.data.teams).map(t => <option key={t.teamId} value={t.teamId}>{t.name}</option>)}
           </select>
         </label>
       </div>

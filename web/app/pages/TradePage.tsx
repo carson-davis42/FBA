@@ -16,6 +16,7 @@ import { useRosterState } from '../roster/useRosterState';
 import { useSeasonPhase } from '../season/useSeasonPhase';
 import './roster.css';
 import { PlayerName } from '../components/PlayerName';
+import { byName } from '../../engine/shared/teamAbbr';
 
 type Kind = PickCondition['kind'];
 
@@ -100,7 +101,7 @@ export function TradePage() {
         <label>Add team
           <select value="" onChange={e => e.target.value && setTeamIds(ids => [...ids, e.target.value])}>
             <option value="">Choose…</option>
-            {teams.teams.filter(t => !teamIds.includes(t.teamId)).map(t => <option key={t.teamId} value={t.teamId}>{t.name}</option>)}
+            {byName(teams.teams).filter(t => !teamIds.includes(t.teamId)).map(t => <option key={t.teamId} value={t.teamId}>{t.name}</option>)}
           </select>
         </label>
         {teamIds.map(t => (

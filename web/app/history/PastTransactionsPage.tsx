@@ -6,6 +6,7 @@ import { PageHeader } from '../components/PageHeader';
 import { PlayerLink } from './PlayerLink';
 import { findTeam, TeamAbbr, TeamFull, useFbaTeams } from './useTeams';
 import './history.css';
+import { byName } from '../../engine/shared/teamAbbr';
 
 const APP_FIRST_SEASON = 79;
 const APP_TYPES = new Set(['signed', 'resigned', 'released', 'cut', 'trade', 'drafted']);
@@ -64,7 +65,7 @@ export function PastTransactionsPage() {
         <label>Team{' '}
           <select value={team} onChange={e => setParam('team', e.target.value)}>
             <option value="">All teams</option>
-            {fb.teams.map(t => <option key={t.teamId} value={t.teamId}>{t.name}</option>)}
+            {byName(fb.teams).map(t => <option key={t.teamId} value={t.teamId}>{t.name}</option>)}
           </select>
         </label>
       </div>

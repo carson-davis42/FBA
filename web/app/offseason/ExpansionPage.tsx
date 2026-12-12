@@ -16,6 +16,7 @@ import { commitDocs, newBatchId } from '../roster/commit';
 import { DraftTeamRoster } from './DraftTeamRoster';
 import { useExpansionState } from './useExpansionState';
 import './offseason.css';
+import { byName } from '../../engine/shared/teamAbbr';
 
 const conference = (g: string | null) => (g === 'E' ? 'East' : g === 'W' ? 'West' : g ?? '');
 const contract = (amount: number | null | undefined, end: number | null | undefined) =>
@@ -170,7 +171,7 @@ function Protect({ s, h, saving, run, teamId, setTeamId }: {
         <p className="toolbar">
           <label>Team{' '}
             <select value={selected?.teamId ?? ''} onChange={e => setTeamId(e.target.value)} aria-label="Team">
-              {existing.map(t => <option key={t.teamId} value={t.teamId}>{t.name} ({live(t.teamId).length}/{MAX_PROTECTED})</option>)}
+              {byName(existing).map(t => <option key={t.teamId} value={t.teamId}>{t.name} ({live(t.teamId).length}/{MAX_PROTECTED})</option>)}
             </select>
           </label>
         </p>

@@ -4,3 +4,8 @@ import type { TeamsFile } from './types';
 export function teamAbbr(teams: Pick<TeamsFile, 'teams'> | null | undefined, teamId: string): string {
   return teams?.teams.find(t => t.teamId === teamId)?.abbr ?? teamId;
 }
+
+/** Teams in alphabetical order by name, for dropdowns (the teams file lists them by code, with teams that joined later at the end). */
+export function byName<T extends { name: string }>(teams: readonly T[]): T[] {
+  return [...teams].sort((a, b) => a.name.localeCompare(b.name));
+}
