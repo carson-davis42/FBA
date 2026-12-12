@@ -273,8 +273,9 @@ function badgeOf(league: SeasonLeague, group: string, teamId: string, playoffs: 
   return won(`${group}-F`) ? '🏆' : null;
 }
 
-function toRows(league: SeasonLeague, group: string, ordered: TeamRecord[], len: { games: number; confGames: number }, playoffs: PlayoffsFile | null, marker?: (r: TeamRecord, i: number) => StandingRow['marker']): StandingRow[] {
-  const top = ordered[0];
+/** `reference` is the place GB counts from (default the leader): a team ahead of it has a negative GB. */
+function toRows(league: SeasonLeague, group: string, ordered: TeamRecord[], len: { games: number; confGames: number }, playoffs: PlayoffsFile | null, marker?: (r: TeamRecord, i: number) => StandingRow['marker'], reference = 0): StandingRow[] {
+  const top = ordered[Math.min(reference, ordered.length - 1)];
   return ordered.map((r, i) => ({
     teamId: r.teamId,
     group: r.group,
@@ -329,7 +330,7 @@ function divisionGroup(
     });
   }
   const mark = (r: TeamRecord) => markers.get(r.teamId) ?? null;
-  const rowOf = (order: TeamRecord[]) => toRows('fba', group, order, len, playoffs, r => mark(r));
+  const rowOf = (order: TeamRecord[], reference = 0) => toRows('fba', group, order, len, playoffs, r => mark(r), reference);
   const seedOrder = orderTeams(recs.filter(r => qualified.has(r.teamId)), { conference: true, ranks });
   addNotes(seedOrder.notes);
   const divisions = divOrders.map(d => ({ division: d.division, rows: rowOf(d.order) }));
@@ -338,7 +339,8 @@ function divisionGroup(
     rows: rowOf(conf.order),
     notes,
     divisions,
-    wildCard: rowOf(rest),
+    // The wild-card race counts games from the cutline (the last team in, WC2), not from the top wild card: GB is negative for a team ahead of it.
+    wildCard: rowOf(rest, WILD_CARDS - 1),
     qualifiers: {
       teams: seedOrder.order.map(r => r.teamId),
       divisions: divOrders.map(d => ({ division: d.division, teams: d.order.slice(0, DIVISION_SPOTS).map(r => r.teamId) })),

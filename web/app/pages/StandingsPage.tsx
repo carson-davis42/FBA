@@ -10,7 +10,8 @@ import { useSeasonState } from '../season/useSeasonState';
 import './season.css';
 
 const pct = (x: number) => (x === 1 ? '1.000' : x.toFixed(3).replace(/^0/, ''));
-const gb = (x: number) => (x === 0 ? '—' : String(x));
+/** Games behind the leader or the cutline: a dash when level, and "+n" for a team that many games ahead of the cutline (negative). */
+const gb = (x: number) => (x === 0 ? '—' : x < 0 ? `+${-x}` : String(x));
 const signed = (x: number) => (x > 0 ? `+${x}` : String(x));
 
 const rowKind = (r: StandingRow) => clinchKind({ marker: r.marker, status: r.status, conference: r.badge === 'C', division: !!r.division });

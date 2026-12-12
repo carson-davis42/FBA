@@ -71,6 +71,17 @@ describe('StandingsPage with divisions', () => {
     expect(screen.getAllByRole('heading', { name: 'Wild card' })).toHaveLength(2);
     expect(screen.getAllByRole('table')).toHaveLength(4 + 2 + 1);
   });
+  it('shows GB in the wild-card table from the cutline: a dash for the last team in, "+n" for a team ahead, a number behind', async () => {
+    stubApi({ ...seasonDocs(regularSeasonDone(fullDivisionState())), 'meta.json': { ...META, currentSeason: 80 } });
+    renderAt('/league/fba/standings');
+    await screen.findAllByRole('table');
+    const heading = screen.getAllByRole('heading', { name: 'Wild card' })[0];
+    const rows = [...heading.nextElementSibling!.querySelectorAll('tbody tr')];
+    const gbOf = (r: Element) => r.querySelectorAll('td')[5].textContent;
+    expect(gbOf(rows[1])).toBe('—');
+    expect(gbOf(rows[0])).toMatch(/^\+\d+(\.5)?$|^—$/);
+    expect(rows.slice(2).every(r => /^\d+(\.5)?$|^—$/.test(gbOf(r) ?? ''))).toBe(true);
+  });
   it('keeps the two conference tables before S80', async () => {
     const s = fbaSeasonState();
     stubApi(seasonDocs(s));

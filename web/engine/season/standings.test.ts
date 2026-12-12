@@ -143,6 +143,18 @@ describe('standings with divisions', () => {
     expect(east.qualifiers!.teams).toHaveLength(8);
     expect(east.wildCard!.map(r => r.teamId).slice(0, 2)).toEqual(['T03', 'T04']);
   });
+  it('counts the wild-card race from the cutline (the second wild card), so a team ahead of it has a negative GB', () => {
+    const rows = east.wildCard!;
+    const [wc1, cut, ...out] = rows;
+    expect(cut.gb).toBe(0);
+    expect(wc1.gb).toBeLessThanOrEqual(0);
+    expect(wc1.gb).toBe(((cut.w - wc1.w) + (wc1.l - cut.l)) / 2);
+    expect(out.every(r => r.gb >= 0)).toBe(true);
+    expect(out[0].gb).toBe(((cut.w - out[0].w) + (out[0].l - cut.l)) / 2);
+    // The division tables and conference table still count from their leader.
+    expect(east.divisions![0].rows[0].gb).toBe(0);
+    expect(east.rows[0].gb).toBe(0);
+  });
   it('a team below the top 3 of a division with a better record than another division\'s 3rd still misses out', () => {
     expect(east.qualifiers!.teams).not.toContain('T05');
     expect(east.qualifiers!.teams).toContain('T10');
