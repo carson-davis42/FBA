@@ -91,7 +91,7 @@ export function TradePage() {
     });
     const result = fairProposals(state, { teams: teamIds, assets: baseWithConditions });
     if (result.proposals.length === 0) {
-      setFair({ added: [], index: 0, note: result.from === null ? 'Already fair.' : `${nameOfTeam(result.from)} has no picks left to add.` });
+      setFair({ added: [], index: 0, note: result.givers.length === 0 ? 'Already fair.' : 'No picks left to add.' });
       return;
     }
     const index = (fair?.index ?? 0) % result.proposals.length;
@@ -106,7 +106,7 @@ export function TradePage() {
     setPickOpts(nextOpts);
     setFair({
       added: proposal.picks, index: index + 1,
-      note: `${nameOfTeam(result.from!)} adds ${proposal.picks.length} pick${proposal.picks.length === 1 ? '' : 's'} (option ${index + 1} of ${result.proposals.length}${result.reachesFair ? '' : ', the closest the picks can get'}).`,
+      note: `${[...new Set(proposal.picks.map(a => nameOfTeam(a.from)))].join(' and ')} add${new Set(proposal.picks.map(a => a.from)).size === 1 ? 's' : ''} ${proposal.picks.length} pick${proposal.picks.length === 1 ? '' : 's'} (option ${index + 1} of ${result.proposals.length}${result.reachesFair ? '' : ', the closest the picks can get'}).`,
     });
   };
 
@@ -256,7 +256,7 @@ export function TradePage() {
         {preview && !preview.ok && <ul className="problems">{preview.problems.map(p => <li key={p}>{p}</li>)}</ul>}
         {preview?.ok && preview.warnings.length > 0 && <p className="muted">Fix before free agency ends: {preview.warnings.join('; ')}</p>}
         {saveError && <p className="error">Save failed: {saveError}</p>}
-        {teamIds.length === 2 && assets.length > 0 && (
+        {teamIds.length >= 2 && assets.length > 0 && (
           <p className="form-row">
             <button className="btn" onClick={makeFair}>Make fair</button>
             {fair && <span className="muted">{fair.note}</span>}
