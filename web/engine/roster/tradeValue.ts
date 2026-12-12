@@ -72,26 +72,38 @@ export function pickValue(originalTeam: string, pickSeason: number, condition: P
   }
 }
 
-export interface TradeSide { teamId: string; receives: number; gives: number; /** receives − gives: positive means the team comes out ahead. */ net: number }
+export interface TradeSide {
+  teamId: string; receives: number; gives: number;
+  /** receives − gives: positive means the team comes out ahead. */
+  net: number;
+  /** net as a share of the value moved, from −1 to 1: how far this team alone is from even. At most 0.1 either way is fair for it. */
+  share: number;
+  /** Whether this team alone comes out about even. */
+  fair: boolean;
+}
 export type TradeVerdict = 'fair' | 'slight' | 'clear' | 'lopsided';
 export interface TradeAssessment {
   sides: TradeSide[];
   /** The total value changing hands. */
   moved: number;
-  /** The team that comes out furthest ahead, or null when the trade is fair. */
+  /** The team that comes out furthest ahead, or null when the trade is fair (or when a team falling short is the bigger gap: see shortchanged). */
   favoured: string | null;
-  /** How far from even, from 0 (equal) to 1 (a pure gift): the best team's net gain over the value moved. */
+  /** The team that falls furthest short when that is a bigger gap than any team's gain, or null. */
+  shortchanged: string | null;
+  /** How far from even, from 0 (equal) to 1 (a pure gift): the largest gain or loss of any one team over the value moved. */
   imbalance: number;
   verdict: TradeVerdict;
 }
 
-const verdictFor = (imbalance: number): TradeVerdict => (imbalance <= 0.1 ? 'fair' : imbalance <= 0.25 ? 'slight' : imbalance <= 0.5 ? 'clear' : 'lopsided');
+/** The most a team's net may be, as a share of the value moved, for it to count as even. */
+const FAIR_SHARE = 0.1;
+const verdictFor = (imbalance: number): TradeVerdict => (imbalance <= FAIR_SHARE ? 'fair' : imbalance <= 0.25 ? 'slight' : imbalance <= 0.5 ? 'clear' : 'lopsided');
 
 /** How even a trade is, from the value each team gives up and receives. Null when nothing is being traded. */
 export function assessTrade(state: RosterState, input: { teams: string[]; assets: TradeAsset[] }): TradeAssessment | null {
   if (input.assets.length === 0) return null;
   const ranks = teamRanks(state.fba);
-  const sides = new Map(input.teams.map(teamId => [teamId, { teamId, receives: 0, gives: 0, net: 0 }]));
+  const sides = new Map(input.teams.map(teamId => [teamId, { teamId, receives: 0, gives: 0, net: 0, share: 0, fair: true }]));
   let moved = 0;
   for (const a of input.assets) {
     let value = 0;
@@ -112,9 +124,20 @@ export function assessTrade(state: RosterState, input: { teams: string[]; assets
     to.receives += value;
     moved += value;
   }
-  const list = [...sides.values()].map(s => ({ ...s, net: s.receives - s.gives }));
+  const list = [...sides.values()].map(s => {
+    const net = s.receives - s.gives;
+    const share = moved > 0 ? net / moved : 0;
+    return { ...s, net, share, fair: Math.abs(share) <= FAIR_SHARE };
+  });
   const best = list.reduce((m, s) => (s.net > m.net ? s : m), list[0]);
-  const imbalance = moved > 0 ? Math.min(1, best.net / moved) : 0;
+  const worst = list.reduce((m, s) => (s.net < m.net ? s : m), list[0]);
+  const imbalance = Math.min(1, Math.max(Math.abs(best.share), Math.abs(worst.share)));
   const verdict = verdictFor(imbalance);
-  return { sides: list, moved, favoured: verdict === 'fair' ? null : best.teamId, imbalance, verdict };
+  const fairTrade = verdict === 'fair';
+  const shortfall = -worst.share > best.share;
+  return {
+    sides: list, moved, imbalance, verdict,
+    favoured: fairTrade || shortfall ? null : best.teamId,
+    shortchanged: fairTrade || !shortfall ? null : worst.teamId,
+  };
 }
