@@ -4,6 +4,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { futureSeasons, owedFrom, pickLabel } from '../../engine/roster/picks';
 import { makeTrade, type TradeAsset } from '../../engine/roster/trade';
 import { assessTrade } from '../../engine/roster/tradeValue';
+import { fairProposals } from '../../engine/roster/makeFair';
 import { lockProblem } from '../../engine/season/locks';
 import type { PickCondition, TeamsFile } from '../../engine/shared/types';
 import { useDoc, useSaving } from '../api';
@@ -42,6 +43,7 @@ export function TradePage() {
   const [teamIds, setTeamIds] = useState<string[]>(search.get('team') ? [search.get('team')!] : []);
   const [assets, setAssets] = useState<TradeAsset[]>([]);
   const [pickOpts, setPickOpts] = useState<Record<string, { kind: Kind; n: number; text: string; betterTo: string }>>({});
+  const [fair, setFair] = useState<{ added: TradeAsset[]; index: number; note: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState('');
   const saving = useSaving();
@@ -76,6 +78,38 @@ export function TradePage() {
   };
   const setDest = (i: number, to: string) => setAssets(prev => prev.map((a, j) => (j === i ? { ...a, to } : a)));
 
+  // Make fair: take away the picks the last click added, then add the next proposal from the picks the team ahead can send (each click a different one).
+  const makeFair = () => {
+    const added = fair?.added ?? [];
+    const base = assets.filter(a => !added.includes(a));
+    const baseOpts = { ...pickOpts };
+    for (const a of added) if (a.kind === 'ownPick') delete baseOpts[pickKey(a.from, a.season)];
+    const baseWithConditions = base.map(a => {
+      if (a.kind !== 'ownPick') return a;
+      const o = baseOpts[pickKey(a.from, a.season)] ?? { kind: 'none' as Kind, n: 1, text: '', betterTo: a.to };
+      return { ...a, condition: conditionFor(o.kind, o.n, o.text, a.from, a.to, o.betterTo) };
+    });
+    const result = fairProposals(state, { teams: teamIds, assets: baseWithConditions });
+    if (result.proposals.length === 0) {
+      setFair({ added: [], index: 0, note: result.from === null ? 'Already fair.' : `${nameOfTeam(result.from)} has no picks left to add.` });
+      return;
+    }
+    const index = (fair?.index ?? 0) % result.proposals.length;
+    const proposal = result.proposals[index];
+    const nextOpts = { ...baseOpts };
+    for (const a of proposal.picks) {
+      if (a.kind !== 'ownPick') continue;
+      const c = a.condition;
+      nextOpts[pickKey(a.from, a.season)] = { kind: c.kind, n: c.kind === 'top' ? c.n : 1, text: '', betterTo: a.to };
+    }
+    setAssets([...base, ...proposal.picks]);
+    setPickOpts(nextOpts);
+    setFair({
+      added: proposal.picks, index: index + 1,
+      note: `${nameOfTeam(result.from!)} adds ${proposal.picks.length} pick${proposal.picks.length === 1 ? '' : 's'} (option ${index + 1} of ${result.proposals.length}${result.reachesFair ? '' : ', the closest the picks can get'}).`,
+    });
+  };
+
   const save = async () => {
     const result = makeTrade(state, { league: lg, teams: teamIds, assets: withConditions }, { batchId: newBatchId(), phase });
     if (!result.ok) return;
@@ -85,6 +119,7 @@ export function TradePage() {
       await commitMove(result, versions);
       setAssets([]);
       setPickOpts({});
+      setFair(null);
     } catch (e) {
       setSaveError((e as Error).message);
     } finally {
@@ -108,6 +143,7 @@ export function TradePage() {
           <button key={t} className="btn" onClick={() => {
             setTeamIds(ids => ids.filter(x => x !== t));
             setAssets(a => a.filter(x => x.from !== t && x.to !== t));
+            setFair(null);
             setPickOpts(p => Object.fromEntries(Object.entries(p).filter(([k]) => !k.startsWith(`${t}-`))));
           }}>
             {t} ✕
@@ -220,6 +256,12 @@ export function TradePage() {
         {preview && !preview.ok && <ul className="problems">{preview.problems.map(p => <li key={p}>{p}</li>)}</ul>}
         {preview?.ok && preview.warnings.length > 0 && <p className="muted">Fix before free agency ends: {preview.warnings.join('; ')}</p>}
         {saveError && <p className="error">Save failed: {saveError}</p>}
+        {teamIds.length === 2 && assets.length > 0 && (
+          <p className="form-row">
+            <button className="btn" onClick={makeFair}>Make fair</button>
+            {fair && <span className="muted">{fair.note}</span>}
+          </p>
+        )}
         <button className="btn primary" disabled={locked || !preview?.ok || busy || saving} onClick={save}>Make trade</button>
       </div>
     </section>

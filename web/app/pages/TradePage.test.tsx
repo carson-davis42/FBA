@@ -70,6 +70,30 @@ describe('TradePage', () => {
     expect(within(screen.getByRole('region', { name: 'CAR Team' })).getByText('S81 Draft Pick(via MON)(4P)')).toBeTruthy();
   });
 
+  it('Make fair adds picks from the team ahead and tries something different each click', async () => {
+    render(
+      <MemoryRouter initialEntries={['/trade/fba?team=BOS']}>
+        <Routes><Route path="/trade/:league" element={<TradePage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.change(await screen.findByLabelText('Add team'), { target: { value: 'MON' } });
+    expect(screen.queryByRole('button', { name: 'Make fair' })).toBeNull();
+    // BOS gives its 95-rated star for nothing: MON is far ahead, so MON sends picks.
+    fireEvent.click(within(screen.getByRole('region', { name: 'BOS Team' })).getByText('Gabriel Greenwood').closest('span')!);
+    expect(await screen.findByText(/Favours|Lopsided/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Make fair' }));
+    const mon = screen.getByRole('region', { name: 'MON Team' });
+    const sending = () => [...mon.querySelectorAll('.asset.sending')].map(e => `${e.querySelector('span')!.textContent}:${[...e.querySelectorAll('select,input')].map(x => (x as HTMLInputElement).value).join(',')}`).join('|');
+    const first = sending();
+    expect(first).not.toBe('');
+    expect(screen.getByText(/option 1 of/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Make fair' }));
+    expect(screen.getByText(/option 2 of/)).toBeTruthy();
+    expect(sending()).not.toBe(first);
+    // The player stays in the trade; only MON's picks changed.
+    expect(within(screen.getByRole('region', { name: 'BOS Team' })).getByText('Gabriel Greenwood').closest('.asset')!.className).toContain('sending');
+  });
+
   describe('fairness meter', () => {
     const renderTrade = () => render(
       <MemoryRouter initialEntries={['/trade/fba?team=BOS']}>
