@@ -154,16 +154,15 @@ export function TradePage() {
                     </div>
                   );
                 })}
-                {futureSeasons(state.season).map(season => {
+                {futureSeasons(state.season).filter(season => owedFrom(state.picks.obligations, season, from).length === 0).map(season => {
                   const key = pickKey(from, season);
                   const i = assets.findIndex(a => a.kind === 'ownPick' && a.from === from && a.season === season);
-                  const owed = owedFrom(state.picks.obligations, season, from);
                   const opt = pickOpts[key] ?? { kind: 'none' as Kind, n: 1, text: '', betterTo: defaultTo(from) };
                   const setOpt = (patch: Partial<typeof opt>) => setPickOpts(p => ({ ...p, [key]: { ...opt, ...patch } }));
                   return (
                     <div key={season} className={`asset ${i >= 0 ? 'sending' : ''}`}>
                       <span onClick={() => toggle({ kind: 'ownPick', season, from, to: defaultTo(from), condition: { kind: 'none' } }, a => a.kind === 'ownPick' && a.from === from && a.season === season)}>
-                        S{season} own pick{owed.length ? ` (owed: ${owed.map(o => `${o.owner} ${pickLabel(o).replace(/^.*\)\(/, '(')}`).join(', ')})` : ''}
+                        S{season} own pick
                       </span>
                       {i >= 0 && (
                         <span className="form-row">

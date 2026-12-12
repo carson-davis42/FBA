@@ -1,6 +1,6 @@
 import type { PickCondition, PickObligation } from '../shared/types';
 import { lockProblem } from '../season/locks';
-import { futureSeasons, nextPriority, pickLabel } from './picks';
+import { futureSeasons, nextPriority, owedFrom, pickLabel } from './picks';
 import { capProblem, normalizeRoster, payroll, slotProblems, TRADE_CAP } from './rules';
 import { appendTx, type DocKey, fail, type MoveContext, type MoveResult, nameOf, type RosterState, withLeague, withTeam } from './state';
 
@@ -89,6 +89,12 @@ export function makeTrade(state: RosterState, input: TradeInput, ctx: MoveContex
     }
     if (!seasons.includes(a.season)) {
       problems.push(`Picks can be traded for S${seasons[0]}–S${seasons.at(-1)}`);
+      continue;
+    }
+    // A pick already traded away (owed to another team, protected or not) is gone: it can't be traded again.
+    const owed = owedFrom(obligations, a.season, a.from)[0];
+    if (owed) {
+      problems.push(`${a.from}'s S${a.season} pick is already owed to ${owed.owner}`);
       continue;
     }
     const c = a.condition;
