@@ -5,7 +5,7 @@ import { fbaSeasonState } from '../season/testFixtures';
 import { ASG_PICKS, asgAvailable, asgPick, asgTeams, startAsgDraft } from './asgDraft';
 import { asgLineups, runAsg } from './asgGame';
 import { type AllStarResult, fbaPlayers } from './common';
-import { contestTurn, drawCounts, drawFilled, drawOnClock, startContestDraw } from './contestDraw';
+import { contestTurn, drawCounts, drawFilled, drawOnClock, drawRemaining, startContestDraw } from './contestDraw';
 import { NEUTRAL_PROFILE, simRotationGame } from '../season/sim';
 import { playExhibition, pointsFor, toSimGame, topScorer, type Roster } from './exhibition';
 import { winProbability } from '../season/sim';
@@ -43,6 +43,22 @@ function throughStep(step: 'contests' | 'ysgDraft' | 'asg') {
   for (let k = 0; k < 20; k++) doc = ok(ysgPick(doc, ysgAvailable(doc, list)[0].playerId, list));
   return doc;
 }
+
+describe('drawRemaining', () => {
+  it('lists the teams still to come in this time through, the one on the clock first', () => {
+    const sel = suggestSelections(list, new Map());
+    const youngCaptains = list.filter(p => !sel.youngStars.includes(p.playerId)).slice(0, 4).map(p => p.playerId);
+    let doc = ok(startContestDraw(ok(saveSelections(null, { ...sel, youngCaptains }, 79, list, fx.players)), fx.teamIds, mulberry32(2)));
+    const order = doc.contestDraw!.order;
+    expect(drawRemaining(doc)).toEqual(order);
+    doc = ok(contestTurn(doc, null, list));
+    expect(drawRemaining(doc)).toEqual(order.slice(1));
+    expect(drawRemaining(doc)[0]).toBe(drawOnClock(doc));
+    // Everyone passes once: the next time through starts with every team again.
+    for (let k = 1; k < order.length; k++) doc = ok(contestTurn(doc, null, list));
+    expect(drawRemaining(doc)).toEqual(order);
+  });
+});
 
 describe('contests', () => {
   it('settles a tie at the cutoff with a roll-off', () => {

@@ -38,6 +38,23 @@ export function drawOnClock(doc: AllStarFile): string | null {
   }
 }
 
+/** The teams still to be drawn in the current time through, the one on the clock included. */
+export function drawRemaining(doc: AllStarFile): string[] {
+  const draw = doc.contestDraw;
+  if (!draw || drawOnClock(doc) === null) return [];
+  const sent = new Set<string>();
+  let idx = 0;
+  let pass = draw.order;
+  for (;;) {
+    for (let i = 0; i < pass.length; i++) {
+      if (idx === draw.turns.length) return pass.slice(i);
+      const t = draw.turns[idx++];
+      if (t.playerId) sent.add(t.teamId);
+    }
+    pass = draw.order.filter(t => !sent.has(t));
+  }
+}
+
 export function contestTurn(doc: AllStarFile, choice: { contest: Contest; playerId: string } | null, list: FbaPlayer[]): AllStarResult {
   const team = drawOnClock(doc);
   if (!team || !doc.contestDraw) return allStarFail(['The contest draw is not open']);
