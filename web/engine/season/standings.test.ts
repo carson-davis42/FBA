@@ -177,6 +177,43 @@ describe('standings with divisions', () => {
     expect(row('T05').marker).toBe('n');
     expect(row('T03').marker).toBe('x');
   });
+  it('clinches and eliminates for the wild card mid-season, on the wild-card and division tables alike', () => {
+    const strength = (id: string) => 1000 - (idx(id) % 16) * 10 - idx(id) / 100;
+    const all = buildSchedule('fba', teams, mulberry32(4)).map(g => {
+      const homeWins = strength(g.home) > strength(g.away);
+      return { gameNo: g.gameNo, home: g.home, away: g.away, homePts: homeWins ? 90 : 80, awayPts: homeWins ? 80 : 90 };
+    });
+    const mid = standings('fba', teams, all.slice(0, -100)).groups[0];
+    const wild = mid.qualifiers!.wildCards[0];
+    const inDivision = mid.divisions!.flatMap(d => d.rows).find(r => r.teamId === wild)!;
+    expect(mid.wildCard!.find(r => r.teamId === wild)!.marker).toBe('x');
+    expect(inDivision.marker).toBe('x');
+    expect(inDivision.w + inDivision.l).toBeLessThan(84);
+    expect(mid.wildCard!.at(-1)!.marker).toBe('n');
+  });
+
+  it('never clinches or eliminates a team that the remaining games could still prove wrong', () => {
+    const sched = buildSchedule('fba', teams, mulberry32(9));
+    const rng = mulberry32(11);
+    const play = (g: (typeof sched)[number]) => {
+      // Lopsided enough that clinches happen with games to spare.
+      const homeWins = rng() < (idx(g.home) % 16 < idx(g.away) % 16 ? 0.9 : 0.1);
+      return { gameNo: g.gameNo, home: g.home, away: g.away, homePts: homeWins ? 90 : 80, awayPts: homeWins ? 80 : 90 };
+    };
+    const early = sched.slice(0, -250).map(play);
+    const marked = standings('fba', teams, early).groups.flatMap(g => g.rows);
+    expect(marked.some(r => r.marker === 'x')).toBe(true);
+    expect(marked.some(r => r.marker === 'n')).toBe(true);
+    for (let trial = 0; trial < 25; trial++) {
+      const rest = sched.slice(-250).map(play);
+      const made = new Set(standings('fba', teams, [...early, ...rest]).groups.flatMap(g => g.qualifiers!.teams));
+      for (const r of marked) {
+        if (r.marker === 'x' || r.marker === '*') expect(made.has(r.teamId), r.teamId).toBe(true);
+        if (r.marker === 'n') expect(made.has(r.teamId), r.teamId).toBe(false);
+      }
+    }
+  });
+
   it('without divisions the result keeps the two-conference shape', () => {
     const old = standings('fba', teams.map(t => ({ teamId: t.teamId, group: t.group })), []);
     expect(old.groups.every(g => g.divisions === undefined && g.qualifiers === undefined)).toBe(true);
