@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mulberry32, type Rng } from '../d2/random';
 import { POSITIONS } from '../roster/rules';
 import type { AllStarFile } from '../shared/types';
-import { ASG_PICKS, asgAvailable, asgNeeds, asgOnClock, asgPick, asgTeams, startAsgDraft } from './asgDraft';
+import { ASG_PICKS, asgAvailable, asgNeeds, asgOnClock, asgPick, asgPositionCaps, asgTeams, startAsgDraft } from './asgDraft';
 import { type AllStarResult, emptyAllStar, fbaPlayers } from './common';
 import { contestPlayers, contestTurn, drawCounts, drawFilled, drawOnClock, startContestDraw } from './contestDraw';
 import { rollOff } from './dice';
@@ -91,6 +91,39 @@ describe('ASG draft', () => {
     expect(a).toHaveLength(14);
     expect(b).toHaveLength(14);
     for (const team of [a, b]) expect(new Set(team.slice(0, 5).map(posOf)).size).toBe(5);
+  });
+});
+
+describe('ASG draft position caps', () => {
+  const totals = (ids: string[]) => POSITIONS.map(p => ids.filter(id => posOf(id) === p).length);
+
+  it('splits each position evenly, the extra of an odd one going to one team only, however the picks go', () => {
+    for (const choose of [0, 1, 2]) {
+      let doc = ok(startAsgDraft(selected(), seq(0)));
+      const all = totals(doc.selections!.allStars);
+      for (let k = 0; k < ASG_PICKS; k++) {
+        const open = asgAvailable(doc, list);
+        const pick = open[choose === 0 ? 0 : choose === 1 ? open.length - 1 : Math.floor(open.length / 2)];
+        doc = ok(asgPick(doc, pick.playerId, list));
+      }
+      const [a, b] = asgTeams(doc);
+      expect([a.length, b.length]).toEqual([14, 14]);
+      totals(a).forEach((n, i) => expect(Math.abs(n - all[i] / 2)).toBeLessThanOrEqual(0.5));
+      totals(b).forEach((n, i) => expect(n).toBe(all[i] - totals(a)[i]));
+    }
+  });
+
+  it('counts the captain, and refuses a pick at a full position', () => {
+    let doc = ok(startAsgDraft(selected(), seq(0)));
+    const caps = asgPositionCaps(doc, 0, list);
+    expect(caps.map(c => c.position)).toEqual(POSITIONS);
+    expect(caps.reduce((n, c) => n + c.have, 0)).toBe(1);
+    for (let k = 0; k < ASG_PICKS; k++) {
+      const team = asgOnClock(doc)!;
+      const full = asgPositionCaps(doc, team, list).filter(c => c.have >= c.max).map(c => c.position);
+      expect(asgAvailable(doc, list).filter(p => full.includes(p.position))).toEqual([]);
+      doc = ok(asgPick(doc, asgAvailable(doc, list)[0].playerId, list));
+    }
   });
 });
 
