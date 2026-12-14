@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CoinFlip, type CoinSide } from './CoinFlip';
-import { asgAvailable, asgNeeds, asgOnClock, asgPick, asgTeams, startAsgDraft } from '../../engine/allstar/asgDraft';
+import { asgAvailable, asgNeeds, asgOnClock, asgPick, asgPositionCaps, asgTeams, startAsgDraft } from '../../engine/allstar/asgDraft';
 import { POSITIONS } from '../../engine/roster/rules';
 import { ACCENT_SIDES, teamLabel } from '../season/GameViews';
 import { StepCard } from './DiceReveal';
@@ -32,7 +32,7 @@ export function AsgDraftStep({ state, doc, list, readOnly, saving, save }: StepP
   if (!doc.asgDraft) {
     return (
       <StepCard title="All-Star draft">
-        <p className="muted">A coin flip decides which captain picks first; then it is a snake draft (A B B A A B …). Each team's first 4 picks plus its captain must cover every position.</p>
+        <p className="muted">A coin flip decides which captain picks first; then it is a snake draft (A B B A A B …). Each team's first 4 picks plus its captain must cover every position, and each position's All-Stars are split evenly between the teams.</p>
         {!readOnly && <button className="btn primary" disabled={saving} onClick={tossCoin}>Coin flip</button>}
       </StepCard>
     );
@@ -52,6 +52,9 @@ export function AsgDraftStep({ state, doc, list, readOnly, saving, save }: StepP
         {([0, 1] as const).map(t => (
           <div key={t} className={`card headed asg-team${clock === t ? ' on-clock' : ''}`} style={ACCENT_SIDES[t]}>
             <h3>Team {captain(t)}{clock === t ? ' · on the clock' : ''}</h3>
+            <ul className="asg-caps" aria-label={`Position counts for Team ${name(teams[t][0])}`}>
+              {asgPositionCaps(doc, t, list).map(c => <li key={c.position} className={c.have >= c.max ? 'full' : undefined}>{c.position} <b>{c.have}</b>/{c.max}</li>)}
+            </ul>
             <div className="table-wrap"><table className="stat-table"><tbody>
               {rosterRows(teams[t]).map(({ id, k }) => <tr key={id}><td className="rank">{k === 0 ? 'C' : k}</td><td><PlayerName id={id} name={name(id)} />{k < 5 ? ' · starter' : ''}</td><td>{pos(id)}</td></tr>)}
             </tbody></table></div>

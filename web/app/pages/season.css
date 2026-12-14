@@ -122,3 +122,6 @@ tr.picked td { background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .scorebug-light .scorebug-side { background: linear-gradient(270deg, color-mix(in srgb, var(--team) 38%, var(--surface)) 0%, var(--surface) 70%); color: var(--text); }
 .scorebug-light .scorebug-side.home { background: linear-gradient(90deg, color-mix(in srgb, var(--team) 38%, var(--surface)) 0%, var(--surface) 70%); }
 .scorebug-light .scorebug-side .rec { color: var(--muted); opacity: 1; }
+.asg-caps { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 8px; padding: 0; font-size: .85rem; }
+.asg-caps li { border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; }
+.asg-caps li.full { opacity: .55; }
