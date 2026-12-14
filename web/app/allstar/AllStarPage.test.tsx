@@ -101,6 +101,9 @@ describe('AllStarPage', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Coin flip' }));
     await waitFor(() => expect(log.batches).toHaveLength(1));
     expect(log.batches[0].label).toBe('Start All-Star draft (coin flip)');
+    // The coin is shown, with both captains on it, and says who won.
+    expect(screen.getByRole('img', { name: /^Coin with .+ on one side and .+ on the other$/ })).toBeTruthy();
+    expect(screen.getByRole('status').textContent).toContain('wins the flip and picks first');
     cleanup();
     const log2 = stubApi(seasonDocs(allStarSeasonState('drafting')));
     renderPage();
@@ -109,6 +112,15 @@ describe('AllStarPage', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Pick / }));
     await waitFor(() => expect(log2.batches).toHaveLength(1));
     expect(log2.batches[0].label).toBe('All-Star draft pick 1');
+  });
+
+  it('can replay the coin flip from the draft, then go back to drafting', async () => {
+    stubApi(seasonDocs(allStarSeasonState('drafting')));
+    renderPage();
+    fireEvent.click(await screen.findByRole('button', { name: 'Replay coin flip' }));
+    expect(screen.getByRole('status').textContent).toContain('picks first');
+    fireEvent.click(screen.getByRole('button', { name: 'Start drafting' }));
+    expect(screen.getByRole('table', { name: 'Available All-Stars' })).toBeTruthy();
   });
 
   it('lists each draft team by position, then in the order picked', async () => {

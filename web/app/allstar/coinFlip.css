@@ -1,0 +1,38 @@
+.coin-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 32px 0 8px; overflow: hidden; }
+.coin-toss { padding: 40px 0; }
+.coin-toss.flipping { animation: coin-toss 3.4s cubic-bezier(.3, .1, .4, 1) both; }
+.coin { position: relative; width: 240px; height: 240px; transform-style: preserve-3d; transform: rotateY(var(--coin-end)); }
+.coin.flipping { animation: coin-spin 3.4s cubic-bezier(.15, .55, .25, 1) both; }
+.coin-rim, .coin-face { position: absolute; inset: 0; border-radius: 50%; }
+.coin-rim { background: #a67c1f; box-shadow: inset 0 0 0 3px #7c5a10; }
+.coin-face {
+  backface-visibility: hidden;
+  transform: translateZ(6px);
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .65), rgba(255, 255, 255, 0) 42%),
+    linear-gradient(145deg, #fbe7a1, #d9ae3d 45%, #b6861f 70%, #e8c766);
+  box-shadow: inset 0 0 0 4px #f6dc8a, inset 0 0 0 8px #9a701a, inset 0 0 18px rgba(90, 60, 0, .55);
+}
+.coin-face.back { transform: rotateY(180deg) translateZ(6px); }
+.coin-face svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.coin-ring { fill: none; stroke: #8a6314; stroke-width: 2.5; stroke-dasharray: 1.5 4; }
+.coin-ring.thin { stroke-width: 1.5; stroke-dasharray: none; filter: drop-shadow(1px 1px 0 rgba(255, 240, 190, .9)); }
+/* Engraved: dark in the cut, with a light lip below and to the right. */
+.coin-engraved {
+  fill: #6b4a08; font-weight: 800; letter-spacing: 1px; text-anchor: middle; dominant-baseline: middle;
+  filter: drop-shadow(1px 1px 0 rgba(255, 244, 200, .95));
+}
+.coin-logo {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 72px; color: #6b4a08;
+  /* The logo struck in the coin's own metal. */
+  filter: grayscale(1) sepia(1) saturate(2.2) brightness(.82) contrast(1.15) drop-shadow(1px 1px 0 rgba(255, 244, 200, .9)) drop-shadow(-1px -1px 0 rgba(80, 55, 0, .6));
+}
+.coin-logo img { object-fit: contain; }
+.coin-result { margin: 0; font-size: 1.2rem; font-weight: 700; text-align: center; }
+@keyframes coin-spin { from { transform: rotateY(0deg); } to { transform: rotateY(var(--coin-end)); } }
+@keyframes coin-toss {
+  0% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-36px) scale(1.18); }
+  88% { transform: translateY(6px) scale(.98); }
+  100% { transform: translateY(0) scale(1); }
+}
