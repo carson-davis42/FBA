@@ -3,8 +3,11 @@ import { lotteryPreview, runLottery, type LotteryState } from '../../engine/offs
 import { Badge } from '../components/Badge';
 import { PageHeader } from '../components/PageHeader';
 import { TeamName } from '../components/TeamName';
+import type { LotteryFile } from '../../engine/shared/types';
 import { useSaving } from '../api';
 import { commitDocs, newBatchId } from '../roster/commit';
+import { EnvelopeReveal, OddsBoard } from './EnvelopeReveal';
+import { loadLotteryReveal, saveLotteryReveal } from './lotteryReveal';
 import { LotteryStats } from './LotteryStats';
 import { useLotteryState } from './useLotteryState';
 import './offseason.css';
@@ -12,7 +15,7 @@ import './offseason.css';
 export function LotteryPage() {
   const { state, versions, error } = useLotteryState();
   const saving = useSaving();
-  // null = show everything (a lottery loaded from the server); a number = picks revealed so far in a run made in this mount.
+  // null = nothing opened in this mount (see `shown`); a number = envelopes opened so far.
   const [revealed, setRevealed] = useState<number | null>(null);
   const [actionError, setActionError] = useState('');
   const preview = useMemo(() => (state ? lotteryPreview(state) : null), [state]);
@@ -40,11 +43,14 @@ export function LotteryPage() {
       setActionError(result.problems.join('; '));
       return;
     }
+    const drawn = result.writes[0].doc as LotteryFile;
+    saveLotteryReveal(drawn, 0);
     setRevealed(0);
     try {
       await commitDocs(result.label, result.writes, versions);
     } catch (e) {
       setRevealed(null);
+      saveLotteryReveal(drawn, drawn.lottery.length);
       setActionError((e as Error).message);
     }
   };
@@ -86,34 +92,42 @@ export function LotteryPage() {
   }
 
   const size = doc.lottery.length;
-  const shown = Math.min(revealed ?? size, size);
+  // A lottery still being opened (here, or before the app was closed) resumes where it was; one already seen shows in full.
+  const saved = revealed === null ? loadLotteryReveal(doc) : null;
+  const shown = Math.min(revealed ?? saved ?? size, size);
   const done = shown >= size;
   const nowSlot = done ? null : size - shown;
+  const watching = revealed !== null || saved !== null;
+  const reveal = (n: number) => {
+    saveLotteryReveal(doc, n);
+    setRevealed(n);
+  };
+  const pickAt = (slot: number) => doc.picks.find(p => p.slot === slot);
+  const abbr = (id: string) => state.teams.teams.find(t => t.teamId === id)?.abbr ?? id;
   return (
     <section className="stack">
       {title}
-      <div className={`lottery-layout${done ? '' : ' with-stats'}`}>
-      <div className="card">
+      <div className={`lottery-show${watching && !done ? ' with-odds' : ''}`}>
+      <div className="card lottery-order">
         <h2>Lottery</h2>
         <ol className="order-list" reversed start={size} aria-label="Lottery">
-          {doc.lottery.map((teamId, i) => ({ teamId, slot: i + 1 })).reverse().map(({ teamId, slot }) => (
-            <li key={slot} className={slot === nowSlot ? 'now' : slot > size - shown ? 'done' : ''}>
-              <strong className="order-num">{slot}</strong>
-              {slot > size - shown ? teamOf(teamId) : <span>?</span>}
-              <span className="pick-badges">{slot === nowSlot && <Badge kind="current">Next</Badge>}</span>
-            </li>
-          ))}
+          {doc.lottery.map((teamId, i) => ({ teamId, slot: i + 1 })).reverse().map(({ teamId, slot }) => {
+            const p = pickAt(slot);
+            return (
+              <li key={slot} className={slot === nowSlot ? 'now' : slot > size - shown ? 'done' : ''}>
+                <strong className="order-num">{slot}</strong>
+                {slot > size - shown ? <span>{teamOf(p?.owner ?? teamId)}{p && p.owner !== p.originalTeam && <small className="muted"> via {abbr(p.originalTeam)}</small>}</span> : <span>?</span>}
+                <span className="pick-badges">{slot === nowSlot && <Badge kind="current">Next</Badge>}</span>
+              </li>
+            );
+          })}
         </ol>
-        {!done && (
-          <p className="toolbar">
-            <button className="btn" onClick={() => setRevealed(shown + 1)}>Reveal next</button>{' '}
-            <button className="btn" onClick={() => setRevealed(size)}>Reveal all</button>
-          </p>
-        )}
       </div>
-      {/* The odds card while the reveal runs; the landing table once it ends (only for a reveal run in this mount). */}
-      {(!done || revealed !== null) && <LotteryStats doc={doc} shown={shown} teams={state.teams.teams} />}
+      {watching && <EnvelopeReveal doc={doc} shown={shown} teams={state.teams.teams} onOpened={() => reveal(shown + 1)} onAll={() => reveal(size)} />}
+      {watching && !done && <OddsBoard doc={doc} shown={shown} teams={state.teams.teams} />}
       </div>
+      {/* The fuller odds while the reveal runs; the landing table once it ends (only for a lottery being watched). */}
+      {watching && <LotteryStats doc={doc} shown={shown} teams={state.teams.teams} />}
       {done && (
         <div className="card">
           <h2>Full S{doc.draftSeason} draft order</h2>

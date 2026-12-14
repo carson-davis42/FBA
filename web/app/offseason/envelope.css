@@ -1,0 +1,77 @@
+/* The draft lottery's box of envelopes, the card inside each one, and the odds beside them. */
+.envelope-stage { display: flex; flex-direction: column; align-items: center; gap: var(--s3); overflow: hidden; text-align: center; }
+.envelope-table { position: relative; width: 100%; min-height: 310px; display: grid; place-items: center; }
+
+.envelope { --paper: #f4ecd8; --paper-2: #e6d9b8; --wax: #9d2330; position: relative; width: 260px; height: 170px; padding: 0; border: 0; background: none; cursor: pointer; perspective: 800px; animation: envelope-draw 0.55s cubic-bezier(.2, .9, .3, 1.2) both; }
+.envelope.gold { --paper: #f3d77a; --paper-2: #d9ae3c; --wax: #2a1c05; filter: drop-shadow(0 0 14px rgba(230, 184, 60, 0.75)); }
+.envelope:not(:disabled):hover, .envelope:not(:disabled):focus-visible { transform: translateY(-6px) rotate(-1.5deg); }
+.envelope:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
+.envelope > span { position: absolute; display: block; }
+.envelope-back { inset: 0; border-radius: 8px; background: var(--paper-2); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3); }
+.envelope-letter { left: 16px; right: 16px; top: 14px; height: 140px; border-radius: 6px; background: #fff; color: #999; font: 800 56px/140px var(--font-head); }
+.envelope-front { inset: 0; border-radius: 8px; background: var(--paper); clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); }
+.envelope-flap { left: 0; right: 0; top: 0; height: 102px; background: var(--paper-2); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; }
+.envelope-seal { left: 50%; top: 80px; width: 46px; height: 46px; margin-left: -23px; border-radius: 50%; background: var(--wax); color: #fff; font: 800 20px/46px var(--font-head); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.25), 0 2px 6px rgba(0, 0, 0, 0.35); }
+.envelope.opening { cursor: default; animation: envelope-shake calc(var(--open-ms) * 0.45) ease-in-out both; }
+.envelope.opening .envelope-seal { animation: seal-pop calc(var(--open-ms) * 0.2) ease-in calc(var(--open-ms) * 0.35) both; }
+.envelope.opening .envelope-flap { animation: flap-open calc(var(--open-ms) * 0.3) ease-in calc(var(--open-ms) * 0.45) both; }
+.envelope.opening .envelope-letter { animation: letter-rise calc(var(--open-ms) * 0.3) ease-out calc(var(--open-ms) * 0.7) both; }
+@keyframes envelope-draw { from { transform: translateY(190px) scale(0.55) rotate(9deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes envelope-shake { 0%, 100% { transform: none; } 20%, 60% { transform: rotate(-3deg) scale(1.03); } 40%, 80% { transform: rotate(3deg) scale(1.03); } }
+@keyframes seal-pop { to { transform: scale(1.8); opacity: 0; } }
+@keyframes flap-open { from { transform: rotateX(0); z-index: 0; } to { transform: rotateX(180deg); z-index: -1; } }
+@keyframes letter-rise { to { transform: translateY(-95px); } }
+
+.pick-card { --team: var(--accent); --team-2: var(--border); --team-ink: #fff; position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--s2); width: min(280px, 100%); padding: var(--s4) var(--s3); border: 6px solid var(--team-2); border-radius: 16px; background: linear-gradient(160deg, var(--team) 55%, color-mix(in srgb, var(--team) 60%, var(--team-2))); color: var(--team-ink); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); animation: card-in 0.6s cubic-bezier(.2, .9, .3, 1.25) both; }
+.pick-card.big { box-shadow: 0 0 0 4px #e6b83c, 0 0 38px rgba(230, 184, 60, 0.8); }
+.pick-card-no { font: 800 var(--fs-lg)/1 var(--font-head); text-transform: uppercase; letter-spacing: 0.08em; }
+.pick-card-logo { display: grid; place-items: center; width: 164px; height: 164px; border-radius: 50%; background: #fff; }
+.pick-card-logo img { object-fit: contain; }
+.pick-card-name { font: 800 var(--fs-lg)/1.1 var(--font-head); text-transform: var(--head-transform); }
+.pick-card-via { font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--team-ink); color: var(--team); }
+@keyframes card-in { from { transform: translateY(60px) rotateY(90deg) scale(0.7); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; top: -16px; left: var(--x); width: 9px; height: 15px; background: var(--team); animation: confetti-fall var(--fall) linear var(--delay) 2 both; }
+.confetti i:nth-child(3n) { background: var(--team-2); }
+.confetti i:nth-child(3n + 1) { background: #e6b83c; width: 8px; height: 8px; border-radius: 50%; }
+@keyframes confetti-fall { from { transform: translateY(0) rotate(0); opacity: 1; } to { transform: translateY(340px) rotate(var(--spin)); opacity: 0; } }
+
+.envelope-box { position: relative; width: 300px; max-width: 100%; height: 120px; padding: 0; border: 0; background: none; cursor: default; }
+.envelope-box.ready { cursor: pointer; }
+.envelope-box:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.envelope-pile { position: absolute; left: 14px; right: 14px; top: 0; height: 56px; display: flex; justify-content: center; align-items: flex-end; }
+.envelope-pile i { width: 26px; height: 52px; margin: 0 -5px; border-radius: 4px 4px 0 0; background: linear-gradient(135deg, #f3d77a, #d9ae3c); border: 1px solid #8a6a12; }
+.envelope-pile i.plain { background: linear-gradient(135deg, #f4ecd8, #e6d9b8); border-color: #a99a73; }
+.envelope-pile i:nth-child(odd) { transform: rotate(-5deg); }
+.envelope-pile i:nth-child(even) { transform: rotate(4deg) translateY(4px); }
+.envelope-box.ready:hover .envelope-pile, .envelope-box.ready:focus-visible .envelope-pile { transform: translateY(-8px); }
+.envelope-pile { transition: transform 0.2s ease; }
+.envelope-box-front { position: absolute; left: 0; right: 0; bottom: 0; height: 76px; border-radius: 6px 6px 12px 12px; background: linear-gradient(180deg, #8a5a2b, #5b3816); border-top: 6px solid #a8733c; color: #f6e3b4; font: 800 var(--fs-md)/70px var(--font-head); text-transform: uppercase; letter-spacing: 0.1em; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3); }
+.envelope-box.ready .envelope-box-front { animation: box-nudge 2.4s ease-in-out infinite; }
+@keyframes box-nudge { 0%, 80%, 100% { transform: none; } 85% { transform: rotate(-1.6deg); } 92% { transform: rotate(1.6deg); } }
+.envelope-hint { margin: 0; }
+
+.odds-board ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s1); }
+.odds-board li { --team: var(--accent); display: grid; grid-template-columns: minmax(0, 1fr) 3.8em 1.2em 3.4em; gap: 2px var(--s2); align-items: center; font-variant-numeric: tabular-nums; }
+.odds-board-team { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+.odds-board-pct { text-align: right; font-weight: 800; }
+.odds-board-range { text-align: right; font-size: var(--fs-sm); }
+.odds-board-bar { grid-column: 1 / -1; height: 4px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.odds-board-bar i { display: block; height: 100%; background: var(--team); transition: width 0.7s ease; }
+
+.lottery-show { display: grid; gap: var(--s4); align-items: start; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) {
+  .lottery-show.with-odds { grid-template-columns: minmax(0, 1fr) 17rem; }
+  .lottery-show > .lottery-order { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (min-width: 1100px) {
+  .lottery-show.with-odds { grid-template-columns: 17rem minmax(0, 1fr) 17rem; }
+  .lottery-show:not(.with-odds) { grid-template-columns: 17rem minmax(0, 1fr); }
+  .lottery-show > .lottery-order { grid-column: 1; grid-row: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope, .pick-card, .envelope-box.ready .envelope-box-front, .confetti i { animation: none; }
+  .confetti { display: none; }
+}
