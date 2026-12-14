@@ -300,9 +300,40 @@ function toRows(league: SeasonLeague, group: string, ordered: TeamRecord[], len:
 const DIVISION_SPOTS = 3;
 const WILD_CARDS = 2;
 
+/** Whether this many teams of a team's own and other division finishing above it leaves it out: not top 3 of its division, and both wild cards gone. */
+const shutOut = (own: number, other: number) => own >= DIVISION_SPOTS && own - DIVISION_SPOTS + Math.max(0, other - DIVISION_SPOTS) >= WILD_CARDS;
+
+/**
+ * Playoff spot by either route. `conf` is the conference in order (which settles ties once both teams have finished). Clinched: even losing
+ * out, too few teams can still pass the team to push it out. Eliminated: even winning out, enough are already sure to finish above it.
+ * Both look at each rival on its own, so they are never declared early.
+ */
+function playoffRace(conf: TeamRecord[], t: TeamRecord, len: { games: number; confGames: number }): 'x' | 'n' | null {
+  const me = conf.indexOf(t);
+  const most = (r: TeamRecord) => r.w + (len.games - played(r));
+  const mostConf = (r: TeamRecord) => r.confW + (len.confGames - confPlayed(r));
+  const couldPass = (o: TeamRecord, j: number) => {
+    if (most(o) !== t.w) return most(o) > t.w;
+    if (mostConf(o) !== t.confW) return mostConf(o) > t.confW;
+    return openTie(t, o, len) || j < me;
+  };
+  const sureAbove = (o: TeamRecord, j: number) => {
+    if (o.w !== most(t)) return o.w > most(t);
+    if (o.confW !== mostConf(t)) return o.confW > mostConf(t);
+    return !openTie(t, o, len) && j < me;
+  };
+  const above = (test: (o: TeamRecord, j: number) => boolean) => {
+    const passing = conf.filter((o, j) => o !== t && test(o, j));
+    const own = passing.filter(o => o.division === t.division).length;
+    return shutOut(own, passing.length - own);
+  };
+  if (!above(couldPass)) return 'x';
+  return above(sureAbove) ? 'n' : null;
+}
+
 /**
  * The division format: each division is ordered (top 3 qualify), the 2 best of the rest of the conference are the wild cards.
- * Markers: '*' division title clinched, 'x' top 3 of the division clinched (or, once the regular season is over, any qualifier), 'n' once it is over and the team missed out.
+ * Markers: '*' division title clinched, 'x' playoff spot clinched (top 3 of the division or a wild card), 'n' eliminated from both.
  */
 function divisionGroup(
   group: string, recs: TeamRecord[], len: { games: number; confGames: number }, playoffs: PlayoffsFile | null, ranks: () => string[],
@@ -326,7 +357,9 @@ function divisionGroup(
   const markers = new Map<string, StandingRow['marker']>();
   for (const d of divOrders) {
     d.order.forEach((r, i) => {
-      markers.set(r.teamId, clinchStar(d.order, i, len) ? '*' : clinchX(d.order, i, len, DIVISION_SPOTS) || (over && qualified.has(r.teamId)) ? 'x' : over ? 'n' : null);
+      // Once the season is over the final order says who made it.
+      const race = over ? (qualified.has(r.teamId) ? 'x' : 'n') : playoffRace(conf.order, r, len);
+      markers.set(r.teamId, clinchStar(d.order, i, len) ? '*' : race);
     });
   }
   const mark = (r: TeamRecord) => markers.get(r.teamId) ?? null;

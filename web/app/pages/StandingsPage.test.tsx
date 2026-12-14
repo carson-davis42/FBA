@@ -77,10 +77,12 @@ describe('StandingsPage with divisions', () => {
     await screen.findAllByRole('table');
     const heading = screen.getAllByRole('heading', { name: 'Wild card' })[0];
     const rows = [...heading.nextElementSibling!.querySelectorAll('tbody tr')];
-    const gbOf = (r: Element) => r.querySelectorAll('td')[5].textContent;
+    const gbOf = (r: Element) => r.querySelectorAll('td')[6].textContent;
     expect(gbOf(rows[1])).toBe('—');
     expect(gbOf(rows[0])).toMatch(/^\+\d+(\.5)?$|^—$/);
     expect(rows.slice(2).every(r => /^\d+(\.5)?$|^—$/.test(gbOf(r) ?? ''))).toBe(true);
+    // Games left: the regular season is over, so none.
+    expect(rows.every(r => r.querySelectorAll('td')[4].textContent === '0')).toBe(true);
   });
   it('keeps the two conference tables before S80', async () => {
     const s = fbaSeasonState();
