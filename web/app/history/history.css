@@ -23,6 +23,37 @@
 .timeline-champ { font-family: var(--font-head); font-size: var(--fs-lg); font-weight: 700; }
 .timeline-row .badge { margin-left: auto; }
 
+/* FBA championships: a banner per season in the champion's colours. */
+.champs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+.champ-row {
+  --team: #2b3350; --team-2: var(--gold); --team-ink: #fff;
+  display: grid; grid-template-columns: 6rem minmax(0, 1.7fr) 6.5rem minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: var(--s4);
+  padding: var(--s4) var(--s5) var(--s4) var(--s4); border-radius: var(--r); color: var(--team-ink); box-shadow: var(--shadow-1);
+  background: linear-gradient(105deg, var(--team) 0 62%, color-mix(in srgb, var(--team) 55%, var(--team-2)) 100%);
+  border-left: 10px solid var(--team-2); border-bottom: 3px solid var(--team-2);
+}
+.champ-row a { color: inherit; }
+.champ-season { font-family: var(--font-head); font-size: calc(var(--fs-display) * 1.25); font-weight: 800; line-height: 1; text-decoration: none; }
+.champ-season:hover { text-decoration: underline; }
+.champ-winner, .champ-series, .champ-opponent, .champ-mvp { display: grid; gap: 4px; min-width: 0; }
+.champ-series { justify-items: center; }
+.champ-label { font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.8; }
+.champ-team { font-family: var(--font-head); font-size: var(--fs-lg); font-weight: 700; line-height: 1.1; }
+.champ-winner .champ-team { font-size: calc(var(--fs-lg) * 1.35); text-transform: uppercase; }
+.champ-team .team-name { display: inline-flex; align-items: center; gap: var(--s3); max-width: 100%; white-space: normal; }
+.champ-team .team-name-text { min-width: 0; white-space: normal; overflow: visible; }
+/* Logos sit on a white disc so they read on any team colour. */
+.champ-team .team-mark { background: #fff; border-radius: 50%; padding: 5px; object-fit: contain; box-shadow: 0 2px 6px rgb(0 0 0 / 0.3); flex: none; }
+.champ-score { font-family: var(--font-head); font-size: var(--fs-display); line-height: 1; padding: 6px 14px; border-radius: var(--r); background: var(--team-ink); color: var(--team); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.champ-score span { opacity: 0.6; }
+.champ-mvp { padding: var(--s2) var(--s3); border-radius: var(--r); background: var(--gold); color: #1d1500; }
+.champ-mvp-name { font-family: var(--font-head); font-size: var(--fs-lg); font-weight: 700; line-height: 1.1; }
+@media (max-width: 760px) {
+  .champ-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .champ-winner, .champ-mvp { grid-column: 1 / -1; }
+  .champ-season { grid-column: 1 / -1; }
+}
+
 .winner-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s1); }
 .winner-list.card { padding: var(--s3) var(--s4); }
 .winner-list li { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
