@@ -12,6 +12,7 @@ import { ACCENT_SIDES } from '../season/GameViews';
 import { DiceReveal, type RevealLine, StaticLines, StepCard } from './DiceReveal';
 import { AsgGame, YsgTournament } from './ExhibitionViews';
 import type { StepProps } from './types';
+import { clearReveal, loadReveal, type Progress, type RevealEvent, saveReveal } from './revealStore';
 import { Champion, type Contestant, ContestStage } from './ContestStage';
 
 /** A piece of a reveal line: plain text, or a player (shown by name, linked to the profile). */
@@ -71,8 +72,17 @@ export function gameResultText(game: ExhibitionGame, label: (team: number) => st
   return `${label(game.winner)} ${game.scores[side]}–${game.scores[1 - side]}${ot}`;
 }
 
-/** Runs an event once (pre-rolled), saves it immediately, then reveals the saved result. */
-function useEvent(props: StepProps) {
+/** Which saved result each event's reveal is of. */
+const RESULT_KEY = { '5pt': 'fivePoint', dunk: 'dunk', ysg: 'ysg', asg: 'asg' } as const;
+
+/**
+ * Runs an event once (pre-rolled), saves it immediately, then reveals the saved result. How much has been watched is remembered, so closing
+ * the app part way through carries on from there.
+ */
+function useEvent(props: StepProps, event: RevealEvent) {
+  const season = props.state.season;
+  const saved = props.doc?.[RESULT_KEY[event]] ?? null;
+  const [, setAgain] = useState(0);
   const [pending, setPending] = useState<Extract<AllStarResult, { ok: true }> | null>(null);
   const [status, setStatus] = useState<'idle' | 'revealing' | 'failed'>('idle');
 
@@ -85,16 +95,23 @@ function useEvent(props: StepProps) {
   const run = (r: AllStarResult) => {
     if (!r.ok) { void props.save(r); return; }
     setPending(r);
+    // Marked before saving, so closing the app at any point after the save resumes from the start of the reveal.
+    saveReveal(season, event, r.doc[RESULT_KEY[event]], {});
     void trySave(r);
   };
   const retry = () => { if (pending) void trySave(pending); };
-  const onFinished = useCallback(() => { setStatus('idle'); props.onRevealChange?.(false); }, [props]);
-  return { pending, status, run, retry, onFinished };
+  const onFinished = useCallback(() => { clearReveal(season, event); setStatus('idle'); setAgain(n => n + 1); props.onRevealChange?.(false); }, [props, season, event]);
+  /** The result being watched, if one is; its progress so far; and the way to record more. */
+  const result = status === 'revealing' && pending ? pending.doc[RESULT_KEY[event]] : saved && loadReveal(season, event, saved) !== null ? saved : null;
+  const start = result ? loadReveal(season, event, result) : null;
+  const record = (progress: Progress) => { if (result) saveReveal(season, event, result, progress); };
+  const watchAgain = () => { saveReveal(season, event, saved, {}); setAgain(n => n + 1); props.onRevealChange?.(true); };
+  return { pending, status, run, retry, onFinished, result, start, record, watchAgain };
 }
 
 export function ContestStep(props: StepProps & { contest: '5pt' | 'dunk' }) {
   const { state, doc, list, readOnly, saving, contest } = props;
-  const ev = useEvent(props);
+  const ev = useEvent(props, contest);
   const [replaying, setReplaying] = useState(false);
   /** The reveal on screen has been shown to the end. */
   const [shownAll, setShownAll] = useState(false);
@@ -104,18 +121,18 @@ export function ContestStep(props: StepProps & { contest: '5pt' | 'dunk' }) {
   const contestant = (id: string): Contestant => ({ name: name(id), team: state.teams.teams.find(t => t.teamId === list.find(p => p.playerId === id)?.teamId) });
   const label = contest === '5pt' ? '5pt contest' : 'dunk contest';
   const saved = contest === '5pt' ? doc.fivePoint : doc.dunk;
-  const show = (r: ContestResult) => (
-    <DiceReveal lines={contestLines(r, name)} onFinished={finishReveal} busy={saving} stage={s => (
+  const show = (r: ContestResult, watching = false) => (
+    <DiceReveal lines={contestLines(r, name)} onFinished={finishReveal} busy={saving}
+      start={watching ? ev.start?.n ?? 0 : 0} onProgress={watching ? n => ev.record({ n }) : undefined} stage={s => (
       <ContestStage contest={contest} season={state.season} at={s.at} rolling={s.rolling} onLanded={s.onLanded}
         roll={s.line?.dice && s.line.shooter ? { dice: s.line.dice, who: contestant(s.line.shooter) } : undefined}
         champion={s.done ? contestant(r.winner) : undefined} />
     )} />
   );
-  if (ev.status === 'revealing' && ev.pending) {
-    const r = contest === '5pt' ? ev.pending.doc.fivePoint! : ev.pending.doc.dunk!;
+  if (ev.result) {
     return (
       <StepCard title={label}>
-        {show(r)}
+        {show(ev.result as ContestResult, true)}
         {shownAll && <p><button className="btn primary" onClick={() => { setShownAll(false); ev.onFinished(); }}>Continue</button></p>}
       </StepCard>
     );
@@ -204,12 +221,22 @@ export function YsgDraftStep({ state, doc, list, readOnly, saving, save }: StepP
 
 export function YsgStep(props: StepProps) {
   const { state, doc, list, readOnly, saving } = props;
-  const ev = useEvent(props);
+  const ev = useEvent(props, 'ysg');
   if (!doc) return null;
   const name = (id: string) => list.find(p => p.playerId === id)?.name ?? state.players.players[id]?.name ?? id;
   const T = 'Young-Star tournament';
-  if (ev.status === 'revealing' && ev.pending) return <StepCard title={T}><YsgTournament state={state} doc={ev.pending.doc} name={name} reveal onAllDone={ev.onFinished} /></StepCard>;
-  if (doc.ysg) return <StepCard title={T}><YsgTournament state={state} doc={doc} name={name} reveal={false} onAllDone={ev.onFinished} /></StepCard>;
+  if (ev.result) {
+    const watched = ev.pending && ev.status === 'revealing' ? ev.pending.doc : doc;
+    return <StepCard title={T}><YsgTournament state={state} doc={watched} name={name} reveal onAllDone={ev.onFinished} start={ev.start} onProgress={ev.record} /></StepCard>;
+  }
+  if (doc.ysg) {
+    return (
+      <StepCard title={T}>
+        <p><button className="btn" onClick={ev.watchAgain}>Watch from the start</button></p>
+        <YsgTournament state={state} doc={doc} name={name} reveal={false} onAllDone={ev.onFinished} />
+      </StepCard>
+    );
+  }
   if (ev.status === 'failed') return <StepCard title={T}><button className="btn primary" disabled={saving} onClick={ev.retry}>Retry save</button></StepCard>;
   if (readOnly) return <StepCard title={T}><p className="muted">Not played yet.</p></StepCard>;
   return <StepCard title={T}><button className="btn primary" disabled={saving} onClick={() => ev.run(runYoungStar(doc, list, Math.random))}>Run the Young-Star tournament</button></StepCard>;
@@ -217,12 +244,22 @@ export function YsgStep(props: StepProps) {
 
 export function AsgStep(props: StepProps) {
   const { state, doc, list, readOnly, saving } = props;
-  const ev = useEvent(props);
+  const ev = useEvent(props, 'asg');
   if (!doc) return null;
   const name = (id: string) => list.find(p => p.playerId === id)?.name ?? state.players.players[id]?.name ?? id;
   const T = 'All-Star Game';
-  if (ev.status === 'revealing' && ev.pending) return <StepCard title={T}><AsgGame state={state} doc={ev.pending.doc} name={name} reveal onAllDone={ev.onFinished} /></StepCard>;
-  if (doc.asg) return <StepCard title={T}><AsgGame state={state} doc={doc} name={name} reveal={false} onAllDone={ev.onFinished} /></StepCard>;
+  if (ev.result) {
+    const watched = ev.pending && ev.status === 'revealing' ? ev.pending.doc : doc;
+    return <StepCard title={T}><AsgGame state={state} doc={watched} name={name} reveal onAllDone={ev.onFinished} start={ev.start} onProgress={ev.record} /></StepCard>;
+  }
+  if (doc.asg) {
+    return (
+      <StepCard title={T}>
+        <p><button className="btn" onClick={ev.watchAgain}>Watch from the start</button></p>
+        <AsgGame state={state} doc={doc} name={name} reveal={false} onAllDone={ev.onFinished} />
+      </StepCard>
+    );
+  }
   if (ev.status === 'failed') return <StepCard title={T}><button className="btn primary" disabled={saving} onClick={ev.retry}>Retry save</button></StepCard>;
   if (readOnly) return <StepCard title={T}><p className="muted">Not played yet.</p></StepCard>;
   return <StepCard title={T}><button className="btn primary" disabled={saving} onClick={() => ev.run(runAsg(doc, list, Math.random))}>Play the All-Star Game</button></StepCard>;
