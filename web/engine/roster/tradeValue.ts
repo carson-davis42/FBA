@@ -96,7 +96,7 @@ export interface TradeAssessment {
 }
 
 /** The most a team's net may be, as a share of the value moved, for it to count as even. */
-const FAIR_SHARE = 0.1;
+export const FAIR_SHARE = 0.1;
 const verdictFor = (imbalance: number): TradeVerdict => (imbalance <= FAIR_SHARE ? 'fair' : imbalance <= 0.25 ? 'slight' : imbalance <= 0.5 ? 'clear' : 'lopsided');
 
 /** How even a trade is, from the value each team gives up and receives. Null when nothing is being traded. */

@@ -31,6 +31,8 @@ function conditionFor(kind: Kind, n: number, text: string, from: string, to: str
   }
 }
 
+const assetId = (a: TradeAsset) => (a.kind === 'player' ? `player-${a.playerId}` : a.kind === 'pick' ? `held-${a.obligationId}` : a.kind === 'draftSlot' ? `slot-${a.slot}` : `own-${a.from}-${a.season}`);
+
 export function TradePage() {
   const { league = '' } = useParams();
   const [search] = useSearchParams();
@@ -43,7 +45,7 @@ export function TradePage() {
   const [teamIds, setTeamIds] = useState<string[]>(search.get('team') ? [search.get('team')!] : []);
   const [assets, setAssets] = useState<TradeAsset[]>([]);
   const [pickOpts, setPickOpts] = useState<Record<string, { kind: Kind; n: number; text: string; betterTo: string }>>({});
-  const [fair, setFair] = useState<{ added: TradeAsset[]; index: number; note: string } | null>(null);
+  const [fair, setFair] = useState<{ added: TradeAsset[]; base: string; index: number; note: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState('');
   const saving = useSaving();
@@ -81,7 +83,8 @@ export function TradePage() {
   // Make fair: take away the picks the last click added, then add the next proposal from the picks the team ahead can send (each click a different one).
   const makeFair = () => {
     const added = fair?.added ?? [];
-    const base = assets.filter(a => !added.includes(a));
+    const addedIds = new Set(added.map(assetId));
+    const base = assets.filter(a => !addedIds.has(assetId(a)));
     const baseOpts = { ...pickOpts };
     for (const a of added) if (a.kind === 'ownPick') delete baseOpts[pickKey(a.from, a.season)];
     const baseWithConditions = base.map(a => {
@@ -90,22 +93,26 @@ export function TradePage() {
       return { ...a, condition: conditionFor(o.kind, o.n, o.text, a.from, a.to, o.betterTo) };
     });
     const result = fairProposals(state, { teams: teamIds, assets: baseWithConditions });
+    // Changing the trade itself starts the options over, so the best one comes first again.
+    const baseKey = JSON.stringify([teamIds, baseWithConditions]);
     if (result.proposals.length === 0) {
-      setFair({ added: [], index: 0, note: result.givers.length === 0 ? 'Already fair.' : 'No picks left to add.' });
+      setAssets(base);
+      setPickOpts(baseOpts);
+      setFair({ added: [], base: baseKey, index: 0, note: result.needed ? 'No picks get this any closer to fair.' : 'Already fair.' });
       return;
     }
-    const index = (fair?.index ?? 0) % result.proposals.length;
+    const index = (fair?.base === baseKey ? fair.index : 0) % result.proposals.length;
     const proposal = result.proposals[index];
     const nextOpts = { ...baseOpts };
     for (const a of proposal.picks) {
       if (a.kind !== 'ownPick') continue;
       const c = a.condition;
-      nextOpts[pickKey(a.from, a.season)] = { kind: c.kind, n: c.kind === 'top' ? c.n : 1, text: '', betterTo: a.to };
+      nextOpts[pickKey(a.from, a.season)] = { kind: c.kind, n: c.kind === 'top' ? c.n : 1, text: '', betterTo: c.kind === 'swap' ? c.betterTo : a.to };
     }
     setAssets([...base, ...proposal.picks]);
     setPickOpts(nextOpts);
     setFair({
-      added: proposal.picks, index: index + 1,
+      added: proposal.picks, base: baseKey, index: index + 1,
       note: `${[...new Set(proposal.picks.map(a => nameOfTeam(a.from)))].join(' and ')} add${new Set(proposal.picks.map(a => a.from)).size === 1 ? 's' : ''} ${proposal.picks.length} pick${proposal.picks.length === 1 ? '' : 's'} (option ${index + 1} of ${result.proposals.length}${result.reachesFair ? '' : ', the closest the picks can get'}).`,
     });
   };

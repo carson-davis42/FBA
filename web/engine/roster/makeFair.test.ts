@@ -21,7 +21,7 @@ describe('fairProposals', () => {
       { kind: 'player', playerId: 'p00003', from: 'BOS', to: 'CAR' }, { kind: 'player', playerId: 'p00007', from: 'CAR', to: 'BOS' },
     ] as TradeAsset[] };
     expect(assessTrade(s, even)!.verdict).toBe('fair');
-    expect(fairProposals(s, even)).toEqual({ proposals: [], reachesFair: false, givers: [] });
+    expect(fairProposals(s, even)).toEqual({ proposals: [], reachesFair: false, needed: false });
   });
 
   it('has the team that comes out ahead send picks to the other, found with the fairness meter', () => {
@@ -29,13 +29,13 @@ describe('fairProposals', () => {
     const input = gift();
     expect(assessTrade(s, input)!.favoured).toBe('MON');
     const r = fairProposals(s, input);
-    expect(r.givers).toEqual(['MON']);
+    expect(r.needed).toBe(true);
     expect(r.proposals.length).toBeGreaterThan(1);
     for (const p of r.proposals) {
       expect(p.picks.length).toBeGreaterThanOrEqual(1);
       expect(p.picks.length).toBeLessThanOrEqual(3);
       expect(p.picks.every(a => a.from === 'MON' && a.to === 'BOS')).toBe(true);
-      expect(assessTrade(s, { teams: input.teams, assets: [...input.assets, ...p.picks] })!.imbalance).toBe(p.imbalance);
+      expect(assessTrade(s, { teams: input.teams, assets: [...input.assets, ...p.picks] })!.imbalance).toBeCloseTo(p.imbalance, 9);
     }
     if (r.reachesFair) expect(r.proposals.every(p => p.imbalance <= 0.1)).toBe(true);
   });
@@ -49,6 +49,12 @@ describe('fairProposals', () => {
     expect(sizes).toEqual([...sizes].sort((a, b) => a - b));
     const conditions = new Set(proposals.flatMap(p => p.picks.map(a => (a.kind === 'ownPick' ? a.condition.kind : 'held'))));
     expect(conditions.size).toBeGreaterThan(1);
+  });
+
+  it('moves different picks on the next click, not just a new protection', () => {
+    const { proposals } = fairProposals(baseState(), gift());
+    const picks = (i: number) => proposals[i].picks.map(a => (a.kind === 'ownPick' ? a.season : a.kind)).join('+');
+    expect(picks(1)).not.toBe(picks(0));
   });
 
   it('is the same every time for the same trade', () => {
@@ -86,7 +92,7 @@ describe('fairProposals', () => {
     // BOS sends its star to MON, CAR sends nothing: MON is ahead, BOS is behind, CAR is even.
     const input = { teams: ['BOS', 'CAR', 'MON'], assets: gift().assets };
     const r = fairProposals(s, input);
-    expect(r.givers).toEqual(['MON']);
+    expect(r.needed).toBe(true);
     expect(r.proposals.length).toBeGreaterThan(1);
     for (const p of r.proposals) expect(p.picks.every(a => a.from === 'MON' && a.to === 'BOS')).toBe(true);
     // Two teams ahead: each can give.
@@ -94,7 +100,7 @@ describe('fairProposals', () => {
       { kind: 'player', playerId: 'p00001', from: 'BOS', to: 'MON' }, { kind: 'player', playerId: 'p00005', from: 'BOS', to: 'CAR' },
     ] as TradeAsset[] };
     const r2 = fairProposals(s, two);
-    expect([...r2.givers].sort()).toEqual(['CAR', 'MON']);
+    expect(r2.needed).toBe(true);
     expect(r2.proposals.every(p => p.picks.every(a => a.from !== 'BOS' && a.to === 'BOS' || a.to === 'CAR' || a.to === 'MON'))).toBe(true);
     const m = makeTrade(s, { league: 'fba', teams: input.teams, assets: [...input.assets, ...r.proposals[0].picks] }, ctx);
     expect(m.ok).toBe(true);
@@ -108,7 +114,41 @@ describe('fairProposals', () => {
     expect(r.ok).toBe(true);
   });
 
+  it('has picks go both ways, or swaps them, when the gap is smaller than the picks of the team ahead', () => {
+    let bothWays = false, swapped = false;
+    for (let rating = 68; rating <= 78; rating++) {
+      const s = baseState();
+      s.fba.teams.CAR[1] = { playerId: 'p00007', position: 'SG', rating, age: 25, points: 0, contractEnd: 78, contractAmount: 1 };
+      const input = { teams: ['BOS', 'CAR'], assets: [
+        { kind: 'player', playerId: 'p00003', from: 'BOS', to: 'CAR' }, { kind: 'player', playerId: 'p00007', from: 'CAR', to: 'BOS' },
+      ] as TradeAsset[] };
+      const r = fairProposals(s, input);
+      for (const p of r.proposals) {
+        if (r.reachesFair) expect(assessTrade(s, { teams: input.teams, assets: [...input.assets, ...p.picks] })!.verdict).toBe('fair');
+        if (new Set(p.picks.map(a => a.from)).size === 2) bothWays = true;
+        if (p.picks.some(a => a.kind === 'ownPick' && a.condition.kind === 'swap')) swapped = true;
+      }
+    }
+    expect({ bothWays, swapped }).toEqual({ bothWays: true, swapped: true });
+  });
+
+  it('never offers anything further from even than the trade as it stands', () => {
+    const s = baseState();
+    // Only MON has a pick left, and it is far bigger than the small gap between these two players.
+    s.picks = { ...s.picks, obligations: [
+      ...[80, 81, 82, 83].map(season => owed({ id: `m${season}`, season, originalTeam: 'MON', owner: 'AMS' })),
+      ...[80, 81, 82, 83].map(season => owed({ id: `b${season}`, season, originalTeam: 'BOS', owner: 'AMS' })),
+    ] };
+    const input = { teams: ['BOS', 'MON'], assets: [{ kind: 'player', playerId: 'p00001', from: 'BOS', to: 'MON' }] as TradeAsset[] };
+    const now = assessTrade(s, input)!;
+    for (const p of fairProposals(s, input).proposals) expect(p.imbalance).toBeLessThan(now.imbalance);
+    expect(fairProposals(s, input).proposals).toEqual([]);
+  });
+
   it('tries every protection', () => {
     expect(FAIR_CONDITIONS.map(c => c.kind)).toEqual(['none', 'top', 'top', 'top', 'top', 'lottery']);
+    // Pick swaps are tried too, the receiver getting the better pick.
+    const swaps = fairProposals(baseState(), gift()).proposals.flatMap(p => p.picks).filter(a => a.kind === 'ownPick' && a.condition.kind === 'swap');
+    for (const a of swaps) expect(a.kind === 'ownPick' && a.condition.kind === 'swap' && a.condition.betterTo).toBe(a.to);
   });
 });
