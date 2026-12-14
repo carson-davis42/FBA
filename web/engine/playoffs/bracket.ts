@@ -82,7 +82,8 @@ export function hostOf(s: PlayoffSeries, gameInSeries: number): { home: string; 
  * Records one game's winner and moves the bracket on, the Java way: the series leaves the front of the
  * queue and goes to the back unless it's over; a finished series' winner fills its next slot (lower seed
  * number at home, or `better` for the Finals) and the next series joins the queue once both teams are known.
- * With `place` (the division format), the division finals go by place first (1st over 2nd over 3rd over a wild card).
+ * With `place` (the division format), the division finals go by place first (1st over 2nd over 3rd over a wild card), and in every
+ * series, the Finals included, a wild card is the road team against a division winner whatever the records.
  */
 export function advance(
   pf: { series: PlayoffSeries[]; queue: string[] },
@@ -110,7 +111,9 @@ export function advance(
       const other = next.home;
       const otherSeed = next.homeSeed;
       const byPlace = next.round === 2 ? (place?.get(winnerId) ?? 0) - (place?.get(other) ?? 0) : 0;
-      const winnerFirst = next.id === FINALS ? better(winnerId, other) : byPlace !== 0 ? byPlace < 0 : (seed ?? 9) < (otherSeed ?? 9);
+      const places = [place?.get(winnerId), place?.get(other)];
+      const winnerFirst = places.includes(1) && places.includes(4) ? places[0] === 1
+        : next.id === FINALS ? better(winnerId, other) : byPlace !== 0 ? byPlace < 0 : (seed ?? 9) < (otherSeed ?? 9);
       if (winnerFirst) {
         next.home = winnerId;
         next.homeSeed = seed;
