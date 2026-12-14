@@ -23,9 +23,9 @@ export function TeamAbbr({ teams, teamId, season, link = false }: { teams: Team[
 }
 
 /** A team as recorded in a past season, with its franchise's logo when it resolves, else the bare text. */
-export function TeamFull({ teams, franchises = null, teamId, name, season, variant = 'full', size }: {
-  teams: Team[]; franchises?: FranchisesFile | null; teamId?: string | null; name: string; season: number; variant?: 'full' | 'abbr'; size?: number;
+export function TeamFull({ teams, franchises = null, teamId, name, season, variant = 'full', size, link = false }: {
+  teams: Team[]; franchises?: FranchisesFile | null; teamId?: string | null; name: string; season: number; variant?: 'full' | 'abbr'; size?: number; /** Links to the franchise's history page. */ link?: boolean;
 }) {
   const hit = resolveHistoryTeam(teams, franchises, name, season, teamId);
-  return hit ? <TeamName team={hit.team} season={season} variant={variant} size={size} name={hit.name} abbr={hit.abbr} /> : <>{name}</>;
+  return hit ? <TeamName team={hit.team} season={season} variant={variant} size={size} name={hit.name} abbr={hit.abbr} to={link ? `/history/fba/teams/${hit.team.teamId}` : undefined} /> : <>{name}</>;
 }
