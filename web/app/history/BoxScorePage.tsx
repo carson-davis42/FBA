@@ -3,11 +3,14 @@ import { linkHallByName } from '../../engine/offseason/hallOfFame';
 import { franchiseIndex } from '../../engine/history/franchiseRoster';
 import { rosterFromBios } from '../../engine/history/seasonRoster';
 import { resolveHistoryTeam } from '../../engine/shared/franchises';
-import type { FranchisesFile, HallOfFameFile, PastBracket as PastBracketDoc, PastSeries, PastSide, PlayerBiosFile, PlayersFile, RostersFile, SummaryFile, Team, TeamsFile } from '../../engine/shared/types';
+import type { FranchisesFile, HallOfFameFile, JcPostseasonFile, PastBracket as PastBracketDoc, PastSeries, PastSide, PlayerBiosFile, PlayersFile, RostersFile, SummaryFile, Team, TeamsFile, WorldCupFile } from '../../engine/shared/types';
+import { jcGameByNo, jcGameBySeries, wcGame } from '../../engine/history/played';
+import { roundName } from '../../engine/jc/bracket';
 import { docFailure, docSettled, useDoc } from '../api';
 import { PageHeader } from '../components/PageHeader';
 import { teamTheme } from '../components/teamColors';
-import { ACCENT_SIDES, lightStyle, ScoreBug, type BugSide } from '../season/GameViews';
+import { ACCENT_SIDES, FinalView, lightStyle, ScoreBug, type BugSide } from '../season/GameViews';
+import { playedView } from './playedView';
 import { roundLabel } from './PastBracket';
 import './history.css';
 
@@ -60,7 +63,27 @@ function RosterCard({ title, rows, showSlot, empty }: { title: string; rows: Row
 
 const PlayerLinkById = ({ id, name }: { id: string; name: string }) => <Link to={`/history/fba/players/${id}`}>{name}</Link>;
 
-/** A game or series of an old bracket as a box score: the result, and each team's players recorded for that season. */
+/** A tournament game the app itself played, from the season's files: null for imported seasons. */
+function playedGame(id: string, which: string | null, ps: JcPostseasonFile | undefined, wc: WorldCupFile | undefined) {
+  if (wc) {
+    const result = wcGame(wc, id);
+    return result ? { result, kicker: null, seeds: undefined } : null;
+  }
+  if (!ps) return null;
+  const byNo = /^G(\d+)$/.exec(id);
+  const found = byNo ? jcGameByNo(ps, Number(byNo[1])) : jcGameBySeries(ps, which === 'nit' ? 'nit' : 'mm', id);
+  if (!found) return null;
+  const { bracket, game, result } = found;
+  const seeds = new Map<string, number>();
+  if (bracket.kind !== 'conf') {
+    if (game.homeSeed !== null) seeds.set(result.home, game.homeSeed);
+    if (game.awaySeed !== null) seeds.set(result.away, game.awaySeed);
+  }
+  const name = bracket.kind === 'conf' ? `${bracket.id} tournament` : bracket.name;
+  return { result, kicker: `${name} · ${roundName(bracket.kind, game.round)}`, seeds: bracket.kind === 'conf' ? undefined : seeds };
+}
+
+/** A game or series of a bracket as a box score: the played game when the app has it, else the result and each team's players recorded for that season. */
 export function BoxScorePage() {
   const { league = '', season = '', seriesId = '' } = useParams();
   const [params] = useSearchParams();
@@ -76,13 +99,28 @@ export function BoxScorePage() {
   const hof = useDoc<HallOfFameFile>(ok && lg === 'fba' ? 'leagues/fba/hallOfFame.json' : null);
   const rosterDoc = useDoc<RostersFile>(ok && lg === 'fba' && n >= 78 ? `leagues/fba/S${n}/rosters.json` : null);
 
+  const postseason = useDoc<JcPostseasonFile>(ok && lg === 'fbajc' ? `leagues/fbajc/S${n}/postseason.json` : null);
+  const worldCup = useDoc<WorldCupFile>(ok && lg === 'fbawc' ? `leagues/fbawc/S${n}/worldcup.json` : null);
+
   if (!ok) return <p className="error">Unknown game.</p>;
   const docs = [summary, teamsDoc, bios, players];
   const failure = docs.map(docFailure).find(Boolean);
   if (failure) return <p className="error">Couldn't load the game: {failure.message}</p>;
   if (![...docs, ...(lg === 'fba' ? [franchises, hof] : [])].every(docSettled) || (n >= 78 && lg === 'fba' && !docSettled(rosterDoc))) return <p className="muted">Loading…</p>;
 
+  if ((lg === 'fbajc' && !docSettled(postseason)) || (lg === 'fbawc' && !docSettled(worldCup))) return <p className="muted">Loading…</p>;
+
   const back = `/history/${lg}/season/${n}`;
+  const played = players.data && teamsDoc.data ? playedGame(seriesId, which, postseason.data, worldCup.data) : null;
+  if (played) {
+    return (
+      <div className="stack">
+        {played.kicker && <p className="page-kicker">{played.kicker}</p>}
+        <FinalView state={playedView(lg, n, teamsDoc.data!, players.data!, played.seeds)} r={played.result} />
+        <p><Link className="btn" to={back}>← Back to S{n}</Link></p>
+      </div>
+    );
+  }
   const bracket = summary.data ? bracketOf(summary.data, which) : null;
   const s = bracket?.series.find(x => x.id === seriesId);
   if (!bracket || !s || !s.home || !s.away || !players.data) {
