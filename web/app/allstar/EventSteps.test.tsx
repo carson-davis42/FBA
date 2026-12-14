@@ -245,6 +245,24 @@ describe('contest and dice reveal order', () => {
     expect(rows).toEqual([['p00001', '11 2', '22 4', '', '6'], ['p00002', '44 8', '55 10', '', '18']]);
   });
 
+  it('adds a tiebreak column only when there is a roll-off, and leaves it out of the total', () => {
+    const d = (a: number, b: number): Dice => [a, b] as Dice;
+    const rolls = { p00001: [d(1, 1), d(1, 1), d(1, 1)], p00002: [d(1, 1), d(1, 1), d(1, 1)] };
+    const round = { players: ['p00001', 'p00002'], rolls, totals: { p00001: 6, p00002: 6 }, advanced: ['p00002'], rollOffs: [{ ids: ['p00001', 'p00002'], rounds: [{ p00001: d(3, 3), p00002: d(3, 3) }, { p00001: d(1, 2), p00002: d(4, 5) }] }] };
+    const lines = contestLines({ winner: 'p00002', rounds: [round] }, id => id);
+    const table = (shown: typeof lines) => {
+      const { container, unmount } = render(<MemoryRouter><StaticLines lines={shown} /></MemoryRouter>);
+      const heads = [...container.querySelectorAll('.roll-grid th')].map(h => h.textContent);
+      const rows = [...container.querySelectorAll('.roll-grid tbody tr')].map(r => [...r.querySelectorAll('td')].map(c => c.textContent));
+      unmount();
+      return { heads, rows };
+    };
+    expect(table(lines.filter(l => l.cell && !l.cell.tie)).heads).toEqual(['Player', 'Roll 1', 'Roll 2', 'Roll 3', 'Total']);
+    const all = table(lines);
+    expect(all.heads).toEqual(['Player', 'Roll 1', 'Roll 2', 'Roll 3', 'Tiebreak', 'Tiebreak 2', 'Total']);
+    expect(all.rows).toEqual([['p00001', '11 2', '11 2', '11 2', '33 6', '12 3', '6'], ['p00002', '11 2', '11 2', '11 2', '33 6', '45 9', '6']]);
+  });
+
   it('strikes a player through as soon as they can no longer advance', () => {
     const d = (a: number, b: number): Dice => [a, b] as Dice;
     const rolls = { p00001: [d(1, 1), d(1, 1), d(1, 1)], p00002: [d(6, 6), d(6, 6), d(6, 6)], p00003: [d(3, 3), d(3, 3), d(3, 3)] };
