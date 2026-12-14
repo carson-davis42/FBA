@@ -149,7 +149,12 @@ describe('AllStarPage', () => {
   it('runs the contest draw turn by turn', async () => {
     const log = stubApi(seasonDocs(allStarSeasonState('drawing')));
     renderPage();
-    fireEvent.click(await screen.findByRole('button', { name: 'Pass' }));
+    // The team stays hidden until its ball comes out of the machine.
+    expect(await screen.findByRole('button', { name: 'STOP' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Pass' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'STOP' }));
+    expect(screen.getByRole('status').textContent).toContain('are up!');
+    fireEvent.click(screen.getByRole('button', { name: 'Pass' }));
     await waitFor(() => expect(log.batches).toHaveLength(1));
     expect(log.batches[0].label).toMatch(/^Contest draw: T\d+ passes$/);
   });
