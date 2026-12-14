@@ -11,7 +11,7 @@ import { contestLines, gameResultText } from './EventSteps';
 import { ContestStage, makes } from './ContestStage';
 import { allStarSeasonState, type Stage } from './testState';
 
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); localStorage.clear(); });
 const open = (stage: Stage) => {
   const log = stubApi(seasonDocs(allStarSeasonState(stage)));
   render(<MemoryRouter><AllStarPage /></MemoryRouter>);
@@ -52,10 +52,37 @@ describe('All-Star events', () => {
     expect(await screen.findByRole('button', { name: 'Run the dunk contest' })).toBeTruthy();
   });
 
+  it('carries on from where it was after the app is closed part way through', async () => {
+    const log = open('drawn');
+    fireEvent.click(await screen.findByRole('button', { name: 'Run the 5pt contest' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Roll next' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Roll next' }));
+    const seen = document.querySelector('.reveal-lines')!.textContent;
+    const next = document.querySelector('.up-next')!.textContent;
+    await waitFor(() => expect(log.batches).toHaveLength(1));
+    cleanup();
+    render(<MemoryRouter><AllStarPage /></MemoryRouter>);
+    // Still on the 5pt contest, at the same roll, with nothing further shown and the dunk contest not yet open.
+    await screen.findByRole('button', { name: 'Roll next' });
+    expect(document.querySelector('.reveal-lines')!.textContent).toBe(seen);
+    expect(document.querySelector('.up-next')!.textContent).toBe(next);
+    expect(screen.queryByText(/wins the 5pt contest!/)).toBeNull();
+    expect((screen.getByRole('button', { name: /Dunk contest/ }) as HTMLButtonElement).disabled).toBe(true);
+    // Once it has been watched through and left, a reload shows the result.
+    fireEvent.click(screen.getByRole('button', { name: 'Roll to end' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+    cleanup();
+    render(<MemoryRouter><AllStarPage /></MemoryRouter>);
+    expect(await screen.findByRole('button', { name: 'Run the dunk contest' })).toBeTruthy();
+    expect(log.batches).toHaveLength(1);
+  });
+
   it('shows the saved result as static lines after a remount', async () => {
     const log = open('drawn');
     fireEvent.click(await screen.findByRole('button', { name: 'Run the 5pt contest' }));
     await waitFor(() => expect(log.batches).toHaveLength(1));
+    fireEvent.click(await screen.findByRole('button', { name: 'Roll to end' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Continue' }));
     cleanup();
     render(<MemoryRouter><AllStarPage /></MemoryRouter>);
     await screen.findByRole('button', { name: 'Run the dunk contest' });
@@ -148,6 +175,24 @@ describe('All-Star events', () => {
     expect(within(bracket).getByRole('button', { name: 'Final (played)' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await waitFor(() => expect(screen.queryByLabelText('Young-Star bracket')).toBeNull());
+  });
+
+  it('resumes a Young-Star game at the same possession, and a finished one can be watched again', async () => {
+    open('ysgDrafted');
+    fireEvent.click(await screen.findByRole('button', { name: 'Run the Young-Star tournament' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Next possession' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Next possession' }));
+    const left = document.body.textContent!.match(/\d+ possessions left/)![0];
+    cleanup();
+    render(<MemoryRouter><AllStarPage /></MemoryRouter>);
+    expect(await screen.findByText(new RegExp(left))).toBeTruthy();
+    expect(screen.queryByText(/Champions: Team/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Sim the whole tournament' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+    fireEvent.click(await screen.findByRole('button', { name: /Young-Star tournament/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Watch from the start' }));
+    expect(screen.queryByText(/Champions: Team/)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Sim the whole tournament' })).toBeTruthy();
   });
 
   it('can sim the whole Young-Star tournament at once', async () => {

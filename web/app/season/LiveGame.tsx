@@ -37,17 +37,25 @@ export interface LiveGameProps {
   startDone?: boolean;
   /** Called once, when the last possession has been shown. */
   onDone?: () => void;
+  /** Resumes with this many possessions already shown. */
+  initialShown?: number;
+  /** Told how many possessions are showing, so progress can be remembered. */
+  onShown?: (shown: number) => void;
 }
 
 /** The live viewer: possessions revealed one at a time, saved once at the final buzzer. */
-export function LiveGame({ state, sim, save, back, exhibition, startDone, onDone, sub }: LiveGameProps) {
+export function LiveGame({ state, sim, save, back, exhibition, startDone, onDone, sub, initialShown = 0, onShown }: LiveGameProps) {
   const saving = useSaving();
-  const [shown, setShown] = useState(startDone ? sim.possessions.length : 0);
+  const resumed = startDone ? sim.possessions.length : Math.min(initialShown, sim.possessions.length);
+  const [shown, setShown] = useState(resumed);
+  const tell = useRef(onShown);
+  tell.current = onShown;
+  useEffect(() => { tell.current?.(shown); }, [shown]);
   const [auto, setAuto] = useState(false);
   const [speed, setSpeed] = useState<keyof typeof SPEED_MS>('normal');
   const [saveState, setSaveState] = useState<'live' | 'saving' | 'saved' | 'failed'>('live');
   const [message, setMessage] = useState('');
-  const [history, setHistory] = useState<number[]>(() => (startDone ? Array.from({ length: sim.possessions.length + 1 }, (_, i) => winProbability(sim, i, Math.random, 40)) : []));
+  const [history, setHistory] = useState<number[]>(() => (resumed > 0 ? Array.from({ length: resumed + 1 }, (_, i) => winProbability(sim, i, Math.random, 40)) : []));
   const done = shown >= sim.possessions.length;
 
   useEffect(() => {

@@ -11,6 +11,7 @@ import { useSeasonState } from '../season/useSeasonState';
 import { AsgDraftStep } from './AsgDraftStep';
 import { ContestDrawStep } from './ContestDrawStep';
 import { AsgStep, ContestStep, WrapUp, YsgDraftStep, YsgStep } from './EventSteps';
+import { watchingStep } from './revealStore';
 import { SelectionStep } from './SelectionStep';
 import type { StepProps } from './types';
 import '../pages/roster.css';
@@ -21,6 +22,8 @@ export function AllStarPage() {
   const saving = useSaving();
   const [view, setView] = useState<AllStarStep | null>(null);
   const [message, setMessage] = useState('');
+  /** Bumped when a reveal starts or ends, to look again at what is still being watched. */
+  const [, setRevealTick] = useState(0);
 
   if (error) return <p className="error">Couldn't load the season: {error.message}</p>;
   if (!state) return <p className="muted">Loading…</p>;
@@ -60,12 +63,14 @@ export function AllStarPage() {
       setMessage((e as Error).message);
     }
   };
-  const current: AllStarStep = step === 'done' ? 'wrapup' : step;
+  // An event that was closed part way through stays the current step until it has been watched to the end.
+  const watching = step === 'done' ? null : watchingStep(state.season, doc);
+  const current: AllStarStep = watching ?? (step === 'done' ? 'wrapup' : step);
   const shown = view ?? current;
   const reached = (s: AllStarStep) => STEP_ORDER.indexOf(s) <= STEP_ORDER.indexOf(current);
   const props: StepProps = {
     state, doc, list, saving, save, readOnly: shown !== current || step === 'done',
-    onRevealChange: active => setView(active ? shown : null),
+    onRevealChange: active => { setView(active ? shown : null); setRevealTick(n => n + 1); },
   };
 
   return (
