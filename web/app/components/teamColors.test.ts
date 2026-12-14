@@ -52,8 +52,10 @@ describe('colours follow the logo era', () => {
     expect(teamTheme(oak, 'fba', 80)).toMatchObject({ primary: '#0B7A3E', secondary: '#F5B800' });
     expect(teamTheme(oak, 'fba', 95).primary).toBe('#0B7A3E');
   });
-  it('uses the season of a past page: before the first era entry the base pair applies', () => {
-    expect(teamTheme(oak, 'fba', 20).primary).toBe('#3F7F3F');
+  it('uses the season of a past page: a former logo has its own colours', () => {
+    expect(teamTheme(oak, 'fba', 20)).toMatchObject({ primary: '#0E6A3A', secondary: '#F7CD07' });
+    expect(teamTheme(oak, 'fba', 51).primary).toBe('#3F7F3F');
+    expect(teamTheme(team('CAR'), 'fba', 57).primary).toBe('#054F56');
   });
   it('defaults to the current season, which the shell sets', () => {
     setCurrentSeason(79);
@@ -65,7 +67,7 @@ describe('colours follow the logo era', () => {
   it('picks the ink for the primary of the era', () => {
     expect(teamTheme(team('DEN'), 'fba', 80)).toMatchObject({ primary: '#2A1610', ink: '#fff' });
   });
-  it('has colours for every future logo in the committed manifest (a new logo must come with its colours)', () => {
+  it('has colours for every logo a team has worn in the committed manifest (a new logo must come with its colours)', () => {
     const dir = path.join(__dirname, '..', '..', 'data');
     const manifest = JSON.parse(readFileSync(path.join(dir, 'logos', 'manifest.json'), 'utf8')) as { folders: Record<string, { from: number | null; variant: number }[]> };
     const teams = (JSON.parse(readFileSync(path.join(dir, 'leagues', 'fba', 'teams.json'), 'utf8')) as { teams: { teamId: string; logoFolder: string | null }[] }).teams;
@@ -74,9 +76,8 @@ describe('colours follow the logo era', () => {
       if (!t.logoFolder) continue;
       const entries = (manifest.folders[t.logoFolder] ?? []).filter(e => e.variant === 0 && e.from !== null);
       for (const e of entries) {
-        // A team's first logo comes with its base pair in TEAM_COLORS; only a change of logo needs a colour era.
-        const changed = entries.some(o => o.from! < e.from!);
-        if (changed && e.from! >= 80 && !(COLOR_ERAS[t.teamId] ?? []).some(c => c.from === e.from)) missing.push(`${t.teamId} S${e.from}`);
+        // A team with only one logo needs just its pair in TEAM_COLORS.
+        if (entries.length > 1 && !(COLOR_ERAS[t.teamId] ?? []).some(c => c.from === e.from)) missing.push(`${t.teamId} S${e.from}`);
       }
     }
     expect(missing).toEqual([]);
