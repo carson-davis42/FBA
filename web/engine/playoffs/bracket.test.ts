@@ -137,6 +137,32 @@ describe('division bracket (S80 on)', () => {
     for (let k = 0; k < 4; k++) y = advance(y, 'E-R1-3', 'E7', never, place);
     expect(find(y, 'E-SF-1')).toMatchObject({ home: 'E7', away: 'E5' });
   });
+  it('keeps a wild card on the road against a division winner, even with the better record or tiebreaker', () => {
+    const place = placements([seed, { divisions: [{ division: 'PA', teams: ['W1', 'W6', 'W7'] }], wildCards: ['W3', 'W5'] }]);
+    const win = (x: ReturnType<typeof b>, id: string, team: string, better: (a: string, b: string) => boolean = never) => {
+      for (let k = 0; k < 4; k++) x = advance(x, id, team, better, place);
+      return x;
+    };
+    // Conference finals: WC1 (seed 3) meets the Great Lakes winner (seed 4).
+    let x = b();
+    x = win(x, 'E-R1-2', 'E4');
+    x = win(x, 'E-R1-4', 'E2');
+    x = win(x, 'E-R1-1', 'E5');
+    x = win(x, 'E-R1-3', 'E6');
+    x = win(x, 'E-SF-1', 'E5');
+    x = win(x, 'E-SF-2', 'E4');
+    expect(find(x, 'E-CF')).toMatchObject({ home: 'E4', away: 'E5' });
+    // Finals: an East wild card with the better record still opens on the road at a West division winner.
+    let y = b();
+    for (const id of ['E-CF', 'W-CF']) {
+      const s = y.series.find(v => v.id === id)!;
+      Object.assign(s, id === 'E-CF' ? { home: 'E3', away: 'E9', homeSeed: 3, awaySeed: 7 } : { home: 'W1', away: 'W9', homeSeed: 1, awaySeed: 7 });
+    }
+    const eastBetter = () => true;
+    y = win(y, 'E-CF', 'E3', eastBetter);
+    y = win(y, 'W-CF', 'W1', (a) => a === 'E3');
+    expect(find(y, FINALS)).toMatchObject({ home: 'W1', away: 'E3' });
+  });
   it('names round 2 the division finals and lays out the columns', () => {
     expect(roundName('fba', find(b(), 'E-SF-1'), true)).toBe('East division finals');
     expect(roundName('fba', find(b(), 'E-SF-1'))).toBe('East semifinals');
