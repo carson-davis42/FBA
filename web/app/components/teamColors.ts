@@ -51,6 +51,7 @@ export const COLOR_ERAS: Record<string, { from: number; primary: string; seconda
   DEN: [{ from: 80, primary: '#2A1610', secondary: '#E09A1F' }],
   DET: [{ from: 80, primary: '#10204E', secondary: '#2F7BEA' }],
   MAN: [{ from: 80, primary: '#4B1FB0', secondary: '#C9CCD6' }],
+  SEA: [{ from: 80, primary: '#017A48', secondary: '#C4F916' }],
 };
 
 let currentSeason = 79;

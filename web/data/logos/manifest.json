@@ -3280,8 +3280,14 @@
         "variant": 0
       },
       {
-        "file": "Seattle Shock S78-pres..png",
+        "file": "Seattle Shock S78-S79.png",
         "from": 78,
+        "to": 79,
+        "variant": 0
+      },
+      {
+        "file": "Seattle Shock S80-pres..png",
+        "from": 80,
         "to": null,
         "variant": 0
       }
