@@ -66,6 +66,19 @@ describe('History pages', () => {
     }
   });
 
+  it('links the champion and the team they beat to their franchise pages', async () => {
+    stub();
+    const base = globalThis.fetch;
+    const team = (teamId: string, name: string) => ({ teamId, name, abbr: teamId, group: 'E', logoFolder: null, badge: { bg: '#112233', fg: '#ffffff' } });
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => (url === '/api/state/leagues/fba/teams.json'
+      ? new Response(JSON.stringify({ league: 'fba', teams: [team('BOS', 'Boston'), team('UTA', 'Utah')] }), { headers: { ETag: '"0000000000000003"' } })
+      : base(url))));
+    renderAt(<ChampionshipsPage />);
+    const row = (await screen.findAllByRole('listitem'))[0];
+    expect(within(row).getByRole('link', { name: 'Boston' }).getAttribute('href')).toBe('/history/fba/teams/BOS');
+    expect(within(row).getByRole('link', { name: 'Utah' }).getAttribute('href')).toBe('/history/fba/teams/UTA');
+  });
+
   it('lists championships newest first with the en-dash score and a Finals MVP link', async () => {
     stub();
     renderAt(<ChampionshipsPage />);

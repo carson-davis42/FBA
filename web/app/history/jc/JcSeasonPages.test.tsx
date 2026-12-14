@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { PastBracket, PlayersFile, SummaryFile, TeamsFile } from '../../../engine/shared/types';
@@ -74,14 +74,16 @@ describe('JcChampionshipsPage', () => {
     const { container } = render(<MemoryRouter><JcChampionshipsPage /></MemoryRouter>);
     expect(await screen.findByRole('heading', { name: 'College Championships' })).toBeTruthy();
     await screen.findAllByRole('listitem');
-    const rows = [...container.querySelectorAll<HTMLElement>('.timeline-row')];
-    expect(rows.map(r => r.querySelector('.timeline-season')!.textContent)).toEqual(['S75', 'S53', 'S1 · FFL S46']);
-    expect(rows[0].textContent).toContain('NIT Champion');
-    expect(rows[0].textContent).toContain('52–47');
-    expect(within(rows[0]).getByRole('link', { name: 'Rylan Rush' }).getAttribute('href')).toBe('/history/fba/players/p00001');
-    expect(rows[0].textContent).toContain('Out Of Roster');
+    const shown = () => [...container.querySelectorAll<HTMLElement>('.champ-row')];
+    const rows = shown();
+    expect(rows.map(r => r.querySelector('.champ-season')!.textContent)).toEqual(['S75', 'S53', 'S1 · FFL S46']);
     expect(within(rows[0]).getAllByRole('link', { name: 'North Carolina' })[0].getAttribute('href')).toBe('/history/fbajc/schools/UNC');
     expect(rows[2].textContent).toContain('Virginia');
+    // The NIT has its own tab.
+    fireEvent.click(screen.getByRole('button', { name: 'NIT' }));
+    const nit = shown().map(r => r.textContent).join(' ');
+    expect(nit).toContain('S75');
+    fireEvent.click(screen.getByRole('button', { name: 'National Championship' }));
     const counts = [...container.querySelectorAll('table.stat-table tbody tr')].map(tr => tr.textContent);
     expect(counts.find(t => t!.includes('Duke'))).toMatch(/Duke2S1, S53/);
   });

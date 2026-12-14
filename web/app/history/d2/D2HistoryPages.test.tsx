@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { PlayersFile, SummaryFile, TeamsFile } from '../../../engine/shared/types';
@@ -81,15 +81,19 @@ describe('D2 history pages', () => {
     const { container } = renderAt(<D2ChampionshipsPage />);
     expect(await screen.findByRole('heading', { name: 'D2 Championships' })).toBeTruthy();
     await screen.findAllByRole('listitem');
-    const rows = [...container.querySelectorAll<HTMLElement>('.timeline-row')];
-    expect(rows).toHaveLength(2);
-    expect(rows[0].textContent).toContain('Premier League');
-    expect(within(rows[0]).getByRole('link', { name: 'Atlético Lisboa' }).getAttribute('href')).toBe('/history/fbad2/teams/LIS');
-    expect(rows[0].textContent).toContain('Roma Pallacanestro');
-    expect(within(rows[0]).queryByRole('link', { name: 'Roma Pallacanestro' })).toBeNull();
-    expect(rows[0].textContent).toContain('Series MVP');
-    expect(rows[1].textContent).toContain('D2 International Champion (1)');
-    expect(rows[1].textContent).toContain('(2)');
+    // One tab per championship that has been won; the first is shown.
+    const tabs = within(screen.getByRole('group', { name: 'Championship' })).getAllByRole('button');
+    expect(tabs.map(t => t.textContent)).toEqual(['Premier League', 'United League', 'D2 International']);
+    const shown = () => [...container.querySelectorAll<HTMLElement>('.champ-row')];
+    expect(shown()).toHaveLength(1);
+    expect(within(shown()[0]).getByRole('link', { name: 'Atlético Lisboa' }).getAttribute('href')).toBe('/history/fbad2/teams/LIS');
+    expect(shown()[0].textContent).toContain('Roma Pallacanestro');
+    expect(within(shown()[0]).queryByRole('link', { name: 'Roma Pallacanestro' })).toBeNull();
+    expect(shown()[0].textContent).toContain('Series MVP');
+    fireEvent.click(tabs[2]);
+    const text = shown().map(r => r.textContent).join(' ');
+    expect(text).toContain('Champions (1)');
+    expect(text).toContain('Champions (2)');
   });
 
   it('shows MVPs, regular-season champions and the most-MVP list', async () => {
