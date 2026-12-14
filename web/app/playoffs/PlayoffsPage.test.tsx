@@ -254,8 +254,8 @@ describe('PlayoffsPage with divisions', () => {
     renderAt('/league/fba/playoffs');
     const east = await screen.findByRole('table', { name: 'Eastern Conference playoff teams' });
     const labels = [...east.querySelectorAll('tbody tr')].map(r => r.querySelector('th, td')!.textContent);
-    expect(labels.filter(l => !/^\d|^WC/.test(l ?? '')).sort()).toEqual(['Atlantic', 'Great Lakes', 'Wild card']);
-    expect(labels.filter(l => /^\d|^WC/.test(l ?? ''))).toEqual(['1', '2', '3', '1', '2', '3', 'WC1', 'WC2']);
+    expect(labels.filter(l => !/\d/.test(l ?? '')).sort()).toEqual(['Atlantic', 'Great Lakes', 'Wild card']);
+    expect(labels.filter(l => /\d/.test(l ?? '')).sort()).toEqual(['A1', 'A2', 'A3', 'GL1', 'GL2', 'GL3', 'WC1', 'WC2']);
     const seed = seedPreview(state).find(s => s.group === 'E')!;
     const [w1] = [...seed.divisions!].sort((a, b) => seed.teams.indexOf(a.teams[0]) - seed.teams.indexOf(b.teams[0]));
     const firstRound = screen.getByRole('list', { name: 'Eastern Conference first round' }).querySelectorAll('li');
