@@ -26,7 +26,7 @@ describe('GamePage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Sim to end' }));
     await waitFor(() => expect(log.batches).toHaveLength(1));
     expect(log.batches[0].label).toMatch(/^Game 1: /);
-    expect(await screen.findByText(/Final/)).toBeTruthy();
+    expect(await screen.findByText(/^Final($| \()/)).toBeTruthy();
   });
 
   it('shows a box score for a played game', async () => {

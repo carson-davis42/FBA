@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { type Possession, type SimGame, winProbability } from '../../engine/season/sim';
+import { OT_LENGTH, type Possession, QUARTER, REGULATION, type SimGame, winProbability } from '../../engine/season/sim';
 import { playerName, type SeasonState } from '../../engine/season/state';
 import { groupLabel, LEAGUE_LABEL } from '../../engine/shared/leagues';
 import { useSaving } from '../api';
@@ -12,6 +12,24 @@ import { RESTORE_SCROLL } from '../shell/useScrollMemory';
 
 const SPEED_MS = { slow: 700, normal: 250, fast: 40 } as const;
 const CLUTCH_MS = 1200;
+
+/** Where Auto can be told to pause. Every league plays four quarters, then overtime periods. */
+const UNTIL = { end: 'End of game', quarter: 'End of quarter', half: 'End of 1st half', final10: 'Final 10 possessions' } as const;
+type Until = keyof typeof UNTIL;
+
+/** The number of possessions shown at which Auto pauses, starting from `shown`; null runs to the end of the game. */
+function stopAfter(until: Until, shown: number): number | null {
+  if (until === 'quarter') {
+    const length = shown < REGULATION ? QUARTER : OT_LENGTH;
+    const start = shown < REGULATION ? 0 : REGULATION;
+    return start + (Math.floor((shown - start) / length) + 1) * length;
+  }
+  const at = until === 'half' ? 2 * QUARTER : until === 'final10' ? REGULATION - 10 : null;
+  return at !== null && shown < at ? at : null;
+}
+
+/** Whether there is still somewhere for this choice to stop. */
+const passed = (until: Until, shown: number): boolean => (until === 'half' || until === 'final10') && stopAfter(until, shown) === null;
 
 function playText(state: SeasonState, g: SimGame, p: Possession): ReactNode {
   const off = p.offense === 'home' ? g.home : g.away;
@@ -53,6 +71,8 @@ export function LiveGame({ state, sim, save, back, exhibition, startDone, onDone
   useEffect(() => { tell.current?.(shown); }, [shown]);
   const [auto, setAuto] = useState(false);
   const [speed, setSpeed] = useState<keyof typeof SPEED_MS>('normal');
+  const [until, setUntil] = useState<Until>('end');
+  const [stopAt, setStopAt] = useState<number | null>(null);
   const [saveState, setSaveState] = useState<'live' | 'saving' | 'saved' | 'failed'>('live');
   const [message, setMessage] = useState('');
   const [history, setHistory] = useState<number[]>(() => (resumed > 0 ? Array.from({ length: resumed + 1 }, (_, i) => winProbability(sim, i, Math.random, 40)) : []));
@@ -60,10 +80,11 @@ export function LiveGame({ state, sim, save, back, exhibition, startDone, onDone
 
   useEffect(() => {
     if (!auto || done) return;
+    if (stopAt !== null && shown >= stopAt) { setAuto(false); return; }
     const delay = sim.possessions[shown].clutch ? CLUTCH_MS : SPEED_MS[speed];
     const t = setTimeout(() => setShown(s => s + 1), delay);
     return () => clearTimeout(t);
-  }, [auto, sim, shown, speed, done]);
+  }, [auto, sim, shown, speed, done, stopAt]);
 
   const prob = useMemo(() => winProbability(sim, shown, Math.random, 200), [sim, shown]);
   useEffect(() => { setHistory(h => [...h.slice(0, shown), prob]); }, [shown, prob]);
@@ -129,7 +150,12 @@ export function LiveGame({ state, sim, save, back, exhibition, startDone, onDone
       />
       <div className="card sim-controls">
         <button className="btn" disabled={done || auto} onClick={() => setShown(s => s + 1)}>Next possession</button>
-        <button className="btn" disabled={done} onClick={() => setAuto(a => !a)}>{auto ? 'Pause' : 'Auto'}</button>
+        <button className="btn" disabled={done} onClick={() => { setStopAt(stopAfter(until, shown)); setAuto(a => !a); }}>{auto ? 'Pause' : 'Auto'}</button>
+        <label>Until
+          <select value={passed(until, shown) ? 'end' : until} disabled={done} onChange={e => { const u = e.target.value as Until; setUntil(u); setStopAt(stopAfter(u, shown)); }}>
+            {(Object.keys(UNTIL) as Until[]).map(u => <option key={u} value={u} disabled={passed(u, shown)}>{UNTIL[u]}</option>)}
+          </select>
+        </label>
         <label>Speed
           <select value={speed} onChange={e => setSpeed(e.target.value as keyof typeof SPEED_MS)}>
             <option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option>

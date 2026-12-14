@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mulberry32 } from '../../engine/d2/random';
@@ -50,4 +50,33 @@ describe('LiveGame', () => {
     expect(bug).toContain(`${name('CAR')}0-1`);
     expect(document.querySelector('.page-kicker')!.textContent).toMatch(/^FBA · (Eastern|Western) Conference( · (Eastern|Western) Conference)? · S\d+$/);
   });
+
+  it('runs Auto only as far as the Until choice, then pauses', async () => {
+    vi.useFakeTimers();
+    try {
+      setup(async () => {});
+      const until = screen.getByRole('combobox', { name: 'Until' }) as HTMLSelectElement;
+      const middle = () => document.querySelector('.scorebug')!.textContent!;
+      const run = async () => {
+        fireEvent.click(screen.getByRole('button', { name: 'Auto' }));
+        // One timer per possession, each set after the last has rendered.
+        for (let k = 0; k < 200 && screen.queryByRole('button', { name: 'Pause' }); k++) await act(async () => { await vi.advanceTimersByTimeAsync(1500); });
+      };
+      fireEvent.change(until, { target: { value: 'quarter' } });
+      await run();
+      expect(middle()).toContain('90 possessions left');
+      await run();
+      expect(middle()).toContain('60 possessions left');
+      // The half has been reached, so that choice has nowhere left to stop.
+      expect((screen.getByRole('option', { name: 'End of 1st half' }) as HTMLOptionElement).disabled).toBe(true);
+      fireEvent.change(until, { target: { value: 'final10' } });
+      await run();
+      expect(middle()).toContain('10 possessions left');
+      expect(until.value).toBe('end');
+      await run();
+      expect(middle()).toContain('Final');
+    } finally {
+      vi.useRealTimers();
+    }
+  }, 30000);
 });
