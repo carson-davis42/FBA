@@ -12,6 +12,7 @@ import { ACCENT_SIDES } from '../season/GameViews';
 import { DiceReveal, type RevealLine, StaticLines, StepCard } from './DiceReveal';
 import { AsgGame, YsgTournament } from './ExhibitionViews';
 import type { StepProps } from './types';
+import { Champion, type Contestant, ContestStage } from './ContestStage';
 
 /** A piece of a reveal line: plain text, or a player (shown by name, linked to the profile). */
 export type Part = string | { id: string };
@@ -41,10 +42,10 @@ export function contestLines(result: ContestResult, name: (id: string) => string
     for (let k = 0; k < perPlayer; k++) {
       for (const id of round.players) {
         const dice = round.rolls[id][k];
-        if (dice) L(`${group} · Roll ${k + 1}`, [{ id }, ` roll ${k + 1}: ${total(dice)}`], { dice, who: partsNode(name, [{ id }]), cell: { table: group, row: id, rowNode: <PlayerName id={id} name={name(id)} />, col: k, carry: r > 0 ? result.rounds[r - 1].totals[id] ?? 0 : 0 } });
+        if (dice) L(`${group} · Roll ${k + 1}`, [{ id }, ` roll ${k + 1}: ${total(dice)}`], { dice, shooter: id, who: partsNode(name, [{ id }]), cell: { table: group, row: id, rowNode: <PlayerName id={id} name={name(id)} />, col: k, carry: r > 0 ? result.rounds[r - 1].totals[id] ?? 0 : 0 } });
       }
     }
-    for (const ro of round.rollOffs) for (const rnd of ro.rounds) for (const [id, dice] of Object.entries(rnd)) L(group, ['Roll-off: ', { id }, ` ${total(dice)}`], { dice, who: partsNode(name, ['Roll-off · ', { id }]) });
+    for (const ro of round.rollOffs) for (const rnd of ro.rounds) for (const [id, dice] of Object.entries(rnd)) L(group, ['Roll-off: ', { id }, ` ${total(dice)}`], { dice, shooter: id, who: partsNode(name, ['Roll-off · ', { id }]) });
     const standings = [...round.players].sort((a, b) => round.totals[b] - round.totals[a]);
     L(group, ['Totals: ', ...standings.flatMap((id, i): Part[] => [i > 0 ? ', ' : '', { id }, ` ${round.totals[id]}`])]);
     L(group, ['Advancing: ', ...round.advanced.flatMap((id, i): Part[] => [i > 0 ? ', ' : '', { id }])], { eliminated: { table: group, rows: round.players.filter(id => !round.advanced.includes(id)) } });
@@ -87,17 +88,50 @@ function useEvent(props: StepProps) {
 }
 
 export function ContestStep(props: StepProps & { contest: '5pt' | 'dunk' }) {
-  const { doc, list, readOnly, saving, contest } = props;
+  const { state, doc, list, readOnly, saving, contest } = props;
   const ev = useEvent(props);
+  const [replaying, setReplaying] = useState(false);
+  /** The reveal on screen has been shown to the end. */
+  const [shownAll, setShownAll] = useState(false);
+  const finishReveal = useCallback(() => setShownAll(true), []);
   if (!doc) return null;
   const name = (id: string) => list.find(p => p.playerId === id)?.name ?? id;
+  const contestant = (id: string): Contestant => ({ name: name(id), team: state.teams.teams.find(t => t.teamId === list.find(p => p.playerId === id)?.teamId) });
   const label = contest === '5pt' ? '5pt contest' : 'dunk contest';
   const saved = contest === '5pt' ? doc.fivePoint : doc.dunk;
+  const show = (r: ContestResult) => (
+    <DiceReveal lines={contestLines(r, name)} onFinished={finishReveal} busy={saving} stage={s => (
+      <ContestStage contest={contest} season={state.season} at={s.at} rolling={s.rolling} onLanded={s.onLanded}
+        roll={s.line?.dice && s.line.shooter ? { dice: s.line.dice, who: contestant(s.line.shooter) } : undefined}
+        champion={s.done ? contestant(r.winner) : undefined} />
+    )} />
+  );
   if (ev.status === 'revealing' && ev.pending) {
     const r = contest === '5pt' ? ev.pending.doc.fivePoint! : ev.pending.doc.dunk!;
-    return <StepCard title={label}><DiceReveal lines={contestLines(r, name)} onFinished={ev.onFinished} busy={saving} /></StepCard>;
+    return (
+      <StepCard title={label}>
+        {show(r)}
+        {shownAll && <p><button className="btn primary" onClick={() => { setShownAll(false); ev.onFinished(); }}>Continue</button></p>}
+      </StepCard>
+    );
   }
-  if (saved) return <StepCard title={label}><StaticLines lines={contestLines(saved, name)} /></StepCard>;
+  if (saved) {
+    if (replaying) {
+      return (
+        <StepCard title={label}>
+          {show(saved)}
+          <p><button className="btn" onClick={() => { setReplaying(false); setShownAll(false); }}>{shownAll ? 'Back to results' : 'Stop replay'}</button></p>
+        </StepCard>
+      );
+    }
+    return (
+      <StepCard title={label}>
+        <Champion contest={contest} who={contestant(saved.winner)} season={state.season} />
+        <p><button className="btn" onClick={() => setReplaying(true)}>Replay contest</button></p>
+        <StaticLines lines={contestLines(saved, name)} />
+      </StepCard>
+    );
+  }
   if (ev.status === 'failed') return <StepCard title={label}><button className="btn primary" disabled={saving} onClick={ev.retry}>Retry save</button></StepCard>;
   if (readOnly) return <StepCard title={label}><p className="muted">Not run yet.</p></StepCard>;
   return (
