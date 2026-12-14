@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import { championshipRows } from '../../engine/history/views';
+import { resolveHistoryTeam } from '../../engine/shared/franchises';
 import type { PlayersFile } from '../../engine/shared/types';
 import { useDoc, useHistory } from '../api';
-import { Badge } from '../components/Badge';
 import { PageHeader } from '../components/PageHeader';
+import { teamTheme, teamVars } from '../components/teamColors';
 import { PlayerLink, SkippedWarning } from './PlayerLink';
 import { TeamFull, useFbaTeams } from './useTeams';
 import './history.css';
@@ -21,20 +22,30 @@ export function ChampionshipsPage() {
     <section className="stack">
       <PageHeader kicker="FBA history" title="FBA Championships" />
       <SkippedWarning errors={errors} />
-      <ol className="timeline">
+      <ol className="champs">
         {rows.map(r => {
           const c = champion(r.season);
+          const hit = resolveHistoryTeam(teams, franchises, r.champion, r.season, c?.teamId);
+          const [wins, losses] = r.score.split('–');
           return (
-            <li key={r.season} className="timeline-row">
-              <Link className="timeline-season" to={`/history/fba/season/${r.season}`}>S{r.season}</Link>
-              <div className="timeline-body">
-                <div className="timeline-champ"><TeamFull teams={teams} franchises={franchises} teamId={c?.teamId} name={r.champion} season={r.season} /></div>
-                <div className="muted">
-                  {r.score} over {r.runnerUp ? <TeamFull teams={teams} franchises={franchises} teamId={c?.runnerUpId} name={r.runnerUp} season={r.season} /> : '—'}
-                </div>
-                {(r.west || r.east) && <div className="muted">West: {r.west ?? '—'} · East: {r.east ?? '—'}</div>}
+            <li key={r.season} className="champ-row" style={hit ? teamVars(teamTheme(hit.team, 'fba', r.season)) : undefined}>
+              <Link className="champ-season" to={`/history/fba/season/${r.season}`}>S{r.season}</Link>
+              <div className="champ-winner">
+                <span className="champ-label">Champions</span>
+                <span className="champ-team"><TeamFull teams={teams} franchises={franchises} teamId={c?.teamId} name={r.champion} season={r.season} size={60} /></span>
               </div>
-              {r.finalsMvp && <Badge kind="finals-mvp">Finals MVP <PlayerLink id={r.finalsMvp} players={players.data!} /></Badge>}
+              <div className="champ-series">
+                <span className="champ-label">Series</span>
+                <span className="champ-score">{losses === undefined ? r.score : <><b>{wins}</b>–<span>{losses}</span></>}</span>
+              </div>
+              <div className="champ-opponent">
+                <span className="champ-label">Defeated</span>
+                <span className="champ-team">{r.runnerUp ? <TeamFull teams={teams} franchises={franchises} teamId={c?.runnerUpId} name={r.runnerUp} season={r.season} size={40} /> : '—'}</span>
+              </div>
+              <div className="champ-mvp">
+                <span className="champ-label">Finals MVP</span>
+                <span className="champ-mvp-name">{r.finalsMvp ? <PlayerLink id={r.finalsMvp} players={players.data!} /> : '—'}</span>
+              </div>
             </li>
           );
         })}

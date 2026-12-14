@@ -43,15 +43,103 @@ export const TEAM_COLORS: Record<string, { primary: string; secondary: string }>
 export { inkFor };
 
 /**
- * A new logo comes with new colours: from this season on, the team wears this pair (the logo era's start season, as in the logo manifest).
- * Before the first entry the pair in TEAM_COLORS applies. A test fails when the manifest has a logo from S80 on that has no entry here.
+ * Each logo comes with its own colours. A team that has worn more than one logo lists every one, from the season it started (as in the
+ * logo manifest); TEAM_COLORS is the pair for the logo worn in S79, and the only pair a one-logo team needs. A test fails when the
+ * manifest has a logo with no entry here.
  */
 export const COLOR_ERAS: Record<string, { from: number; primary: string; secondary: string }[]> = {
-  OAK: [{ from: 80, primary: '#0B7A3E', secondary: '#F5B800' }],
-  DEN: [{ from: 80, primary: '#2A1610', secondary: '#E09A1F' }],
-  DET: [{ from: 80, primary: '#10204E', secondary: '#2F7BEA' }],
-  MAN: [{ from: 80, primary: '#4B1FB0', secondary: '#C9CCD6' }],
-  SEA: [{ from: 80, primary: '#017A48', secondary: '#C4F916' }],
+  CAR: [
+    { from: 41, primary: '#054F56', secondary: '#D21855' },
+    { from: 68, primary: '#111111', secondary: '#C7921F' },
+    { from: 73, ...TEAM_COLORS.CAR },
+  ],
+  CGG: [
+    { from: 1, primary: '#314C23', secondary: '#EACD96' },
+    { from: 22, primary: '#2B4B18', secondary: '#EDB00E' },
+    { from: 47, ...TEAM_COLORS.CGG },
+  ],
+  CHI: [
+    { from: 45, primary: '#1A2333', secondary: '#B9BDBF' },
+    { from: 49, ...TEAM_COLORS.CHI },
+  ],
+  CIN: [
+    { from: 45, primary: '#D9620A', secondary: '#1886FE' },
+    { from: 64, primary: '#12222C', secondary: '#F96E1B' },
+    { from: 79, ...TEAM_COLORS.CIN },
+  ],
+  CP: [
+    { from: 1, primary: '#4C322C', secondary: '#CA9550' },
+    { from: 35, primary: '#682A50', secondary: '#F5EDD5' },
+    { from: 57, ...TEAM_COLORS.CP },
+  ],
+  DCB: [
+    { from: 1, primary: '#C4071F', secondary: '#111111' },
+    { from: 44, primary: '#100C1B', secondary: '#F63527' },
+    { from: 79, ...TEAM_COLORS.DCB },
+  ],
+  DEN: [
+    { from: 61, ...TEAM_COLORS.DEN },
+    { from: 80, primary: '#2A1610', secondary: '#E09A1F' },
+  ],
+  DET: [
+    { from: 59, ...TEAM_COLORS.DET },
+    { from: 80, primary: '#10204E', secondary: '#2F7BEA' },
+  ],
+  FLO: [
+    { from: 45, primary: '#18242F', secondary: '#988555' },
+    { from: 63, ...TEAM_COLORS.FLO },
+  ],
+  MAN: [
+    { from: 68, ...TEAM_COLORS.MAN },
+    { from: 80, primary: '#4B1FB0', secondary: '#C9CCD6' },
+  ],
+  MIL: [
+    { from: 35, primary: '#4A4E1E', secondary: '#F5CA2E' },
+    { from: 45, ...TEAM_COLORS.MIL },
+  ],
+  MON: [
+    { from: 1, primary: '#8B4A35', secondary: '#D4AD8F' },
+    { from: 11, primary: '#053167', secondary: '#3177AE' },
+    { from: 12, primary: '#09172D', secondary: '#EF6F09' },
+    { from: 57, primary: '#0B1934', secondary: '#B2BBC5' },
+    { from: 79, ...TEAM_COLORS.MON },
+  ],
+  MW: [
+    { from: 41, primary: '#0053B8', secondary: '#00245E' },
+    { from: 78, ...TEAM_COLORS.MW },
+  ],
+  NO: [
+    { from: 45, primary: '#111111', secondary: '#C9A038' },
+    { from: 57, ...TEAM_COLORS.NO },
+  ],
+  OAK: [
+    { from: 1, primary: '#0E6A3A', secondary: '#F7CD07' },
+    { from: 51, ...TEAM_COLORS.OAK },
+    { from: 80, primary: '#0B7A3E', secondary: '#F5B800' },
+  ],
+  OV: [
+    { from: 41, primary: '#6B0417', secondary: '#166C6E' },
+    { from: 70, ...TEAM_COLORS.OV },
+  ],
+  SAS: [
+    { from: 1, primary: '#964619', secondary: '#EDC98B' },
+    { from: 28, primary: '#714D2A', secondary: '#D6CAB1' },
+    { from: 57, ...TEAM_COLORS.SAS },
+  ],
+  SEA: [
+    { from: 59, primary: '#010D12', secondary: '#54CA44' },
+    { from: 77, primary: '#061B25', secondary: '#6DB42E' },
+    { from: 78, ...TEAM_COLORS.SEA },
+    { from: 80, primary: '#017A48', secondary: '#C4F916' },
+  ],
+  STL: [
+    { from: 35, primary: '#0D0F17', secondary: '#B11024' },
+    { from: 57, ...TEAM_COLORS.STL },
+  ],
+  TOR: [
+    { from: 68, primary: '#791D33', secondary: '#DC6222' },
+    { from: 79, ...TEAM_COLORS.TOR },
+  ],
 };
 
 let currentSeason = 79;
