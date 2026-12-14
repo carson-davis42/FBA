@@ -22,6 +22,31 @@ export function divisionPairs(divisions: { division: string; teams: string[] }[]
   return [[w1.teams[0], wildCards[1]], [w2.teams[0], wildCards[0]], [w1.teams[1], w1.teams[2]], [w2.teams[1], w2.teams[2]]];
 }
 
+/** How a division code is shortened in a seed label (A1, GL2, …). */
+const DIVISION_SHORT: Record<string, string> = { AT: 'A', GL: 'GL', GU: 'G', PA: 'P' };
+
+type DivisionalSeed = Pick<PlayoffSeed, 'divisions' | 'wildCards'>;
+
+/** NHL-style seed labels by team (A1, A2, A3, GL1, …, WC1, WC2). Empty without divisions, where teams are seeded 1–8. */
+export function seedLabels(seeds: DivisionalSeed[]): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const s of seeds) {
+    for (const d of s.divisions ?? []) d.teams.forEach((id, i) => out.set(id, `${DIVISION_SHORT[d.division] ?? d.division}${i + 1}`));
+    s.wildCards?.forEach((id, i) => out.set(id, `WC${i + 1}`));
+  }
+  return out;
+}
+
+/** Where a team qualified from: 1–3 its place in its division, 4 a wild card. Undefined without divisions. */
+export function placements(seeds: DivisionalSeed[]): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const s of seeds) {
+    for (const d of s.divisions ?? []) d.teams.forEach((id, i) => out.set(id, i + 1));
+    s.wildCards?.forEach(id => out.set(id, 4));
+  }
+  return out;
+}
+
 /** The fixed bracket (Java whereToNext): 1/8 meets 4/5, 2/7 meets 3/6; conference champions meet in the Finals. */
 export function buildBracket(league: SeasonLeague, seeds: Pick<PlayoffSeed, 'group' | 'teams' | 'divisions' | 'wildCards'>[]): { series: PlayoffSeries[]; queue: string[] } {
   const series: PlayoffSeries[] = [];
@@ -30,8 +55,8 @@ export function buildBracket(league: SeasonLeague, seeds: Pick<PlayoffSeed, 'gro
     const top = finalId(league, group);
     if (seed.divisions && seed.wildCards) {
       for (const [k, [a, b]] of divisionPairs(seed.divisions, seed.wildCards, teams).entries()) {
-        const [hi, lo] = teams.indexOf(a) < teams.indexOf(b) ? [a, b] : [b, a];
-        series.push({ ...empty(`${group}-R1-${k + 1}`, group, 1, `${group}-SF-${k % 2 === 0 ? 1 : 2}`), home: hi, away: lo, homeSeed: teams.indexOf(hi) + 1, awaySeed: teams.indexOf(lo) + 1 });
+        // As in the NHL, the division winner (or the 2nd place team) has home court, whatever the records.
+        series.push({ ...empty(`${group}-R1-${k + 1}`, group, 1, `${group}-SF-${k % 2 === 0 ? 1 : 2}`), home: a, away: b, homeSeed: teams.indexOf(a) + 1, awaySeed: teams.indexOf(b) + 1 });
       }
       series.push(empty(`${group}-SF-1`, group, 2, top), empty(`${group}-SF-2`, group, 2, top), empty(top, group, 3, FINALS));
       continue;
@@ -57,12 +82,14 @@ export function hostOf(s: PlayoffSeries, gameInSeries: number): { home: string; 
  * Records one game's winner and moves the bracket on, the Java way: the series leaves the front of the
  * queue and goes to the back unless it's over; a finished series' winner fills its next slot (lower seed
  * number at home, or `better` for the Finals) and the next series joins the queue once both teams are known.
+ * With `place` (the division format), the division finals go by place first (1st over 2nd over 3rd over a wild card).
  */
 export function advance(
   pf: { series: PlayoffSeries[]; queue: string[] },
   seriesId: string,
   winnerId: string,
   better: (a: string, b: string) => boolean,
+  place?: Map<string, number>,
 ): { series: PlayoffSeries[]; queue: string[] } {
   const series = pf.series.map(s => ({ ...s }));
   const byId = new Map(series.map(s => [s.id, s]));
@@ -82,7 +109,8 @@ export function advance(
     } else {
       const other = next.home;
       const otherSeed = next.homeSeed;
-      const winnerFirst = next.id === FINALS ? better(winnerId, other) : (seed ?? 9) < (otherSeed ?? 9);
+      const byPlace = next.round === 2 ? (place?.get(winnerId) ?? 0) - (place?.get(other) ?? 0) : 0;
+      const winnerFirst = next.id === FINALS ? better(winnerId, other) : byPlace !== 0 ? byPlace < 0 : (seed ?? 9) < (otherSeed ?? 9);
       if (winnerFirst) {
         next.home = winnerId;
         next.homeSeed = seed;

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { divisionPairs, isDivisional, roundName } from '../../engine/playoffs/bracket';
+import { divisionPairs, isDivisional, roundName, seedLabels } from '../../engine/playoffs/bracket';
 import { divisionName } from '../../engine/shared/divisions';
 import { lockSeeds, nextPlayoffGame, seasonStandings, seedPreview } from '../../engine/playoffs/moves';
 import { leagueStepProblem } from '../../engine/season/moves';
@@ -49,6 +49,7 @@ function SeedTables({ lg, state, seeds, teams }: { lg: SeasonLeague; state: Seas
         };
         const groupRow = (label: string) => <tr key={`h-${label}`} className="seed-group"><th colSpan={3}>{label}</th></tr>;
         const divisional = s.divisions && s.wildCards ? { divisions: s.divisions, wildCards: s.wildCards } : null;
+        const labels = seedLabels([s]);
         const ordered = divisional ? [...divisional.divisions].sort((x, y) => s.teams.indexOf(x.teams[0]) - s.teams.indexOf(y.teams[0])) : [];
         return (
           <div key={s.group} className="card headed">
@@ -59,9 +60,9 @@ function SeedTables({ lg, state, seeds, teams }: { lg: SeasonLeague; state: Seas
                 <tbody>
                   {divisional
                     ? [
-                        ...ordered.flatMap(d => [groupRow(divisionName(d.division)), ...d.teams.map((id, i) => row(id, String(i + 1)))]),
+                        ...ordered.flatMap(d => [groupRow(divisionName(d.division)), ...d.teams.map(id => row(id, labels.get(id)!))]),
                         groupRow('Wild card'),
-                        ...divisional.wildCards.map((id, i) => row(id, `WC${i + 1}`)),
+                        ...divisional.wildCards.map(id => row(id, labels.get(id)!)),
                       ]
                     : s.teams.map((id, i) => row(id, String(i + 1)))}
                 </tbody>
@@ -71,10 +72,9 @@ function SeedTables({ lg, state, seeds, teams }: { lg: SeasonLeague; state: Seas
               <div className="seed-matchups">
                 <h4>First round</h4>
                 <ul aria-label={`${groupLabel(lg, s.group)} first round`}>
-                  {divisionPairs(divisional.divisions, divisional.wildCards, s.teams).map(([a, b]) => {
-                    const [hi, lo] = s.teams.indexOf(a) < s.teams.indexOf(b) ? [a, b] : [b, a];
-                    return <li key={hi}>{team(hi)} <span className="muted">vs</span> {team(lo)}</li>;
-                  })}
+                  {divisionPairs(divisional.divisions, divisional.wildCards, s.teams).map(([a, b]) => (
+                    <li key={a}><span className="muted">{labels.get(a)}</span> {team(a)} <span className="muted">vs {labels.get(b)}</span> {team(b)}</li>
+                  ))}
                 </ul>
               </div>
             )}
@@ -210,7 +210,7 @@ export function PlayoffsPage() {
           ))}
         </div>
       )}
-      <Bracket league={lg} series={pf.series} teams={teams} season={state.season} group={lg === 'fbad2' ? pick : null} open={open} onOpen={setOpen} divisional={isDivisional(pf.seeds)} />
+      <Bracket league={lg} series={pf.series} teams={teams} season={state.season} group={lg === 'fbad2' ? pick : null} open={open} onOpen={setOpen} divisional={isDivisional(pf.seeds)} labels={seedLabels(pf.seeds)} />
       {open && (
         <div className="card headed">
           <h3>{roundName(lg, pf.series.find(s => s.id === open)!, isDivisional(pf.seeds))}</h3>

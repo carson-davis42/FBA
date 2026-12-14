@@ -4,7 +4,7 @@ import type { SimGame } from '../season/sim';
 import { PLAYOFF_SEEDS, records, seasonLength, standings, type Standings } from '../season/standings';
 import { PAUSE_LABEL, playerName, seasonFail, seasonOver, type SeasonResult, type SeasonState } from '../season/state';
 import type { PlayoffGame, PlayoffsFile } from '../shared/types';
-import { advance, buildBracket, finalId, FINALS, hostOf } from './bracket';
+import { advance, buildBracket, finalId, FINALS, hostOf, placements } from './bracket';
 import { groupLabel } from '../shared/leagues';
 import { promotion } from './promotion';
 import { powerRankings } from './ranker';
@@ -121,7 +121,7 @@ export function recordPlayoffGame(state: SeasonState, sim: SimGame): SeasonResul
     return ranked;
   };
   const better = (a: string, b: string) => betterAcross(recs.get(a)!, recs.get(b)!, ranks);
-  const moved = advance(pf, next.seriesId, winner, better);
+  const moved = advance(pf, next.seriesId, winner, better, placements(pf.seeds));
   let playoffs: PlayoffsFile = { ...pf, series: moved.series, queue: moved.queue, games: [...pf.games, game] };
   const outcome = outcomeOf(state, playoffs);
   if (outcome) playoffs = { ...playoffs, outcome };

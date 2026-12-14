@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { advance, bracketColumns, buildBracket, FINALS, finalId, hostOf, roundName } from './bracket';
+import { advance, bracketColumns, buildBracket, FINALS, finalId, hostOf, placements, roundName, seedLabels } from './bracket';
 import type { PlayoffSeries } from '../shared/types';
 
 const east = ['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8'];
@@ -104,7 +104,8 @@ describe('division bracket (S80 on)', () => {
   it('best division winner plays WC2, the other WC1, 2nd plays 3rd in each division', () => {
     const x = b();
     expect(find(x, 'E-R1-1')).toMatchObject({ home: 'E1', away: 'E5', homeSeed: 1, awaySeed: 5, next: 'E-SF-1' });
-    expect(find(x, 'E-R1-2')).toMatchObject({ home: 'E3', away: 'E4', next: 'E-SF-2' });
+    // The division winner hosts the wild card even with the worse record.
+    expect(find(x, 'E-R1-2')).toMatchObject({ home: 'E4', away: 'E3', homeSeed: 4, awaySeed: 3, next: 'E-SF-2' });
     expect(find(x, 'E-R1-3')).toMatchObject({ home: 'E6', away: 'E7', next: 'E-SF-1' });
     expect(find(x, 'E-R1-4')).toMatchObject({ home: 'E2', away: 'E8', next: 'E-SF-2' });
     expect(x.series).toHaveLength(15);
@@ -118,6 +119,23 @@ describe('division bracket (S80 on)', () => {
     for (let k = 0; k < 4; k++) x = advance(x, 'E-R1-3', 'E7', never);
     for (let k = 0; k < 4; k++) x = advance(x, 'E-R1-1', 'E1', never);
     expect(find(x, 'E-SF-1')).toMatchObject({ home: 'E1', away: 'E7' });
+  });
+  it('labels teams by division place and wild card', () => {
+    const labels = seedLabels([seed]);
+    expect(['E1', 'E6', 'E7', 'E4', 'E2', 'E8', 'E3', 'E5'].map(t => labels.get(t))).toEqual(['A1', 'A2', 'A3', 'GL1', 'GL2', 'GL3', 'WC1', 'WC2']);
+    expect(seedLabels([{}]).size).toBe(0);
+  });
+  it('gives division final home court by place before record', () => {
+    // WC1 (seed 3) beats the Great Lakes winner and meets the 2nd place team (seed 6), which hosts despite its record.
+    let x = b();
+    const place = placements([seed]);
+    for (let k = 0; k < 4; k++) x = advance(x, 'E-R1-2', 'E3', never, place);
+    for (let k = 0; k < 4; k++) x = advance(x, 'E-R1-4', 'E2', never, place);
+    expect(find(x, 'E-SF-2')).toMatchObject({ home: 'E2', away: 'E3', homeSeed: 2, awaySeed: 3 });
+    let y = b();
+    for (let k = 0; k < 4; k++) y = advance(y, 'E-R1-1', 'E5', never, place);
+    for (let k = 0; k < 4; k++) y = advance(y, 'E-R1-3', 'E7', never, place);
+    expect(find(y, 'E-SF-1')).toMatchObject({ home: 'E7', away: 'E5' });
   });
   it('names round 2 the division finals and lays out the columns', () => {
     expect(roundName('fba', find(b(), 'E-SF-1'), true)).toBe('East division finals');
