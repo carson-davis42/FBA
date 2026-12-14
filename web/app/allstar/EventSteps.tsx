@@ -39,13 +39,18 @@ export function contestLines(result: ContestResult, name: (id: string) => string
     const group = `Round ${r + 1}`;
     // Everyone's first roll, then everyone's second, then their third.
     const perPlayer = Math.max(...round.players.map(id => round.rolls[id].length));
+    const carry = (id: string) => (r > 0 ? result.rounds[r - 1].totals[id] ?? 0 : 0);
+    const rowNode = (id: string) => <PlayerName id={id} name={name(id)} />;
+    const info = { field: round.players.map(id => ({ row: id, rowNode: rowNode(id), carry: carry(id) })), rolls: perPlayer, cut: round.advanced.length };
     for (let k = 0; k < perPlayer; k++) {
       for (const id of round.players) {
         const dice = round.rolls[id][k];
-        if (dice) L(`${group} · Roll ${k + 1}`, [{ id }, ` roll ${k + 1}: ${total(dice)}`], { dice, shooter: id, who: partsNode(name, [{ id }]), cell: { table: group, row: id, rowNode: <PlayerName id={id} name={name(id)} />, col: k, carry: r > 0 ? result.rounds[r - 1].totals[id] ?? 0 : 0 } });
+        if (dice) L(`${group} · Roll ${k + 1}`, [{ id }, ` roll ${k + 1}: ${total(dice)}`], { dice, shooter: id, who: partsNode(name, [{ id }]), cell: { table: group, row: id, rowNode: rowNode(id), col: k, carry: carry(id), round: info } });
       }
     }
-    for (const ro of round.rollOffs) for (const rnd of ro.rounds) for (const [id, dice] of Object.entries(rnd)) L(group, ['Roll-off: ', { id }, ` ${total(dice)}`], { dice, shooter: id, who: partsNode(name, ['Roll-off · ', { id }]) });
+    for (const ro of round.rollOffs) ro.rounds.forEach((rnd, k) => {
+      for (const [id, dice] of Object.entries(rnd)) L(group, ['Roll-off: ', { id }, ` ${total(dice)}`], { dice, shooter: id, who: partsNode(name, ['Roll-off · ', { id }]), cell: { table: group, row: id, rowNode: rowNode(id), col: perPlayer + k, carry: carry(id), round: info, tie: true } });
+    });
     const standings = [...round.players].sort((a, b) => round.totals[b] - round.totals[a]);
     L(group, ['Totals: ', ...standings.flatMap((id, i): Part[] => [i > 0 ? ', ' : '', { id }, ` ${round.totals[id]}`])]);
     L(group, ['Advancing: ', ...round.advanced.flatMap((id, i): Part[] => [i > 0 ? ', ' : '', { id }])], { eliminated: { table: group, rows: round.players.filter(id => !round.advanced.includes(id)) } });

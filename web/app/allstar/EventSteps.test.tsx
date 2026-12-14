@@ -219,9 +219,9 @@ describe('contest and dice reveal order', () => {
       return out;
     };
     const cut1 = lines.findIndex(l => l.text.startsWith('Advancing'));
-    // Round 1 before the cut: nobody struck; after it, only p00001.
+    // Round 1: once every roll is in, p00001 can't advance, so is struck before the cut is even announced.
     const rolls1 = lines.map((l, i) => i).filter(i => lines[i].dice && lines[i].cell!.table === 'Round 1');
-    expect(grid((l, i) => i <= rolls1[rolls1.length - 1]).every(([, o]) => !o)).toBe(true);
+    expect(grid((l, i) => i <= rolls1[rolls1.length - 1]).map(([, o]) => o)).toEqual([true, false, false]);
     expect(grid((l, i) => i <= cut1).map(([, o]) => o)).toEqual([true, false, false]);
     // Round 2 starts from round 1's totals and ends on its own.
     const all = grid(() => true);
@@ -243,6 +243,48 @@ describe('contest and dice reveal order', () => {
     const { container } = render(<MemoryRouter><StaticLines lines={shown} /></MemoryRouter>);
     const rows = [...container.querySelectorAll('.roll-grid tbody tr')].map(r => [...r.querySelectorAll('td')].map(c => c.textContent));
     expect(rows).toEqual([['p00001', '11 2', '22 4', '', '6'], ['p00002', '44 8', '55 10', '', '18']]);
+  });
+
+  it('adds a tiebreak column only when there is a roll-off, and leaves it out of the total', () => {
+    const d = (a: number, b: number): Dice => [a, b] as Dice;
+    const rolls = { p00001: [d(1, 1), d(1, 1), d(1, 1)], p00002: [d(1, 1), d(1, 1), d(1, 1)] };
+    const round = { players: ['p00001', 'p00002'], rolls, totals: { p00001: 6, p00002: 6 }, advanced: ['p00002'], rollOffs: [{ ids: ['p00001', 'p00002'], rounds: [{ p00001: d(3, 3), p00002: d(3, 3) }, { p00001: d(1, 2), p00002: d(4, 5) }] }] };
+    const lines = contestLines({ winner: 'p00002', rounds: [round] }, id => id);
+    const table = (shown: typeof lines) => {
+      const { container, unmount } = render(<MemoryRouter><StaticLines lines={shown} /></MemoryRouter>);
+      const heads = [...container.querySelectorAll('.roll-grid th')].map(h => h.textContent);
+      const rows = [...container.querySelectorAll('.roll-grid tbody tr')].map(r => [...r.querySelectorAll('td')].map(c => c.textContent));
+      unmount();
+      return { heads, rows };
+    };
+    expect(table(lines.filter(l => l.cell && !l.cell.tie)).heads).toEqual(['Player', 'Roll 1', 'Roll 2', 'Roll 3', 'Total']);
+    const all = table(lines);
+    expect(all.heads).toEqual(['Player', 'Roll 1', 'Roll 2', 'Roll 3', 'Tiebreak', 'Tiebreak 2', 'Total']);
+    expect(all.rows).toEqual([['p00001', '11 2', '11 2', '11 2', '33 6', '12 3', '6'], ['p00002', '11 2', '11 2', '11 2', '33 6', '45 9', '6']]);
+  });
+
+  it('strikes a player through as soon as they can no longer advance', () => {
+    const d = (a: number, b: number): Dice => [a, b] as Dice;
+    const rolls = { p00001: [d(1, 1), d(1, 1), d(1, 1)], p00002: [d(6, 6), d(6, 6), d(6, 6)], p00003: [d(3, 3), d(3, 3), d(3, 3)] };
+    const result: ContestResult = {
+      winner: 'p00002',
+      rounds: [{ players: ['p00001', 'p00002', 'p00003'], rolls, totals: { p00001: 6, p00002: 36, p00003: 18 }, advanced: ['p00002', 'p00003'], rollOffs: [] }],
+    };
+    const rolled = contestLines(result, id => id).filter(l => l.dice);
+    const outAfter = (n: number) => {
+      const { container, unmount } = render(<MemoryRouter><StaticLines lines={rolled.slice(0, n)} /></MemoryRouter>);
+      const rows = [...container.querySelectorAll('.roll-grid tbody tr')];
+      expect(rows).toHaveLength(3); // the whole field is listed from the first roll
+      const out = rows.filter(r => r.classList.contains('out')).map(r => r.querySelector('td')!.textContent);
+      unmount();
+      return out;
+    };
+    // Two go through. After one roll each nobody is certain to be beaten.
+    expect(outAfter(3)).toEqual([]);
+    // p00001 has 2 after two rolls (best 14); p00003 has 12 and one roll left (least 14, not above 14): still alive.
+    expect(outAfter(5)).toEqual([]);
+    // p00001's last roll leaves 6: both others are sure to finish above that.
+    expect(outAfter(7)).toEqual(['p00001']);
   });
 
   it('names who rolls next before the roll, without showing the result', () => {
