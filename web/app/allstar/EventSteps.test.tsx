@@ -8,6 +8,7 @@ import type { ContestResult, Dice, ExhibitionGame } from '../../engine/shared/ty
 import { AllStarPage } from './AllStarPage';
 import { DiceReveal, StaticLines } from './DiceReveal';
 import { contestLines, gameResultText } from './EventSteps';
+import { ContestStage, makes } from './ContestStage';
 import { allStarSeasonState, type Stage } from './testState';
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
@@ -43,7 +44,11 @@ describe('All-Star events', () => {
     pending[0](new Response(JSON.stringify({ ok: true, batchId: '1-0', versions: {} })));
     fireEvent.click(await screen.findByRole('button', { name: 'Roll next' }));
     expect(screen.getAllByRole('listitem').length).toBeGreaterThan(0);
+    // The roll is acted out on the stage, and the winner is celebrated until the person moves on.
+    expect(screen.getAllByRole('img', { name: /^Die showing [1-6]$/ })).toHaveLength(2);
     fireEvent.click(screen.getByRole('button', { name: 'Roll to end' }));
+    expect(await screen.findByText(/wins the 5pt contest!/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
     expect(await screen.findByRole('button', { name: 'Run the dunk contest' })).toBeTruthy();
   });
 
@@ -57,6 +62,12 @@ describe('All-Star events', () => {
     fireEvent.click(screen.getByRole('button', { name: /5pt contest/ }));
     expect(screen.queryByRole('button', { name: 'Roll next' })).toBeNull();
     expect(await screen.findByText(/^Winner:/)).toBeTruthy();
+    // A finished contest can be watched again without saving anything.
+    fireEvent.click(screen.getByRole('button', { name: 'Replay contest' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Roll next' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Stop replay' }));
+    expect(screen.getByText(/wins the 5pt contest!/)).toBeTruthy();
+    expect(log.batches).toHaveLength(1);
   });
 
   it('retries a failed save with the same rolled result, without re-rolling', async () => {
@@ -151,6 +162,33 @@ describe('All-Star events', () => {
     expect(gameResultText(game, t => `Team ${t + 1}`)).toBe('Team 2 146–144 (OT)');
     expect(gameResultText({ ...game, scores: [150, 140], ot: 0, winner: 0 }, t => `Team ${t + 1}`)).toBe('Team 1 150–140');
     expect(gameResultText({ ...game, ot: 2 }, t => `Team ${t + 1}`)).toBe('Team 2 146–144 (2OT)');
+  });
+});
+
+describe('contest stage', () => {
+  const who = { name: 'Pat Doe', team: undefined };
+  it('rolls the dice, then acts the shot out, then says the roll has landed', () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    try {
+      const landed = vi.fn();
+      const { container } = render(<ContestStage contest="dunk" season={79} at={0} rolling roll={{ dice: [6, 5], who }} onLanded={landed} />);
+      expect(container.querySelectorAll('.die.rolling')).toHaveLength(2);
+      expect(container.querySelector('.stage-score')).toBeNull();
+      act(() => { vi.advanceTimersByTime(1300); });
+      expect(container.querySelectorAll('.die.rolling')).toHaveLength(0);
+      expect(container.querySelector('.dunker.dunking')).toBeTruthy();
+      expect(container.querySelector('.stage-score')!.textContent).toBe('+11 POSTERIZED!');
+      expect(landed).not.toHaveBeenCalled();
+      act(() => { vi.advanceTimersByTime(1500); });
+      expect(landed).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('drops more of the rack for a bigger five-point roll', () => {
+    expect([2, 4, 7, 9, 12].map(makes)).toEqual([0, 1, 3, 4, 5]);
   });
 });
 
