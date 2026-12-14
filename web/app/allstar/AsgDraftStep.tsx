@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CoinFlip, type CoinSide } from './CoinFlip';
 import { asgAvailable, asgNeeds, asgOnClock, asgPick, asgTeams, startAsgDraft } from '../../engine/allstar/asgDraft';
 import { POSITIONS } from '../../engine/roster/rules';
 import { ACCENT_SIDES, teamLabel } from '../season/GameViews';
@@ -8,14 +9,31 @@ import { PlayerName } from '../components/PlayerName';
 
 export function AsgDraftStep({ state, doc, list, readOnly, saving, save }: StepProps) {
   const [selected, setSelected] = useState<string | null>(null);
+  /** The winner of the flip while the coin is on screen. */
+  const [flip, setFlip] = useState<0 | 1 | null>(null);
   if (!doc) return null;
   const name = (id: string) => list.find(p => p.playerId === id)?.name ?? id;
   const pos = (id: string) => list.find(p => p.playerId === id)?.position ?? '';
+  if (flip !== null && doc.selections) {
+    const side = (id: string): CoinSide => ({ name: name(id), team: state.teams.teams.find(t => t.teamId === list.find(p => p.playerId === id)?.teamId) });
+    const captains = doc.selections.captains;
+    return (
+      <StepCard title="All-Star draft coin flip">
+        <CoinFlip sides={[side(captains[0]), side(captains[1])]} winner={flip} season={state.season} onDone={() => setFlip(null)} />
+      </StepCard>
+    );
+  }
+  const tossCoin = async () => {
+    const r = startAsgDraft(doc, Math.random);
+    if (!r.ok) { await save(r); return; }
+    setFlip(r.doc.asgDraft!.first);
+    if (!await save(r)) setFlip(null);
+  };
   if (!doc.asgDraft) {
     return (
       <StepCard title="All-Star draft">
         <p className="muted">A coin flip decides which captain picks first; then it is a snake draft (A B B A A B …). Each team's first 4 picks plus its captain must cover every position.</p>
-        {!readOnly && <button className="btn primary" disabled={saving} onClick={() => save(startAsgDraft(doc, Math.random))}>Coin flip</button>}
+        {!readOnly && <button className="btn primary" disabled={saving} onClick={tossCoin}>Coin flip</button>}
       </StepCard>
     );
   }
@@ -30,6 +48,7 @@ export function AsgDraftStep({ state, doc, list, readOnly, saving, save }: StepP
   return (
     <div className="live-grid">
       <div>
+        <p><button className="btn" onClick={() => setFlip(doc.asgDraft!.first)}>Replay coin flip</button></p>
         {([0, 1] as const).map(t => (
           <div key={t} className={`card headed asg-team${clock === t ? ' on-clock' : ''}`} style={ACCENT_SIDES[t]}>
             <h3>Team {captain(t)}{clock === t ? ' · on the clock' : ''}</h3>
