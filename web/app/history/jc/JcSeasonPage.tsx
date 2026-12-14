@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { isJcNationalTitle, isJcNitTitle, jcSeasonLabel } from '../../../engine/history/jc';
 import { formatScore } from '../../../engine/history/format';
 import { NATIONAL_LABEL } from '../../../engine/jc/awards';
 import { groupLabel } from '../../../engine/shared/leagues';
-import type { Champion, PlayersFile, SummaryFile, Team } from '../../../engine/shared/types';
+import type { Bracket, BracketGame, Champion, JcPostseasonFile, PlayersFile, SummaryFile, Team } from '../../../engine/shared/types';
+import { BracketView } from '../../jc/BracketView';
 import { useDoc, useHistory } from '../../api';
 import { Badge } from '../../components/Badge';
 import { Hero } from '../../components/Hero';
@@ -134,12 +136,45 @@ function Sections({ season, teams, players }: { season: SummaryFile; teams: Team
   );
 }
 
+/** The tournaments the season record doesn't draw: the First Four and each conference tournament, every played game linked to its box score. */
+function PlayedTournaments({ file, teams, season }: { file: JcPostseasonFile; teams: Team[]; season: number }) {
+  const [pick, setPick] = useState('');
+  const conf: Bracket | undefined = file.conf.find(b => b.id === pick) ?? file.conf[0];
+  const cell = (id: string) => <JcTeam teams={teams} teamId={id} name={id} season={season} size={18} />;
+  const hrefFor = (g: BracketGame) => (g.result ? { label: 'Box score', to: `/history/fbajc/season/${season}/game/G${g.result.gameNo}` } : null);
+  const firstFour = file.mm?.games.some(g => g.round === 0 && g.result);
+  return (
+    <>
+      {firstFour && (
+        <div className="stack">
+          <h2 className="section-title">First Four</h2>
+          <BracketView bracket={file.mm!} teamCell={cell} hrefFor={hrefFor} filter={g => g.round === 0} />
+        </div>
+      )}
+      {conf && (
+        <div className="stack">
+          <h2 className="section-title">Conference tournaments</h2>
+          <label>
+            Conference{' '}
+            <select aria-label="Conference" value={conf.id} onChange={e => setPick(e.target.value)}>
+              {file.conf.map(b => <option key={b.id} value={b.id}>{groupLabel('fbajc', b.id)}</option>)}
+            </select>
+          </label>
+          <BracketView key={conf.id} bracket={conf} teamCell={cell} hrefFor={hrefFor} />
+        </div>
+      )}
+    </>
+  );
+}
+
 export function JcSeasonPage() {
   const { season: param = '' } = useParams();
   const navigate = useNavigate();
   const { seasons, errors, error } = useHistory('fbajc');
   const players = useDoc<PlayersFile>('players.json');
   const { settled, teams } = useJcTeams();
+  // Only seasons played in the app have this file.
+  const postseason = useDoc<JcPostseasonFile>(/^\d+$/.test(param) ? `leagues/fbajc/S${param}/postseason.json` : null);
   const failure = error ?? players.error;
   if (failure) return <p className="error">Couldn't load the history: {failure.message}</p>;
   if (!seasons || !players.data || !settled) return <p className="muted">Loading…</p>;
@@ -180,6 +215,7 @@ export function JcSeasonPage() {
           {nitBracket ? <PastBracket bracket={nitBracket} teams={teams} season={n} showRecords gameLink={id => `/history/fbajc/season/${n}/game/${id}?bracket=nit`} /> : <p className="muted">No bracket recorded</p>}
         </div>
       )}
+      {postseason.data && <PlayedTournaments file={postseason.data} teams={teams} season={n} />}
     </section>
   );
 }

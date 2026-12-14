@@ -127,8 +127,8 @@ export function recordPostGame(state: JcState, which: PostTournament, sim: SimGa
 
 const scoreText = (winner: number, loser: number): string => `${winner}–${loser}`;
 
-/** The March Madness bracket as a transcribed-style `PastBracket` (a full binary tree R1-1 … R6-1, home feeder first). */
-export function pastBracketOf(b: Bracket, nameOf: (teamId: string) => string): NonNullable<SummaryFile['pastBracket']> {
+/** Each game of a played bracket from round 1 on, with the id it has in the season record (R1-1 … up to the final). */
+export function pastBracketGames(b: Bracket): { id: string; round: number; game: BracketGame }[] {
   const final = b.games.find(g => g.next === null)!;
   const tree = b.games.filter(g => g.round >= 1);
   const feeders = (g: BracketGame): BracketGame[] =>
@@ -140,12 +140,19 @@ export function pastBracketOf(b: Bracket, nameOf: (teamId: string) => string): N
     levels.push(up);
   }
   const rounds = levels.length;
-  const series = levels.flatMap((games, depth) => games.map((g, i) => {
+  return levels.flatMap((games, depth) => games.map((game, i) => ({ id: `R${rounds - depth}-${i + 1}`, round: rounds - depth, game })));
+}
+
+/** The March Madness bracket as a transcribed-style `PastBracket` (a full binary tree R1-1 … R6-1, home feeder first). */
+export function pastBracketOf(b: Bracket, nameOf: (teamId: string) => string): NonNullable<SummaryFile['pastBracket']> {
+  const games = pastBracketGames(b);
+  const rounds = Math.max(...games.map(g => g.round));
+  const series = games.map(({ id, round, game: g }) => {
     const homeWon = g.result!.homePts > g.result!.awayPts;
     const side = (team: string | null, seed: number | null) => ({ name: nameOf(team!), record: null, seed });
     return {
-      id: `R${rounds - depth}-${i + 1}`,
-      round: rounds - depth,
+      id,
+      round,
       home: side(g.home, g.homeSeed),
       away: side(g.away, g.awaySeed),
       homeWins: homeWon ? 1 : 0,
@@ -153,7 +160,7 @@ export function pastBracketOf(b: Bracket, nameOf: (teamId: string) => string): N
       winner: homeWon ? 'home' as const : 'away' as const,
       score: scoreText(Math.max(g.result!.homePts, g.result!.awayPts), Math.min(g.result!.homePts, g.result!.awayPts)),
     };
-  }));
+  });
   return { rounds, series };
 }
 

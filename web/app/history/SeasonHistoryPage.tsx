@@ -1,5 +1,5 @@
 import { DIVISIONS_SEASON } from '../../engine/shared/divisions';
-import { isDivisional } from '../../engine/playoffs/bracket';
+import { isDivisional, seedLabels } from '../../engine/playoffs/bracket';
 import { useState, type ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AWARD_LABEL } from '../../engine/awards/races';
@@ -33,7 +33,7 @@ const signed = (x: number) => (x > 0 ? `+${x}` : String(x));
 
 interface Columns { showConf: boolean; showDiff: boolean; showSeed: boolean }
 
-function StandingsTable({ rows, teams, season, showConf, showDiff, showSeed }: { rows: SummaryStanding[]; teams: Team[]; season: number } & Columns) {
+function StandingsTable({ rows, teams, season, showConf, showDiff, showSeed, labels }: { rows: SummaryStanding[]; teams: Team[]; season: number; labels: Map<string, string> } & Columns) {
   return (
     <div className="table-wrap">
       <table className="stat-table standings">
@@ -58,7 +58,7 @@ function StandingsTable({ rows, teams, season, showConf, showDiff, showSeed }: {
               <td className="n">{r.w + r.l === 0 ? '—' : (r.w / (r.w + r.l)).toFixed(3)}</td>
               {showConf && <td className="n">{r.confW !== null && r.confL !== null ? `${r.confW}-${r.confL}` : ''}</td>}
               {showDiff && <td className="n">{r.diff === null ? '' : signed(r.diff)}</td>}
-              {showSeed && <td className="n">{r.seed ?? ''}</td>}
+              {showSeed && <td className="n">{labels.get(r.teamId) ?? r.seed ?? ''}</td>}
             </tr>
           ))}
         </tbody>
@@ -76,13 +76,15 @@ function Standings({ season, teams }: { season: SummaryFile; teams: Team[] }) {
     showDiff: some(r => r.diff !== null),
     showSeed: some(r => r.seed !== null),
   };
+  // A division playoff names its qualifiers A1, GL2, WC1… instead of numbering them.
+  const labels = seedLabels(season.bracket?.seeds ?? []);
   const byRank = (group: string) => rows.filter(r => r.group === group).sort((a, b) => a.rank - b.rank);
   return (
     <div className="stack">
       <h2 className="section-title">Eastern Conference</h2>
-      <StandingsTable rows={byRank('E')} teams={teams} season={season.season} {...flags} />
+      <StandingsTable rows={byRank('E')} teams={teams} season={season.season} labels={labels} {...flags} />
       <h2 className="section-title">Western Conference</h2>
-      <StandingsTable rows={byRank('W')} teams={teams} season={season.season} {...flags} />
+      <StandingsTable rows={byRank('W')} teams={teams} season={season.season} labels={labels} {...flags} />
       <ClinchLegend kinds={rows.map(r => clinchKind({ ...r, division: season.season >= DIVISIONS_SEASON }))} league="fba" />
     </div>
   );
@@ -90,13 +92,15 @@ function Standings({ season, teams }: { season: SummaryFile; teams: Team[] }) {
 
 function Playoffs({ season, teams, players, franchises }: { season: SummaryFile; teams: Team[]; players: PlayersFile; franchises: FranchisesFile | null }) {
   const champion = season.champions.find(c => c.title === 'FBA Champion');
+  const navigate = useNavigate();
   return (
     <div className="stack">
       <DayLine label="Finals" date={champion?.date} />
       <SpanLine span={season.span} />
       <EventDates events={season.events} />
       {season.bracket ? (
-        <Bracket league="fba" series={season.bracket.series} teams={new Map(teams.map(t => [t.teamId, t]))} season={season.season} group={null} open={null} divisional={isDivisional(season.bracket.seeds)} />
+        <Bracket league="fba" series={season.bracket.series} teams={new Map(teams.map(t => [t.teamId, t]))} season={season.season} group={null} open={null} divisional={isDivisional(season.bracket.seeds)} labels={seedLabels(season.bracket.seeds)}
+          onOpen={id => id && navigate(`/history/fba/season/${season.season}/series/${id}`)} />
       ) : season.pastBracket ? (
         <PastBracket bracket={season.pastBracket} teams={teams} season={season.season} franchises={franchises} gameLink={id => `/history/fba/season/${season.season}/game/${id}`} />
       ) : champion ? (

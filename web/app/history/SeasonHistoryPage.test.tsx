@@ -99,7 +99,7 @@ describe('SeasonHistoryPage', () => {
     expect(screen.getByText('No All-Star results recorded')).toBeTruthy();
   });
 
-  it('app S79: the standings show Conf, and the playoffs render the app Bracket with no buttons', async () => {
+  it('app S79: the standings show Conf, and each series of the app bracket opens its page', async () => {
     stub();
     const { container } = renderAt('/history/fba/season/79');
     expect(await screen.findByRole('heading', { name: 'Boston' })).toBeTruthy();
@@ -111,7 +111,21 @@ describe('SeasonHistoryPage', () => {
     expect(screen.getByText('—')).toBeTruthy();
     fireEvent.click(screen.getByRole('tab', { name: 'Playoffs' }));
     expect(container.querySelectorAll('.bracket .series-box')).toHaveLength(1);
-    expect(container.querySelectorAll('.bracket button')).toHaveLength(0);
+    fireEvent.click(container.querySelector('.bracket button')!);
+    expect(screen.getByTestId('where').textContent).toBe('/history/fba/season/79/series/FINALS');
+  });
+
+  it('a division playoff keeps its A1 and WC labels in the bracket and the standings', async () => {
+    const division = (code: string, ...teams: string[]) => ({ division: code, teams });
+    stub([{ ...s79, season: 80, bracket: { ...s79.bracket!, seeds: [
+      { group: 'E', teams: ['BOS', 'b', 'c', 'd', 'e', 'f', 'g', 'h'], notes: [], divisions: [division('AT', 'BOS', 'b', 'c'), division('GL', 'd', 'e', 'f')], wildCards: ['g', 'h'] },
+      { group: 'W', teams: ['i', 'j', 'k', 'l', 'm', 'n', 'UTA', 'o'], notes: [], divisions: [division('GU', 'i', 'j', 'k'), division('PA', 'l', 'm', 'n')], wildCards: ['UTA', 'o'] },
+    ] } }]);
+    const { container } = renderAt('/history/fba/season/80');
+    await screen.findByRole('heading', { name: 'Boston' });
+    expect([...container.querySelectorAll('table.standings tbody tr td:last-child')].map(td => td.textContent)).toEqual(['A1', 'WC1']);
+    fireEvent.click(screen.getByRole('tab', { name: 'Playoffs' }));
+    expect([...container.querySelectorAll('.bracket .seed')].map(x => x.textContent)).toEqual(['A1', 'WC1']);
   });
 
   it('shows a Finals card without a bracket', async () => {

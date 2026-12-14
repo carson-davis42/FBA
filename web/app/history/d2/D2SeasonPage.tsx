@@ -132,7 +132,7 @@ export function D2SeasonPage() {
           {GROUPS.filter(g => season.bracket!.series.some(s => s.group === g)).map(g => (
             <div key={g}>
               <h3>{groupLabel('fbad2', g)}</h3>
-              <Bracket league="fbad2" series={season.bracket!.series.filter(s => s.group === g)} teams={teamMap} season={n} group={g} open={null} />
+              <Bracket league="fbad2" series={season.bracket!.series.filter(s => s.group === g)} teams={teamMap} season={n} group={g} open={null} onOpen={id => id && navigate(`/history/fbad2/season/${n}/series/${id}`)} />
             </div>
           ))}
         </div>
