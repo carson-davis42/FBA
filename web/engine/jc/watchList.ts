@@ -1,90 +1,42 @@
-import { groupLabel } from '../shared/leagues';
 import { pollRanks } from './rankings';
-import { dayPlayed, TEAMS_PER_DAY, type JcState } from './state';
+import { dayPlayed, type JcState } from './state';
 
-/** How many games of a day are worth watching. */
-export const WATCH_SIZE = 30;
-const TOP = 50;
-const BOTH_TOP = 50;
-const LATE_DAY = 20;
-const TITLE_RACE = 60;
-const FIRST_PLACE = 90;
-const TOURNAMENT_FINAL = 40;
+/** How far down the poll the games worth watching go. */
+export const TOP_RANKS = 25;
 
-export interface WatchGame { gameNo: number; score: number; reasons: string[] }
+export interface WatchGame { gameNo: number; rank: number }
 
-interface Place { back: number; place: number }
-
-/** Where each team stood in its conference, from the conference games of the days before `day`. */
-function conferencePlaces(state: JcState, day: number): Map<string, Place> {
-  const before = new Set(state.schedule!.days.filter(d => d.kind === 'conference' && d.day < day).flatMap(d => d.games.map(g => g.gameNo)));
-  const rec = new Map(state.teams.teams.map(t => [t.teamId, { w: 0, l: 0, group: t.group }]));
-  for (const r of state.results?.games ?? []) {
-    if (!before.has(r.gameNo)) continue;
-    const winner = r.homePts > r.awayPts ? r.home : r.away;
-    for (const id of [r.home, r.away]) {
-      const t = rec.get(id);
-      if (t) t[id === winner ? 'w' : 'l']++;
-    }
+/**
+ * The games of a day worth watching: the ranked teams' games, one slot each. When two ranked teams meet, their game takes the better
+ * ranked team's slot, so the day has one game per slot and at most 25 of them. They are ordered from #25's game down to #1's, so the
+ * day builds towards the best team in the country.
+ *
+ * The poll is the one taken before the day began, so the list stays the same while the day is played.
+ */
+export function watchList(state: JcState, day: number): WatchGame[] {
+  const sched = state.schedule?.days.find(d => d.day === day);
+  if (!sched) return [];
+  const ranks = pollRanks(state.rankings?.snapshots.filter(s => s.afterDay < day), TOP_RANKS);
+  const out: WatchGame[] = [];
+  for (const g of sched.games) {
+    const best = Math.min(ranks.get(g.home) ?? Infinity, ranks.get(g.away) ?? Infinity);
+    if (best !== Infinity) out.push({ gameNo: g.gameNo, rank: best });
   }
-  const out = new Map<string, Place>();
-  const all = [...rec.entries()];
-  for (const [id, t] of all) {
-    const margins = all.filter(([, x]) => x.group === t.group).map(([, x]) => x.w - x.l);
-    const mine = t.w - t.l;
-    out.set(id, { back: (Math.max(...margins) - mine) / 2, place: 1 + margins.filter(m => m > mine).length });
-  }
-  return out;
+  return out.sort((a, b) => b.rank - a.rank);
 }
 
 /**
- * The games of one day most worth watching, most important first. It is worked out from the poll and the standings as the day began, so
- * it stays the same while the day is played.
+ * Where a game sits in its day's watch list: which one of them it is, and how many there are. Null for a game that is not on the list.
+ * A game still to play counts as the one after every list game already finished, so watching them in any order counts up.
  */
-export function watchList(state: JcState, day: number, size = WATCH_SIZE): WatchGame[] {
-  const sched = state.schedule?.days.find(d => d.day === day);
-  if (!sched) return [];
-  const ranks = pollRanks(state.rankings?.snapshots.filter(s => s.afterDay < day), state.teams.teams.length);
-  const teams = new Map(state.teams.teams.map(t => [t.teamId, t]));
-  const places = sched.kind === 'conference' && day >= LATE_DAY ? conferencePlaces(state, day) : null;
-  // A tournament's title game is the first of its games on the third day.
-  const finals = new Map<number, string>();
-  if (day === 3) {
-    for (const f of state.schedule!.tournaments) {
-      const games = sched.games.filter(g => g.tournament === f.id).map(g => g.gameNo);
-      if (games.length) finals.set(Math.min(...games), f.name);
-    }
-  }
-  const scored = sched.games.map(g => {
-    let score = 0;
-    const reasons: string[] = [];
-    const [a, h] = [g.away, g.home].map(id => ranks.get(id) ?? state.teams.teams.length);
-    const top = [a, h].filter(r => r <= TOP).sort((x, y) => x - y);
-    score += top.reduce((n, r) => n + TOP + 1 - r, 0);
-    if (top.length === 2) {
-      score += BOTH_TOP;
-      reasons.push(`#${top[0]} vs #${top[1]}`);
-    } else if (top.length === 1) {
-      reasons.push(`#${top[0]} ${teams.get(a === top[0] ? g.away : g.home)?.abbr ?? ''}`);
-    }
-    const group = teams.get(g.home)?.group;
-    const pa = places?.get(g.away), ph = places?.get(g.home);
-    if (pa && ph && group && teams.get(g.away)?.group === group && pa.back <= 2 && ph.back <= 2) {
-      const first = pa.place <= 2 && ph.place <= 2;
-      score += first ? FIRST_PLACE : TITLE_RACE;
-      reasons.push(`${groupLabel('fbajc', group)} ${first ? 'first place' : 'title race'}`);
-    }
-    const final = finals.get(g.gameNo);
-    if (final) {
-      score += TOURNAMENT_FINAL;
-      reasons.push(`${final} final`);
-    }
-    return { gameNo: g.gameNo, score, reasons, strength: a + h };
-  });
-  return scored
-    .sort((x, y) => y.score - x.score || x.strength - y.strength || x.gameNo - y.gameNo)
-    .slice(0, Math.min(size, TEAMS_PER_DAY))
-    .map(({ gameNo, score, reasons }) => ({ gameNo, score, reasons }));
+export function watchSpot(state: JcState, gameNo: number): { at: number; of: number } | null {
+  const day = state.schedule?.days.find(d => d.games.some(g => g.gameNo === gameNo));
+  if (!day) return null;
+  const list = watchList(state, day.day);
+  if (!list.some(g => g.gameNo === gameNo)) return null;
+  const done = new Set((state.results?.games ?? []).map(g => g.gameNo));
+  const finished = list.filter(g => done.has(g.gameNo)).map(g => g.gameNo);
+  return { at: done.has(gameNo) ? finished.indexOf(gameNo) + 1 : finished.length + 1, of: list.length };
 }
 
 /** The next watch-list game of the open day, or null when none is left to play. */

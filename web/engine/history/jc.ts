@@ -20,6 +20,46 @@ export function jcSeasonLabel(season: number): string {
 export const isJcNationalTitle = (title: string): boolean => /National Champion$/.test(title);
 export const isJcNitTitle = (title: string): boolean => title === 'NIT Champion';
 
+export interface JcConfTitle { conf: string; regularSeason: { team: string; record: string | null }[]; tournament: string | null }
+export interface JcConfSeason { season: number; confs: JcConfTitle[] }
+
+/** The conference champions of each season, newest first. Seasons with none recorded are left out. */
+export function jcConfTitleRows(seasons: SummaryFile[]): JcConfSeason[] {
+  return [...seasons].sort((a, b) => b.season - a.season)
+    .map(s => {
+      const jc: JcSummary | undefined = s.jc;
+      return {
+        season: s.season,
+        confs: (jc?.confChampions ?? []).map(c => ({
+          conf: c.conf,
+          regularSeason: c.regularSeason.map((team, i) => ({ team, record: c.regularSeasonRecords?.[i] ?? null })),
+          tournament: c.tournament,
+        })),
+      };
+    })
+    .filter(r => r.confs.length > 0);
+}
+
+export interface JcConfTitleCount { team: string; rs: number[]; tournament: number[] }
+
+/** Conference titles per school (keyed as the summaries name them), most titles first. */
+export function jcConfTitleCounts(rows: JcConfSeason[]): JcConfTitleCount[] {
+  const by = new Map<string, JcConfTitleCount>();
+  const at = (team: string): JcConfTitleCount => {
+    const found = by.get(team) ?? { team, rs: [], tournament: [] };
+    by.set(team, found);
+    return found;
+  };
+  for (const r of [...rows].sort((a, b) => a.season - b.season)) {
+    for (const c of r.confs) {
+      for (const rs of c.regularSeason) at(rs.team).rs.push(r.season);
+      if (c.tournament) at(c.tournament).tournament.push(r.season);
+    }
+  }
+  const all = (c: JcConfTitleCount) => c.rs.length + c.tournament.length;
+  return [...by.values()].sort((a, b) => all(b) - all(a) || b.rs.length - a.rs.length || a.team.localeCompare(b.team));
+}
+
 export interface JcTitleRow { season: number; national: Champion | null; nit: Champion | null }
 
 /** One row per season, newest first. */

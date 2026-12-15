@@ -17,6 +17,7 @@ import { BracketSnippet, TournamentSnippet, bracketTitle, teamInfo } from './Bra
 import { tournamentRounds } from './TournamentCard';
 import { FinalView } from '../season/GameViews';
 import { LiveGame } from '../season/LiveGame';
+import { watchSpot } from '../../engine/jc/watchList';
 import { usePostseasonDocs } from './usePostseasonDocs';
 import '../pages/season.css';
 
@@ -121,6 +122,9 @@ function JcGame() {
     : upcoming ? { kind: stage as 'nit' | 'mm', region: backRegion(upcoming) } : null;
   const seedBracket = found?.bracket && found.bracket.kind !== 'conf' ? found.bracket : upcoming ? state.postseason![stage as 'nit' | 'mm'] : null;
   const view = viewState(state, seedBracket ? bracketSeeds(seedBracket) : null);
+  // How far through the day's watch list this game is, for a game that is on it.
+  const spot = watchSpot(state, n);
+  const note = spot ? `Watch list ${spot.at} of ${spot.of}` : undefined;
   // The bracket around this game: a conference tournament, the NIT or March Madness, or the preseason tournament it belongs to.
   const { snippet, event } = ((): { snippet: ReactNode; event?: string } => {
     const confBracket = nextConf && typeof nextConf !== 'string' && nextConf.gameNo === n ? state.postseason!.conf.find(x => x.id === nextConf.bracketId) : undefined;
@@ -142,7 +146,7 @@ function JcGame() {
     return (
       <div className="stack">
         {bracket && game && <p className="page-kicker">{bracket.kind === 'conf' ? `${bracket.id} tournament` : bracket.name} · {roundName(bracket.kind, game.round)}</p>}
-        <FinalView state={view} r={found.result} event={bracket ? undefined : event} />
+        <FinalView state={view} r={found.result} event={bracket ? undefined : event} note={note} />
         {snippet}
         <p><Link className="btn" to={back.to}>{back.label.replace('back', 'Back')}</Link></p>
       </div>
@@ -164,5 +168,5 @@ function JcGame() {
     await commitDocs(r.label, jcWrites(r), docs.versions);
     setNextLink(jcNext(r.state));
   };
-  return <LiveGame state={view} sim={sim} save={save} back={back} next={nextLink} aside={snippet} event={event} />;
+  return <LiveGame state={view} sim={sim} save={save} back={back} next={nextLink} aside={snippet} event={event} note={note} />;
 }
