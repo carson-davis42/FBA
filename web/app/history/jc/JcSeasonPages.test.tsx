@@ -87,6 +87,25 @@ describe('JcChampionshipsPage', () => {
     const counts = [...container.querySelectorAll('table.stat-table tbody tr')].map(tr => tr.textContent);
     expect(counts.find(t => t!.includes('Duke'))).toMatch(/Duke2S1, S53/);
   });
+  it("has a Conference titles tab: the season's champions with records, and the counts by school", async () => {
+    stub([s1, s53, s75]);
+    const { container } = render(<MemoryRouter><JcChampionshipsPage /></MemoryRouter>);
+    fireEvent.click(await screen.findByRole('button', { name: 'Conference titles' }));
+    // Only S53 has conference champions recorded, so its season is the one shown.
+    expect(screen.getByRole('heading', { name: /S53 conference champions/ })).toBeTruthy();
+    expect(within(screen.getByRole('group', { name: 'Season' })).getAllByRole('button').map(b => b.textContent)).toEqual(['S53']);
+    const tables = [...container.querySelectorAll('table.stat-table')];
+    const champs = [...tables[0].querySelectorAll('tbody tr')].map(tr => tr.textContent);
+    expect(champs).toHaveLength(1);
+    expect(champs[0]).toContain('12-3');
+    expect(champs[0]).toContain('Texas Tech');
+    expect(within(tables[0] as HTMLElement).getAllByRole('link', { name: 'Kansas' })[0].getAttribute('href')).toBe('/history/fbajc/schools/KU');
+    // Kansas won both titles that season; the regular-season co-champion has one.
+    const by = [...tables[1].querySelectorAll('tbody tr')].map(tr => tr.textContent);
+    expect(by[0]).toMatch(/Kansas1S531S53$/);
+    expect(by.some(t => /Texas Tech1S530—$/.test(t!))).toBe(true);
+  });
+
   it('says so when there are no championships', async () => {
     stub([]);
     render(<MemoryRouter><JcChampionshipsPage /></MemoryRouter>);

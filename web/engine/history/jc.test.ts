@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { EventsFile, JcSchoolHistoryFile, PastBracket, SummaryFile, Team } from '../shared/types';
-import { isJcNationalTitle, isJcNitTitle, jcSchoolCase, jcSeasonLabel, jcTitleCounts, jcTitleRows, JC_EARLY_SEASONS, mmRoundsFromBracket } from './jc';
+import { isJcNationalTitle, isJcNitTitle, jcConfTitleCounts, jcConfTitleRows, jcSchoolCase, jcSeasonLabel, jcTitleCounts, jcTitleRows, JC_EARLY_SEASONS, mmRoundsFromBracket } from './jc';
 
 const team = (teamId: string, name: string): Team => ({ teamId, name, abbr: teamId, group: 'B12', logoFolder: null, badge: { bg: 'x', fg: 'y' } } as Team);
 const KU = team('KU', 'Kansas');
@@ -55,6 +55,33 @@ describe('titles', () => {
     expect(counts.find(c => c.key === 'TCU')).toMatchObject({ national: [11], runnerUp: [72] });
     expect(counts.find(c => c.key === 'PUR')).toMatchObject({ nit: [79], nitRunnerUp: [72] });
     expect(counts[0].key).toBe('KU');
+  });
+});
+
+describe('conference titles', () => {
+  const conf = (c: string, tournament: string | null, regularSeason: string[], regularSeasonRecords?: (string | null)[]) =>
+    ({ conf: c, tournament, regularSeason, ...(regularSeasonRecords ? { regularSeasonRecords } : {}) });
+  const seasons = [
+    season(60, [], { ...baseJc, confChampions: [conf('B12', 'KU', ['BAY', 'KU'], ['18-2', null]), conf('SEC', 'UK', ['UK'])] }),
+    season(61, [], { ...baseJc, confChampions: [conf('B12', 'KU', ['KU'], ['19-1'])] }),
+    // A season the app has no conference champions for is left out.
+    season(62, [], { ...baseJc }),
+  ];
+
+  it('lists each season\'s conferences, newest first, with co-champions and their records', () => {
+    const rows = jcConfTitleRows(seasons);
+    expect(rows.map(r => r.season)).toEqual([61, 60]);
+    const b12 = rows[1].confs.find(c => c.conf === 'B12')!;
+    expect(b12.regularSeason).toEqual([{ team: 'BAY', record: '18-2' }, { team: 'KU', record: null }]);
+    expect(b12.tournament).toBe('KU');
+    expect(rows[1].confs.find(c => c.conf === 'SEC')!.regularSeason).toEqual([{ team: 'UK', record: null }]);
+  });
+
+  it('counts each school\'s regular-season and tournament titles, most first', () => {
+    const counts = jcConfTitleCounts(jcConfTitleRows(seasons));
+    expect(counts[0]).toEqual({ team: 'KU', rs: [60, 61], tournament: [60, 61] });
+    expect(counts.find(c => c.team === 'BAY')).toEqual({ team: 'BAY', rs: [60], tournament: [] });
+    expect(counts.find(c => c.team === 'UK')).toEqual({ team: 'UK', rs: [60], tournament: [60] });
   });
 });
 
