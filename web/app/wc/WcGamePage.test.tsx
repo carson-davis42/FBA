@@ -51,6 +51,13 @@ describe('WcGamePage', () => {
     expect(batches[0].writes.map(w => w.path)).toEqual(['leagues/fbawc/S79/qualifying.json']);
   });
 
+  it('offers the next game once a group game is saved', async () => {
+    mount(80, wDocs(stages.wStart), 1);
+    fireEvent.click(await screen.findByRole('button', { name: 'Sim to end' }));
+    await waitFor(() => expect(batches).toHaveLength(1));
+    expect((await screen.findByRole('link', { name: /Next game/ })).getAttribute('href')).toBe('/league/fbawc/game/2');
+  });
+
   it('shows the ranking under each country name, live and in the box score', async () => {
     mount(79, qDocs(stages.qStart), 1);
     await screen.findByRole('button', { name: 'Sim to end' });

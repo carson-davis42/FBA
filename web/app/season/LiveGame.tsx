@@ -61,10 +61,12 @@ export interface LiveGameProps {
   onShown?: (shown: number) => void;
   /** Shown in the left column, above the play-by-play. */
   aside?: ReactNode;
+  /** A link shown once the game is saved, e.g. on to the next game. */
+  next?: { to: string; label: string } | null;
 }
 
 /** The live viewer: possessions revealed one at a time, saved once at the final buzzer. */
-export function LiveGame({ state, sim, save, back, exhibition, startDone, onDone, sub, initialShown = 0, onShown, aside }: LiveGameProps) {
+export function LiveGame({ state, sim, save, back, exhibition, startDone, onDone, sub, initialShown = 0, onShown, aside, next }: LiveGameProps) {
   const saving = useSaving();
   const resumed = startDone ? sim.possessions.length : Math.min(initialShown, sim.possessions.length);
   const [shown, setShown] = useState(resumed);
@@ -166,6 +168,7 @@ export function LiveGame({ state, sim, save, back, exhibition, startDone, onDone
         <button className="btn primary" disabled={done} onClick={() => setShown(sim.possessions.length)}>Sim to end</button>
         {!done && save && <span className="muted">This game isn't saved until the final buzzer.</span>}
         {saveState === 'saved' && back && <Link to={back.to} state={RESTORE_SCROLL}>Saved · {back.label}</Link>}
+        {saveState === 'saved' && next && <Link className="btn primary" to={next.to}>{next.label}</Link>}
         {saveState === 'failed' && <button className="btn" disabled={saving} onClick={runSave}>Retry save</button>}
       </div>
       {message && <p className="error">{message}</p>}

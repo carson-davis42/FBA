@@ -99,6 +99,7 @@ function WcGame() {
   const docs = useWcDocs(season);
   const [sim, setSim] = useState<SimGame | null>(null);
   const [message, setMessage] = useState('');
+  const [nextNo, setNextNo] = useState<number | null>(null);
 
   const calendar = docs.calendar;
   const odd = season !== null && season % 2 !== 0;
@@ -165,6 +166,13 @@ function WcGame() {
     if (!r) throw new Error("This isn't the next game any more");
     if (!r.ok) throw new Error(r.problems.join('; '));
     await commitDocs(r.label, wcWrites(r), docs.versions);
+    // The game after this one, from the state just saved: more group games, then the knockout rounds.
+    const after = r.state as QualifyingState & WorldCupState;
+    const up = odd ? nextQualifyingGame(after) : (() => {
+      const g = nextGroupGame(after);
+      return typeof g !== 'string' || !after.worldCup!.knockout.length ? g : nextKnockoutGame(after);
+    })();
+    setNextNo(typeof up === 'string' ? null : up.gameNo);
   };
-  return <LiveGame state={view} sim={sim} save={save} back={back} sub={rankOf} aside={<GameGroupStandings docs={docs} season={season} n={n} />} />;
+  return <LiveGame state={view} sim={sim} save={save} back={back} sub={rankOf} aside={<GameGroupStandings docs={docs} season={season} n={n} />} next={nextNo === null ? null : { to: `/league/fbawc/game/${nextNo}`, label: 'Next game ▸' }} />;
 }
