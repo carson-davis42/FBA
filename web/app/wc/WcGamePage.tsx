@@ -166,10 +166,5 @@ function WcGame() {
     if (!r.ok) throw new Error(r.problems.join('; '));
     await commitDocs(r.label, wcWrites(r), docs.versions);
   };
-  return (
-    <div className="stack">
-      <LiveGame state={view} sim={sim} save={save} back={back} sub={rankOf} />
-      <GameGroupStandings docs={docs} season={season} n={n} />
-    </div>
-  );
+  return <LiveGame state={view} sim={sim} save={save} back={back} sub={rankOf} aside={<GameGroupStandings docs={docs} season={season} n={n} />} />;
 }

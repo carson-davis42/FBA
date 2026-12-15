@@ -59,10 +59,12 @@ export interface LiveGameProps {
   initialShown?: number;
   /** Told how many possessions are showing, so progress can be remembered. */
   onShown?: (shown: number) => void;
+  /** Shown in the left column, above the play-by-play. */
+  aside?: ReactNode;
 }
 
 /** The live viewer: possessions revealed one at a time, saved once at the final buzzer. */
-export function LiveGame({ state, sim, save, back, exhibition, startDone, onDone, sub, initialShown = 0, onShown }: LiveGameProps) {
+export function LiveGame({ state, sim, save, back, exhibition, startDone, onDone, sub, initialShown = 0, onShown, aside }: LiveGameProps) {
   const saving = useSaving();
   const resumed = startDone ? sim.possessions.length : Math.min(initialShown, sim.possessions.length);
   const [shown, setShown] = useState(resumed);
@@ -168,13 +170,16 @@ export function LiveGame({ state, sim, save, back, exhibition, startDone, onDone
       </div>
       {message && <p className="error">{message}</p>}
       <div className="live-grid">
-        <div className="card headed">
-          <div className="card-head"><h3>Play-by-play</h3></div>
-          <ul className="pbp">
-            {sim.possessions.slice(Math.max(0, shown - 15), shown).reverse().map(p => (
-              <li key={p.i} className={[p.clutch ? 'clutch' : '', p.made ? 'score' : ''].filter(Boolean).join(' ') || undefined}>{periodName(p.period)} · {playText(state, sim, p)}</li>
-            ))}
-          </ul>
+        <div className="stack">
+          {aside}
+          <div className="card headed">
+            <div className="card-head"><h3>Play-by-play</h3></div>
+            <ul className="pbp">
+              {sim.possessions.slice(Math.max(0, shown - 15), shown).reverse().map(p => (
+                <li key={p.i} className={[p.clutch ? 'clutch' : '', p.made ? 'score' : ''].filter(Boolean).join(' ') || undefined}>{periodName(p.period)} · {playText(state, sim, p)}</li>
+              ))}
+            </ul>
+          </div>
         </div>
         <div className="card headed stack">
           <div className="card-head"><h3>Win probability</h3></div>
