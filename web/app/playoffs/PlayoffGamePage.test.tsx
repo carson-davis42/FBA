@@ -34,6 +34,17 @@ describe('PlayoffGamePage', () => {
     expect(await screen.findByRole('link', { name: 'Saved · back to the playoffs ▸' })).toBeTruthy();
   });
 
+  it('shows the bracket around the series and offers the next playoff game after saving', async () => {
+    stubApi(seasonDocs(seeded()));
+    renderAt('/league/fba/playoffs/game/1');
+    await screen.findByRole('button', { name: 'Sim to end' });
+    const bracket = screen.getByLabelText('Bracket');
+    expect(bracket.querySelectorAll('.bk-card')).toHaveLength(3);
+    expect(bracket.querySelector('.bk-here')?.getAttribute('aria-label')).toBe('E-R1-1');
+    fireEvent.click(screen.getByRole('button', { name: 'Sim to end' }));
+    expect((await screen.findByRole('link', { name: /Next game/ })).getAttribute('href')).toMatch(/^\/league\/fba\/playoffs\/game\/2$/);
+  });
+
   it('shows a played game as a final', async () => {
     stubApi(seasonDocs(playPlayoffs(seeded(), 5, 1)));
     renderAt('/league/fba/playoffs/game/1');
@@ -58,7 +69,7 @@ describe('PlayoffGamePage', () => {
     const g = state.playoffs!.games.find(x => x.gameInSeries >= 3)!;
     stubApi(seasonDocs(state));
     renderAt(`/league/fba/playoffs/game/${g.gameNo}`);
-    await screen.findByText(/^Final/);
+    await screen.findByText(/^Final:/);
     const recs = [...document.querySelectorAll('.scorebug .rec')].map(e => e.textContent as string);
     const [a, b] = recs.map(r => r.split('-').map(Number));
     // through game k of the series: the two teams have played k games between them, and each record is the other's reversed

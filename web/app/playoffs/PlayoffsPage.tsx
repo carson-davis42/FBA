@@ -15,11 +15,13 @@ import { PageHeader } from '../components/PageHeader';
 import { TeamMark } from '../components/TeamMark';
 import { TeamName } from '../components/TeamName';
 import { teamTheme } from '../components/teamColors';
+import { clearReveal, loadReveal, saveReveal } from '../components/revealProgress';
 import { commitSeason } from '../season/commitSeason';
 import { useSeasonState } from '../season/useSeasonState';
 import { Bracket } from './Bracket';
 import { FinalsMvpCard } from './FinalsMvpCard';
 import { FinishSeasonCard } from './FinishSeasonCard';
+import { PlayoffReveal, playoffSpots } from './PlayoffReveal';
 import '../pages/season.css';
 import './playoffs.css';
 import { PlayerName } from '../components/PlayerName';
@@ -94,6 +96,8 @@ export function PlayoffsPage() {
   const [message, setMessage] = useState('');
   const [open, setOpen] = useState<string | null>(null);
   const [pick, setPick] = useState('PL');
+  // How many first-round spots have been revealed (n < 0: the bracket has been entered). Mirrored in localStorage so a reload resumes.
+  const [revealed, setRevealed] = useState<{ key: string; n: number } | null>(null);
 
   if (!lg) return <p className="error">Playoffs are only for the FBA and D2.</p>;
   if (error) return <p className="error">Couldn't load the season: {error.message}</p>;
@@ -106,6 +110,10 @@ export function PlayoffsPage() {
   const name = (id: string) => teams.get(id)?.name ?? id;
   const abbr = (id: string) => teams.get(id)?.abbr ?? id;
   const pf = state.playoffs;
+  const revealKey = `fba.playoffs.reveal.${lg}.S${state.season}`;
+  const stored = revealed && revealed.key === revealKey ? (revealed.n < 0 ? null : revealed.n) : loadReveal(revealKey);
+  const revealing = !!pf && pf.games.length === 0 && stored !== null;
+  const setReveal = (n: number) => { saveReveal(revealKey, n); setRevealed({ key: revealKey, n }); };
 
   if (!pf) {
     const over = seasonOver(state);
@@ -143,7 +151,7 @@ export function PlayoffsPage() {
             <Link className="btn primary" to={`/league/${lg}/awards`}>Awards step ▸</Link>
           </div>
         )}
-        {over && !pause && !stepProblem && state.awards?.locked && <button className="btn primary" disabled={saving} onClick={lock}>Lock seeds</button>}
+        {over && !pause && !stepProblem && state.awards?.locked && <button className="btn primary" disabled={saving} onClick={() => { saveReveal(revealKey, 0); setRevealed({ key: revealKey, n: 0 }); void lock(); }}>Reveal bracket</button>}
         {message && <p className="error">{message}</p>}
       </section>
     );
@@ -158,6 +166,17 @@ export function PlayoffsPage() {
     return homeWins > awayWins ? `${abbr(home!)} leads ${homeWins}–${awayWins}` : `${abbr(away!)} leads ${awayWins}–${homeWins}`;
   })();
   const openGames = open ? pf.games.filter(g => g.seriesId === open) : [];
+
+  if (revealing) {
+    const rows = new Map(seasonStandings(state).groups.flatMap(g => g.rows.map(r => [r.teamId, r] as const)));
+    const record = (id: string) => { const r = rows.get(id); return r ? `${r.w}-${r.l}` : ''; };
+    return (
+      <section className="stack">
+        {header}
+        <PlayoffReveal lg={lg} pf={pf} teams={teams} season={state.season} record={record} shown={stored!} onNext={() => setReveal(stored! + 1)} onAll={() => setReveal(playoffSpots(lg, pf).length)} onEnter={() => { clearReveal(revealKey); setRevealed({ key: revealKey, n: -1 }); }} />
+      </section>
+    );
+  }
 
   return (
     <section className="stack">

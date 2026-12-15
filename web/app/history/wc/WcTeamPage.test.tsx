@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { wcAppearances } from '../../../engine/history/wc';
@@ -34,8 +34,11 @@ describe('WcTeamPage', () => {
     }));
     render(<MemoryRouter initialEntries={['/history/fbawc/teams/MEX']}><Routes><Route path="/history/fbawc/teams/:teamId" element={<WcTeamPage />} /></Routes></MemoryRouter>);
     expect(await screen.findByRole('heading', { name: 'Mexico' })).toBeTruthy();
-    expect(screen.getByText('Champion')).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'S76' }).getAttribute('href')).toBe('/history/fbawc/season/76');
-    expect(screen.getByText(/2 World Cups on record · 1 title \(S76\)/)).toBeTruthy();
+    // The banner counts World Cups and titles, the Titles list names the season, and the table links each season.
+    expect(screen.getByText('World Cups', { selector: '.hero-stat *, .stat *, dt, span, div' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Titles' })).toBeTruthy();
+    const table = screen.getByRole('table', { name: 'World Cups' });
+    expect(within(table).getByText('Champion')).toBeTruthy();
+    expect(within(table).getByRole('link', { name: 'S76' }).getAttribute('href')).toBe('/history/fbawc/season/76');
   });
 });

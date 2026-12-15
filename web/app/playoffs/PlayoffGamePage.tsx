@@ -6,6 +6,8 @@ import { leagueStepProblem, lineup } from '../../engine/season/moves';
 import { simGame, type SimGame } from '../../engine/season/sim';
 import type { PlayoffsFile } from '../../engine/shared/types';
 import { commitSeason } from '../season/commitSeason';
+import { playoffsNext, type NextLink } from '../season/nextGame';
+import { SeriesSnippet } from './SeriesSnippet';
 import { FinalView } from '../season/GameViews';
 import { LiveGame } from '../season/LiveGame';
 import { useSeasonState } from '../season/useSeasonState';
@@ -31,6 +33,7 @@ function PlayoffGame() {
   const { state, versions, error } = useSeasonState(lg);
   const [sim, setSim] = useState<SimGame | null>(null);
   const [message, setMessage] = useState('');
+  const [nextLink, setNextLink] = useState<NextLink | null>(null);
 
   const stepProblem = state && lg ? leagueStepProblem(state.calendar, lg) : null;
   const isNext = !!state && nextPlayoffGame(state.playoffs)?.gameNo === gameNo && !stepProblem;
@@ -59,6 +62,7 @@ function PlayoffGame() {
           <p className="page-kicker">Playoff game {gameNo} · {roundName(lg, storedSeries, isDivisional(state.playoffs!.seeds))}, game {stored.gameInSeries}</p>
         )}
         <FinalView state={state} r={stored} sub={seriesSub(state.playoffs!, stored.seriesId, stored.gameNo)} />
+        <SeriesSnippet lg={lg} pf={state.playoffs!} teams={state.teams.teams} season={state.season} seriesId={stored.seriesId} />
         <p><Link className="btn" to={`/league/${lg}/playoffs`}>Back to the playoffs ▸</Link></p>
       </div>
     );
@@ -82,11 +86,12 @@ function PlayoffGame() {
     const r = recordPlayoffGame(state, sim);
     if (!r.ok) throw new Error(r.problems.join('; '));
     await commitSeason(r, versions);
+    setNextLink(playoffsNext(r.state, lg));
   };
   return (
     <div className="stack">
       {series && <p className="page-kicker">Playoff game {sim.gameNo} · {roundName(lg, series, isDivisional(pf.seeds))}, game {gameInSeries}</p>}
-      <LiveGame state={state} sim={sim} save={save} sub={seriesId ? seriesSub(pf, seriesId, game ? sim.gameNo : sim.gameNo - 1) : undefined} back={{ to: `/league/${lg}/playoffs`, label: 'back to the playoffs ▸' }} />
+      <LiveGame state={state} sim={sim} save={save} sub={seriesId ? seriesSub(pf, seriesId, game ? sim.gameNo : sim.gameNo - 1) : undefined} next={nextLink} aside={seriesId ? <SeriesSnippet lg={lg} pf={pf} teams={state.teams.teams} season={state.season} seriesId={seriesId} /> : undefined} back={{ to: `/league/${lg}/playoffs`, label: 'back to the playoffs ▸' }} />
     </div>
   );
 }

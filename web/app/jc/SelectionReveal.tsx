@@ -2,7 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { BracketView } from './BracketView';
 import type { Projection } from '../../engine/jc/bracketology';
 import { revealPlan } from '../../engine/jc/reveal';
-import type { JcPostseasonFile } from '../../engine/shared/types';
+import type { Bracket, JcPostseasonFile, Team } from '../../engine/shared/types';
+import { RevealCard } from '../components/RevealStage';
 
 type Field = NonNullable<JcPostseasonFile['field']>;
 const SPEED_MS = 900;
@@ -11,10 +12,17 @@ const SPEED_MS = 900;
  * The field shown the way Selection Sunday shows it: region by region and seed by seed, then the bubble lists, then the NIT.
  * `count` is how many steps are shown; `onCount` stores progress and `onDone` runs when the last step is shown.
  */
-export function SelectionReveal({ field, p, teamCell, count, onCount }: {
+export function SelectionReveal({ field, p, teamCell, count, onCount, nit = null, teams = [], season = 0, describe }: {
   field: Field; p: Projection; teamCell: (id: string) => ReactNode; count: number; onCount: (n: number) => void;
+  /** The NIT bracket, filled in a spot at a time after March Madness. */
+  nit?: Bracket | null;
+  /** The college teams, for the spotlight card. */
+  teams?: Team[];
+  /** How a team got in (its conference and whether it won it), for the spotlight card. */
+  describe?: (id: string) => string;
+  season?: number;
 }) {
-  const plan = revealPlan(field);
+  const plan = revealPlan(field, nit);
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
     if (!playing) return;
@@ -39,6 +47,16 @@ export function SelectionReveal({ field, p, teamCell, count, onCount }: {
     ...p.mm,
     games: p.mm.games.map(g => ({ ...g, home: known(g.home) ? g.home : null, away: known(g.away) ? g.away : null })),
   };
+  // The NIT bracket with every team not yet revealed left open, shown region by region after March Madness.
+  const [nitPicked, setNitPicked] = useState<number | null>(null);
+  const lastId = last && last.kind !== 'bubble' ? last.id : null;
+  const nitView = nitPicked ?? (last && last.kind === 'nit' ? (nit?.games.find(g => g.home === lastId || g.away === lastId)?.region ?? 0) : 0);
+  const maskedNit = nit ? { ...nit, games: nit.games.map(g => ({ ...g, home: g.home && revealedNit.has(g.home) ? g.home : null, away: g.away && revealedNit.has(g.away) ? g.away : null })) } : null;
+  // The spotlight: the team just revealed, its seed and how it got in.
+  const spotTeam = lastId ? teams.find(t => t.teamId === lastId) : undefined;
+  const spotSeed = !last || !spotTeam ? '' : last.kind === 'spot'
+    ? `${p.seeds[lastId!] ?? ''}`
+    : `${nit?.games.map(g => (g.home === lastId ? g.homeSeed : g.away === lastId ? g.awaySeed : null)).find(x => x !== null && x !== undefined) ?? ''}`;
   const current = (id: string): string => (last && last.kind === 'nit' && last.id === id ? 'jc-reveal-now' : '');
   const groups: [string, Projection['power']][] = [['Power conferences', p.power], ['Other conferences', p.other]];
 
@@ -46,12 +64,18 @@ export function SelectionReveal({ field, p, teamCell, count, onCount }: {
     <section aria-label="Selection Sunday">
       <div className="jc-actions jc-reveal-controls">
         <button className="btn primary" disabled={count >= plan.length} onClick={() => { setPlaying(false); setPicked(null); onCount(count + 1); }}>
-          {count === 0 ? 'Start the reveal' : 'Next spot'}
+          {count === 0 ? 'Reveal bracket' : 'Next spot'}
         </button>
         <button className="btn" disabled={count >= plan.length} onClick={() => { setPicked(null); setPlaying(v => !v); }}>{playing ? 'Pause' : 'Play'}</button>
         <button className="btn" onClick={() => { setPlaying(false); onCount(plan.length); }}>Skip to the end</button>
         <span className="muted">{count} of {plan.length}</span>
       </div>
+      {spotTeam && last && (
+        <div className="reveal-spotlight" role="status" aria-live="polite">
+          <RevealCard team={spotTeam} season={season} league="fbajc" animateKey={count} seed={spotSeed}
+            how={`${last.kind === 'spot' ? 'March Madness' : 'NIT'}${last.kind === 'spot' ? ` · Region ${last.region + 1}` : ''} · ${describe && lastId ? describe(lastId) : ''}`} />
+        </div>
+      )}
       <p className="muted">The field is set. Reveal it spot by spot, region by region, then the bubble and the NIT.</p>
       <h2>March Madness field</h2>
       <div className="jc-tabs">
@@ -88,7 +112,18 @@ export function SelectionReveal({ field, p, teamCell, count, onCount }: {
           </div>
         </>
       )}
-      {revealedNit.size > 0 && (
+      {revealedNit.size > 0 && maskedNit && (
+        <>
+          <h2>NIT bracket</h2>
+          <div className="jc-tabs">
+            {[0, 1, 2, 3].map(r => <button key={r} type="button" className="btn" aria-pressed={nitView === r} onClick={() => setNitPicked(r)}>Region {r + 1}</button>)}
+            <button type="button" className="btn" aria-pressed={nitView === -1} onClick={() => setNitPicked(-1)}>Final Four</button>
+          </div>
+          <BracketView bracket={maskedNit} teamCell={teamCell} empty={'—'}
+            filter={g => (nitView === -1 ? g.round >= 4 : g.region === nitView && g.round < 4)} />
+        </>
+      )}
+      {revealedNit.size > 0 && !maskedNit && (
         <>
           <h2>NIT field</h2>
           <div className="card jc-field">

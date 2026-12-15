@@ -1,15 +1,27 @@
 import type { SummaryFile, Team } from '../shared/types';
 
-export interface WcTitleRow { season: number; host: string | null; champion: string; championId?: string; runnerUp: string | null; runnerUpId?: string; mvp: string | null; mvpName: string | null }
+export interface WcTitleRow { season: number; host: string | null; champion: string; championId?: string; runnerUp: string | null; runnerUpId?: string; score: string | null; mvp: string | null; mvpName: string | null }
 const TITLE = 'World Cup Champion';
 
 export function wcTitleRows(seasons: SummaryFile[]): WcTitleRow[] {
   const rows: WcTitleRow[] = [];
   for (const s of seasons) {
     const c = s.champions.find(x => x.title === TITLE);
-    if (c) rows.push({ season: s.season, host: s.host, champion: c.champion, championId: c.teamId, runnerUp: c.runnerUp, runnerUpId: c.runnerUpId, mvp: c.finalsMvp ?? null, mvpName: c.mvpName ?? null });
+    if (c) rows.push({ season: s.season, host: s.host, champion: c.champion, championId: c.teamId, runnerUp: c.runnerUp, runnerUpId: c.runnerUpId, score: c.score ?? finalScore(s), mvp: c.finalsMvp ?? null, mvpName: c.mvpName ?? null });
   }
   return rows.sort((a, b) => b.season - a.season);
+}
+
+/** The final's score: the one stored with the champion, else the final in the transcribed bracket: its game score, or for a final played as a series (such as best of 3) the series score, winner first. */
+function finalScore(s: SummaryFile): string | null {
+  const b = s.pastBracket;
+  const f = b?.series.find(x => x.round === b.rounds);
+  if (!f) return null;
+  if (f.score) return f.score;
+  if (!f.winner) return null;
+  const won = f.winner === 'home' ? f.homeWins : f.awayWins;
+  const lost = f.winner === 'home' ? f.awayWins : f.homeWins;
+  return won + lost > 0 ? `${won}–${lost}` : null;
 }
 
 export function titlesByCountry(rows: WcTitleRow[]): { country: string; teamId?: string; titles: number; seasons: number[] }[] {

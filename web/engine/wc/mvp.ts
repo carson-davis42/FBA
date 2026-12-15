@@ -6,7 +6,7 @@ export const MVP_MIN_GAMES = 3;
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
-/** Every player with at least 3 tournament games, best points per game first. */
+/** Every player with at least 3 tournament games, best points per game first. Once there is a champion, only its players: the MVP must come from the World Cup champions. */
 export function tournamentMvpCandidates(wc: WorldCupFile, names: MvpNames): MvpCandidate[] {
   const totals = new Map<string, { teamId: string; gp: number; pts: number }>();
   const games = [...wc.groupGames, ...wc.knockout.flatMap(k => (k.game ? [k.game] : []))];
@@ -23,6 +23,7 @@ export function tournamentMvpCandidates(wc: WorldCupFile, names: MvpNames): MvpC
   const rows: { c: MvpCandidate; pts: number }[] = [];
   for (const [key, t] of totals) {
     if (t.gp < MVP_MIN_GAMES) continue;
+    if (wc.champion && t.teamId !== wc.champion) continue;
     const generated = key.includes(':');
     const name = generated ? `${names.team(t.teamId)} ${key.split(':')[1]} (Generated)` : names.player(key);
     rows.push({ c: { key, name, teamId: t.teamId, generated, gp: t.gp, ppg: round1(t.pts / t.gp) }, pts: t.pts });

@@ -27,7 +27,7 @@ export function KnockoutTab({ wc, byId, season, state, players, summary, blocked
   players: PlayersFile | null;
   summary: SummaryFile | null;
   blocked: boolean;
-  run: (build: () => WcOkOrWrites | WcFail) => Promise<void>;
+  run: (build: () => WcOkOrWrites | WcFail) => Promise<boolean>;
 }) {
   if (wc.knockout.length === 0) return <p className="muted">The knockout starts when the groups finish.</p>;
 

@@ -31,10 +31,22 @@ describe('tournamentMvpCandidates', () => {
     expect(tournamentMvpCandidates(wcOf([game(1, 'ITA', 'GER', [line('p00001', 5)], [])]), names)).toEqual([]);
   });
 
+  it('once there is a champion, only its players can be the MVP', () => {
+    const games = [
+      game(1, 'ITA', 'GER', [line('p00001', 20)], [line('p00002', 30)]),
+      game(2, 'GER', 'ITA', [line('p00002', 30)], [line('p00001', 21)]),
+      game(3, 'ITA', 'GER', [line('p00001', 22)], [line('p00002', 30)]),
+    ];
+    expect(tournamentMvpCandidates(wcOf(games), names).map(x => x.key)).toEqual(['p00002', 'p00001']);
+    const decided = { ...wcOf(games), champion: 'ITA' } as WorldCupFile;
+    expect(tournamentMvpCandidates(decided, names).map(x => x.key)).toEqual(['p00001']);
+  });
+
   it('works on a real run', () => {
     const { w } = runFullWorldCup(79);
     const c = tournamentMvpCandidates(w.worldCup!, { player: id => id, team: id => id });
-    expect(c.length).toBeGreaterThan(50);
+    expect(c.length).toBeGreaterThan(0);
+    expect(new Set(c.map(x => x.teamId))).toEqual(new Set([w.worldCup!.champion]));
     for (let i = 1; i < c.length; i++) expect(c[i - 1].ppg).toBeGreaterThanOrEqual(c[i].ppg);
   });
 });

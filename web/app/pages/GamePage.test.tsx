@@ -29,6 +29,26 @@ describe('GamePage', () => {
     expect(await screen.findByText(/^Final($| \()/)).toBeTruthy();
   });
 
+  it('offers the next game after saving, and sends you back to the league when a pause comes next', async () => {
+    const log = stubApi(seasonDocs(fbaSeasonState()));
+    renderAt('/league/fba/game/1');
+    fireEvent.click(await screen.findByRole('button', { name: 'Sim to end' }));
+    await waitFor(() => expect(log.batches).toHaveLength(1));
+    expect((await screen.findByRole('link', { name: /Next game/ })).getAttribute('href')).toBe('/league/fba/game/2');
+    cleanup();
+    // One game before the first pause (a ratings adjustment): the last game before it leads back to the league page.
+    const s = fbaSeasonState();
+    const pause = s.schedule!.pauses.find(p => p.afterGame > 1)!;
+    const r = recordGames(s, simNextGames(s, pause.afterGame - 1, mulberry32(4)).games);
+    if (!r.ok) throw new Error(r.problems.join('; '));
+    stubApi(seasonDocs(r.state));
+    renderAt(`/league/fba/game/${pause.afterGame}`);
+    fireEvent.click(await screen.findByRole('button', { name: 'Sim to end' }));
+    const back = await screen.findByRole('link', { name: /Back to the league/ });
+    expect(back.getAttribute('href')).toBe('/league/fba/scores');
+    expect(await screen.findByText(/has to be done before the next game/)).toBeTruthy();
+  });
+
   it('shows a box score for a played game', async () => {
     const s = fbaSeasonState();
     const r = recordGames(s, simNextGames(s, 1, mulberry32(4)).games);

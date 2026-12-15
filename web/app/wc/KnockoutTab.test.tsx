@@ -23,7 +23,10 @@ function handBuilt(): { wc: WorldCupFile; generatedKey: string } {
   const base = full.w.worldCup!;
   const strip = (g: GameResult): GameResult => ({ ...g, box: { home: [], away: [] } });
   const groupGames = base.groupGames.map(strip);
-  const generatedKey = `${groupGames[0].home}:PG`;
+  // The MVP must come from the champion, so the three games all have the champion at home.
+  const champ = base.champion!;
+  for (let i = 0; i < 3; i++) groupGames[i] = { ...groupGames[i], home: champ, away: groupGames[i].away === champ ? groupGames[i].home : groupGames[i].away };
+  const generatedKey = `${champ}:PG`;
   for (let i = 0; i < 3; i++) groupGames[i] = { ...groupGames[i], box: { home: [line('p00001', 20), line(generatedKey, 12)], away: i < 2 ? [line('p00002', 30)] : [] } };
   return { wc: { ...base, groupGames, knockout: base.knockout.map(k => (k.game ? { ...k, game: strip(k.game) } : k)) }, generatedKey };
 }

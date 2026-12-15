@@ -66,17 +66,19 @@ describe('PostseasonPage', () => {
     const withField = setFields(afterConf);
     if (!withField.ok) throw new Error('x');
     mount(withField.state, '/league/fbajc/postseason?tab=field', { reveal: false });
-    expect(await screen.findByRole('button', { name: 'Start the reveal' })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Reveal bracket' })).toBeTruthy();
     // An empty bracket: Region 1's Round of 64 has its eight games, every team a dash, and the swap controls are not there.
     fireEvent.click(screen.getByRole('button', { name: 'Region 1' }));
     const teams = () => [...document.querySelectorAll('.jc-tree .jc-bround')[0].querySelectorAll('.jc-bteam')].map(t => t.textContent);
     expect(teams()).toHaveLength(16);
     expect(teams().every(t => t === '—')).toBe(true);
     expect(screen.queryByRole('button', { name: 'Swap' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Start the reveal' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Reveal bracket' }));
     // The first spot (the 1 seed of Region 1) is named; the rest are still open.
     expect(teams()[0]).toMatch(/[A-Z]/);
     expect(teams().slice(1).filter(t => t !== '—').length).toBe(0);
+    // A spotlight card names the team, its seed and how it got in.
+    expect(document.querySelector('.reveal-card')?.textContent).toMatch(/March Madness · Region 1 · .+ (champion|at-large)/);
     // The other tabs wait for it.
     fireEvent.click(screen.getByRole('tab', { name: 'NIT' }));
     expect(screen.getByText('Reveal the field on the Field tab first.')).toBeTruthy();
@@ -84,6 +86,18 @@ describe('PostseasonPage', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Skip to the end' }));
     expect(await screen.findByRole('button', { name: 'Swap' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'First Four Out' })).toBeTruthy();
+  });
+
+  it('fills the NIT bracket a spot at a time after March Madness and the bubble lists', async () => {
+    const withField = setFields(afterConf);
+    if (!withField.ok) throw new Error('x');
+    // 64 spots, 3 bubble lists, then 4 NIT teams.
+    setRevealCount(withField.state, 71);
+    const { container } = mount(withField.state, '/league/fbajc/postseason?tab=field', { reveal: false });
+    expect(await screen.findByRole('heading', { name: 'NIT bracket' })).toBeTruthy();
+    expect(document.querySelector('.reveal-card')?.textContent).toContain('NIT');
+    const nitTeams = [...container.querySelectorAll('[aria-label="NIT bracket"] .jc-bround')[0].querySelectorAll('.jc-bteam')].map(t => t.textContent);
+    expect(nitTeams.filter(t => t !== '—')).toHaveLength(4);
   });
 
   it('shows a play-in spot as both teams in the reveal bracket, like the real bracket', async () => {
