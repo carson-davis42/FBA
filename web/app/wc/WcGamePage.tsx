@@ -13,6 +13,7 @@ import { groupTable, nextGroupGame, nextKnockoutGame, recordGroupGame, recordKno
 import { useDoc } from '../api';
 import { ClinchLegend, RankCell } from '../components/Clinch';
 import { PageHeader } from '../components/PageHeader';
+import { GameBracketSnippet } from './GameBracketSnippet';
 import { TeamName } from '../components/TeamName';
 import { commitDocs } from '../roster/commit';
 import { FinalView } from '../season/GameViews';
@@ -86,6 +87,19 @@ function GameGroupStandings({ docs, season, n }: { docs: WcDocs; season: number;
   );
 }
 
+/** What sits beside the play-by-play: the group table for a group game, the bracket around the game for a knockout game. */
+function GameAside({ docs, season, n }: { docs: WcDocs; season: number; n: number }) {
+  const wc = docs.worldCup;
+  if (season % 2 !== 0 || !wc) return null;
+  if (wc.schedule.some(s => s.gameNo === n)) return <GameGroupStandings docs={docs} season={season} n={n} />;
+  let slotId = wc.knockout.find(k => k.game?.gameNo === n)?.id ?? null;
+  if (!slotId && docs.calendar && docs.rosters) {
+    const next = nextKnockoutGame({ calendar: docs.calendar, rosters: docs.rosters, worldCup: wc });
+    if (typeof next !== 'string' && next.gameNo === n) slotId = wc.knockout[next.slotIndex].id;
+  }
+  return slotId ? <GameBracketSnippet wc={wc} teams={docs.teams!.teams} season={season} slotId={slotId} /> : null;
+}
+
 export function WcGamePage() {
   const { gameNo = '' } = useParams();
   return <WcGame key={gameNo} />;
@@ -156,7 +170,7 @@ function WcGame() {
       <div className="stack">
         <p className="page-kicker">{found.label}</p>
         <FinalView state={view} r={found.result} sub={rankOf} />
-        <GameGroupStandings docs={docs} season={season} n={n} />
+        <GameAside docs={docs} season={season} n={n} />
         <p><Link className="btn" to={back.to}>{back.label.replace('back', 'Back')}</Link></p>
       </div>
     );
@@ -184,5 +198,5 @@ function WcGame() {
     })();
     setNextNo(typeof up === 'string' ? null : up.gameNo);
   };
-  return <LiveGame state={view} sim={sim} save={save} back={back} sub={rankOf} aside={<GameGroupStandings docs={docs} season={season} n={n} />} next={nextNo === null ? null : { to: `/league/fbawc/game/${nextNo}`, label: 'Next game ▸' }} />;
+  return <LiveGame state={view} sim={sim} save={save} back={back} sub={rankOf} aside={<GameAside docs={docs} season={season} n={n} />} next={nextNo === null ? null : { to: `/league/fbawc/game/${nextNo}`, label: 'Next game ▸' }} />;
 }
