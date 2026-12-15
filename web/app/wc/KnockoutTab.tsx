@@ -4,6 +4,7 @@ import type { WorldCupState } from '../../engine/wc/worldcup';
 import { TeamName } from '../components/TeamName';
 import { MvpCard } from './MvpCard';
 import { RoundColumns } from '../components/RoundColumns';
+import { BracketReveal } from './BracketReveal';
 import type { WcFail, WcOkOrWrites } from './useWcRun';
 
 const ROUNDS: { id: KnockoutRound; label: string }[] = [
@@ -14,7 +15,9 @@ const ROUNDS: { id: KnockoutRound; label: string }[] = [
   { id: 'F', label: 'Final' },
 ];
 
-export function KnockoutTab({ wc, byId, season, state, players, summary, blocked, run, next = null }: {
+export function KnockoutTab({ wc, byId, season, state, players, summary, blocked, run, next = null, reveal = null }: {
+  /** While the bracket is being revealed: how many spots are shown, and the moves that advance it. */
+  reveal?: { shown: number; onNext: () => void; onAll: () => void; onEnter: () => void } | null;
   /** The knockout game that is up next, for its Watch link. */
   next?: { slotId: string; gameNo: number } | null;
   wc: WorldCupFile;
@@ -27,6 +30,8 @@ export function KnockoutTab({ wc, byId, season, state, players, summary, blocked
   run: (build: () => WcOkOrWrites | WcFail) => Promise<void>;
 }) {
   if (wc.knockout.length === 0) return <p className="muted">The knockout starts when the groups finish.</p>;
+
+  if (reveal) return <BracketReveal wc={wc} byId={byId} season={season} shown={reveal.shown} onNext={reveal.onNext} onAll={reveal.onAll} onEnter={reveal.onEnter} />;
 
   const side = (g: KnockoutGame, which: 'home' | 'away') => {
     const id = g[which];

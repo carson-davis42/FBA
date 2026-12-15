@@ -50,7 +50,7 @@ function mount(docs: Record<string, unknown>, url = '/league/fbawc/worldcup') {
   return render(<MemoryRouter initialEntries={[url]}><WorldCupPage /></MemoryRouter>);
 }
 
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); localStorage.clear(); });
 
 describe('WorldCupPage', () => {
   it('Start posts one batch writing rosters and worldcup with null base versions', async () => {
@@ -96,13 +96,38 @@ describe('WorldCupPage', () => {
     expect(batches[0].writes.map(x => x.path)).toEqual(['leagues/fbawc/S80/worldcup.json']);
   });
 
-  it('Finish groups is enabled only at 192 games', async () => {
+  it('Reveal bracket is enabled only at 192 games', async () => {
     const { unmount } = mount(docsFor(wcWith(191)));
-    const f = (await screen.findByRole('button', { name: /Finish groups/ })) as HTMLButtonElement;
+    const f = (await screen.findByRole('button', { name: /Reveal bracket/ })) as HTMLButtonElement;
     expect(f.disabled).toBe(true);
     unmount();
     mount(docsFor(wcWith(192)));
-    await waitFor(() => expect(((screen.getByRole('button', { name: /Finish groups/ })) as HTMLButtonElement).disabled).toBe(false));
+    await waitFor(() => expect(((screen.getByRole('button', { name: /Reveal bracket/ })) as HTMLButtonElement).disabled).toBe(false));
+  });
+
+  it('Reveal bracket finishes the groups in one save and remembers the reveal has begun', async () => {
+    mount(docsFor(wcWith(192)));
+    fireEvent.click(await screen.findByRole('button', { name: /Reveal bracket/ }));
+    await waitFor(() => expect(batches.length).toBe(1));
+    expect(batches[0].writes.map(x => x.path)).toEqual(['leagues/fbawc/S80/worldcup.json']);
+    expect(localStorage.getItem('fba.wc.reveal.S80')).toBe('0');
+  });
+
+  it('a reveal under way shows the empty bracket, fills a spot per click, and enters the full bracket at the end', async () => {
+    localStorage.setItem('fba.wc.reveal.S80', '2');
+    const { container } = mount(docsFor({ ...full.w.worldCup!, champion: null, runnerUp: null }), '/league/fbawc/worldcup?tab=knockout');
+    expect(await screen.findByText('2 of 32 spots revealed')).toBeTruthy();
+    expect(container.querySelectorAll('.reveal-slot.filled').length).toBe(2);
+    expect(screen.queryByRole('link', { name: /Watch next/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Reveal next spot' }));
+    expect(await screen.findByText('3 of 32 spots revealed')).toBeTruthy();
+    expect(localStorage.getItem('fba.wc.reveal.S80')).toBe('3');
+    expect(container.querySelector('.reveal-card')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Reveal all' }));
+    expect(container.querySelectorAll('.reveal-slot.filled').length).toBe(32);
+    fireEvent.click(screen.getByRole('button', { name: 'Enter the bracket' }));
+    await waitFor(() => expect(container.querySelector('.wc-bracket')).toBeTruthy());
+    expect(localStorage.getItem('fba.wc.reveal.S80')).toBeNull();
   });
 
   it('?tab=teams lists the 64 teams by rating, linked to their pages', async () => {
