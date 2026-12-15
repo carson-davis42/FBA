@@ -1,0 +1,15 @@
+.tribute { display: flex; flex-direction: column; align-items: center; gap: var(--s3); text-align: center; }
+.tribute-kicker { margin: 0; font: 700 var(--fs-sm)/1 var(--font-head); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted, #666); }
+.tribute-card { min-height: 200px; width: min(560px, 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s2); padding: var(--s4); border-radius: 14px; background: var(--surface-2, #f2f3f5); animation: tribute-in 0.45s ease-out both; }
+.tribute-name { font: 800 clamp(32px, 6vw, 52px)/1.05 var(--font-head); text-transform: uppercase; }
+.tribute-title { font: 800 clamp(24px, 4.5vw, 38px)/1.1 var(--font-head); text-transform: uppercase; display: inline-flex; align-items: center; gap: var(--s2); }
+.tribute-lines { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: var(--fs-md); }
+.tribute-honours .tribute-lines li, .tribute-close .tribute-lines li { font-weight: 600; }
+.tribute-hof { background: linear-gradient(135deg, #f3d77a, #d9ae3c); color: #2a1c05; }
+.tribute-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.tribute-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(128, 128, 128, 0.35); }
+.tribute-dots i.on { background: currentColor; }
+.tribute-controls { display: flex; gap: var(--s2); flex-wrap: wrap; justify-content: center; }
+.tribute.gold .tribute-card { background: linear-gradient(135deg, #3a2a06, #6b4d0c); color: #fbe9a8; box-shadow: 0 0 22px rgba(230, 184, 60, 0.55); }
+@keyframes tribute-in { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tribute-card { animation: none; } }

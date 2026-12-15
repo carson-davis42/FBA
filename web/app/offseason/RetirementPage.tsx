@@ -10,6 +10,7 @@ import { commitDocs, newBatchId } from '../roster/commit';
 import { useRosterState } from '../roster/useRosterState';
 import './offseason.css';
 import { PlayerName } from '../components/PlayerName';
+import { RetirementTribute } from './RetirementTribute';
 import { teamAbbr } from '../../engine/shared/teamAbbr';
 
 const MIN_QUERY = 3;
@@ -25,6 +26,7 @@ export function RetirementPage() {
   const [early, setEarly] = useState<string[]>([]);
   const [query, setQuery] = useState('');
   const [actionError, setActionError] = useState('');
+  const [honoring, setHonoring] = useState(false);
   const pool = useMemo(() => (state ? retirementPool(state) : []), [state]);
 
   const err = error ?? calendar.error;
@@ -115,7 +117,9 @@ export function RetirementPage() {
           </div>
         )}
       </div>
+      {honoring && <RetirementTribute retirees={[...auto, ...earlyRows]} place={place} players={state.players} onClose={() => setHonoring(false)} />}
       <div className="card toolbar">
+        <button className="btn" disabled={total === 0 || honoring} onClick={() => setHonoring(true)}>Honor the careers</button>
         <button className="btn primary" disabled={saving || Boolean(problem)} onClick={retire}>Retire {total} {total === 1 ? 'player' : 'players'}</button>
         {problem && <span className="muted">{problem}</span>}
       </div>
