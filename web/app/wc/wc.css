@@ -53,12 +53,23 @@ tr.wc-cut td { border-bottom: 2px dashed var(--muted); }
 @keyframes reveal-slot-in { from { transform: scale(0.6); opacity: 0; filter: brightness(2.5); } to { transform: none; opacity: 1; filter: none; } }
 @media (prefers-reduced-motion: reduce) { .reveal-card, .reveal-slot.latest { animation: none; } }
 
-/* The bracket snippet on a knockout game's page. */
-.wc-snippet h3 { margin: 0 0 var(--s2); }
-.wc-snip-grid { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); align-items: center; }
-.wc-snip-pair { display: grid; gap: var(--s3); }
-.wc-snip-link { align-self: stretch; margin: 25% 0; border: 2px solid var(--border); border-left: 0; border-radius: 0 8px 8px 0; position: relative; }
-.wc-snip-link::after { content: ''; position: absolute; left: 100%; top: 50%; width: 14px; border-top: 2px solid var(--border); }
-.wc-snip-match { width: 100%; }
-.wc-snip-round { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted, #666); }
-.wc-snip-here { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+/* The bracket snippet on a knockout game's page, after a broadcast bracket graphic. */
+.wc-snippet { --bk-blue: #1f6fb5; --bk-deep: #0f3d6b; padding: var(--s3); border-radius: 12px; background: linear-gradient(160deg, #1a5f9e, var(--bk-deep)); color: #fff; }
+.bk-grid { display: grid; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); align-items: center; }
+.bk-pair { display: grid; gap: var(--s3); }
+.bk-card { border: 2px solid #fff; background: var(--bk-blue); color: #fff; }
+.bk-card.bk-here { box-shadow: 0 0 0 3px #e6b83c; }
+.bk-head { padding: 2px 8px; background: #fff; color: #222; text-align: center; font: 800 var(--fs-xs)/1.6 var(--font-head); letter-spacing: 0.08em; text-transform: uppercase; }
+.bk-row { --team: #444; --team-ink: #fff; display: flex; align-items: center; gap: 8px; min-height: 30px; padding-right: 0; background: #fff; color: #111; border-top: 1px solid #d5d9de; }
+.bk-seed { align-self: stretch; display: grid; place-items: center; min-width: 30px; padding: 0 4px; background: var(--team); color: var(--team-ink); font: 800 var(--fs-sm)/1 var(--font-head); }
+.bk-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 var(--fs-md)/1 var(--font-head); text-transform: uppercase; }
+.bk-score { align-self: stretch; display: grid; place-items: center; min-width: 38px; background: #f1f3f5; font: 800 var(--fs-md)/1 var(--font-head); }
+.bk-score.won { background: #c8202f; color: #fff; }
+.bk-empty { padding: 0 8px; min-height: 30px; }
+.bk-wait { font-size: var(--fs-xs); font-weight: 600; color: #667; }
+.bk-foot { padding: 2px 8px; text-align: center; font: 800 var(--fs-xs)/1.6 var(--font-head); letter-spacing: 0.06em; text-transform: uppercase; }
+.bk-foot a { color: #fff; text-decoration: underline; }
+.bk-join { position: relative; align-self: stretch; margin: 12% 0; border: 2px solid #fff; border-left: 0; }
+.bk-join::after { content: ''; position: absolute; left: 100%; top: 50%; width: 16px; border-top: 2px solid #fff; }
+.bk-join i { position: absolute; left: 100%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2px solid #fff; border-radius: 50%; background: var(--bk-blue); z-index: 1; }
+.bk-target .bk-card { margin-left: 10px; }
