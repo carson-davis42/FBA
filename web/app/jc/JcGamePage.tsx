@@ -13,7 +13,7 @@ import type { Bracket, BracketGame, GameResult } from '../../engine/shared/types
 import { PageHeader } from '../components/PageHeader';
 import { commitDocs } from '../roster/commit';
 import { jcNext, type NextLink } from '../season/nextGame';
-import { BracketSnippet, TournamentSnippet } from './BracketSnippet';
+import { BracketSnippet, TournamentSnippet, teamInfo } from './BracketSnippet';
 import { tournamentRounds } from './TournamentCard';
 import { FinalView } from '../season/GameViews';
 import { LiveGame } from '../season/LiveGame';
@@ -127,7 +127,7 @@ function JcGame() {
     const target = found?.bracket && found.game ? { b: found.bracket, id: found.game.id }
       : confBracket && nextConf && typeof nextConf !== 'string' ? { b: confBracket, id: nextConf.gameId }
       : upcoming && seedBracket ? { b: seedBracket, id: upcoming.id } : null;
-    if (target) return <BracketSnippet bracket={target.b} gameId={target.id} teams={state.teams.teams} season={state.season} />;
+    if (target) return <BracketSnippet bracket={target.b} gameId={target.id} teams={state.teams.teams} season={state.season} info={teamInfo(state)} />;
     const sg = regular ? state.schedule?.days.flatMap(d => d.games).find(g => g.gameNo === n) : undefined;
     const field = sg?.tournament ? state.schedule?.tournaments.find(f => f.id === sg.tournament) : undefined;
     return field ? <TournamentSnippet state={state} fieldId={field.id} gameNo={n} rounds={tournamentRounds(field, state)} /> : null;

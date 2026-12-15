@@ -5,7 +5,7 @@ import { teamTheme, teamVars } from './teamColors';
 import './broadcastBracket.css';
 
 /** One side of a match: the team (or, before it is known, what feeds the slot), its seed tag and its score. */
-export interface BkSide { teamId: string | null; seed?: string; score?: number | string | null; won?: boolean; wait?: string }
+export interface BkSide { teamId: string | null; seed?: string; /** Poll rank and season record, where a league has them. */ rank?: number; record?: string; score?: number | string | null; won?: boolean; wait?: string }
 /** One match of the snippet: a status strip on top, two sides, and a footer naming the round. */
 export interface BkCard { id: string; head: string; sides: [BkSide, BkSide]; foot: string; here?: boolean; link?: { label: string; to: string } }
 
@@ -17,14 +17,17 @@ export const feederText = (home: string | null, away: string | null, abbr: (id: 
  * A small bracket laid out like a broadcast graphic: the match (or the two matches) that feed a slot on the left, joined by a line with a
  * circle to the slot their winners meet in on the right. Used on the game pages of every league.
  */
-export function BroadcastBracket({ pair, target, teams, season, league, label = 'Bracket' }: { pair: BkCard[]; target: BkCard; teams: Map<string, Team>; season: number; league: LeagueId; label?: string }) {
+export function BroadcastBracket({ pair, target, more = [], teams, season, league, label = 'Bracket' }: {
+  pair: BkCard[]; target: BkCard; /** Further groups drawn under the first, so four games lead into two. */ more?: { pair: BkCard[]; target: BkCard }[];
+  teams: Map<string, Team>; season: number; league: LeagueId; label?: string;
+}) {
   const row = (s: BkSide, key: string) => {
     const team = s.teamId ? teams.get(s.teamId) : undefined;
     return team ? (
       <div key={key} className="bk-row" style={teamVars(teamTheme(team, league, season))}>
-        <span className="bk-seed">{s.seed ?? ''}</span>
-        <TeamMark team={team} season={season} size={20} decorative />
-        <span className="bk-name">{team.name}</span>
+        {s.seed && <span className="bk-seed">{s.seed}</span>}
+        <span className="bk-logo"><TeamMark team={team} season={season} size={24} decorative /></span>
+        <span className="bk-name">{s.rank !== undefined && <small className="bk-rank">{s.rank}</small>}{team.name}{s.record && <small className="bk-record">{s.record}</small>}</span>
         {s.score !== null && s.score !== undefined && <span className={`bk-score${s.won ? ' won' : ''}`}>{s.score}</span>}
       </div>
     ) : (
@@ -44,11 +47,13 @@ export function BroadcastBracket({ pair, target, teams, season, league, label = 
   );
   return (
     <section className="wc-snippet" aria-label={label}>
-      <div className="bk-grid">
-        <div className="bk-pair">{pair.map(card)}</div>
-        <div className="bk-join" aria-hidden="true"><i /></div>
-        <div className="bk-target">{card(target)}</div>
-      </div>
+      {[{ pair, target }, ...more].map(g => (
+        <div className="bk-grid" key={g.target.id}>
+          <div className="bk-pair">{g.pair.map(card)}</div>
+          <div className="bk-join" aria-hidden="true"><i /></div>
+          <div className="bk-target">{card(g.target)}</div>
+        </div>
+      ))}
     </section>
   );
 }

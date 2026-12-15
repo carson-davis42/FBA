@@ -7,6 +7,7 @@ import { playPostRound } from '../../engine/jc/postseason';
 import { playConfRound, startConfTournaments } from '../../engine/jc/confTourney';
 import { jcPlayedFixture, jcReadyForNit, jcStateFixture } from '../../engine/jc/testFixtures';
 import type { JcState } from '../../engine/jc/state';
+import { bracketGroups } from './BracketSnippet';
 import { JcGamePage, backRegion } from './JcGamePage';
 import { docsOf } from './postseasonTestDocs';
 
@@ -149,8 +150,22 @@ describe('JcGamePage', () => {
     if (tg) {
       mount(s, tg.gameNo);
       const b = await screen.findByLabelText('Bracket');
-      expect(b.querySelectorAll('.bk-card')).toHaveLength(3);
+      expect(b.querySelectorAll('.bk-card')).toHaveLength(6);
       expect(b.querySelector('.bk-here')).toBeTruthy();
+    }
+  });
+
+  it('draws a conference tournament as four games leading into two', () => {
+    for (const b of confStarted.postseason!.conf) {
+      const semis = b.games.filter(g => g.next && !b.games.find(x => x.id === g.next!.id)!.next);
+      for (const g of b.games) {
+        const groups = bracketGroups(b, g.id);
+        expect(groups.length).toBeGreaterThan(0);
+        // Two slots wherever there is a slot beside this one; only the final's own page shows one.
+        if (g.next) expect(groups).toHaveLength(2);
+        expect(groups.flatMap(x => [x.target, ...x.pair]).some(x => x.id === g.id)).toBe(true);
+      }
+      expect(semis).toHaveLength(2);
     }
   });
 
