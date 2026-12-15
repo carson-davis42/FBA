@@ -5,7 +5,7 @@ import { playerName, type SeasonState } from '../../engine/season/state';
 import { groupLabel, LEAGUE_LABEL } from '../../engine/shared/leagues';
 import { useSaving } from '../api';
 import { WinProbChart } from './WinProbChart';
-import { ACCENT_SIDES, BoxTable, bugSide, LineScore, periodName, ScoreBug, teamLabel } from './GameViews';
+import { ACCENT_SIDES, BoxTable, bugSide, inHalves, LineScore, periodName, ScoreBug, teamLabel } from './GameViews';
 import '../pages/season.css';
 import { PlayerName } from '../components/PlayerName';
 import { RESTORE_SCROLL } from '../shell/useScrollMemory';
@@ -13,8 +13,12 @@ import { RESTORE_SCROLL } from '../shell/useScrollMemory';
 const SPEED_MS = { slow: 700, normal: 250, fast: 40 } as const;
 const CLUTCH_MS = 1200;
 
-/** Where Auto can be told to pause. Every league plays four quarters, then overtime periods. */
+/**
+ * Where Auto can be told to pause. Every league's game is 120 possessions in four stretches of 30, then overtime periods; the college game
+ * calls those stretches the 10-minute marks of its two halves.
+ */
 const UNTIL = { end: 'End of game', quarter: 'End of quarter', half: 'End of 1st half', final10: 'Final 10 possessions' } as const;
+const HALVES_QUARTER = 'Next 10-minute mark';
 type Until = keyof typeof UNTIL;
 
 /** The number of possessions shown at which Auto pauses, starting from `shown`; null runs to the end of the game. */
@@ -81,6 +85,7 @@ export function LiveGame({ state, sim, save, back, exhibition, startDone, onDone
   const [message, setMessage] = useState('');
   const [history, setHistory] = useState<number[]>(() => (resumed > 0 ? Array.from({ length: resumed + 1 }, (_, i) => winProbability(sim, i, Math.random, 40)) : []));
   const done = shown >= sim.possessions.length;
+  const halves = inHalves(state);
 
   useEffect(() => {
     if (!auto || done) return;
@@ -150,14 +155,14 @@ export function LiveGame({ state, sim, save, back, exhibition, startDone, onDone
       <ScoreBug
         away={exhibition ? { label: sim.away.teamId, score: last?.awayScore ?? 0, style: ACCENT_SIDES[1] } : bugSide(state, sim.away.teamId, last?.awayScore ?? 0, { full: true, record: true, sub: sub?.(sim.away.teamId) })}
         home={exhibition ? { label: sim.home.teamId, score: last?.homeScore ?? 0, style: ACCENT_SIDES[0] } : bugSide(state, sim.home.teamId, last?.homeScore ?? 0, { full: true, record: true, sub: sub?.(sim.home.teamId) })}
-        middle={done ? `Final${sim.ot ? ` (${sim.ot > 1 ? `${sim.ot}OT` : 'OT'})` : ''}` : `${periodName(last ? last.period : 1)} · ${end - shown} possessions left`}
+        middle={done ? `Final${sim.ot ? ` (${sim.ot > 1 ? `${sim.ot}OT` : 'OT'})` : ''}` : `${periodName(last ? last.period : 1, halves)} · ${end - shown} possessions left`}
       />
       <div className="card sim-controls">
         <button className="btn" disabled={done || auto} onClick={() => setShown(s => s + 1)}>Next possession</button>
         <button className="btn" disabled={done} onClick={() => { setStopAt(stopAfter(until, shown)); setAuto(a => !a); }}>{auto ? 'Pause' : 'Auto'}</button>
         <label>Until
           <select value={passed(until, shown) ? 'end' : until} disabled={done} onChange={e => { const u = e.target.value as Until; setUntil(u); setStopAt(stopAfter(u, shown)); }}>
-            {(Object.keys(UNTIL) as Until[]).map(u => <option key={u} value={u} disabled={passed(u, shown)}>{UNTIL[u]}</option>)}
+            {(Object.keys(UNTIL) as Until[]).map(u => <option key={u} value={u} disabled={passed(u, shown)}>{halves && u === 'quarter' ? HALVES_QUARTER : UNTIL[u]}</option>)}
           </select>
         </label>
         <label>Speed
@@ -180,14 +185,14 @@ export function LiveGame({ state, sim, save, back, exhibition, startDone, onDone
             <div className="card-head"><h3>Play-by-play</h3></div>
             <ul className="pbp">
               {sim.possessions.slice(Math.max(0, shown - 15), shown).reverse().map(p => (
-                <li key={p.i} className={[p.clutch ? 'clutch' : '', p.made ? 'score' : ''].filter(Boolean).join(' ') || undefined}>{periodName(p.period)} · {playText(state, sim, p)}</li>
+                <li key={p.i} className={[p.clutch ? 'clutch' : '', p.made ? 'score' : ''].filter(Boolean).join(' ') || undefined}>{periodName(p.period, halves)} · {playText(state, sim, p)}</li>
               ))}
             </ul>
           </div>
         </div>
         <div className="card headed stack">
           <div className="card-head"><h3>Box score</h3></div>
-          <LineScore home={teamLabel(state, sim.home.teamId)} away={teamLabel(state, sim.away.teamId)} periods={periods} />
+          <LineScore home={teamLabel(state, sim.home.teamId)} away={teamLabel(state, sim.away.teamId)} periods={periods} halves={halves} />
           <BoxTable state={state} title={teamLabel(state, sim.away.teamId)} lines={lines('away')} />
           <BoxTable state={state} title={teamLabel(state, sim.home.teamId)} lines={lines('home')} />
           <div className="card-head"><h3>Win probability</h3></div>

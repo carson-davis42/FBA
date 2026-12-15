@@ -12,7 +12,17 @@ import { SortTh } from '../components/SortTh';
 import { LEAGUE_LABEL } from '../../engine/shared/leagues';
 import { PlayerName } from '../components/PlayerName';
 
-export const periodName = (p: number) => (p <= 4 ? `Q${p}` : p === 5 ? 'OT' : `${p - 4}OT`);
+/** What a game period (the engine's four quarters, then each overtime) is called. The college game is played in two halves. */
+export const periodName = (p: number, halves = false) => (p <= 4 ? (halves ? `${Math.ceil(p / 2)}H` : `Q${p}`) : p === 5 ? 'OT' : `${p - 4}OT`);
+
+/** Whether a league's games are shown in halves rather than quarters. */
+export const inHalves = (state: SeasonState): boolean => (state.league as string) === 'fbajc';
+
+/** Points by quarter added up into points by half (overtimes are left as they are). */
+export const byHalf = (points: number[]): number[] => {
+  const quarters = points.slice(0, 4);
+  return [...quarters.filter((_, i) => i % 2 === 0).map((q, i) => q + (quarters[2 * i + 1] ?? 0)), ...points.slice(4)];
+};
 
 /** The team with this id, or undefined (imported seasons can name a team that is gone). */
 const teamOf = (state: SeasonState, id: string): Team | undefined => state.teams.teams.find(t => t.teamId === id);
@@ -73,11 +83,14 @@ export function SidesBug({ sides, totals }: { sides: string[]; totals: number[] 
   );
 }
 
-export function LineScore({ home, away, periods }: { home: ReactNode; away: ReactNode; periods: { home: number[]; away: number[] } }) {
+export function LineScore({ home, away, periods: quarters, halves = false }: { home: ReactNode; away: ReactNode; periods: { home: number[]; away: number[] }; halves?: boolean }) {
+  const periods = halves ? { home: byHalf(quarters.home), away: byHalf(quarters.away) } : quarters;
+  // Two halves come before the overtimes, so an overtime column sits two places earlier than its period number.
+  const heading = (i: number) => (!halves ? periodName(i + 1) : i < 2 ? `${i + 1}H` : periodName(i + 3));
   return (
     <div className="table-wrap">
       <table className="stat-table line-score">
-        <thead><tr><th></th>{periods.home.map((_, i) => <th key={i} className="n">{periodName(i + 1)}</th>)}<th className="n">T</th></tr></thead>
+        <thead><tr><th></th>{periods.home.map((_, i) => <th key={i} className="n">{heading(i)}</th>)}<th className="n">T</th></tr></thead>
         <tbody>
           <tr><td>{away}</td>{periods.away.map((p, i) => <td key={i} className="n">{p}</td>)}<td className="n"><strong>{periods.away.reduce((a, b) => a + b, 0)}</strong></td></tr>
           <tr><td>{home}</td>{periods.home.map((p, i) => <td key={i} className="n">{p}</td>)}<td className="n"><strong>{periods.home.reduce((a, b) => a + b, 0)}</strong></td></tr>
@@ -112,7 +125,7 @@ export function FinalView({ state, r, sub }: { state: SeasonState; r: GameResult
         home={bugSide(state, r.home, r.homePts, { sub: sub?.(r.home) })}
         middle={<Badge kind="final">{r.ot ? (r.ot > 1 ? `${r.ot}OT` : 'OT') : 'Full time'}</Badge>}
       />
-      {r.periods && <LineScore home={teamLabel(state, r.home)} away={teamLabel(state, r.away)} periods={r.periods} />}
+      {r.periods && <LineScore home={teamLabel(state, r.home)} away={teamLabel(state, r.away)} periods={r.periods} halves={inHalves(state)} />}
       {r.box && (
         <div className="live-grid">
           <BoxTable state={state} title={teamLabel(state, r.away)} lines={r.box.away} />
