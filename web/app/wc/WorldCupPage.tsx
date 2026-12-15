@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { mulberry32 } from '../../engine/d2/random';
 import type { MetaFile, QualifyingFile, Team, TeamsFile, WcHostsFile } from '../../engine/shared/types';
@@ -8,6 +9,7 @@ import { finishGroups, nextKnockoutGame, playGroupGame, playKnockoutGame, startW
 import { useDoc } from '../api';
 import { PageHeader } from '../components/PageHeader';
 import { SubNav } from '../components/SubNav';
+import { clearBracketReveal, loadBracketReveal, saveBracketReveal } from './revealStore';
 import { GroupsTab } from './GroupsTab';
 import { KnockoutTab } from './KnockoutTab';
 import { QualifiedField } from './QualifiedField';
@@ -29,6 +31,8 @@ export function WorldCupPage() {
   const oddQualifying = useDoc<QualifyingFile>(season !== null && season % 2 !== 0 ? `leagues/fbawc/S${season}/qualifying.json` : null);
   const oddTeams = useDoc<TeamsFile>(season !== null && season % 2 !== 0 ? 'leagues/fbawc/teams.json' : null);
   const [params, setParams] = useSearchParams();
+  // How many spots of the bracket reveal have been shown (n < 0: it has been entered). Mirrored in localStorage so a reload resumes.
+  const [revealed, setRevealed] = useState<{ season: number; n: number } | null>(null);
 
   const head = (title: string) => <PageHeader kicker="World Cup" title={title} />;
   if (season === null) return <section className="wc-page">{head('World Cup')}</section>;
@@ -116,6 +120,14 @@ export function WorldCupPage() {
     return { ok: true, label: `World Cup: ${count} knockout games played`, writes: wcWrites({ ok: true, state: s, changed: ['worldcup'], label: '' }) };
   };
   const finishG = (): WcOkOrWrites | WcFail => (state ? finishGroups(state) : notStarted);
+  const revealN = revealed && revealed.season === season ? (revealed.n < 0 ? null : revealed.n) : loadBracketReveal(season);
+  const revealing = knockoutOn && revealN !== null;
+  const setReveal = (n: number) => { saveBracketReveal(season, n); setRevealed({ season, n }); };
+  const revealBracket = () => {
+    setReveal(0);
+    setParams({ tab: 'knockout' }, { replace: true });
+    void run(finishG);
+  };
 
   const requested = params.get('tab');
   const tab = TABS.some(t => t.id === requested) ? (requested as string) : 'groups';
@@ -127,7 +139,7 @@ export function WorldCupPage() {
       {hostRow && <p className="muted">Host: {hostRow.city}, {hostRow.country}</p>}
       {status && <p className="muted">{status}</p>}
       {!wc && <p className="muted">16 groups of 4, with the host in group A. The top 2 in each group advance to a 32-team knockout bracket.</p>}
-      {!finished && (
+      {!finished && !revealing && (
         <div className="wc-actions">
           {!wc ? (
             <button className="btn primary" disabled={blocked || !!startProblem} title={startProblem ?? stepProblem ?? undefined} onClick={() => void run(start)}>Start World Cup</button>
@@ -142,7 +154,7 @@ export function WorldCupPage() {
               {watchNo !== null ? <Link className="btn primary" to={`/league/fbawc/game/${watchNo}`}>Watch next</Link> : <button className="btn primary" disabled>Watch next</button>}
               <button className="btn" disabled={blocked || groupPlayed >= GROUP_GAMES} title={stepProblem ?? undefined} onClick={() => void run(next)}>Play next</button>
               <button className="btn" disabled={blocked || groupPlayed >= GROUP_GAMES} title={stepProblem ?? undefined} onClick={() => void run(allGroups)}>Play all groups</button>
-              <button className="btn" disabled={blocked || groupPlayed < GROUP_GAMES} title={stepProblem ?? undefined} onClick={() => void run(finishG)}>Finish groups</button>
+              <button className="btn" disabled={blocked || groupPlayed < GROUP_GAMES} title={stepProblem ?? undefined} onClick={revealBracket}>Reveal bracket</button>
             </>
           )}
         </div>
@@ -156,7 +168,7 @@ export function WorldCupPage() {
           <SubNav label="World Cup sections" items={TABS} active={tab} onSelect={id => setParams({ tab: id }, { replace: true })} />
           <div className="tab-panel" id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`}>
             {tab === 'groups' && <GroupsTab wc={wc} byId={byId} season={season} nextGameNo={nextGroupNo} />}
-            {tab === 'knockout' && <KnockoutTab wc={wc} byId={byId} season={season} state={state} players={docs.players} summary={docs.summary} blocked={blocked} run={run} next={nextKnockout} />}
+            {tab === 'knockout' && <KnockoutTab wc={wc} byId={byId} season={season} state={state} players={docs.players} summary={docs.summary} blocked={blocked} run={run} next={nextKnockout} reveal={revealing ? { shown: revealN, onNext: () => setReveal(revealN + 1), onAll: () => setReveal(32), onEnter: () => { clearBracketReveal(season); setRevealed({ season, n: -1 }); } } : null} />}
             {tab === 'teams' && <TeamsTab wc={wc} rosters={rosters} byId={byId} season={season} />}
           </div>
         </>
