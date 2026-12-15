@@ -1,5 +1,6 @@
 /* The bracket snippet on a game's page, after a broadcast bracket graphic (shared by every league). */
 .wc-snippet { --bk-blue: #1f6fb5; --bk-deep: #0f3d6b; padding: var(--s3); border-radius: 12px; background: linear-gradient(160deg, #1a5f9e, var(--bk-deep)); color: #fff; }
+.bk-title { margin: 0 0 var(--s3); text-align: center; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; }
 .bk-grid { display: grid; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); align-items: center; }
 .bk-grid + .bk-grid { margin-top: var(--s4, 24px); }
 .bk-pair { display: grid; gap: var(--s3); }

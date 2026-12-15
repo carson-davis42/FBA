@@ -115,11 +115,11 @@ export function BoxTable({ state, title, lines }: { state: SeasonState; title: R
   );
 }
 
-export function FinalView({ state, r, sub }: { state: SeasonState; r: GameResult; sub?: (teamId: string) => string | undefined }) {
+export function FinalView({ state, r, sub, event }: { state: SeasonState; r: GameResult; sub?: (teamId: string) => string | undefined; /** The tournament the game belonged to. */ event?: string }) {
   const title = `Final${r.ot ? (r.ot > 1 ? ` (${r.ot}OT)` : ' (OT)') : ''}: ${r.away} ${r.awayPts} @ ${r.home} ${r.homePts}`;
   return (
     <section className="stack">
-      <PageHeader kicker={`${LEAGUE_LABEL[state.league]} · S${state.season} · Game ${r.gameNo}`} title={title} />
+      <PageHeader kicker={[LEAGUE_LABEL[state.league], ...(event ? [event] : []), `S${state.season}`, `Game ${r.gameNo}`].join(' · ')} title={title} />
       <ScoreBug
         away={bugSide(state, r.away, r.awayPts, { sub: sub?.(r.away) })}
         home={bugSide(state, r.home, r.homePts, { sub: sub?.(r.home) })}

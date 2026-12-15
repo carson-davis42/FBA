@@ -5,6 +5,9 @@ import { records } from '../../engine/season/standings';
 import type { Bracket, BracketGame, GameResult, Team } from '../../engine/shared/types';
 import { BroadcastBracket, feederText, feederWaits, type BkCard } from '../components/BroadcastBracket';
 
+/** A postseason bracket's name as a heading. */
+export const bracketTitle = (b: Bracket): string => (b.kind === 'conf' ? `${b.id} tournament` : b.name);
+
 /** Each team's poll rank (top 25) and season record, for the snippet rows. */
 export function teamInfo(state: JcState): Map<string, { rank?: number; record?: string }> {
   const ranks = pollRanks(state.rankings?.snapshots);
@@ -64,14 +67,13 @@ export function BracketSnippet({ bracket, gameId, teams, season, info }: { brack
   const byId = new Map(teams.map(t => [t.teamId, t]));
   const abbr = (id: string) => byId.get(id)?.abbr ?? id;
   const groups = bracket.kind === 'conf' ? bracketGroups(bracket, gameId) : [around];
-  const prefix = bracket.kind === 'conf' ? `${bracket.id} tournament · ` : '';
   const winnerOf = (g: BracketGame): string | null => (g.result ? (g.result.homePts > g.result.awayPts ? g.result.home : g.result.away) : null);
   const card = (g: BracketGame, feeders?: BracketGame[]): BkCard => {
     const waits = feeders
       ? (['home', 'away'] as const).map(w => { const f = feeders.find(x => x.next?.side === w); return f && !g[w] ? feederText(f.home, f.away, abbr, f.id) : undefined; })
       : undefined;
     return {
-      id: g.id, head: head(!!g.result, g.home, g.away, g.result?.ot), foot: `${prefix}${roundName(bracket.kind, g.round)}`, here: g.id === gameId, link: gameLink(g.result),
+      id: g.id, head: head(!!g.result, g.home, g.away, g.result?.ot), foot: roundName(bracket.kind, g.round), here: g.id === gameId, link: gameLink(g.result),
       sides: (['home', 'away'] as const).map((which, i) => {
         const id = g[which];
         return { teamId: id, ...(id ? info?.get(id) : {}), seed: `${(which === 'home' ? g.homeSeed : g.awaySeed) ?? ''}`, score: g.result ? g.result[which === 'home' ? 'homePts' : 'awayPts'] : null, won: !!id && winnerOf(g) === id, wait: waits?.[i] };
@@ -79,7 +81,7 @@ export function BracketSnippet({ bracket, gameId, teams, season, info }: { brack
     };
   };
   const [main, ...more] = groups.map(g => ({ pair: g.pair.map(x => card(x)), target: card(g.target, g.pair) }));
-  return <BroadcastBracket pair={main.pair} target={main.target} more={more} teams={byId} season={season} league="fbajc" />;
+  return <BroadcastBracket title={bracketTitle(bracket)} pair={main.pair} target={main.target} more={more} teams={byId} season={season} league="fbajc" />;
 }
 
 /**
@@ -139,5 +141,5 @@ export function TournamentSnippet({ state, fieldId, gameNo, rounds }: {
     };
   };
   const [main, other] = [group(0), group(1)];
-  return <BroadcastBracket pair={main.pair} target={main.target} more={[other]} teams={byId} season={state.season} league="fbajc" />;
+  return <BroadcastBracket title={field.name} pair={main.pair} target={main.target} more={[other]} teams={byId} season={state.season} league="fbajc" />;
 }
