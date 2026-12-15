@@ -4,17 +4,21 @@ import type { SeasonLeague } from '../../engine/season/schedule';
 import type { SimGame } from '../../engine/season/sim';
 import type { SeasonState } from '../../engine/season/state';
 import type { GameResult, MetaFile, PlayersFile } from '../../engine/shared/types';
+import { groupClinch } from '../../engine/wc/clinch';
 import { wcRankings } from '../../engine/wc/rankings';
 import { nextQualifyingGame, recordQualifyingGame, type QualifyingState } from '../../engine/wc/qualifying';
 import { simWcGame, type NextWcGame, type WcResult } from '../../engine/wc/state';
 import { wcWrites } from '../../engine/wc/writes';
-import { nextGroupGame, nextKnockoutGame, recordGroupGame, recordKnockoutGame, type WorldCupState } from '../../engine/wc/worldcup';
+import { groupTable, nextGroupGame, nextKnockoutGame, recordGroupGame, recordKnockoutGame, type WorldCupState } from '../../engine/wc/worldcup';
 import { useDoc } from '../api';
+import { ClinchLegend, RankCell } from '../components/Clinch';
 import { PageHeader } from '../components/PageHeader';
+import { TeamName } from '../components/TeamName';
 import { commitDocs } from '../roster/commit';
 import { FinalView } from '../season/GameViews';
 import { LiveGame } from '../season/LiveGame';
 import '../pages/season.css';
+import './wc.css';
 import { useWcDocs, type WcDocs } from './useWcDocs';
 
 /** Generated players ("<team>:<position>") get readable names, so the shared game views can print them. */
@@ -44,6 +48,42 @@ export function findWcGame(docs: WcDocs, season: number, n: number): Found | nul
   if (group) return { result: group, label: 'Group stage' };
   const ko = wc?.knockout.find(k => k.game?.gameNo === n);
   return ko?.game ? { result: ko.game, label: `Knockout · ${ko.id}` } : null;
+}
+
+/** The standings of the group this game belongs to, as they stand now (a live game is not counted until the final buzzer). Null for qualifying and knockout games. */
+function GameGroupStandings({ docs, season, n }: { docs: WcDocs; season: number; n: number }) {
+  const wc = docs.worldCup;
+  const slot = wc?.schedule.find(s => s.gameNo === n);
+  const group = wc && slot ? Object.keys(wc.groups).find(g => wc.groups[g].includes(slot.home)) : undefined;
+  if (!wc || !group || season % 2 !== 0) return null;
+  const byId = new Map(docs.teams!.teams.map(t => [t.teamId, t]));
+  const clinch = groupClinch(wc, group);
+  const table = groupTable(wc, group);
+  return (
+    <section className="card wc-group" aria-label={`Group ${group} standings`}>
+      <h3>Group {group} standings</h3>
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Team</th><th>W-L</th><th>PF-PA</th></tr></thead>
+          <tbody>
+            {table.rows.map((r, i) => {
+              const t = byId.get(r.teamId);
+              const playing = slot && (r.teamId === slot.home || r.teamId === slot.away);
+              return (
+                <tr key={r.teamId} className={playing ? 'wc-playing' : undefined}>
+                  <RankCell kind={clinch[r.teamId] ?? null} league="fbawc">{i + 1}</RankCell>
+                  <td>{t ? <TeamName team={t} season={season} to={`/league/fbawc/team/${r.teamId}`} /> : r.teamId}</td>
+                  <td>{r.w}-{r.l}</td>
+                  <td>{r.pf}-{r.pa}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <ClinchLegend kinds={Object.values(clinch)} league="fbawc" />
+    </section>
+  );
 }
 
 export function WcGamePage() {
@@ -105,6 +145,7 @@ function WcGame() {
       <div className="stack">
         <p className="page-kicker">{found.label}</p>
         <FinalView state={view} r={found.result} sub={rankOf} />
+        <GameGroupStandings docs={docs} season={season} n={n} />
         <p><Link className="btn" to={back.to}>{back.label.replace('back', 'Back')}</Link></p>
       </div>
     );
@@ -125,5 +166,10 @@ function WcGame() {
     if (!r.ok) throw new Error(r.problems.join('; '));
     await commitDocs(r.label, wcWrites(r), docs.versions);
   };
-  return <LiveGame state={view} sim={sim} save={save} back={back} sub={rankOf} />;
+  return (
+    <div className="stack">
+      <LiveGame state={view} sim={sim} save={save} back={back} sub={rankOf} />
+      <GameGroupStandings docs={docs} season={season} n={n} />
+    </div>
+  );
 }

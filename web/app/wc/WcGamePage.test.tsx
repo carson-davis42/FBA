@@ -89,9 +89,11 @@ describe('WcGamePage', () => {
     if (!r.ok) throw new Error('x');
     mount(80, wDocs(r.state), 1);
     expect(await screen.findByText('Group stage')).toBeTruthy();
+    expect(screen.getByLabelText(/^Group [A-P] standings$/).querySelectorAll('tbody tr')).toHaveLength(4);
     cleanup();
     mount(80, wDocs(r.state), 2);
     expect(await screen.findByRole('button', { name: 'Auto' })).toBeTruthy();
+    expect(screen.getByLabelText(/^Group [A-P] standings$/).querySelectorAll('tr.wc-playing')).toHaveLength(2);
   });
 
   it("says so for a game that isn't up next, and watches the first knockout game", async () => {
