@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { roundName } from '../../engine/jc/bracket';
 import { isNeutralDay, lineupOf } from '../../engine/jc/play';
@@ -13,7 +13,7 @@ import type { Bracket, BracketGame, GameResult } from '../../engine/shared/types
 import { PageHeader } from '../components/PageHeader';
 import { commitDocs } from '../roster/commit';
 import { jcNext, type NextLink } from '../season/nextGame';
-import { BracketSnippet, TournamentSnippet, teamInfo } from './BracketSnippet';
+import { BracketSnippet, TournamentSnippet, bracketTitle, teamInfo } from './BracketSnippet';
 import { tournamentRounds } from './TournamentCard';
 import { FinalView } from '../season/GameViews';
 import { LiveGame } from '../season/LiveGame';
@@ -122,15 +122,15 @@ function JcGame() {
   const seedBracket = found?.bracket && found.bracket.kind !== 'conf' ? found.bracket : upcoming ? state.postseason![stage as 'nit' | 'mm'] : null;
   const view = viewState(state, seedBracket ? bracketSeeds(seedBracket) : null);
   // The bracket around this game: a conference tournament, the NIT or March Madness, or the preseason tournament it belongs to.
-  const snippet = (() => {
+  const { snippet, event } = ((): { snippet: ReactNode; event?: string } => {
     const confBracket = nextConf && typeof nextConf !== 'string' && nextConf.gameNo === n ? state.postseason!.conf.find(x => x.id === nextConf.bracketId) : undefined;
     const target = found?.bracket && found.game ? { b: found.bracket, id: found.game.id }
       : confBracket && nextConf && typeof nextConf !== 'string' ? { b: confBracket, id: nextConf.gameId }
       : upcoming && seedBracket ? { b: seedBracket, id: upcoming.id } : null;
-    if (target) return <BracketSnippet bracket={target.b} gameId={target.id} teams={state.teams.teams} season={state.season} info={teamInfo(state)} />;
+    if (target) return { event: bracketTitle(target.b), snippet: <BracketSnippet bracket={target.b} gameId={target.id} teams={state.teams.teams} season={state.season} info={teamInfo(state)} /> };
     const sg = regular ? state.schedule?.days.flatMap(d => d.games).find(g => g.gameNo === n) : undefined;
     const field = sg?.tournament ? state.schedule?.tournaments.find(f => f.id === sg.tournament) : undefined;
-    return field ? <TournamentSnippet state={state} fieldId={field.id} gameNo={n} rounds={tournamentRounds(field, state)} /> : null;
+    return field ? { event: field.name, snippet: <TournamentSnippet state={state} fieldId={field.id} gameNo={n} rounds={tournamentRounds(field, state)} /> } : { snippet: null };
   })();
   const postUrl = post ? `/league/fbajc/postseason?tab=${post.kind}&region=${post.region}` : '/league/fbajc/postseason';
   const back = regular
@@ -142,7 +142,7 @@ function JcGame() {
     return (
       <div className="stack">
         {bracket && game && <p className="page-kicker">{bracket.kind === 'conf' ? `${bracket.id} tournament` : bracket.name} · {roundName(bracket.kind, game.round)}</p>}
-        <FinalView state={view} r={found.result} />
+        <FinalView state={view} r={found.result} event={bracket ? undefined : event} />
         {snippet}
         <p><Link className="btn" to={back.to}>{back.label.replace('back', 'Back')}</Link></p>
       </div>
@@ -164,5 +164,5 @@ function JcGame() {
     await commitDocs(r.label, jcWrites(r), docs.versions);
     setNextLink(jcNext(r.state));
   };
-  return <LiveGame state={view} sim={sim} save={save} back={back} next={nextLink} aside={snippet} />;
+  return <LiveGame state={view} sim={sim} save={save} back={back} next={nextLink} aside={snippet} event={event} />;
 }

@@ -152,6 +152,12 @@ describe('JcGamePage', () => {
       const b = await screen.findByLabelText('Bracket');
       expect(b.querySelectorAll('.bk-card')).toHaveLength(6);
       expect(b.querySelector('.bk-here')).toBeTruthy();
+      // The tournament is named across the snippet and at the top of the page.
+      const name = s.schedule!.tournaments.find(f => f.id === tg.tournament)!.name;
+      expect(b.querySelector('.bk-title')!.textContent).toBe(name);
+      expect(document.querySelector('.page-kicker')!.textContent).toContain(`FBAJC · ${name} · S${s.season}`);
+      fireEvent.click(screen.getByRole('button', { name: 'Sim to end' }));
+      cleanup();
     }
   });
 

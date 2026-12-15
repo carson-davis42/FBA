@@ -17,9 +17,9 @@ export const feederText = (home: string | null, away: string | null, abbr: (id: 
  * A small bracket laid out like a broadcast graphic: the match (or the two matches) that feed a slot on the left, joined by a line with a
  * circle to the slot their winners meet in on the right. Used on the game pages of every league.
  */
-export function BroadcastBracket({ pair, target, more = [], teams, season, league, label = 'Bracket' }: {
+export function BroadcastBracket({ pair, target, more = [], teams, season, league, label = 'Bracket', title }: {
   pair: BkCard[]; target: BkCard; /** Further groups drawn under the first, so four games lead into two. */ more?: { pair: BkCard[]; target: BkCard }[];
-  teams: Map<string, Team>; season: number; league: LeagueId; label?: string;
+  teams: Map<string, Team>; season: number; league: LeagueId; label?: string; /** The tournament's name, across the top. */ title?: string;
 }) {
   const row = (s: BkSide, key: string) => {
     const team = s.teamId ? teams.get(s.teamId) : undefined;
@@ -47,6 +47,7 @@ export function BroadcastBracket({ pair, target, more = [], teams, season, leagu
   );
   return (
     <section className="wc-snippet" aria-label={label}>
+      {title && <h3 className="bk-title">{title}</h3>}
       {[{ pair, target }, ...more].map(g => (
         <div className="bk-grid" key={g.target.id}>
           <div className="bk-pair">{g.pair.map(card)}</div>
