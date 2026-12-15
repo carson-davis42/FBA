@@ -26,3 +26,4 @@ tr.wc-cut td { border-bottom: 2px dashed var(--muted); }
 .wc-score { font-variant-numeric: tabular-nums; }
 .wc-champion { display: flex; align-items: center; gap: var(--s2); font-weight: 700; }
 .wc-glink { font-size: var(--fs-xs); justify-self: end; }
+.wc-group tr.wc-playing td { font-weight: 700; background: color-mix(in srgb, var(--accent) 10%, transparent); }
