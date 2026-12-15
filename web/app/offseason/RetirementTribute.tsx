@@ -49,6 +49,16 @@ export function RetirementTribute({ retirees, place, players, onClose }: {
   const card = useRef<HTMLDivElement>(null);
   const controls = useRef<HTMLDivElement>(null);
   const first = useRef(true);
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    const sync = () => setFull(document.fullscreenElement === card.current);
+    document.addEventListener('fullscreenchange', sync);
+    return () => document.removeEventListener('fullscreenchange', sync);
+  }, []);
+  const toggleFull = () => {
+    if (document.fullscreenElement) void document.exitFullscreen?.();
+    else void card.current?.requestFullscreen?.();
+  };
   // The World Cup rosters since S79 (the bios end at S78): who was called up, by season.
   const [wcRosters, setWcRosters] = useState<{ season: number; doc: RostersFile }[] | null>(null);
   const currentSeason = meta.data?.currentSeason;
@@ -136,7 +146,9 @@ export function RetirementTribute({ retirees, place, players, onClose }: {
       <div ref={controls} className="tribute-controls">
         <button className="btn primary" onClick={next}>{lastStep ? (lastPlayer ? 'Finish' : 'Next player') : at.s === 0 ? 'Begin the career' : 'Next'}</button>
         {!lastStep && <button className="btn" onClick={() => setAt(a => ({ ...a, s: t.stages.length }))}>Show the whole career</button>}
+        {!lastPlayer && <button className="btn" onClick={nextPlayer}>Skip player</button>}
         {!lastPlayer && <button className="btn" onClick={onClose}>Skip all</button>}
+        {typeof document.documentElement.requestFullscreen === 'function' && <button className="btn" onClick={toggleFull} aria-pressed={full}>{full ? 'Exit full screen' : 'Full screen'}</button>}
       </div>
     </div>
   );

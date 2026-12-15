@@ -34,6 +34,16 @@ describe('RetirementTribute', () => {
     expect(await screen.findByText(/Retirement tribute \u00b7 1 of 2/)).toBeTruthy();
     expect(screen.getByText('Role Player')).toBeTruthy();
     expect(screen.queryByText(/Played for BOS/)).toBeNull();
+    // Skip player goes straight to the next player, from the very first screen.
+    fireEvent.click(screen.getByRole('button', { name: 'Skip player' }));
+    expect(screen.getByText(/2 of 2/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Skip player' })).toBeNull();
+    return;
+  });
+
+  it('plays one player through', async () => {
+    const onClose = mount([retiree('p00002', 'Great Star'), retiree('p00001', 'Role Player')]);
+    expect(await screen.findByText(/Retirement tribute \u00b7 1 of 2/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Begin the career' }));
     expect(screen.getByText('Played for BOS')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
