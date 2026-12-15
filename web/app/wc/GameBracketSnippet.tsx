@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import type { KnockoutGame, KnockoutRound, Team, WorldCupFile } from '../../engine/shared/types';
-import { TeamName } from '../components/TeamName';
+import { TeamMark } from '../components/TeamMark';
+import { teamTheme, teamVars } from '../components/teamColors';
+import { bracketSpots } from './BracketReveal';
 
 const ORDER: KnockoutRound[] = ['R32', 'R16', 'QF', 'SF', 'F'];
 const ROUND_LABEL: Record<KnockoutRound, string> = { R32: 'Round of 32', R16: 'Round of 16', QF: 'Quarter-final', SF: 'Semi-final', F: 'Final' };
@@ -22,56 +24,54 @@ export function bracketAround(wc: WorldCupFile, slotId: string): { pair: Knockou
   return { pair: no % 2 === 1 ? [slot, sibling] : [sibling, slot], target, current: slot.id };
 }
 
-/** A small bracket for a knockout game's page: where this game sits, who the other game is, and the slot the winners meet in. */
+/** A small bracket for a knockout game's page, laid out like a broadcast graphic: the two games that feed a slot on the left, the slot their winners meet in on the right. */
 export function GameBracketSnippet({ wc, teams, season, slotId }: { wc: WorldCupFile; teams: Team[]; season: number; slotId: string }) {
   const around = bracketAround(wc, slotId);
   if (!around) return null;
   const byId = new Map(teams.map(t => [t.teamId, t]));
+  const seeds = new Map(bracketSpots(wc).map(sp => [sp.teamId, sp.seed]));
   const abbr = (id: string) => byId.get(id)?.abbr ?? id;
   const { pair, target, current } = around;
 
-  const name = (id: string) => { const t = byId.get(id); return t ? <TeamName team={t} season={season} variant="abbr" size={16} /> : <span>{id}</span>; };
   const winnerOf = (g: KnockoutGame): string | null => (g.game ? (g.game.homePts > g.game.awayPts ? g.game.home : g.game.away) : null);
   /** What a side of the next slot says before its team is known: the game that feeds it. */
   const feeder = (g: KnockoutGame): string => (g.home && g.away ? `Winner of ${abbr(g.home)} vs ${abbr(g.away)}` : `Winner of ${g.id}`);
 
-  const card = (g: KnockoutGame, side: (which: 'home' | 'away') => React.ReactNode, here: boolean) => (
-    <div className={`card wc-match wc-snip-match${here ? ' wc-snip-here' : ''}`} aria-label={g.id}>
-      <span className="wc-snip-round">{ROUND_LABEL[g.round]}{here ? ' · this game' : ''}</span>
-      {side('home')}
-      {side('away')}
-      {g.game && <Link className="wc-glink" to={`/league/fbawc/game/${g.game.gameNo}`}>Box score</Link>}
+  const row = (g: KnockoutGame, which: 'home' | 'away', from?: KnockoutGame) => {
+    const id = g[which];
+    const team = id ? byId.get(id) : undefined;
+    const score = g.game ? g.game[which === 'home' ? 'homePts' : 'awayPts'] : null;
+    const won = !!id && winnerOf(g) === id;
+    return team && id ? (
+      <div className="bk-row" style={teamVars(teamTheme(team, 'fbawc', season))}>
+        <span className="bk-seed">{seeds.get(id) ?? ''}</span>
+        <TeamMark team={team} season={season} size={20} decorative />
+        <span className="bk-name">{team.name}</span>
+        {score !== null && <span className={`bk-score${won ? ' won' : ''}`}>{score}</span>}
+      </div>
+    ) : (
+      <div className="bk-row bk-empty"><span className="bk-wait">{from ? feeder(from) : 'To be decided'}</span></div>
+    );
+  };
+  const status = (g: KnockoutGame): string => (g.game ? (g.game.ot ? 'Final · OT' : 'Final') : g.home && g.away ? 'To play' : 'To be decided');
+  const card = (g: KnockoutGame, feeders?: KnockoutGame[]) => (
+    <div key={g.id} className={`bk-card${g.id === current ? ' bk-here' : ''}`} aria-label={g.id}>
+      <div className="bk-head">{status(g)}</div>
+      {row(g, 'home', feeders?.[0])}
+      {row(g, 'away', feeders?.[1])}
+      <div className="bk-foot">
+        {ROUND_LABEL[g.round]}{g.id === current ? ' · this game' : ''}
+        {g.game && <> · <Link to={`/league/fbawc/game/${g.game.gameNo}`}>Box score</Link></>}
+      </div>
     </div>
   );
-  const played = (g: KnockoutGame) => (which: 'home' | 'away') => {
-    const id = g[which];
-    const won = !!g.game && !!id && winnerOf(g) === id;
-    return (
-      <div className={`wc-side${won ? ' wc-winner' : ''}`}>
-        {id ? name(id) : <span className="muted">TBD</span>}
-        <span className="wc-score">{g.game ? g.game[which === 'home' ? 'homePts' : 'awayPts'] : ''}</span>
-      </div>
-    );
-  };
-  // The next slot: its home is fed by the first game of the pair, its away by the second.
-  const targetSide = (which: 'home' | 'away') => {
-    const id = target[which];
-    const from = pair[which === 'home' ? 0 : 1];
-    return (
-      <div className="wc-side">
-        {id ? name(id) : <span className="muted">{from ? feeder(from) : 'TBD'}</span>}
-        <span className="wc-score">{target.game ? target.game[which === 'home' ? 'homePts' : 'awayPts'] : ''}</span>
-      </div>
-    );
-  };
 
   return (
-    <section className="card wc-snippet" aria-label="Bracket">
-      <h3>Bracket</h3>
-      <div className="wc-snip-grid">
-        <div className="wc-snip-pair">{pair.map(g => <div key={g.id}>{card(g, played(g), g.id === current)}</div>)}</div>
-        <div className="wc-snip-link" aria-hidden="true" />
-        <div className="wc-snip-target">{card(target, targetSide, target.id === current)}</div>
+    <section className="wc-snippet" aria-label="Bracket">
+      <div className="bk-grid">
+        <div className="bk-pair">{pair.map(g => card(g))}</div>
+        <div className="bk-join" aria-hidden="true"><i /></div>
+        <div className="bk-target">{card(target, pair)}</div>
       </div>
     </section>
   );
