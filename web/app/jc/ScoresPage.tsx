@@ -17,7 +17,6 @@ import { groupLabel } from '../../engine/shared/leagues';
 import type { CalendarFile, SummaryFile, Team } from '../../engine/shared/types';
 import { useDoc } from '../api';
 import { commitDocs } from '../roster/commit';
-import { Badge } from '../components/Badge';
 import { PageHeader } from '../components/PageHeader';
 import { PlayerName } from '../components/PlayerName';
 import { TeamName } from '../components/TeamName';
@@ -139,55 +138,48 @@ export function ScoresPage() {
     }
   };
 
-  const gameCard = (g: { gameNo: number; home: string; away: string }, reasons: string[] = []) => {
+  /** One game as a row of the day's list: the two teams stacked, with the game's number, status and links beside them. */
+  const gameRow = (g: { gameNo: number; home: string; away: string }) => {
     const r = results.get(g.gameNo);
     const away = byId.get(g.away);
     const home = byId.get(g.home);
     if (!away || !home) return null;
     const isNext = !r && g.gameNo === nextNo;
-    const awayRank = ranks.get(g.away);
-    const homeRank = ranks.get(g.home);
-    const rankedTag = awayRank !== undefined && homeRank !== undefined ? 'both' : awayRank !== undefined || homeRank !== undefined ? 'one' : null;
-    // Two top-25 teams already have their ranks in the card's heading.
-    const why = rankedTag === 'both' ? reasons.filter(x => !/^#\d+ vs #\d+$/.test(x)) : reasons;
+    const ranked = [g.away, g.home].filter(id => ranks.has(id)).length;
     const lines = r?.box ? [...r.box.home, ...r.box.away] : [];
     const top = lines.length ? lines.reduce((a, b) => (b.pts > a.pts ? b : a)) : null;
-    const codes = [...new Set([away.group, home.group].filter((c): c is string => !!c))];
-    const status = r ? `Final${r.ot ? (r.ot > 1 ? ` (${r.ot}OT)` : ' (OT)') : ''}` : isNext ? 'Next' : 'Upcoming';
+    const status = r ? ` · Final${r.ot ? (r.ot > 1 ? ` (${r.ot}OT)` : ' (OT)') : ''}` : '';
     const line = (t: Team, pts: number | null, won: boolean) => {
       const rec = recs.get(t.teamId);
       return (
         <div className={`team-line${won ? ' won' : ''}`}>
-          {teamCell(t.teamId)}
+          <TeamName team={t} season={season} to={link(t.teamId)} size={24} rank={ranks.get(t.teamId) ?? null} />
           <span className="rec">{rec ? `${rec.w}-${rec.l}` : ''}</span>
           <span className="pts">{pts ?? ''}</span>
         </div>
       );
     };
     return (
-      <div key={g.gameNo} className={`card game-card${isNext ? ' next' : ''}${rankedTag === 'both' ? ' ranked-both' : rankedTag === 'one' ? ' ranked-one' : ''}`}>
-        <div className="game-head">
-          <div className="game-status">
-            Game {g.gameNo} · {status}
-            {rankedTag === 'both' && <span className="game-ranked" title="Both teams are ranked">#{Math.min(awayRank!, homeRank!)} vs #{Math.max(awayRank!, homeRank!)}</span>}
-            {codes.length > 0 && <span className="game-conf" title={codes.map(c => groupLabel('fbajc', c)).join(' / ')}>{codes.join('/')}</span>}
+      <li key={g.gameNo} className={`game-card game-row${isNext ? ' next' : ''}${ranked === 2 ? ' ranked-both' : ranked === 1 ? ' ranked-one' : ''}`}>
+        <div className="game-row-teams">
+          {line(away, r ? r.awayPts : null, !!r && r.awayPts > r.homePts)}
+          {line(home, r ? r.homePts : null, !!r && r.homePts > r.awayPts)}
+        </div>
+        <div className="game-row-side">
+          <div className="game-status">Game {g.gameNo}{status}</div>
+          {top && <div className="muted game-top">Top: <PlayerName id={top.playerId} name={collegeName(state.players, top.playerId)} /> {top.pts}</div>}
+          <div className="game-links">
+            {r && <Link to={`/league/fbajc/game/${g.gameNo}`}>Box score</Link>}
+            {!r && !stepProblem && (isNext || (day === played + 1 && keep.has(g.gameNo))) && <Link to={`/league/fbajc/game/${g.gameNo}`}>Watch</Link>}
           </div>
-          {r ? <Badge kind="final">final</Badge> : isNext ? <Badge kind="current">next</Badge> : null}
         </div>
-        {why.length > 0 && <div className="watch-why">{why.join(' · ')}</div>}
-        {line(away, r ? r.awayPts : null, !!r && r.awayPts > r.homePts)}
-        {line(home, r ? r.homePts : null, !!r && r.homePts > r.awayPts)}
-        {top && <div className="muted">Top: <PlayerName id={top.playerId} name={collegeName(state.players, top.playerId)} /> {top.pts}</div>}
-        <div className="game-links">
-          {r && <Link to={`/league/fbajc/game/${g.gameNo}`}>Box score</Link>}
-          {!r && !stepProblem && (isNext || (day === played + 1 && keep.has(g.gameNo))) && <Link to={`/league/fbajc/game/${g.gameNo}`}>Watch</Link>}
-        </div>
-      </div>
+      </li>
     );
   };
-  const listed = new Map(watch.map(w => [w.gameNo, w.reasons]));
-  // Games still to play first; finished games drop to the bottom.
-  const unplayedFirst = <T extends { gameNo: number }>(games: T[]): T[] => [...games].sort((a, b) => Number(results.has(a.gameNo)) - Number(results.has(b.gameNo)));
+  const listed = new Set(watch.map(w => w.gameNo));
+  // The game to watch next leads its list; finished games drop to the bottom.
+  const place = (g: { gameNo: number }) => (results.has(g.gameNo) ? 2 : g.gameNo === nextNo ? 0 : 1);
+  const inPlayOrder = <T extends { gameNo: number }>(games: T[]): T[] => [...games].sort((a, b) => place(a) - place(b));
   const watchGames = watch.flatMap(w => dayDoc?.games.filter(g => g.gameNo === w.gameNo) ?? []);
   const otherGames = (dayDoc?.games ?? []).filter(g => !listed.has(g.gameNo));
 
@@ -251,14 +243,14 @@ export function ScoresPage() {
           {watchGames.length > 0 && (
             <section aria-label="Watch list">
               <h2>Watch list · {watchGames.filter(g => !results.has(g.gameNo)).length} to play</h2>
-              <div className="card-grid game-cards">{unplayedFirst(watchGames).map(g => gameCard(g, listed.get(g.gameNo)))}</div>
+              <ul className="game-list">{inPlayOrder(watchGames).map(g => gameRow(g))}</ul>
             </section>
           )}
           {/* A tournament day shows its other games in the brackets below. */}
           {dayDoc?.kind !== 'tournament' && (
             <section aria-label="Other games">
               {watchGames.length > 0 && <h2>Other games</h2>}
-              <div className="card-grid game-cards">{unplayedFirst(otherGames).map(g => gameCard(g))}</div>
+              <ul className="game-list">{inPlayOrder(otherGames).map(g => gameRow(g))}</ul>
             </section>
           )}
         </>

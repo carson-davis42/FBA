@@ -134,6 +134,15 @@ describe('JcGamePage', () => {
     expect((await screen.findByRole('link', { name: /Next game/ })).getAttribute('href')).toBe('/league/fbajc/game/2');
   });
 
+  it("counts the day's watch list in the line at the top of a game page", async () => {
+    const s = jcStateFixture();
+    // A preseason poll: 25 ranked teams, so the day's watch list holds 25 games.
+    const top = s.schedule!.days[0].games.slice(0, 25).map(g => g.home);
+    const rest = s.teams.teams.map(t => t.teamId).filter(id => !top.includes(id));
+    mount({ ...s, rankings: { league: 'fbajc', season: s.season, locked: false, snapshots: [{ afterDay: 0, order: [...top, ...rest] }] } }, 1);
+    expect(await screen.findByText(/Watch list 1 of 25/)).toBeTruthy();
+  });
+
   it('shows the bracket around a tournament game, played or live, and a preseason tournament game', async () => {
     const first = oneRound.postseason!.nit!.games.find(g => g.result)!;
     mount(oneRound, first.result!.gameNo);

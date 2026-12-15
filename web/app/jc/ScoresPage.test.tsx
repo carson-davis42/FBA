@@ -40,6 +40,13 @@ function mount(s: JcState, drop: string[] = []) {
   return render(<MemoryRouter><ScoresPage /></MemoryRouter>);
 }
 
+/** The fixture with a preseason poll whose top 25 are the home teams of day 1's first 25 games, so each has a game of its own. */
+function polled(s: JcState): JcState {
+  const top = s.schedule!.days[0].games.slice(0, 25).map(g => g.home);
+  const rest = s.teams.teams.map(t => t.teamId).filter(id => !top.includes(id));
+  return { ...s, rankings: { league: 'fbajc', season: s.season, locked: false, snapshots: [{ afterDay: 0, order: [...top, ...rest] }] } };
+}
+
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe('ScoresPage', () => {
@@ -75,11 +82,11 @@ describe('ScoresPage', () => {
   });
 
   it('shows only the watch list above the tournament cards on a preseason tournament day', async () => {
-    mount(jcStateFixture());
+    mount(polled(jcStateFixture()));
     await screen.findByText(/Day 1 of 29/);
-    expect(screen.getByRole('region', { name: 'Watch list' }).querySelectorAll('.game-card').length).toBe(30);
+    expect(screen.getByRole('region', { name: 'Watch list' }).querySelectorAll('.game-row').length).toBe(25);
     expect(screen.queryByRole('region', { name: 'Other games' })).toBeNull();
-    expect(document.querySelectorAll('.game-card').length).toBe(30);
+    expect(document.querySelectorAll('.game-row').length).toBe(25);
     expect(document.querySelectorAll('.jc-tournament').length).toBe(27);
   });
 
@@ -90,23 +97,26 @@ describe('ScoresPage', () => {
   });
 
   it('shows game cards on a conference day, like the other leagues: a day strip, status, records and watch links', async () => {
-    const s = jcStateFixture();
+    const s = polled(jcStateFixture());
     s.schedule!.days[0].kind = 'conference';
     mount(s);
     await screen.findByText(/Day 1 of 29/);
     expect(screen.getByText(/Conference play/)).toBeTruthy();
-    expect(document.querySelectorAll('.game-card').length).toBe(108);
-    expect(screen.getAllByText(/^Game \d+ · (Next|Upcoming)$/).length).toBe(108);
-    // Every watch-list game can be watched.
-    expect(screen.getAllByRole('link', { name: 'Watch' })).toHaveLength(30);
+    expect(document.querySelectorAll('.game-row').length).toBe(108);
+    // The game to watch next leads the list; nothing says "Next" on the row itself.
+    expect(document.querySelector('.game-row')!.classList.contains('next')).toBe(true);
+    expect(screen.queryByText(/· Next/)).toBeNull();
+    // The 25 ranked teams' games can each be watched; #25's game comes first.
+    expect(screen.getAllByRole('link', { name: 'Watch' })).toHaveLength(25);
+    expect(document.querySelector('.game-row .game-status')!.textContent).toBe(`Game ${s.schedule!.days[0].games[24].gameNo}`);
     expect(screen.getByRole('group', { name: 'Game days' }).querySelectorAll('button').length).toBe(29);
     fireEvent.click(screen.getByRole('button', { name: 'Go to day 2' }));
     expect(screen.getByText(/Day 2 of 29/)).toBeTruthy();
   });
 
   it('sims the games off the watch list in one save', async () => {
-    mount(jcStateFixture());
-    fireEvent.click(await screen.findByRole('button', { name: 'Sim other games (78)' }));
+    mount(polled(jcStateFixture()));
+    fireEvent.click(await screen.findByRole('button', { name: 'Sim other games (83)' }));
     await waitFor(() => expect(batches.length).toBe(1));
     expect(batches[0].writes.some(w => w.path.endsWith('results.json'))).toBe(true);
   });
@@ -248,15 +258,14 @@ describe('ScoresPage', () => {
     s.results!.games = [{ gameNo: first.gameNo, home: first.home, away: first.away, homePts: 80, awayPts: 70 }];
     mount(s);
     await screen.findByText(/Day 1 of 29/);
-    const order = [...document.querySelectorAll('.game-card .game-status')].map(e => Number(/Game (\d+)/.exec(e.textContent!)![1]));
-    // With no poll yet the watch list is the first 30 games; the rest follow under it.
+    const order = [...document.querySelectorAll('.game-row .game-status')].map(e => Number(/Game (\d+)/.exec(e.textContent!)![1]));
+    // With no poll there is no watch list, so the day is one list: the next game, then the rest, then the finished one.
     expect(order).toHaveLength(108);
     expect(order.slice(0, 3)).toEqual([2, 3, 4]);
-    expect(order[29]).toBe(first.gameNo);
-    expect(order.slice(30, 33)).toEqual([31, 32, 33]);
+    expect(order[order.length - 1]).toBe(first.gameNo);
   });
 
-  it('highlights games with a ranked team, and tags a game between two ranked teams', async () => {
+  it('highlights games with a ranked team and puts each ranking beside its team', async () => {
     const s = jcStateFixture();
     s.schedule!.days[0].kind = 'conference';
     const [g1, g2, g3] = s.schedule!.days[0].games;
@@ -265,9 +274,9 @@ describe('ScoresPage', () => {
     s.rankings = { league: 'fbajc', season: s.season, locked: false, snapshots: [{ afterDay: 0, order: [g1.home, g1.away, g2.home, ...rest] }] };
     mount(s);
     await screen.findByText(/Day 1 of 29/);
-    const card = (no: number) => [...document.querySelectorAll('.game-card')].find(c => c.textContent!.includes(`Game ${no} ·`))!;
+    const card = (no: number) => [...document.querySelectorAll('.game-row')].find(c => new RegExp(`^Game ${no}\\b`).test(c.querySelector('.game-status')!.textContent!))!;
     expect(card(g1.gameNo).classList.contains('ranked-both')).toBe(true);
-    expect(card(g1.gameNo).textContent).toContain('#1 vs #2');
+    expect([...card(g1.gameNo).querySelectorAll('.team-rank')].map(e => e.textContent)).toEqual(['2', '1']);
     expect(card(g2.gameNo).classList.contains('ranked-one')).toBe(true);
     expect(card(g3.gameNo).classList.contains('ranked-one') || card(g3.gameNo).classList.contains('ranked-both')).toBe(false);
   });

@@ -87,4 +87,3 @@ tr.jc-champion td { font-weight: 700; }
 .jc-aa-picked .team-mark, .jc-aa-picked img { flex: none; }
 .jc-aa-undo { padding: 2px var(--s2); min-width: 0; line-height: 1.2; }
 
-.watch-why { font-size: var(--fs-xs); font-weight: 700; color: var(--accent); }

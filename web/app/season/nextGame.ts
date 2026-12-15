@@ -1,6 +1,6 @@
 import { postseasonStage, nextPostGame } from '../../engine/jc/postseason';
 import { nextJcGame, nextConfGame } from '../../engine/jc/watch';
-import { nextWatched } from '../../engine/jc/watchList';
+import { nextWatched, watchList } from '../../engine/jc/watchList';
 import type { JcState } from '../../engine/jc/state';
 import { nextPlayoffGame } from '../../engine/playoffs/moves';
 import { leagueStepProblem } from '../../engine/season/moves';
@@ -37,9 +37,12 @@ export function jcNext(state: JcState): NextLink {
     const n = nextJcGame(state);
     if (typeof n === 'string') return { to: '/league/fbajc/scores', label: 'Back to scores ▸', note: n };
     const watched = nextWatched(state);
-    return watched === null
+    if (watched !== null) return game(`/league/fbajc/game/${watched}`);
+    // A day whose watch list is all played goes back to the scores, where the rest of it can be simmed; a day with no list at all
+    // (no poll yet) just goes on to its next game.
+    return watchList(state, n.day).length
       ? { to: '/league/fbajc/scores', label: 'Back to scores ▸', note: `That was the last watch-list game of day ${n.day}.` }
-      : game(`/league/fbajc/game/${watched}`);
+      : game(`/league/fbajc/game/${n.gameNo}`);
   }
   if (stage === 'conf') {
     const n = nextConfGame(state);
