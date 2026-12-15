@@ -123,6 +123,37 @@ describe('JcGamePage', () => {
     expect(await screen.findByText(/hasn't been played, and it isn't up next/)).toBeTruthy();
   });
 
+  it('offers the next game after saving: the next NIT game, and the next regular-season game', async () => {
+    mount(ready, ready.postseason!.nextGameNo);
+    fireEvent.click(await screen.findByRole('button', { name: 'Sim to end' }));
+    expect((await screen.findByRole('link', { name: /Next game/ })).getAttribute('href')).toBe(`/league/fbajc/game/${ready.postseason!.nextGameNo + 1}`);
+    cleanup();
+    mount(jcStateFixture(), 1);
+    fireEvent.click(await screen.findByRole('button', { name: 'Sim to end' }));
+    expect((await screen.findByRole('link', { name: /Next game/ })).getAttribute('href')).toBe('/league/fbajc/game/2');
+  });
+
+  it('shows the bracket around a tournament game, played or live, and a preseason tournament game', async () => {
+    const first = oneRound.postseason!.nit!.games.find(g => g.result)!;
+    mount(oneRound, first.result!.gameNo);
+    const bracket = await screen.findByLabelText('Bracket');
+    expect(bracket.querySelector('.bk-here')).toBeTruthy();
+    expect(bracket.querySelectorAll('.bk-card').length).toBeGreaterThanOrEqual(2);
+    cleanup();
+    mount(ready, ready.postseason!.nextGameNo);
+    expect(await screen.findByLabelText('Bracket')).toBeTruthy();
+    cleanup();
+    const s = jcStateFixture();
+    const tg = s.schedule!.days[0].games.find(g => g.tournament);
+    expect(tg).toBeTruthy();
+    if (tg) {
+      mount(s, tg.gameNo);
+      const b = await screen.findByLabelText('Bracket');
+      expect(b.querySelectorAll('.bk-card')).toHaveLength(3);
+      expect(b.querySelector('.bk-here')).toBeTruthy();
+    }
+  });
+
   it('goes back to the conference of a conference tournament game', async () => {
     const first = confStarted.postseason!.conf.flatMap(b => b.games.map(g => ({ b, g }))).find(x => x.g.round === 1 && x.g.home && x.g.away)!;
     const played = playConfRound(confStarted, mulberry32(3));

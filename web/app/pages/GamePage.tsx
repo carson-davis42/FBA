@@ -4,6 +4,7 @@ import { leagueStepProblem, lineup, recordGames } from '../../engine/season/move
 import { simGame, type SimGame } from '../../engine/season/sim';
 import { blockingPause, gamesPlayed } from '../../engine/season/state';
 import { commitSeason } from '../season/commitSeason';
+import { seasonNext, type NextLink } from '../season/nextGame';
 import { FinalView } from '../season/GameViews';
 import { LiveGame } from '../season/LiveGame';
 import { useSeasonState } from '../season/useSeasonState';
@@ -16,6 +17,7 @@ export function GamePage() {
   const { state, versions, error } = useSeasonState(lg);
   const [sim, setSim] = useState<SimGame | null>(null);
   const [message, setMessage] = useState('');
+  const [next, setNext] = useState<NextLink | null>(null);
 
   const stepProblem = state && lg ? leagueStepProblem(state.calendar, lg) : null;
   const isNext = !!state?.schedule && !!state.results && gamesPlayed(state) + 1 === n && !blockingPause(state) && !stepProblem;
@@ -50,6 +52,7 @@ export function GamePage() {
     const r = recordGames(state, [sim]);
     if (!r.ok) throw new Error(r.problems.join('; '));
     await commitSeason(r, versions);
+    setNext(seasonNext(r.state, lg));
   };
-  return <LiveGame state={state} sim={sim} save={save} back={{ to: `/league/${lg}/scores`, label: 'back to scores ▸' }} />;
+  return <LiveGame state={state} sim={sim} save={save} next={next} back={{ to: `/league/${lg}/scores`, label: 'back to scores ▸' }} />;
 }

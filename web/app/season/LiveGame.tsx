@@ -62,7 +62,7 @@ export interface LiveGameProps {
   /** Shown in the left column, above the play-by-play. */
   aside?: ReactNode;
   /** A link shown once the game is saved, e.g. on to the next game. */
-  next?: { to: string; label: string } | null;
+  next?: { to: string; label: string; note?: string } | null;
 }
 
 /** The live viewer: possessions revealed one at a time, saved once at the final buzzer. */
@@ -169,6 +169,7 @@ export function LiveGame({ state, sim, save, back, exhibition, startDone, onDone
         {!done && save && <span className="muted">This game isn't saved until the final buzzer.</span>}
         {saveState === 'saved' && back && <Link to={back.to} state={RESTORE_SCROLL}>Saved · {back.label}</Link>}
         {saveState === 'saved' && next && <Link className="btn primary" to={next.to}>{next.label}</Link>}
+        {saveState === 'saved' && next?.note && <span className="muted">{next.note}</span>}
         {saveState === 'failed' && <button className="btn" disabled={saving} onClick={runSave}>Retry save</button>}
       </div>
       {message && <p className="error">{message}</p>}

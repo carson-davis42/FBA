@@ -6,7 +6,7 @@ import { setFields, swapField } from '../../engine/jc/fieldMoves';
 import { lineupOf } from '../../engine/jc/play';
 import { nextConfGame } from '../../engine/jc/watch';
 import { nextPostGame, playPostRound, playPostToEnd, postseasonStage, recordPostGame, tournamentProblem, type PostStage, type PostTournament } from '../../engine/jc/postseason';
-import type { JcState } from '../../engine/jc/state';
+import { conferenceOf, type JcState } from '../../engine/jc/state';
 import { JC_PROFILE, simGame } from '../../engine/season/sim';
 import { calendarProblem } from '../../engine/season/moves';
 import type { Bracket, BracketGame, Team } from '../../engine/shared/types';
@@ -174,6 +174,7 @@ function FieldPanel({ state, teamCell, busy, stepProblem, run }: {
   const locked = bracketResults(state.postseason?.nit ?? null).length + bracketResults(state.postseason?.mm ?? null).length > 0;
   const ready = !!state.postseason && confDone(state);
   const rs = new Set(Object.values(state.postseason?.rsChampions ?? {}).flat());
+  const champions = new Set((state.postseason?.conf ?? []).map(b => b.champion).filter((c): c is string => !!c));
   const nameOf = (id: string) => state.teams.teams.find(t => t.teamId === id)?.name ?? id;
   const projection = useMemo(() => fieldProjection(state), [state]);
   const [, setTick] = useState(0);
@@ -191,7 +192,8 @@ function FieldPanel({ state, teamCell, busy, stepProblem, run }: {
       {!field ? <p className="muted">The fields are picked from the ranking after the conference tournaments.</p> : (
         <>
           {field && projection && !revealed && (
-            <SelectionReveal field={field} p={projection} teamCell={teamCell} count={revealCount(state)} onCount={onCount} />
+            <SelectionReveal field={field} p={projection} teamCell={teamCell} count={revealCount(state)} onCount={onCount} nit={state.postseason?.nit ?? null} teams={state.teams.teams} season={state.season}
+              describe={id => `${conferenceOf(state.teams, id)} ${champions.has(id) ? 'champion' : 'at-large'}`} />
           )}
           {revealed && !locked && (
             <div className="jc-actions">

@@ -1,7 +1,5 @@
-import { Link } from 'react-router-dom';
 import type { KnockoutGame, KnockoutRound, Team, WorldCupFile } from '../../engine/shared/types';
-import { TeamMark } from '../components/TeamMark';
-import { teamTheme, teamVars } from '../components/teamColors';
+import { BroadcastBracket, feederText, type BkCard } from '../components/BroadcastBracket';
 import { bracketSpots } from './BracketReveal';
 
 const ORDER: KnockoutRound[] = ['R32', 'R16', 'QF', 'SF', 'F'];
@@ -24,7 +22,7 @@ export function bracketAround(wc: WorldCupFile, slotId: string): { pair: Knockou
   return { pair: no % 2 === 1 ? [slot, sibling] : [sibling, slot], target, current: slot.id };
 }
 
-/** A small bracket for a knockout game's page, laid out like a broadcast graphic: the two games that feed a slot on the left, the slot their winners meet in on the right. */
+/** A small bracket for a knockout game's page: where this game sits, who the other game is, and the slot the winners meet in. */
 export function GameBracketSnippet({ wc, teams, season, slotId }: { wc: WorldCupFile; teams: Team[]; season: number; slotId: string }) {
   const around = bracketAround(wc, slotId);
   if (!around) return null;
@@ -34,45 +32,21 @@ export function GameBracketSnippet({ wc, teams, season, slotId }: { wc: WorldCup
   const { pair, target, current } = around;
 
   const winnerOf = (g: KnockoutGame): string | null => (g.game ? (g.game.homePts > g.game.awayPts ? g.game.home : g.game.away) : null);
-  /** What a side of the next slot says before its team is known: the game that feeds it. */
-  const feeder = (g: KnockoutGame): string => (g.home && g.away ? `Winner of ${abbr(g.home)} vs ${abbr(g.away)}` : `Winner of ${g.id}`);
-
-  const row = (g: KnockoutGame, which: 'home' | 'away', from?: KnockoutGame) => {
-    const id = g[which];
-    const team = id ? byId.get(id) : undefined;
-    const score = g.game ? g.game[which === 'home' ? 'homePts' : 'awayPts'] : null;
-    const won = !!id && winnerOf(g) === id;
-    return team && id ? (
-      <div className="bk-row" style={teamVars(teamTheme(team, 'fbawc', season))}>
-        <span className="bk-seed">{seeds.get(id) ?? ''}</span>
-        <TeamMark team={team} season={season} size={20} decorative />
-        <span className="bk-name">{team.name}</span>
-        {score !== null && <span className={`bk-score${won ? ' won' : ''}`}>{score}</span>}
-      </div>
-    ) : (
-      <div className="bk-row bk-empty"><span className="bk-wait">{from ? feeder(from) : 'To be decided'}</span></div>
-    );
-  };
-  const status = (g: KnockoutGame): string => (g.game ? (g.game.ot ? 'Final · OT' : 'Final') : g.home && g.away ? 'To play' : 'To be decided');
-  const card = (g: KnockoutGame, feeders?: KnockoutGame[]) => (
-    <div key={g.id} className={`bk-card${g.id === current ? ' bk-here' : ''}`} aria-label={g.id}>
-      <div className="bk-head">{status(g)}</div>
-      {row(g, 'home', feeders?.[0])}
-      {row(g, 'away', feeders?.[1])}
-      <div className="bk-foot">
-        {ROUND_LABEL[g.round]}{g.id === current ? ' · this game' : ''}
-        {g.game && <> · <Link to={`/league/fbawc/game/${g.game.gameNo}`}>Box score</Link></>}
-      </div>
-    </div>
-  );
-
-  return (
-    <section className="wc-snippet" aria-label="Bracket">
-      <div className="bk-grid">
-        <div className="bk-pair">{pair.map(g => card(g))}</div>
-        <div className="bk-join" aria-hidden="true"><i /></div>
-        <div className="bk-target">{card(target, pair)}</div>
-      </div>
-    </section>
-  );
+  const card = (g: KnockoutGame, feeders?: KnockoutGame[]): BkCard => ({
+    id: g.id,
+    head: g.game ? (g.game.ot ? 'Final · OT' : 'Final') : g.home && g.away ? 'To play' : 'To be decided',
+    sides: (['home', 'away'] as const).map((which, i) => {
+      const id = g[which];
+      const from = feeders?.[i];
+      return {
+        teamId: id, seed: id ? seeds.get(id) ?? '' : '',
+        score: g.game ? g.game[which === 'home' ? 'homePts' : 'awayPts'] : null,
+        won: !!id && winnerOf(g) === id,
+        wait: from ? feederText(from.home, from.away, abbr, from.id) : undefined,
+      };
+    }) as BkCard['sides'],
+    foot: ROUND_LABEL[g.round], here: g.id === current,
+    link: g.game ? { label: 'Box score', to: `/league/fbawc/game/${g.game.gameNo}` } : undefined,
+  });
+  return <BroadcastBracket pair={pair.map(g => card(g))} target={card(target, pair)} teams={byId} season={season} league="fbawc" />;
 }

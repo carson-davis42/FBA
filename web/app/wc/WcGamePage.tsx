@@ -14,6 +14,7 @@ import { useDoc } from '../api';
 import { ClinchLegend, RankCell } from '../components/Clinch';
 import { PageHeader } from '../components/PageHeader';
 import { GameBracketSnippet } from './GameBracketSnippet';
+import type { NextLink } from '../season/nextGame';
 import { TeamName } from '../components/TeamName';
 import { commitDocs } from '../roster/commit';
 import { FinalView } from '../season/GameViews';
@@ -113,7 +114,7 @@ function WcGame() {
   const docs = useWcDocs(season);
   const [sim, setSim] = useState<SimGame | null>(null);
   const [message, setMessage] = useState('');
-  const [nextNo, setNextNo] = useState<number | null>(null);
+  const [nextLink, setNextLink] = useState<NextLink | null>(null);
 
   const calendar = docs.calendar;
   const odd = season !== null && season % 2 !== 0;
@@ -196,7 +197,9 @@ function WcGame() {
       const g = nextGroupGame(after);
       return typeof g !== 'string' || !after.worldCup!.knockout.length ? g : nextKnockoutGame(after);
     })();
-    setNextNo(typeof up === 'string' ? null : up.gameNo);
+    setNextLink(typeof up === 'string'
+      ? { to: odd ? '/league/fbawc/qualifying' : '/league/fbawc/worldcup', label: odd ? 'Back to qualifying ▸' : 'Back to the World Cup ▸', note: odd ? 'Qualifying is finished.' : !after.worldCup!.knockout.length ? 'The group stage is finished. Reveal the bracket next.' : after.worldCup!.champion ? 'The World Cup is over.' : up }
+      : { to: `/league/fbawc/game/${up.gameNo}`, label: 'Next game ▸' });
   };
-  return <LiveGame state={view} sim={sim} save={save} back={back} sub={rankOf} aside={<GameAside docs={docs} season={season} n={n} />} next={nextNo === null ? null : { to: `/league/fbawc/game/${nextNo}`, label: 'Next game ▸' }} />;
+  return <LiveGame state={view} sim={sim} save={save} back={back} sub={rankOf} aside={<GameAside docs={docs} season={season} n={n} />} next={nextLink} />;
 }

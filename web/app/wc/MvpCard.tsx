@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import type { PlayersFile, SummaryFile, Team, WorldCupFile } from '../../engine/shared/types';
 import { tournamentMvpCandidates, type MvpNames } from '../../engine/wc/mvp';
 import { finishWorldCupWithMvp } from '../../engine/wc/summary';
@@ -17,9 +18,10 @@ export function MvpCard({ wc, state, players, byId, season, summary, blocked, ru
   season: number;
   summary: SummaryFile | null;
   blocked: boolean;
-  run: (build: () => WcOkOrWrites | WcFail) => Promise<void>;
+  run: (build: () => WcOkOrWrites | WcFail) => Promise<boolean>;
 }) {
   const [picked, setPicked] = useState<string | null>(null);
+  const navigate = useNavigate();
   const names: MvpNames = {
     player: id => players?.players[id]?.name ?? id,
     team: id => byId.get(id)?.name ?? id,
@@ -29,7 +31,7 @@ export function MvpCard({ wc, state, players, byId, season, summary, blocked, ru
   const done = summary?.champions.find(c => c.title === 'World Cup Champion');
   if (done) {
     const mvp = done.finalsMvp ? names.player(done.finalsMvp) : done.mvpName ?? 'none';
-    return <div className="card wc-mvp-done"><p>World Cup finished: {done.champion}, MVP {mvp}</p></div>;
+    return <div className="card wc-mvp-done"><p>World Cup finished: {done.champion}, MVP {mvp}</p><p><Link to="/league/fbawc/host">Next World Cup host ▸</Link></p></div>;
   }
 
   const rows = tournamentMvpCandidates(wc, names);
@@ -61,7 +63,7 @@ export function MvpCard({ wc, state, players, byId, season, summary, blocked, ru
         </table>
       </div>
       <div className="wc-actions">
-        <button className="btn primary" disabled={blocked || picked === null} onClick={() => void run(finish)}>Finish World Cup</button>
+        <button className="btn primary" disabled={blocked || picked === null} onClick={() => void run(finish).then(ok => { if (ok) navigate('/league/fbawc/host'); })}>Finish World Cup</button>
       </div>
     </div>
   );

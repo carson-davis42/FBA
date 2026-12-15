@@ -39,11 +39,10 @@ describe('World Cup history page', () => {
     stub(true);
     renderPage();
     expect(await screen.findByRole('heading', { name: 'World Cup History' })).toBeTruthy();
-    const table = (await screen.findByRole('columnheader', { name: 'Tournament MVP' })).closest('table') as HTMLElement;
-    const body = within(table).getAllByRole('row').slice(1);
-    expect(body.map(r => within(r).getAllByRole('cell')[0].textContent)).toEqual(['S78', 'S77', 'S76']);
-    expect(within(body[2]).getAllByRole('cell')[4].textContent).toBe('—');
-    expect(within(body[1]).getAllByRole('cell')[4].textContent).toBe('Italy PG');
+    const body = [...document.querySelectorAll<HTMLElement>('ol.champs > li')];
+    expect(body.map(r => r.querySelector('.champ-season')?.textContent)).toEqual(['S78', 'S77', 'S76']);
+    expect(body[2].querySelector('.champ-mvp')).toBeNull();
+    expect(body[1].querySelector('.champ-mvp')?.textContent).toContain('Italy PG');
     expect(within(body[1]).queryAllByRole('link', { name: 'Italy PG' })).toHaveLength(0);
     const row = body[0];
     expect(within(row).getByRole('link', { name: 'S78' }).getAttribute('href')).toBe('/history/fbawc/season/78');
@@ -63,8 +62,7 @@ describe('World Cup history page', () => {
   it('falls back to the summary host when hosts.json is missing', async () => {
     stub(false);
     renderPage();
-    const table = (await screen.findByRole('columnheader', { name: 'Tournament MVP' })).closest('table') as HTMLElement;
-    const row = within(table).getByRole('cell', { name: 'S78' }).closest('tr') as HTMLElement;
+    const row = (await screen.findByRole('link', { name: 'S78' })).closest('li') as HTMLElement;
     expect(row.textContent).toContain('Croatia');
     expect(row.textContent).not.toContain('Zagreb');
     expect(screen.queryByRole('heading', { name: 'Upcoming' })).toBeNull();

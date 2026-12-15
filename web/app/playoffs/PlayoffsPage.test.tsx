@@ -11,7 +11,7 @@ import { seasonDocs } from '../season/testDocs';
 import { groupLabel } from '../../engine/shared/leagues';
 import { PlayoffsPage } from './PlayoffsPage';
 
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); localStorage.clear(); });
 
 const ok = (r: SeasonResult) => {
   if (!r.ok) throw new Error(r.problems.join('; '));
@@ -29,23 +29,58 @@ describe('PlayoffsPage', () => {
     renderAt('/league/fba/playoffs');
     expect(await screen.findByText('Playoffs start after game 1290. Projected seeds from the current standings:')).toBeTruthy();
     expect(screen.getAllByRole('row').length).toBeGreaterThanOrEqual(16);
-    expect(screen.queryByRole('button', { name: 'Lock seeds' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Reveal bracket' })).toBeNull();
   });
 
   it('sends you to the rating pause after game 1290 first', async () => {
     stubApi(seasonDocs(regularSeasonDone(fullFbaState(), 3, { lastPauseOpen: true })));
     renderAt('/league/fba/playoffs');
     expect(await screen.findByRole('link', { name: 'Adjust ratings ▸' })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Lock seeds' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Reveal bracket' })).toBeNull();
   });
 
   it('locks the seeds as one playoffs.json batch', async () => {
     const log = stubApi(seasonDocs(regularSeasonDone(fullFbaState())));
     renderAt('/league/fba/playoffs');
-    fireEvent.click(await screen.findByRole('button', { name: 'Lock seeds' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Reveal bracket' }));
     await waitFor(() => expect(log.batches).toHaveLength(1));
     expect(log.batches[0].label).toBe('Lock S79 FBA playoff seeds');
     expect(log.batches[0].writes.map(w => w.path)).toEqual(['leagues/fba/S79/playoffs.json']);
+  });
+
+  it('Reveal bracket locks the seeds, then fills the first round a spot per click and enters the bracket', async () => {
+    const log = stubApi(seasonDocs(regularSeasonDone(fullFbaState())));
+    renderAt('/league/fba/playoffs');
+    fireEvent.click(await screen.findByRole('button', { name: 'Reveal bracket' }));
+    await waitFor(() => expect(log.batches).toHaveLength(1));
+    expect(localStorage.getItem('fba.playoffs.reveal.fba.S79')).toBe('0');
+    cleanup();
+    localStorage.setItem('fba.playoffs.reveal.fba.S79', '1');
+    const state = ok(lockSeeds(regularSeasonDone(fullFbaState()))).state;
+    stubApi(seasonDocs(state));
+    const { container } = renderAt('/league/fba/playoffs');
+    expect(await screen.findByText('1 of 16 spots revealed')).toBeTruthy();
+    expect(container.querySelectorAll('.reveal-slot.filled')).toHaveLength(1);
+    expect(screen.queryByRole('link', { name: 'Watch ▸' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Reveal next spot' }));
+    expect(await screen.findByText('2 of 16 spots revealed')).toBeTruthy();
+    expect(localStorage.getItem('fba.playoffs.reveal.fba.S79')).toBe('2');
+    fireEvent.click(screen.getByRole('button', { name: 'Reveal all' }));
+    expect(container.querySelectorAll('.reveal-slot.filled')).toHaveLength(16);
+    fireEvent.click(screen.getByRole('button', { name: 'Enter the bracket' }));
+    expect(await screen.findByRole('link', { name: 'Watch ▸' })).toBeTruthy();
+    expect(localStorage.getItem('fba.playoffs.reveal.fba.S79')).toBeNull();
+  });
+
+  it('the D2 reveal covers every league', async () => {
+    localStorage.setItem('fba.playoffs.reveal.fbad2.S79', '0');
+    const state = ok(lockSeeds(regularSeasonDone(fullD2State()))).state;
+    stubApi(seasonDocs(state));
+    const { container } = renderAt('/league/fbad2/playoffs');
+    const total = state.playoffs!.seeds.length * 8;
+    expect(await screen.findByText(`0 of ${total} spots revealed`)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Reveal all' }));
+    expect(container.querySelectorAll('.reveal-slot.filled')).toHaveLength(total);
   });
 
   it('shows the next game card and the bracket once seeded', async () => {
@@ -86,11 +121,11 @@ describe('PlayoffsPage', () => {
     expect(screen.getAllByRole('button', { name: /IL0\d/ }).length).toBeGreaterThan(0);
   });
 
-  it('sends you to the Awards step before Lock seeds', async () => {
+  it('sends you to the Awards step before Reveal bracket', async () => {
     stubApi(seasonDocs(regularSeasonDone(fullFbaState(), 3, { awardsOpen: true })));
     renderAt('/league/fba/playoffs');
     expect((await screen.findByRole('link', { name: 'Awards step ▸' })).getAttribute('href')).toBe('/league/fba/awards');
-    expect(screen.queryByRole('button', { name: 'Lock seeds' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Reveal bracket' })).toBeNull();
   });
 
   it('finishes the D2 season as one batch that clears Undo, then says so', async () => {

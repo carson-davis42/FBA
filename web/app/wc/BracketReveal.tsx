@@ -1,9 +1,7 @@
 import { useMemo } from 'react';
 import type { Team, WorldCupFile } from '../../engine/shared/types';
 import { groupTable } from '../../engine/wc/worldcup';
-import { TeamMark } from '../components/TeamMark';
-import { TeamName } from '../components/TeamName';
-import { teamTheme, teamVars } from '../components/teamColors';
+import { RevealCard, RevealMatch, RevealSlot, RevealStage } from '../components/RevealStage';
 
 interface Spot { teamId: string; seed: string; group: string; place: number; w: number; l: number; pf: number; pa: number }
 
@@ -25,63 +23,34 @@ export function BracketReveal({ wc, byId, season, shown, onNext, onAll, onEnter 
 }) {
   const spots = useMemo(() => bracketSpots(wc), [wc]);
   const matches = wc.knockout.filter(k => k.round === 'R32');
-  const done = shown >= spots.length;
   const last = shown > 0 ? spots[shown - 1] : null;
   const lastTeam = last ? byId.get(last.teamId) : undefined;
 
-  const slot = (mi: number, s: number) => {
-    const i = mi * 2 + s;
-    const spot = spots[i];
-    const team = i < shown && spot ? byId.get(spot.teamId) : undefined;
-    return team
-      ? (
-        <div key={s} className={`reveal-slot filled${i === shown - 1 ? ' latest' : ''}`} style={teamVars(teamTheme(team, 'fbawc', season))}>
-          <TeamName team={team} season={season} variant="abbr" size={18} />
-          <span className="reveal-seed">{spot.seed}</span>
-        </div>
-      )
-      : <div key={s} className="reveal-slot empty" aria-label="Not yet revealed"><span>?</span></div>;
-  };
   const half = (title: string, from: number) => (
     <div className="reveal-half">
       <h4>{title}</h4>
       {matches.slice(from, from + 8).map((m, k) => (
-        <div key={m.id} className="reveal-match" aria-label={m.id}>
-          {slot(from + k, 0)}
-          {slot(from + k, 1)}
-        </div>
+        <RevealMatch key={m.id} label={m.id}>
+          {[0, 1].map(s => {
+            const i = (from + k) * 2 + s;
+            return <RevealSlot key={s} team={i < shown && spots[i] ? byId.get(spots[i].teamId) : undefined} season={season} league="fbawc" seed={spots[i]?.seed ?? ''} latest={i === shown - 1} />;
+          })}
+        </RevealMatch>
       ))}
     </div>
   );
 
   return (
-    <div className="card reveal-stage">
-      <p className="reveal-kicker">S{season} World Cup · Bracket reveal</p>
-      <div className="reveal-spotlight" role="status" aria-live="polite">
-        {last && lastTeam ? (
-          <div key={shown} className="reveal-card" style={teamVars(teamTheme(lastTeam, 'fbawc', season))}>
-            <TeamMark team={lastTeam} season={season} size={84} decorative />
-            <div>
-              <strong className="reveal-name">{lastTeam.name}</strong>
-              <span className="reveal-how">Group {last.group} {last.place === 0 ? 'winner' : 'runner-up'} · {last.w}-{last.l} · {last.pf}-{last.pa}</span>
-            </div>
-            <span className="reveal-seed big">{last.seed}</span>
-          </div>
-        ) : (
-          <p className="reveal-wait">The groups are done. 32 teams, 16 matches. Who goes where?</p>
-        )}
-      </div>
-      <div className="reveal-controls">
-        {done
-          ? <button className="btn primary" onClick={onEnter}>Enter the bracket</button>
-          : <button className="btn primary" onClick={onNext}>{shown === 0 ? 'Start the reveal' : 'Reveal next spot'}</button>}
-        {!done && <button className="btn" onClick={onAll}>Reveal all</button>}
-        <span className="muted">{shown} of {spots.length} spots revealed</span>
-      </div>
+    <RevealStage
+      kicker={`S${season} World Cup · Bracket reveal`}
+      spotlight={last && lastTeam ? <RevealCard team={lastTeam} season={season} league="fbawc" animateKey={shown} seed={last.seed} how={`Group ${last.group} ${last.place === 0 ? 'winner' : 'runner-up'} · ${last.w}-${last.l} · ${last.pf}-${last.pa}`} /> : null}
+      wait="The groups are done. 32 teams, 16 matches. Who goes where?"
+      shown={shown} total={spots.length} onNext={onNext} onAll={onAll} onEnter={onEnter}
+    >
       <div className="reveal-bracket">
         {half('Top half', 0)}
         {half('Bottom half', 8)}
       </div>
-    </div>
+    </RevealStage>
   );
 }
