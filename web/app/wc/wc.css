@@ -52,3 +52,13 @@ tr.wc-cut td { border-bottom: 2px dashed var(--muted); }
 @keyframes reveal-in { from { transform: translateY(40px) scale(0.8); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes reveal-slot-in { from { transform: scale(0.6); opacity: 0; filter: brightness(2.5); } to { transform: none; opacity: 1; filter: none; } }
 @media (prefers-reduced-motion: reduce) { .reveal-card, .reveal-slot.latest { animation: none; } }
+
+/* The bracket snippet on a knockout game's page. */
+.wc-snippet h3 { margin: 0 0 var(--s2); }
+.wc-snip-grid { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); align-items: center; }
+.wc-snip-pair { display: grid; gap: var(--s3); }
+.wc-snip-link { align-self: stretch; margin: 25% 0; border: 2px solid var(--border); border-left: 0; border-radius: 0 8px 8px 0; position: relative; }
+.wc-snip-link::after { content: ''; position: absolute; left: 100%; top: 50%; width: 14px; border-top: 2px solid var(--border); }
+.wc-snip-match { width: 100%; }
+.wc-snip-round { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted, #666); }
+.wc-snip-here { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }

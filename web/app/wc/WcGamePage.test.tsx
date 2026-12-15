@@ -103,6 +103,16 @@ describe('WcGamePage', () => {
     expect(screen.getByLabelText(/^Group [A-P] standings$/).querySelectorAll('tr.wc-playing')).toHaveLength(2);
   });
 
+  it('a knockout game shows its bracket: the game, the other game feeding the same slot, and the slot the winners meet in', async () => {
+    mount(80, wDocs(stages.wKnockoutStart), 193);
+    expect(await screen.findByRole('button', { name: 'Auto' })).toBeTruthy();
+    const bracket = screen.getByLabelText('Bracket');
+    expect(['R32-1', 'R32-2', 'R16-1'].map(id => bracket.querySelector(`[aria-label="${id}"]`) !== null)).toEqual([true, true, true]);
+    expect(bracket.querySelector('[aria-label="R32-1"]')?.className).toContain('wc-snip-here');
+    expect(bracket.textContent).toMatch(/Winner of \w+ vs \w+/);
+    expect(screen.queryByLabelText(/standings$/)).toBeNull();
+  });
+
   it("says so for a game that isn't up next, and watches the first knockout game", async () => {
     mount(80, wDocs(stages.wStart), 5);
     expect(await screen.findByText(/hasn't been played, and it isn't up next/)).toBeTruthy();
