@@ -4,7 +4,7 @@ import {
   addNominees, candidates, CLASS_SIZE, editNominee, freeNameCard, HOF_PATH, HOF_STEP, induct, NOMINEE_CAP, prefillCard, removeNominee,
 } from '../../engine/offseason/hallOfFame';
 import { calendarProblem, type WritesResult } from '../../engine/season/moves';
-import { rankCandidates } from '../../engine/offseason/deserving';
+import { rankCandidates, rankNominees } from '../../engine/offseason/deserving';
 import type { AwardCountsFile, CalendarFile, HallOfFameFile, HofCard, MetaFile, PlayerBiosFile, PlayersFile, TransactionsFile, TeamsFile } from '../../engine/shared/types';
 import { useDoc, useHistory, useSaving } from '../api';
 import { PageHeader } from '../components/PageHeader';
@@ -71,6 +71,8 @@ export function HallOfFamePage() {
   const bioOf = (id: string) => bios.data?.bios.find(b => b.playerId === id) ?? null;
   // Candidates from most to least deserving: personal awards, then team awards, then seasons in the FBA.
   const ranked = rankCandidates(list, counts.data ?? null, summaries, bioOf, doc);
+  // The nominees are ranked the same way, so the order changes as nominees are added or removed.
+  const rankedNominees = rankNominees(doc.nominees, counts.data ?? null, summaries, bioOf, doc, n, c => c.playerId ?? idForName(nameIndex, c.name));
   const asked = params.get('tab');
   const tab: Tab = asked === 'hall' ? 'hall' : 'nominees';
   const tabLink = (id: Tab, label: string) => (
@@ -108,8 +110,14 @@ export function HallOfFamePage() {
       <p>{doc.nominees.length} of {NOMINEE_CAP}</p>
       {doc.nominees.length === 0 && <p className="muted">The class needs nominees: add one (from the candidates or by name) before inducting.</p>}
       <div className="hof-grid">
-        {doc.nominees.map((card, i) => (
+        {rankedNominees.map(({ card, index: i, rank, score }) => (
           <Card key={`${i}${card.name}${card.lines.join('\n')}`} card={card} index={nameIndex}>
+            <p className="hof-rank">
+              <strong>#{rank}</strong>
+              {score
+                ? <span className="muted" title="Personal award points (adjusted for the honours that existed in his era) · team award points · seasons in the FBA"> Awards {score.personal}{score.era < 1 ? ` (era-adjusted from ${score.raw})` : ''} · Team {score.team} · {score.seasons} {score.seasons === 1 ? 'season' : 'seasons'}</span>
+                : <span className="muted"> No single player has this name, so he can't be ranked</span>}
+            </p>
             <textarea
               aria-label={`${card.name} lines`}
               rows={Math.max(3, card.lines.length + 1)}
@@ -153,7 +161,7 @@ export function HallOfFamePage() {
                 <li key={c.playerId}>
                   <label><input type="checkbox" aria-label={`Select ${c.name}`} checked={picked.includes(c.playerId)} onChange={() => toggle(picked, setPicked, c.playerId)} /> <strong>{c.name}</strong></label>{' '}
                   <span className="muted">Retired {card.retiredSeason}</span>
-                  <span className="muted" title="Personal award points · team award points · seasons in the FBA"> · Awards {score.personal} · Team {score.team} · {score.seasons} {score.seasons === 1 ? 'season' : 'seasons'}</span>
+                  <span className="muted" title="Personal award points (adjusted for the honours that existed in his era) · team award points · seasons in the FBA"> · Awards {score.personal} · Team {score.team} · {score.seasons} {score.seasons === 1 ? 'season' : 'seasons'}</span>
                   <ul className="plain-list">{card.lines.map((l, j) => <li key={j}>{l}</li>)}</ul>
                 </li>
               );
