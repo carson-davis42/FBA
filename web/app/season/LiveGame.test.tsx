@@ -51,6 +51,18 @@ describe('LiveGame', () => {
     expect(document.querySelector('.page-kicker')!.textContent).toMatch(/^FBA · (Eastern|Western) Conference( · (Eastern|Western) Conference)? · S\d+$/);
   });
 
+  it('shows a college game in two halves, stopping at each 10-minute mark', () => {
+    const state = { ...fbaSeasonState(), league: 'fbajc' as never };
+    const sim = simGame(1, lineup(state, 'BOS') as SimTeam, lineup(state, 'CAR') as SimTeam, mulberry32(3));
+    render(<MemoryRouter><LiveGame state={state} sim={sim} save={async () => {}} initialShown={70} /></MemoryRouter>);
+    expect(screen.getByRole('option', { name: 'Next 10-minute mark' })).toBeTruthy();
+    expect(screen.queryByRole('option', { name: 'End of quarter' })).toBeNull();
+    expect(document.querySelector('.scorebug')!.textContent).toContain('2H · 50 possessions left');
+    expect([...document.querySelectorAll('.line-score th')].map(x => x.textContent)).toEqual(['', '1H', '2H', 'T']);
+    expect(document.querySelector('.pbp')!.textContent).not.toMatch(/Q\d/);
+    expect([...document.querySelectorAll('.wp-periods span')].map(x => x.textContent)).toEqual(sim.ot ? ['1H', '2H', 'OT'] : ['1H', '2H']);
+  });
+
   it('runs Auto only as far as the Until choice, then pauses', async () => {
     vi.useFakeTimers();
     try {

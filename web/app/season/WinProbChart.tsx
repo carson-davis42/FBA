@@ -3,7 +3,7 @@ import type { SimGame } from '../../engine/season/sim';
 import type { SeasonState } from '../../engine/season/state';
 import { teamTheme } from '../components/teamColors';
 import { TeamMark } from '../components/TeamMark';
-import { periodName } from './GameViews';
+import { inHalves, periodName } from './GameViews';
 
 const W = 300, H = 120, MID = H / 2;
 
@@ -48,15 +48,16 @@ export function WinProbChart({ state, sim, history, prob }: { state: SeasonState
     const t = state.teams.teams.find(x => x.teamId === sim[side].teamId);
     return { color: t ? teamTheme(t, state.league, state.season).primary : side === 'home' ? 'var(--accent)' : 'var(--hero-to)' };
   };
-  const starts: { period: number; at: number }[] = [];
-  sim.possessions.forEach((p, i) => { if (!starts.some(s => s.period === p.period)) starts.push({ period: p.period, at: i }); });
+  const halves = inHalves(state);
+  const starts: { name: string; at: number }[] = [];
+  sim.possessions.forEach((p, i) => { const name = periodName(p.period, halves); if (!starts.some(s => s.name === name)) starts.push({ name, at: i }); });
   return (
     <div className="wp-chart" role="img" aria-label={`Win probability: ${sim.away.teamId} ${Math.round((1 - prob) * 100)}%, ${sim.home.teamId} ${Math.round(prob * 100)}%`}>
       <div style={colour('away')}><Key state={state} sim={sim} side="away" pct={1 - prob} /></div>
       <div className="wp-plot">
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" width="100%" height="140">
           {[0.25, 0.75].map(y => <line key={y} className="wp-grid" x1="0" y1={y * H} x2={W} y2={y * H} />)}
-          {starts.slice(1).map(s => <line key={s.period} className="wp-grid" x1={(s.at / total) * W} y1="0" x2={(s.at / total) * W} y2={H} />)}
+          {starts.slice(1).map(s => <line key={s.name} className="wp-grid" x1={(s.at / total) * W} y1="0" x2={(s.at / total) * W} y2={H} />)}
           <line className="wp-mid" x1="0" y1={MID} x2={W} y2={MID} />
           {pieces(history, total).map((p, i) => {
             const side = p.home ? 'home' : 'away';
@@ -74,7 +75,7 @@ export function WinProbChart({ state, sim, history, prob }: { state: SeasonState
         <div className="wp-periods">
           {starts.map((s, i) => {
             const from = s.at / total, to = (starts[i + 1]?.at ?? total) / total;
-            return <span key={s.period} style={{ left: `${((from + to) / 2) * 100}%` }}>{periodName(s.period)}</span>;
+            return <span key={s.name} style={{ left: `${((from + to) / 2) * 100}%` }}>{s.name}</span>;
           })}
         </div>
       </div>
