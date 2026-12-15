@@ -1,5 +1,6 @@
 import { postseasonStage, nextPostGame } from '../../engine/jc/postseason';
 import { nextJcGame, nextConfGame } from '../../engine/jc/watch';
+import { nextWatched } from '../../engine/jc/watchList';
 import type { JcState } from '../../engine/jc/state';
 import { nextPlayoffGame } from '../../engine/playoffs/moves';
 import { leagueStepProblem } from '../../engine/season/moves';
@@ -34,7 +35,11 @@ export function jcNext(state: JcState): NextLink {
   const post = (note: string): NextLink => ({ to: '/league/fbajc/postseason', label: 'Back to the postseason ▸', note });
   if (stage === 'regular') {
     const n = nextJcGame(state);
-    return typeof n === 'string' ? { to: '/league/fbajc/scores', label: 'Back to scores ▸', note: n } : game(`/league/fbajc/game/${n.gameNo}`);
+    if (typeof n === 'string') return { to: '/league/fbajc/scores', label: 'Back to scores ▸', note: n };
+    const watched = nextWatched(state);
+    return watched === null
+      ? { to: '/league/fbajc/scores', label: 'Back to scores ▸', note: `That was the last watch-list game of day ${n.day}.` }
+      : game(`/league/fbajc/game/${watched}`);
   }
   if (stage === 'conf') {
     const n = nextConfGame(state);

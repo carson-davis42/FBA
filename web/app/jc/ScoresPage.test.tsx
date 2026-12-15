@@ -74,10 +74,12 @@ describe('ScoresPage', () => {
     expect(watch.getAttribute('href')).toBe('/league/fbajc/game/1');
   });
 
-  it('has no game-card list on a preseason tournament day: the tournament cards handle watching', async () => {
+  it('shows only the watch list above the tournament cards on a preseason tournament day', async () => {
     mount(jcStateFixture());
     await screen.findByText(/Day 1 of 29/);
-    expect(document.querySelectorAll('.game-card').length).toBe(0);
+    expect(screen.getByRole('region', { name: 'Watch list' }).querySelectorAll('.game-card').length).toBe(30);
+    expect(screen.queryByRole('region', { name: 'Other games' })).toBeNull();
+    expect(document.querySelectorAll('.game-card').length).toBe(30);
     expect(document.querySelectorAll('.jc-tournament').length).toBe(27);
   });
 
@@ -95,10 +97,18 @@ describe('ScoresPage', () => {
     expect(screen.getByText(/Conference play/)).toBeTruthy();
     expect(document.querySelectorAll('.game-card').length).toBe(108);
     expect(screen.getAllByText(/^Game \d+ · (Next|Upcoming)$/).length).toBe(108);
-    expect(screen.getAllByRole('link', { name: 'Watch' })).toHaveLength(1);
+    // Every watch-list game can be watched.
+    expect(screen.getAllByRole('link', { name: 'Watch' })).toHaveLength(30);
     expect(screen.getByRole('group', { name: 'Game days' }).querySelectorAll('button').length).toBe(29);
     fireEvent.click(screen.getByRole('button', { name: 'Go to day 2' }));
     expect(screen.getByText(/Day 2 of 29/)).toBeTruthy();
+  });
+
+  it('sims the games off the watch list in one save', async () => {
+    mount(jcStateFixture());
+    fireEvent.click(await screen.findByRole('button', { name: 'Sim other games (78)' }));
+    await waitFor(() => expect(batches.length).toBe(1));
+    expect(batches[0].writes.some(w => w.path.endsWith('results.json'))).toBe(true);
   });
 
   it('Sim rest of day saves once even when double-clicked', async () => {
@@ -231,7 +241,7 @@ describe('ScoresPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Sim' }));
     await waitFor(() => expect(batches.length).toBe(1));
   });
-  it('moves a finished game to the bottom of the day, in schedule order otherwise', async () => {
+  it('moves a finished game to the bottom of its list, in order otherwise', async () => {
     const s = jcStateFixture();
     s.schedule!.days[0].kind = 'conference';
     const first = s.schedule!.days[0].games[0];
@@ -239,10 +249,11 @@ describe('ScoresPage', () => {
     mount(s);
     await screen.findByText(/Day 1 of 29/);
     const order = [...document.querySelectorAll('.game-card .game-status')].map(e => Number(/Game (\d+)/.exec(e.textContent!)![1]));
+    // With no poll yet the watch list is the first 30 games; the rest follow under it.
     expect(order).toHaveLength(108);
-    expect(order[order.length - 1]).toBe(first.gameNo);
     expect(order.slice(0, 3)).toEqual([2, 3, 4]);
-    expect(order[0]).not.toBe(first.gameNo);
+    expect(order[29]).toBe(first.gameNo);
+    expect(order.slice(30, 33)).toEqual([31, 32, 33]);
   });
 
   it('highlights games with a ranked team, and tags a game between two ranked teams', async () => {
