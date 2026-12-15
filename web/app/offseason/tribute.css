@@ -22,3 +22,8 @@
 .tribute.gold .tribute-stage.latest { box-shadow: 0 0 18px rgba(230, 184, 60, 0.7); }
 @keyframes tribute-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .tribute-stage.latest { animation: none; } }
+.tribute:fullscreen { overflow-y: auto; padding: var(--s5, 32px); background: var(--bg, #f2f3f5); justify-content: flex-start; }
+.tribute:fullscreen .tribute-timeline { width: min(900px, 100%); }
+.tribute:fullscreen .tribute-name { font-size: clamp(44px, 7vw, 76px); }
+.tribute:fullscreen .tribute-headline { font-size: var(--fs-xl, 28px); }
+.tribute:fullscreen .tribute-controls { position: sticky; bottom: 0; padding: var(--s3) 0; background: var(--bg, #f2f3f5); }
