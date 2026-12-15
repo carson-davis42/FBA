@@ -249,11 +249,33 @@ export function playConference(state: JcState, conference: string, rng: Rng): Jc
   const todo = open.games.filter(g => !done.has(g.gameNo) && members.has(g.home) && members.has(g.away));
   if (todo.length === 0) return jcFail([`${conference} has no games left on day ${open.day}`]);
 
+  return playSome(state, todo, false, rng, `Sim rest of ${conference} on day ${open.day}: ${todo.length} games`);
+}
+
+/** Plays every unplayed game of the open day except the ones in `keep` (the games to be watched), in memory; one result. */
+export function playOthers(state: JcState, keep: ReadonlySet<number>, rng: Rng): JcResult {
+  const problem = calendarProblem(state.calendar, 'fbajc', 'The season is played');
+  if (problem) return jcFail([problem]);
+  if (!state.schedule) return jcFail(['Make the schedule first']);
+  if (regularSeasonOver(state)) return jcFail(['The regular season is over']);
+  const done = new Set((state.results?.games ?? []).map(g => g.gameNo));
+  const open = state.schedule.days.find(d => d.day === dayPlayed(state) + 1);
+  const todo = (open?.games ?? []).filter(g => !done.has(g.gameNo) && !keep.has(g.gameNo));
+  if (!open || todo.length === 0) return jcFail(['There are no other games left to sim today']);
+  return playSome(state, todo, isNeutralDay(open.kind), rng, `Sim ${todo.length} other games of day ${open.day}`);
+}
+
+/**
+ * Plays some of the open day's games. A day this finishes gets its ranking snapshot, and the next tournament day is drawn from it.
+ */
+function playSome(state: JcState, todo: { gameNo: number; home: string; away: string }[], neutral: boolean, rng: Rng, label: string): JcResult {
+  let schedule = state.schedule!;
+  const days = [...schedule.days].sort((a, b) => a.day - b.day);
   const book = newBook(state);
   const refRating = leagueRefRating(state.rosters);
   const results: GameResult[] = [];
   for (const g of todo) {
-    const r = playOne(book, g.gameNo, g.home, g.away, rng, refRating, true, false);
+    const r = playOne(book, g.gameNo, g.home, g.away, rng, refRating, true, neutral);
     if (typeof r === 'string') return jcFail([r]);
     results.push(r);
   }
@@ -264,17 +286,32 @@ export function playConference(state: JcState, conference: string, rng: Rng): Jc
   // A day this finished gets the ranking snapshot a played day always has.
   const rankings = state.rankings ?? { league: 'fbajc' as const, season: state.season, locked: false, snapshots: [] };
   const snapshots = [...rankings.snapshots];
+  let filled = false;
   for (const d of days) {
     if (d.games.length === 0 || !d.games.every(g => have.has(g.gameNo)) || snapshots.some(s => s.afterDay === d.day)) continue;
     const upTo = allGames.filter(g => (dayOf.get(g.gameNo) ?? 0) <= d.day);
     snapshots.push({ afterDay: d.day, order: blendRankings({ teams: book.teamIds, ratings: book.ratings, games: upTo, totalGames: TOTAL_GAMES }, rng) });
+    const after = d.day + 1;
+    const nextDay = schedule.days.find(x => x.day === after);
+    if (nextDay && nextDay.games.length === 0 && (after === 2 || after === 3)) {
+      try {
+        const built = dayGames(after, schedule.tournaments, allGames, (after - 1) * TEAMS_PER_DAY + 1, rng)
+          .map(g => ({ gameNo: g.gameNo, home: g.home, away: g.away, tournament: g.tournament }));
+        schedule = { ...schedule, days: schedule.days.map(x => (x.day === after ? { ...x, games: built } : x)) };
+        filled = true;
+      } catch (e) {
+        return jcFail([(e as Error).message]);
+      }
+    }
   }
   snapshots.sort((a, b) => a.afterDay - b.afterDay);
   const next: JcState = {
     ...state,
+    schedule,
     rosters: { ...state.rosters, teams: book.rosters },
     results: { league: 'fbajc', season: state.season, locked: state.results?.locked ?? false, games: allGames },
     rankings: { ...rankings, snapshots },
   };
-  return { ok: true, state: next, changed: ['results', 'rosters', 'rankings'], label: `Sim rest of ${conference} on day ${open.day}: ${results.length} games` };
+  return { ok: true, state: next, changed: changedKeys(filled), label };
 }
+

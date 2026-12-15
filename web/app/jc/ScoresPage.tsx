@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom';
 import { mulberry32 } from '../../engine/d2/random';
 import { fbajcGateProblem } from '../../engine/college/recruiting';
 import { openSpots } from '../../engine/college/walkOns';
-import { conferencesOf, playConference, playDay, regularSeasonOver } from '../../engine/jc/play';
+import { conferencesOf, playConference, playDay, playOthers, regularSeasonOver } from '../../engine/jc/play';
 import { nextJcGame, quickSimNext } from '../../engine/jc/watch';
+import { nextWatched, watchList } from '../../engine/jc/watchList';
 import { namesNeeded, redrawFields, startSeason } from '../../engine/jc/start';
 import { DAYS, dayPlayed, jcWrites, type JcState } from '../../engine/jc/state';
 import { tournamentChampion } from '../../engine/jc/tournaments';
@@ -98,7 +99,12 @@ export function ScoresPage() {
   const blocked = saving || playing || !!playReason;
   const needed = namesNeeded(state);
   const nextGame = nextJcGame(state);
-  const nextNo = typeof nextGame === 'string' || stepProblem ? null : nextGame.gameNo;
+  // The game to watch next: the watch list's first unplayed one, then anything left on the day.
+  const nextNo = typeof nextGame === 'string' || stepProblem ? null : nextWatched(state) ?? nextGame.gameNo;
+  // Days still to come have no poll or standings of their own yet, so only days up to the open one get a list.
+  const watch = day <= played + 1 ? watchList(state, day) : [];
+  const keep = new Set(over ? [] : watchList(state, played + 1).map(g => g.gameNo));
+  const others = over ? 0 : (schedule.days.find(d => d.day === played + 1)?.games ?? []).filter(g => !keep.has(g.gameNo) && !results.has(g.gameNo)).length;
   const notStarted = (state.results?.games.length ?? 0) === 0;
   // Once conference play is reached a conference can be simmed on its own, ahead of the other conferences.
   const conferencePlay = schedule.days.find(d => d.day === played + 1)?.kind === 'conference';
@@ -133,6 +139,58 @@ export function ScoresPage() {
     }
   };
 
+  const gameCard = (g: { gameNo: number; home: string; away: string }, reasons: string[] = []) => {
+    const r = results.get(g.gameNo);
+    const away = byId.get(g.away);
+    const home = byId.get(g.home);
+    if (!away || !home) return null;
+    const isNext = !r && g.gameNo === nextNo;
+    const awayRank = ranks.get(g.away);
+    const homeRank = ranks.get(g.home);
+    const rankedTag = awayRank !== undefined && homeRank !== undefined ? 'both' : awayRank !== undefined || homeRank !== undefined ? 'one' : null;
+    // Two top-25 teams already have their ranks in the card's heading.
+    const why = rankedTag === 'both' ? reasons.filter(x => !/^#\d+ vs #\d+$/.test(x)) : reasons;
+    const lines = r?.box ? [...r.box.home, ...r.box.away] : [];
+    const top = lines.length ? lines.reduce((a, b) => (b.pts > a.pts ? b : a)) : null;
+    const codes = [...new Set([away.group, home.group].filter((c): c is string => !!c))];
+    const status = r ? `Final${r.ot ? (r.ot > 1 ? ` (${r.ot}OT)` : ' (OT)') : ''}` : isNext ? 'Next' : 'Upcoming';
+    const line = (t: Team, pts: number | null, won: boolean) => {
+      const rec = recs.get(t.teamId);
+      return (
+        <div className={`team-line${won ? ' won' : ''}`}>
+          {teamCell(t.teamId)}
+          <span className="rec">{rec ? `${rec.w}-${rec.l}` : ''}</span>
+          <span className="pts">{pts ?? ''}</span>
+        </div>
+      );
+    };
+    return (
+      <div key={g.gameNo} className={`card game-card${isNext ? ' next' : ''}${rankedTag === 'both' ? ' ranked-both' : rankedTag === 'one' ? ' ranked-one' : ''}`}>
+        <div className="game-head">
+          <div className="game-status">
+            Game {g.gameNo} · {status}
+            {rankedTag === 'both' && <span className="game-ranked" title="Both teams are ranked">#{Math.min(awayRank!, homeRank!)} vs #{Math.max(awayRank!, homeRank!)}</span>}
+            {codes.length > 0 && <span className="game-conf" title={codes.map(c => groupLabel('fbajc', c)).join(' / ')}>{codes.join('/')}</span>}
+          </div>
+          {r ? <Badge kind="final">final</Badge> : isNext ? <Badge kind="current">next</Badge> : null}
+        </div>
+        {why.length > 0 && <div className="watch-why">{why.join(' · ')}</div>}
+        {line(away, r ? r.awayPts : null, !!r && r.awayPts > r.homePts)}
+        {line(home, r ? r.homePts : null, !!r && r.homePts > r.awayPts)}
+        {top && <div className="muted">Top: <PlayerName id={top.playerId} name={collegeName(state.players, top.playerId)} /> {top.pts}</div>}
+        <div className="game-links">
+          {r && <Link to={`/league/fbajc/game/${g.gameNo}`}>Box score</Link>}
+          {!r && !stepProblem && (isNext || (day === played + 1 && keep.has(g.gameNo))) && <Link to={`/league/fbajc/game/${g.gameNo}`}>Watch</Link>}
+        </div>
+      </div>
+    );
+  };
+  const listed = new Map(watch.map(w => [w.gameNo, w.reasons]));
+  // Games still to play first; finished games drop to the bottom.
+  const unplayedFirst = <T extends { gameNo: number }>(games: T[]): T[] => [...games].sort((a, b) => Number(results.has(a.gameNo)) - Number(results.has(b.gameNo)));
+  const watchGames = watch.flatMap(w => dayDoc?.games.filter(g => g.gameNo === w.gameNo) ?? []);
+  const otherGames = (dayDoc?.games ?? []).filter(g => !listed.has(g.gameNo));
+
   return (
     <section className="jc-page">
       <PageHeader kicker={kicker} title={title} />
@@ -155,6 +213,7 @@ export function ScoresPage() {
             ? <Link className="btn primary" to={`/league/fbajc/game/${nextNo}`}>Watch next game</Link>
             : <button className="btn primary" disabled title={playReason ?? undefined}>Watch next game</button>}
           <button className="btn" disabled={blocked} title={playReason ?? undefined} onClick={() => void run(() => quickSimNext(state, newRng()))}>Quick-sim next game</button>
+          <button className="btn" disabled={blocked || others === 0} title={playReason ?? 'Sims every game today that is not on the watch list'} onClick={() => void run(() => playOthers(state, keep, newRng()))}>Sim other games{others > 0 ? ` (${others})` : ''}</button>
           <button className="btn" disabled={blocked} title={playReason ?? undefined} onClick={() => void simDays(Math.max(played + 1, 1))}>Sim rest of day</button>
           <label>Sim to
             <select aria-label="Sim to" value={simTo} onChange={e => setSimTo(e.target.value)}>
@@ -185,55 +244,24 @@ export function ScoresPage() {
       {message && <p className="error">{message}</p>}
       {over && <p><Link to="/league/fbajc/postseason">The regular season is over: on to the postseason</Link></p>}
       {error && <p className="error">{error}</p>}
-      {dayDoc?.kind === 'tournament' ? null : dayDoc && dayDoc.games.length === 0 ? (
+      {dayDoc && dayDoc.games.length === 0 && dayDoc.kind !== 'tournament' ? (
         <p className="muted">The games for this day are drawn when the day before is played.</p>
       ) : (
-        <div className="card-grid game-cards">
-          {/* Games still to play first, in schedule order; finished games drop to the bottom. */}
-          {[...(dayDoc?.games ?? [])].sort((a, b) => Number(results.has(a.gameNo)) - Number(results.has(b.gameNo))).map(g => {
-            const r = results.get(g.gameNo);
-            const away = byId.get(g.away);
-            const home = byId.get(g.home);
-            if (!away || !home) return null;
-            const isNext = !r && g.gameNo === nextNo;
-            const awayRank = ranks.get(g.away);
-            const homeRank = ranks.get(g.home);
-            const rankedTag = awayRank !== undefined && homeRank !== undefined ? 'both' : awayRank !== undefined || homeRank !== undefined ? 'one' : null;
-            const lines = r?.box ? [...r.box.home, ...r.box.away] : [];
-            const top = lines.length ? lines.reduce((a, b) => (b.pts > a.pts ? b : a)) : null;
-            const codes = [...new Set([away.group, home.group].filter((c): c is string => !!c))];
-            const status = r ? `Final${r.ot ? (r.ot > 1 ? ` (${r.ot}OT)` : ' (OT)') : ''}` : isNext ? 'Next' : 'Upcoming';
-            const line = (t: Team, pts: number | null, won: boolean) => {
-              const rec = recs.get(t.teamId);
-              return (
-                <div className={`team-line${won ? ' won' : ''}`}>
-                  {teamCell(t.teamId)}
-                  <span className="rec">{rec ? `${rec.w}-${rec.l}` : ''}</span>
-                  <span className="pts">{pts ?? ''}</span>
-                </div>
-              );
-            };
-            return (
-              <div key={g.gameNo} className={`card game-card${isNext ? ' next' : ''}${rankedTag === 'both' ? ' ranked-both' : rankedTag === 'one' ? ' ranked-one' : ''}`}>
-                <div className="game-head">
-                  <div className="game-status">
-                    Game {g.gameNo} · {status}
-                    {rankedTag === 'both' && <span className="game-ranked" title="Both teams are ranked">#{Math.min(awayRank!, homeRank!)} vs #{Math.max(awayRank!, homeRank!)}</span>}
-                    {codes.length > 0 && <span className="game-conf" title={codes.map(c => groupLabel('fbajc', c)).join(' / ')}>{codes.join('/')}</span>}
-                  </div>
-                  {r ? <Badge kind="final">final</Badge> : isNext ? <Badge kind="current">next</Badge> : null}
-                </div>
-                {line(away, r ? r.awayPts : null, !!r && r.awayPts > r.homePts)}
-                {line(home, r ? r.homePts : null, !!r && r.homePts > r.awayPts)}
-                {top && <div className="muted">Top: <PlayerName id={top.playerId} name={collegeName(state.players, top.playerId)} /> {top.pts}</div>}
-                <div className="game-links">
-                  {r && <Link to={`/league/fbajc/game/${g.gameNo}`}>Box score</Link>}
-                  {isNext && <Link to={`/league/fbajc/game/${g.gameNo}`}>Watch</Link>}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <>
+          {watchGames.length > 0 && (
+            <section aria-label="Watch list">
+              <h2>Watch list · {watchGames.filter(g => !results.has(g.gameNo)).length} to play</h2>
+              <div className="card-grid game-cards">{unplayedFirst(watchGames).map(g => gameCard(g, listed.get(g.gameNo)))}</div>
+            </section>
+          )}
+          {/* A tournament day shows its other games in the brackets below. */}
+          {dayDoc?.kind !== 'tournament' && (
+            <section aria-label="Other games">
+              {watchGames.length > 0 && <h2>Other games</h2>}
+              <div className="card-grid game-cards">{unplayedFirst(otherGames).map(g => gameCard(g))}</div>
+            </section>
+          )}
+        </>
       )}
       {dayDoc?.kind === 'tournament' && (
         <section>
