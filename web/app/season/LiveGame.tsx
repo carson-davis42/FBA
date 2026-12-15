@@ -185,11 +185,12 @@ export function LiveGame({ state, sim, save, back, exhibition, startDone, onDone
           </div>
         </div>
         <div className="card headed stack">
-          <div className="card-head"><h3>Win probability</h3></div>
-          <WinProbChart state={state} sim={sim} history={history} prob={prob} />
+          <div className="card-head"><h3>Box score</h3></div>
           <LineScore home={teamLabel(state, sim.home.teamId)} away={teamLabel(state, sim.away.teamId)} periods={periods} />
           <BoxTable state={state} title={teamLabel(state, sim.away.teamId)} lines={lines('away')} />
           <BoxTable state={state} title={teamLabel(state, sim.home.teamId)} lines={lines('home')} />
+          <div className="card-head"><h3>Win probability</h3></div>
+          <WinProbChart state={state} sim={sim} history={history} prob={prob} />
         </div>
       </div>
     </section>
