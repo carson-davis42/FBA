@@ -61,7 +61,7 @@ describe('WcGamePage', () => {
   it('shows the ranking under each country name, live and in the box score', async () => {
     mount(79, qDocs(stages.qStart), 1);
     await screen.findByRole('button', { name: 'Sim to end' });
-    expect([...document.querySelectorAll('.scorebug .rec')].map(e => e.textContent)).toEqual([expect.stringMatching(/^Rank #\d+$/), expect.stringMatching(/^Rank #\d+$/)]);
+    expect([...document.querySelectorAll('.scorebug .rec')].map(e => e.textContent)).toEqual([expect.stringMatching(/^0-0 · Rank #\d+$/), expect.stringMatching(/^0-0 · Rank #\d+$/)]);
     cleanup();
     const next = nextQualifyingGame(stages.qStart);
     if (typeof next === 'string') throw new Error(next);
@@ -71,7 +71,7 @@ describe('WcGamePage', () => {
     if (!r.ok) throw new Error('x');
     mount(79, qDocs(r.state), 1);
     await screen.findByText('Qualifying');
-    expect([...document.querySelectorAll('.scorebug .rec')].map(e => e.textContent)).toEqual([expect.stringMatching(/^Rank #\d+$/), expect.stringMatching(/^Rank #\d+$/)]);
+    expect([...document.querySelectorAll('.scorebug .rec')].map(e => e.textContent)).toEqual([expect.stringMatching(/^(1-0|0-1) · Rank #\d+$/), expect.stringMatching(/^(1-0|0-1) · Rank #\d+$/)]);
   });
 
   it('shows a played qualifying game as a box score', async () => {

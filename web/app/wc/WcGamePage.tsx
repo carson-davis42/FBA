@@ -137,7 +137,17 @@ function WcGame() {
   const view = viewState(docs, season);
   // Where each country stands in the Rankings tab (by country rating), shown small under its name like FotMob's FIFA ranking.
   const ranks = new Map(wcRankings(docs.teams!.teams.map(t => t.teamId), docs.rosters!.teams).map(r => [r.teamId, r.rank]));
-  const rankOf = (id: string) => (ranks.has(id) ? `Rank #${ranks.get(id)}` : undefined);
+  // A country's record is every game it has played this season: group stage and knockouts (qualifying games in odd seasons).
+  const played: GameResult[] = odd ? docs.qualifying?.games ?? [] : [...(docs.worldCup?.groupGames ?? []), ...(docs.worldCup?.knockout.flatMap(k => (k.game ? [k.game] : [])) ?? [])];
+  const recordOf = (id: string) => {
+    let w = 0, l = 0;
+    for (const g of played) {
+      if (g.home !== id && g.away !== id) continue;
+      if ((g.home === id ? g.homePts : g.awayPts) > (g.home === id ? g.awayPts : g.homePts)) w++; else l++;
+    }
+    return `${w}-${l}`;
+  };
+  const rankOf = (id: string) => [recordOf(id), ranks.has(id) ? `Rank #${ranks.get(id)}` : null].filter(Boolean).join(' · ');
   const found = findWcGame(docs, season, n);
   const back = { to: odd ? '/league/fbawc/qualifying?tab=scores' : '/league/fbawc/worldcup', label: odd ? 'back to qualifying ▸' : 'back to the World Cup ▸' };
 
