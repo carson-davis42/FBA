@@ -72,7 +72,7 @@ export function mergeRenamedD2(stints: Stint[], d2: Team[]): Stint[] {
 }
 
 /** A stint's team as a link to its history page (franchise, D2 team or school) with its logo; text when the team is unknown or has no page. */
-export function StintTeam({ stint, teams, currentSeason }: { stint: Stint; teams: StintTeams; currentSeason?: number }) {
+export function StintTeam({ stint, teams, currentSeason, size = 18 }: { stint: Stint; teams: StintTeams; currentSeason?: number; size?: number }) {
   const season = stint.to === 'pres' && currentSeason !== undefined ? currentSeason
     : typeof stint.from === 'number' ? stint.from : typeof stint.to === 'number' ? stint.to : 1;
   if (stint.kind === 'fba') {
@@ -82,7 +82,7 @@ export function StintTeam({ stint, teams, currentSeason }: { stint: Stint; teams
           // Bios use the abbreviation of the era (FP, CT, USA, CHA, SOX…), so the franchise is looked up by era first.
           const hit = franchiseByAbbr(teams.franchises, code, season);
           const t = teams.fba.find(x => x.teamId === (hit?.teamId ?? code));
-          return <span key={i}>{i > 0 && '/'}{t ? <TeamName team={t} season={season} variant="abbr" size={18} abbr={code} name={hit?.era?.name ?? t.name} to={`/history/fba/teams/${t.teamId}`} /> : code}</span>;
+          return <span key={i}>{i > 0 && '/'}{t ? <TeamName team={t} season={season} variant="abbr" size={size} abbr={code} name={hit?.era?.name ?? t.name} to={`/history/fba/teams/${t.teamId}`} /> : code}</span>;
         })}
       </>
     );
@@ -90,15 +90,15 @@ export function StintTeam({ stint, teams, currentSeason }: { stint: Stint; teams
   if (stint.kind === 'd2') {
     const name = /^D2\((.*)\)$/.exec(stint.team)?.[1] ?? stint.team;
     const t = findD2Team(teams.d2, name);
-    return t ? <TeamName team={t} season={season} size={18} name={name} to={`/history/fbad2/teams/${t.teamId}`} /> : <>{name}</>;
+    return t ? <TeamName team={t} season={season} size={size} name={name} to={`/history/fbad2/teams/${t.teamId}`} /> : <>{name}</>;
   }
   if (stint.kind === 'college') {
     const t = findSchool(teams.college, stint.team);
-    return t ? <TeamName team={t} season={season} size={18} to={`/history/fbajc/schools/${t.teamId}`} /> : <>{stint.team}</>;
+    return t ? <TeamName team={t} season={season} size={size} to={`/history/fbajc/schools/${t.teamId}`} /> : <>{stint.team}</>;
   }
   const country = stint.team.replace(/^WC\((.*)\)$/, '$1');
   const t = (teams.wc ?? []).find(x => x.name === country);
-  return t ? <TeamName team={t} season={season} size={18} to={`/league/fbawc/team/${t.teamId}`} /> : <>{country}</>;
+  return t ? <TeamName team={t} season={season} size={size} to={`/league/fbawc/team/${t.teamId}`} /> : <>{country}</>;
 }
 
 export function CareerSection({ career, born, age, currentSeason, totals, teams }: { career: Career; born: string | null; age?: number | null; currentSeason?: number; totals: Record<AwardKey, number>; teams: StintTeams }) {

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Retiree } from '../../engine/offseason/retirement';
@@ -29,18 +29,26 @@ function mount(list: Retiree[], onClose = vi.fn()) {
 }
 
 describe('RetirementTribute', () => {
-  it('honours the lesser career first, a step at a time, and the greater one last', async () => {
+  it('honours the lesser career first and builds each player\'s page a stage at a time', async () => {
     const onClose = mount([retiree('p00002', 'Great Star'), retiree('p00001', 'Role Player')]);
-    expect(await screen.findByText(/Retirement tribute · 1 of 2/)).toBeTruthy();
-    expect(screen.getByRole('status').textContent).toContain('Role Player');
+    expect(await screen.findByText(/Retirement tribute \u00b7 1 of 2/)).toBeTruthy();
+    expect(screen.getByText('Role Player')).toBeTruthy();
+    expect(screen.queryByText(/Played for BOS/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Begin the career' }));
+    expect(screen.getByText('Played for BOS')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
-    expect(screen.getByRole('status').textContent).toContain('BOS');
-    fireEvent.click(screen.getByRole('button', { name: 'Skip to next player' }));
-    expect(screen.getByText(/2 of 2 · The greatest career/)).toBeTruthy();
-    expect(screen.getByRole('status').textContent).toContain('Great Star');
-    for (let i = 0; i < 20 && screen.queryByRole('button', { name: 'Finish' }) === null; i++) fireEvent.click(screen.getByRole('button', { name: 'Next' }));
-    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Career'));
-    expect(screen.getByRole('status').textContent).toContain('3× MVP');
+    expect(screen.getByText('The career in all')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Next player' }));
+    expect(screen.getByText(/2 of 2 \u00b7 The greatest career/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Begin the career' }));
+    expect(screen.getByText('Started at Duke')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    // Earlier stages stay on the page as it builds, and a school that sent him to the pros says he went undrafted when no draft record exists.
+    expect(screen.getByText('Started at Duke')).toBeTruthy();
+    expect(screen.getByText('Went undrafted')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Show the whole career' }));
+    expect(screen.getByText('The career in all')).toBeTruthy();
+    expect(screen.getAllByText('3\u00d7 MVP').length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
     expect(onClose).toHaveBeenCalled();
   });

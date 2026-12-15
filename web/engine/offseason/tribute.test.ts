@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Career } from '../history/career';
 import { AWARD_KEYS, type AwardKey } from '../shared/types';
-import { careerScore, tributeSteps } from './tribute';
+import { careerScore, tributeStages, withCallUps, type TributeContext } from './tribute';
 
 const totals = (o: Partial<Record<AwardKey, number>> = {}) => Object.fromEntries(AWARD_KEYS.map(k => [k, o[k] ?? 0])) as Record<AwardKey, number>;
 const who = { playerId: 'p00001', name: 'Test Player', position: 'PG', age: 33, league: 'FBA', place: 'BOS' };
@@ -19,12 +19,48 @@ describe('tribute', () => {
     expect(careerScore(star, totals({ MVP: 3, CHAMPION: 4 }), 80)).toBeGreaterThan(careerScore(small, totals(), 80) * 10);
     expect(careerScore(small, totals(), 80)).toBe(3);
   });
-  it('gives a short career few steps and a decorated one many', () => {
-    const a = tributeSteps(who, small, totals(), 80);
-    const b = tributeSteps(who, star, totals({ MVP: 3, CHAMPION: 4 }), 80);
-    expect(a.map(s => s.kind)).toEqual(['intro', 'stint', 'close']);
-    expect(b.map(s => s.kind)).toEqual(['intro', 'stint', 'honours', 'stint', 'honours', 'stint', 'hof', 'close']);
-    expect(b[b.length - 1].lines).toContain('3× MVP');
-    expect(b[4].lines).toEqual(['MVP: S70, S71, S72', '8× All-Star']);
+  const ctx = (o: Partial<TributeContext> = {}): TributeContext => ({ stats: [], fbaDraft: null, d2Draft: null, ...o });
+
+  it('gives a short career few stages and a decorated one many', () => {
+    const a = tributeStages(small, totals(), 80, ctx());
+    const b = tributeStages(star, totals({ MVP: 3, CHAMPION: 4 }), 80, ctx());
+    expect(a.map(s => s.kind)).toEqual(['stage', 'close']);
+    expect(b.map(s => s.kind)).toEqual(['stage', 'stage', 'stage', 'close']);
+    expect(b[3].lines).toContain('3\u00d7 MVP');
+    expect(b[3].lines[0]).toBe('Hall of Fame, elected S85');
+  });
+
+  it('tells the story: where he started, what he did, how each stage ended', () => {
+    const rows = [{ season: 70, teamId: 'BOS', gp: 80, pts: 1600, ppg: 20, po: null }, { season: 71, teamId: 'BOS', gp: 80, pts: 1700, ppg: 21.3, po: null }];
+    const [college, pro, nat] = tributeStages(star, totals(), 80, ctx({ stats: rows, fbaDraft: 'Drafted S64, #12 by BOS' }));
+    expect(college.headline).toBe('Started at Duke');
+    expect(college.years).toBe('S60\u2013S63 \u00b7 4 seasons');
+    expect(college.honours).toEqual(['National Champion: S62']);
+    expect(college.ending).toBe('Drafted S64, #12 by BOS');
+    expect(pro.headline).toBe('Played for BOS');
+    expect(pro.stats).toBe('160 games \u00b7 20.6 ppg');
+    expect(pro.ending).toBe('Retired');
+    expect(nat.headline).toBe('Called up by USA');
+  });
+
+  it('extends a national team stint with later World Cup rosters, and starts one for a new country', () => {
+    const c: Career = { ...star, nationalTeams: [{ kind: 'wc', team: 'WC(Nigeria)', range: 'S70-S78', from: 70, to: 78, honours: [] }] };
+    const a = withCallUps(c, [{ season: 79, country: 'Nigeria' }, { season: 80, country: 'Nigeria' }, { season: 80, country: 'Ghana' }]);
+    expect(a.nationalTeams.map(s => [s.team, s.from, s.to, s.range])).toEqual([['WC(Nigeria)', 70, 80, 'S70-S80'], ['WC(Ghana)', 80, 80, 'S80']]);
+    expect(c.nationalTeams[0].to).toBe(78);
+  });
+
+  it('says went undrafted without a draft record, and transferred between schools', () => {
+    const c: Career = { stints: [
+      { kind: 'college', team: 'Duke', range: 'S60-S61', from: 60, to: 61, honours: [] },
+      { kind: 'college', team: 'Kansas', range: 'S62-S63', from: 62, to: 63, honours: [] },
+      { kind: 'd2', team: 'D2(Berlin)', range: 'S64-S66', from: 64, to: 66, honours: [] },
+    ], nationalTeams: [], hof: null, other: [] };
+    const st = tributeStages(c, totals(), 80, ctx());
+    expect(st[0].ending).toBe('Transferred to Kansas');
+    expect(st[1].headline).toBe('Transferred to Kansas');
+    expect(st[1].ending).toBe('Went undrafted');
+    expect(st[2].headline).toBe('Played for Berlin in D2');
+    expect(tributeStages(c, totals(), 80, ctx({ d2Draft: 'Drafted S64, #3 by Berlin' }))[1].ending).toBe('Drafted S64, #3 by Berlin');
   });
 });
