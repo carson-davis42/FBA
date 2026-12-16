@@ -15,12 +15,14 @@ let batches: { writes: { path: string }[] }[] = [];
 let ready: JcState;
 let oneRound: JcState;
 let confStarted: JcState;
+let played: JcState;
 beforeAll(() => {
   ready = jcReadyForNit();
   const r = playPostRound(ready, 'nit', mulberry32(4));
   if (!r.ok) throw new Error(r.problems.join());
   oneRound = r.state;
-  const c = startConfTournaments(jcPlayedFixture());
+  played = jcPlayedFixture();
+  const c = startConfTournaments(played);
   if (!c.ok) throw new Error(c.problems.join());
   confStarted = c.state;
 }, 300000);
@@ -168,6 +170,26 @@ describe('JcGamePage', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Sim to end' }));
       cleanup();
     }
+  });
+
+  it("puts the conference standings beside a game of the regular season's last four days", async () => {
+    // Day 26 of 29, the first of every team's final four games: games 2701-2808.
+    const g = played.schedule!.days.find(d => d.day === 26)!.games[0];
+    mount(played, g.gameNo);
+    const table = await screen.findByLabelText(/standings$/);
+    expect(table.querySelector('h3')!.textContent).toBe(`${played.teams.teams.find(t => t.teamId === g.home)!.group} standings`);
+    expect(table.textContent).toContain('4 games left');
+    // The twelve teams of the conference, with the two playing marked.
+    expect(table.querySelectorAll('tbody tr')).toHaveLength(12);
+    expect([...table.querySelectorAll('tr.jc-playing td:nth-child(2)')].map(td => td.textContent)).toHaveLength(2);
+    cleanup();
+    // The day before the run-in has no table, and neither does a neutral-day game.
+    mount(played, played.schedule!.days.find(d => d.day === 25)!.games[0].gameNo);
+    await screen.findByText(/FBAJC/);
+    expect(screen.queryByLabelText(/standings$/)).toBeNull();
+    cleanup();
+    mount(played, played.schedule!.days.find(d => d.day === 29)!.games[0].gameNo);
+    expect((await screen.findByLabelText(/standings$/)).textContent).toContain('The last game of the regular season');
   });
 
   it('draws a conference tournament as four games leading into two', () => {

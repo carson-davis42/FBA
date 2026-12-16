@@ -87,3 +87,7 @@ tr.jc-champion td { font-weight: 700; }
 .jc-aa-picked .team-mark, .jc-aa-picked img { flex: none; }
 .jc-aa-undo { padding: 2px var(--s2); min-width: 0; line-height: 1.2; }
 
+/* The conference standings beside a game of the regular season's last four days, as the World Cup shows a group table. */
+.jc-game-standings h3 { margin: 0 0 2px; }
+.jc-game-standings > .muted { margin: 0 0 var(--s2); font-size: var(--fs-sm); }
+.jc-game-standings tr.jc-playing td { font-weight: 700; background: color-mix(in srgb, var(--accent) 10%, transparent); }
