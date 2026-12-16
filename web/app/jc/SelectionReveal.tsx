@@ -51,6 +51,9 @@ export function SelectionReveal({ field, p, teamCell, count, onCount, nit = null
   const spotSeed = !last || !spotTeam ? '' : last.kind === 'spot'
     ? `${p.seeds[lastId!] ?? ''}`
     : `${nit?.games.map(g => (g.home === lastId ? g.homeSeed : g.away === lastId ? g.awaySeed : null)).find(x => x !== null && x !== undefined) ?? ''}`;
+  // A play-in spot is listed under its first team; both teams playing for it are named together.
+  const playIn = last?.kind === 'spot' ? p.playIn.find(g => g.teams[0] === last.id) : undefined;
+  const spotTeams = (playIn ? playIn.teams : lastId ? [lastId] : []).flatMap(id => teams.filter(t => t.teamId === id));
   const current = (id: string): string => (last && last.kind === 'nit' && last.id === id ? 'jc-reveal-now' : '');
   const groups: [string, Projection['power']][] = [['Power conferences', p.power], ['Other conferences', p.other]];
 
@@ -67,8 +70,12 @@ export function SelectionReveal({ field, p, teamCell, count, onCount, nit = null
         onKeyDown={e => { if (!done && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); next(); } }}>
         {spotTeam && last ? (
           <div className="reveal-spotlight" role="status" aria-live="polite">
-            <RevealCard team={spotTeam} season={season} league="fbajc" animateKey={count} seed={spotSeed}
-              how={`${last.kind === 'spot' ? 'March Madness' : 'NIT'}${last.kind === 'spot' ? ` · Region ${last.region + 1}` : ''} · ${describe && lastId ? describe(lastId) : ''}`} />
+            <div className={playIn ? 'jc-reveal-pair' : undefined}>
+              {spotTeams.map(t => (
+                <RevealCard key={t.teamId} team={t} season={season} league="fbajc" animateKey={count} seed={spotSeed}
+                  how={`${last.kind === 'spot' ? `March Madness · Region ${last.region + 1}` : 'NIT'}${playIn ? ' · First Four' : ''} · ${describe ? describe(t.teamId) : ''}`} />
+              ))}
+            </div>
           </div>
         ) : <p className="jc-reveal-empty">{done ? 'Every spot is in.' : 'The field is set.'}</p>}
         {!done && <span className="jc-reveal-hint">Click to reveal {count === 0 ? 'the first spot' : 'the next spot'}</span>}

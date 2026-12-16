@@ -5,6 +5,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mulberry32 } from '../../engine/d2/random';
 import { playAllConf, startConfTournaments } from '../../engine/jc/confTourney';
 import { setFields } from '../../engine/jc/fieldMoves';
+import { revealPlan } from '../../engine/jc/reveal';
 import { playPostToEnd } from '../../engine/jc/postseason';
 import { jcPlayedFixture, jcReadyForNit } from '../../engine/jc/testFixtures';
 import type { JcState } from '../../engine/jc/state';
@@ -105,6 +106,22 @@ describe('PostseasonPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Skip to the end' }));
     await screen.findByRole('button', { name: 'Swap' });
     expect(container.querySelector('.jc-reveal-stage')).toBeNull();
+  });
+
+  it('names both teams when the spot revealed is a play-in one', async () => {
+    const withField = setFields(afterConf);
+    if (!withField.ok) throw new Error('x');
+    const field = withField.state.postseason!.field!;
+    const [first, second] = field.mm.firstFour[0].teams;
+    const at = revealPlan(field).findIndex(s => s.kind === 'spot' && s.id === first);
+    expect(at).toBeGreaterThanOrEqual(0);
+    setRevealCount(withField.state, at + 1);
+    const { container } = mount(withField.state, '/league/fbajc/postseason?tab=field', { reveal: false });
+    await screen.findByRole('button', { name: 'Next spot' });
+    const name = (id: string) => withField.state.teams.teams.find(t => t.teamId === id)!.name;
+    const cards = [...container.querySelectorAll('.reveal-card')];
+    expect(cards.map(c => c.querySelector('.reveal-name')!.textContent)).toEqual([name(first), name(second)]);
+    expect(cards.every(c => c.textContent!.includes('First Four'))).toBe(true);
   });
 
   it('fills the NIT bracket a spot at a time after March Madness and the bubble lists', async () => {
