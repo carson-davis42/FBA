@@ -67,11 +67,23 @@ export function redrawFields(state: JcState, rng: Rng, last: { champion: string 
 
 const THRESHOLD: Record<string, number> = { Jr: 80, So: 78, Fr: 76 };
 
-export interface NameNeed { teamId: string; playerId: string; position: string; classYear: string; rating: number; reason: 'rating' | 'poty' }
+export interface NameNeed { teamId: string; playerId: string; position: string; classYear: string; rating: number; reason: 'rating' | 'award' }
+
+/** Every player holding an award: national, conference, All-American and tournament MVP. */
+function awardWinners(awards: JcState['awards']): string[] {
+  if (!awards) return [];
+  return [
+    ...awards.national.map(a => a.playerId),
+    ...awards.conference.map(a => a.playerId),
+    ...(awards.allAmerican ?? []).flatMap(t => t.slots.map(s => s.playerId)),
+    awards.mvp.mm,
+    awards.mvp.nit,
+  ].filter((id): id is string => id !== null);
+}
 
 /**
- * Unnamed players past the Java naming thresholds (Jr 80, So 78, Fr 76; Sr never), and every unnamed winner of a conference
- * player of the year award, whatever his rating or class.
+ * Unnamed players past the Java naming thresholds (Jr 80, So 78, Fr 76; Sr never), and every unnamed award winner, whatever his
+ * rating or class.
  */
 export function namesNeeded(state: Pick<JcState, 'rosters' | 'players'> & { awards?: JcState['awards'] }): NameNeed[] {
   const out: NameNeed[] = [];
@@ -83,11 +95,11 @@ export function namesNeeded(state: Pick<JcState, 'rosters' | 'players'> & { awar
       if (min !== undefined && e.rating >= min) out.push({ teamId, playerId: e.playerId, position: e.position, classYear: e.classYear, rating: e.rating, reason: 'rating' });
     }
   }
-  for (const a of state.awards?.conference ?? []) {
-    if (a.playerId === null || out.some(n => n.playerId === a.playerId) || state.players.players[a.playerId]?.name !== null) continue;
+  for (const playerId of awardWinners(state.awards ?? null)) {
+    if (out.some(n => n.playerId === playerId) || state.players.players[playerId]?.name !== null) continue;
     for (const [teamId, entries] of Object.entries(state.rosters.teams)) {
-      const e = entries.find(x => x.playerId === a.playerId);
-      if (e) { out.push({ teamId, playerId: a.playerId, position: e.position, classYear: e.classYear ?? 'Sr', rating: e.rating ?? 0, reason: 'poty' }); break; }
+      const e = entries.find(x => x.playerId === playerId);
+      if (e) { out.push({ teamId, playerId, position: e.position, classYear: e.classYear ?? 'Sr', rating: e.rating ?? 0, reason: 'award' }); break; }
     }
   }
   return out;

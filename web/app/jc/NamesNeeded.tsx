@@ -77,7 +77,7 @@ export function NamesNeeded({ state, onSaved }: { state: JcState; onSaved: () =>
     {repair}
     <section className="card" aria-label="Names needed">
       <h2>Names needed · {needed.length}</h2>
-      <p className="muted">Players past the naming line (Jr 80, So 78, Fr 76) who still have no name. A named player becomes official and is listed in player history.</p>
+      <p className="muted">Players past the naming line (Jr 80, So 78, Fr 76), and every award winner, who still have no name. They must be named before the NIT and March Madness start. A named player becomes official and is listed in player history.</p>
       <div className="table-wrap">
         <table className="stat-table">
           <thead><tr><th>School</th><th>Pos</th><th>Class</th><th className="num">Rating</th><th>Name</th></tr></thead>
@@ -87,7 +87,7 @@ export function NamesNeeded({ state, onSaved }: { state: JcState; onSaved: () =>
                 <td>{school(n.teamId)}</td>
                 <td>{n.position}</td>
                 <td>{n.classYear}</td>
-                <td className="num">{n.rating}{n.reason === 'poty' && <span className="muted"> (conference player of the year)</span>}</td>
+                <td className="num">{n.rating}{n.reason === 'award' && <span className="muted"> (award winner)</span>}</td>
                 <td>
                   <input
                     type="text" aria-label={`Name for ${school(n.teamId)} ${n.position} (${n.classYear}, ${n.rating})`} maxLength={40}

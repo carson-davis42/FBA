@@ -26,7 +26,7 @@ beforeAll(() => {
   tournamentsDone = must(playPostToEnd(must(playPostToEnd(ready, 'nit', mulberry32(2))), 'mm', mulberry32(3)));
 }, 300000);
 
-function mount(s: JcState) {
+function mount(s: JcState, path = '/league/fbajc/awards') {
   batches = [];
   const docs = docsOf(s);
   vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
@@ -37,7 +37,7 @@ function mount(s: JcState) {
     const doc = docs[url.replace('/api/state/', '')];
     return doc ? new Response(JSON.stringify(doc), { headers: { ETag: '"v1"' } }) : new Response('{}', { status: 404 });
   }));
-  return render(<MemoryRouter><JcAwardsPage /></MemoryRouter>);
+  return render(<MemoryRouter initialEntries={[path]}><JcAwardsPage /></MemoryRouter>);
 }
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
@@ -54,9 +54,23 @@ describe('JcAwardsPage', () => {
   it('shows the six national races with odds and says the NIT can start when every award is picked', async () => {
     mount(ready);
     expect(await screen.findByText(/Every award has a winner/)).toBeTruthy();
-    expect(screen.getByRole('region', { name: 'Trae York Player of the Year' })).toBeTruthy();
+    // A tile for each of the six, and one race at a time with its score broken into its three parts.
+    expect(screen.getAllByRole('button', { name: /^Show / })).toHaveLength(6);
+    const poy = screen.getByRole('region', { name: 'Trae York Player of the Year' });
+    expect(within(poy).getByText('award score')).toBeTruthy();
+    expect([...poy.querySelectorAll('.jc-aw-parts dt')].map(d => d.textContent)).toEqual(['Points', 'Rating', 'Team success']);
+    fireEvent.click(screen.getByRole('button', { name: 'Show Dawson Chudnovsky Defensive Player of the Year' }));
     const dpoy = screen.getByRole('region', { name: 'Dawson Chudnovsky Defensive Player of the Year' });
     expect(within(dpoy).getByText('Saved/G')).toBeTruthy();
+    // Every row says the player's class.
+    expect(within(dpoy).getByRole('columnheader', { name: 'Class' })).toBeTruthy();
+    expect([...dpoy.querySelectorAll('tbody tr')].every(tr => /^(Fr|So|Jr|Sr)$/.test(tr.children[2].textContent ?? ''))).toBe(true);
+    expect(screen.queryByRole('region', { name: 'Trae York Player of the Year' })).toBeNull();
+    // The other kinds of award have their own tabs.
+    fireEvent.click(screen.getByRole('tab', { name: 'Conference' }));
+    expect(screen.getAllByRole('button', { name: /^Show / }).length).toBeGreaterThan(1);
+    expect(screen.getAllByRole('region')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('tab', { name: 'All-American' }));
     expect(screen.getByText('Picked after the NIT and March Madness.')).toBeTruthy();
     expect((screen.getByRole('button', { name: /Finish S79 season/ }) as HTMLButtonElement).disabled).toBe(true);
   });
@@ -80,7 +94,7 @@ describe('JcAwardsPage', () => {
   });
 
   it('shows ranked suggestions for a chosen slot, with the score and where it comes from, and a click picks', async () => {
-    mount(tournamentsDone);
+    mount(tournamentsDone, '/league/fbajc/awards?tab=allAmerican');
     expect(await screen.findByText(/Pick a slot to see the suggestions/)).toBeTruthy();
     fireEvent.click(screen.getByLabelText('Choose Team 1 C 3'));
     const heading = await screen.findByRole('heading', { name: 'Suggestions for Team 1 C' });
@@ -102,12 +116,14 @@ describe('JcAwardsPage', () => {
   });
 
   it('after both tournaments: the All-American picker offers 15 slots and the MVP lists the champion roster', async () => {
-    mount(tournamentsDone);
+    mount(tournamentsDone, '/league/fbajc/awards?tab=allAmerican');
     expect(await screen.findByRole('button', { name: 'Suggest all three teams' })).toBeTruthy();
     expect(screen.getByLabelText('Choose Team 1 G 1')).toBeTruthy();
     expect(screen.getByLabelText('Choose Team 3 ANY 5')).toBeTruthy();
-    const mvp = screen.getByLabelText('March Madness MVP') as HTMLSelectElement;
+    fireEvent.click(screen.getByRole('tab', { name: 'Tournament MVPs' }));
+    const mvp = screen.getByRole('combobox', { name: 'March Madness MVP' }) as HTMLSelectElement;
     expect(mvp.options.length).toBe(6);
+    fireEvent.click(screen.getByRole('tab', { name: 'All-American' }));
     fireEvent.click(screen.getByRole('button', { name: 'Suggest all three teams' }));
     await waitFor(() => expect(batches).toHaveLength(1));
     expect(batches[0].writes[0].path).toBe('leagues/fbajc/S79/awards.json');

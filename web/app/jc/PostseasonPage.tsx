@@ -60,7 +60,8 @@ export function PostseasonPage() {
   const byId = new Map<string, Team>(state.teams.teams.map(t => [t.teamId, t]));
   const teamCell = (id: string): ReactNode => {
     const t = byId.get(id);
-    return t ? <TeamName team={t} season={season} variant="abbr" to={`/league/fbajc/team/${id}`} /> : <span>{id}</span>;
+    // The field and the bracketology spell the schools out; the tighter tournament views keep the abbreviations.
+    return t ? <TeamName team={t} season={season} variant={tab === 'field' || tab === 'bracketology' ? 'full' : 'abbr'} to={`/league/fbajc/team/${id}`} /> : <span>{id}</span>;
   };
   const stepProblem = calendarProblem(state.calendar, 'fbajc', 'The season is played');
   const ps = state.postseason;
@@ -196,7 +197,8 @@ function FieldPanel({ state, teamCell, busy, stepProblem, run }: {
               describe={id => `${conferenceOf(state.teams, id)} ${champions.has(id) ? 'champion' : 'at-large'}`} />
           )}
           {revealed && !locked && (
-            <div className="jc-actions">
+            <div className="card jc-actions jc-fb-swap">
+              <strong>Adjust the field</strong>
               <label>Field{' '}
                 <select aria-label="Field" value={which} onChange={e => { setWhich(e.target.value as 'mm' | 'nit'); setOut(''); }}>
                   <option value="mm">March Madness</option>
@@ -220,7 +222,7 @@ function FieldPanel({ state, teamCell, busy, stepProblem, run }: {
           )}
           {locked && <p className="muted">A tournament game has been played: the fields are final.</p>}
           {projection && revealed && (
-            <ProjectionView p={projection} teamCell={teamCell} heading="March Madness field" rs={rs}
+            <ProjectionView p={projection} teamCell={teamCell} teams={state.teams.teams} season={state.season} heading="March Madness field" rs={rs}
               intro={`The fields as set, from the ranking after day ${projection.afterDay}.`} />
           )}
         </>

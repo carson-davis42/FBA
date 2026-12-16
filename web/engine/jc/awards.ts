@@ -59,6 +59,8 @@ export interface JcRaceRow {
   playerId: string;
   teamId: string;
   position: Position;
+  /** Fr, So, Jr or Sr (null when the roster doesn't say). */
+  classYear: string | null;
   rating: number;
   games: number;
   ppg: number;
@@ -131,7 +133,7 @@ export function jcRaces(state: JcState, all = false): JcRace[] {
     const team = conference
       ? teamSuccess(null, 0, 0, confPos.get(c.teamId) ?? null)
       : teamSuccess(ranking ? (rankOf.get(c.teamId) ?? null) : null, ratings.get(c.teamId) ?? 0, avg, null);
-    return { playerId: c.playerId, teamId: c.teamId, position: c.position, rating: c.rating, games: c.games, ppg: c.ppg, score: jcAwardScore(c.ppg, c.rating, team), parts: jcAwardParts(c.ppg, c.rating, team), odds: '', defense: null };
+    return { playerId: c.playerId, teamId: c.teamId, position: c.position, classYear: c.classYear, rating: c.rating, games: c.games, ppg: c.ppg, score: jcAwardScore(c.ppg, c.rating, team), parts: jcAwardParts(c.ppg, c.rating, team), odds: '', defense: null };
   };
   const race = (id: string, kind: JcRace['kind'], label: string, limit: number, rows: JcRaceRow[], odds: (scores: number[]) => string[]): JcRace => {
     const sorted = [...rows].sort(bySort);
@@ -268,6 +270,7 @@ export interface AllAmericanSuggestion {
   playerId: string;
   teamId: string;
   position: Position;
+  classYear: string | null;
   rating: number;
   games: number;
   ppg: number;
@@ -284,7 +287,7 @@ export function allAmericanSuggestions(state: JcState): AllAmericanSuggestion[] 
   return jcRaces(state, true)[0].rows.map(r => {
     const t = tour.get(r.playerId);
     return {
-      playerId: r.playerId, teamId: r.teamId, position: r.position, rating: r.rating, games: r.games, ppg: r.ppg,
+      playerId: r.playerId, teamId: r.teamId, position: r.position, classYear: r.classYear, rating: r.rating, games: r.games, ppg: r.ppg,
       tournamentPpg: t ? t.pts / t.games : 0, score: r.score, odds: r.odds, parts: r.parts!,
     };
   });
@@ -337,7 +340,7 @@ export function suggestAllAmerican(state: JcState): JcResult {
   return { ok: true, state: { ...state, awards: { ...state.awards!, allAmerican } }, changed: ['awards'], label: 'Suggest All-American teams' };
 }
 
-export interface MvpCandidate { playerId: string; position: Position; rating: number; games: number; ppg: number }
+export interface MvpCandidate { playerId: string; position: Position; classYear: string | null; rating: number; games: number; ppg: number }
 
 /** The champion's roster by points per game in that tournament. */
 export function mvpCandidates(state: JcState, which: 'mm' | 'nit'): MvpCandidate[] {
@@ -348,7 +351,7 @@ export function mvpCandidates(state: JcState, which: 'mm' | 'nit'): MvpCandidate
     .filter(e => e.playerId !== null && e.rating !== null)
     .map(e => {
       const s = stats.get(e.playerId!);
-      return { playerId: e.playerId!, position: e.position, rating: e.rating!, games: s?.games ?? 0, ppg: s ? s.pts / s.games : 0 };
+      return { playerId: e.playerId!, position: e.position, classYear: e.classYear ?? null, rating: e.rating!, games: s?.games ?? 0, ppg: s ? s.pts / s.games : 0 };
     })
     .sort((a, c) => c.ppg - a.ppg || c.rating - a.rating);
 }

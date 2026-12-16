@@ -37,7 +37,7 @@ describe('conference player of the year', () => {
     const needed = namesNeeded({ rosters: state.rosters, players: state.players, awards: state.awards } as never)
     const row = needed.find(n => n.playerId === sr)
     expect(row).toBeTruthy()
-    expect(row!.reason).toBe('poty')
+    expect(row!.reason).toBe('award')
     expect(row!.classYear).toBe('Sr')
   })
 

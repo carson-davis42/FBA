@@ -89,6 +89,7 @@ import { QualifyingPage } from '../wc/QualifyingPage';
 import { RankingsPage as WcRankingsPage } from '../wc/RankingsPage';
 import { WorldCupPage } from '../wc/WorldCupPage';
 import { HostRevealPage } from '../wc/HostRevealPage';
+import { EarnedNamesProvider } from './EarnedNames';
 import { SiteHeader } from './SiteHeader';
 import { useScrollMemory } from './useScrollMemory';
 
@@ -197,11 +198,13 @@ export function Layout() {
   // but a param-only change (another season, team or game) keeps the page mounted and its state.
   const key = matchRoutes(ROUTES, location)?.map(m => m.route.path).join('|') ?? location.pathname;
   return (
-    <div className="app">
-      <SiteHeader />
-      <main className="main">
-        <div key={key} className="page-in">{page}</div>
-      </main>
-    </div>
+    <EarnedNamesProvider>
+      <div className="app">
+        <SiteHeader />
+        <main className="main">
+          <div key={key} className="page-in">{page}</div>
+        </main>
+      </div>
+    </EarnedNamesProvider>
   );
 }

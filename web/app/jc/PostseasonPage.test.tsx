@@ -167,13 +167,20 @@ describe('PostseasonPage', () => {
     for (const name of ['First Four In', 'Last Eight In', 'First Four Out', 'Seed lines', 'Bids by conference', 'NIT teams']) {
       expect(screen.getByRole('heading', { name })).toBeTruthy();
     }
-    const cards = [1, 2, 3, 4].map(n => screen.getByRole('heading', { name: `Region ${n}` }).parentElement!);
+    const cards = [1, 2, 3, 4].map(n => screen.getByRole('heading', { name: `Region ${n}` }).closest('.jc-field')!);
     // A conference title guarantees the Round of 64, so all 18 champions hold a plain spot in a region and carry the marker.
-    expect(cards.flatMap(c => [...c.querySelectorAll('li')]).filter(li => /\*/.test(li.textContent ?? '')).length).toBe(18);
+    expect(cards.flatMap(c => [...c.querySelectorAll('li')]).filter(li => li.querySelector('.jc-fb-champ')).length).toBe(18);
+    // Schools are spelled out, not abbreviated.
+    const names = cards.flatMap(c => [...c.querySelectorAll('.jc-fb-name')]).map(a => a.textContent);
+    expect(names.every(n => afterConf.teams.teams.some(t => t.name === n))).toBe(true);
     expect(screen.queryByText(/\(conference champion\)/)).toBeNull();
     // A play-in spot lists both teams, like the bracket.
-    expect(cards.flatMap(c => [...c.querySelectorAll('li')]).filter(li => (li.textContent ?? '').includes('/')).length).toBe(8);
+    expect(cards.flatMap(c => [...c.querySelectorAll('li')]).filter(li => li.querySelectorAll('.jc-fb-row').length === 2).length).toBe(8);
     expect(screen.getByRole('heading', { name: 'NIT teams' }).nextElementSibling!.querySelectorAll('li').length).toBe(32);
+    // The seed lines carry every team in the field, both halves of each play-in spot included.
+    const lines = screen.getByRole('heading', { name: 'Seed lines' }).nextElementSibling!;
+    expect(lines.querySelectorAll('.jc-fb-row').length).toBe(72);
+    expect(lines.querySelectorAll('[aria-label="First Four"]').length).toBe(8);
     expect(screen.getByRole('button', { name: 'Re-draw the fields' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Swap' })).toBeTruthy();
   });
@@ -244,8 +251,8 @@ describe('PostseasonPage', () => {
   it('lists the two play-in teams of a spot together in the projected regions', async () => {
     const { container } = mount(played, '/league/fbajc/postseason?tab=bracketology');
     await screen.findByRole('heading', { name: 'Projected bracket' });
-    const cards = [1, 2, 3, 4].map(n => screen.getByRole('heading', { name: `Region ${n}` }).parentElement!);
-    const slots = cards.flatMap(c => [...c.querySelectorAll('li')].filter(li => (li.textContent ?? '').includes('/')));
+    const cards = [1, 2, 3, 4].map(n => screen.getByRole('heading', { name: `Region ${n}` }).closest('.jc-field')!);
+    const slots = cards.flatMap(c => [...c.querySelectorAll('li')].filter(li => li.querySelectorAll('.jc-fb-row').length === 2));
     expect(slots).toHaveLength(8);
     expect(cards.every(c => c.querySelectorAll('li').length === 16)).toBe(true);
     expect(container.textContent).toBeTruthy();
@@ -279,7 +286,7 @@ describe('PostseasonPage', () => {
     for (const name of ['Power conferences, 1-4', 'Power conferences, 5-8', 'Other conferences, 1-4', 'Other conferences, 5-8']) {
       const box = screen.getByRole('heading', { name }).parentElement!;
       expect(box.querySelectorAll('li').length).toBe(4);
-      expect(box.textContent).toMatch(/\(seed \d+\)/);
+      expect([...box.querySelectorAll('.jc-fb-seed')].map(e => e.textContent).every(t => /^\d+$/.test(t ?? ''))).toBe(true);
     }
     expect(screen.getAllByRole('heading', { name: 'Power conferences' })).toHaveLength(2);
     expect(screen.getAllByRole('heading', { name: 'Other conferences' })).toHaveLength(2);
