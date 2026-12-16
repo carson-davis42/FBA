@@ -14,6 +14,7 @@ import { PageHeader } from '../components/PageHeader';
 import { commitDocs } from '../roster/commit';
 import { jcNext, type NextLink } from '../season/nextGame';
 import { BracketSnippet, TournamentSnippet, bracketTitle, teamInfo } from './BracketSnippet';
+import { ConfChampions } from './ConfChampions';
 import { GameConfStandings } from './GameConfStandings';
 import { tournamentRounds } from './TournamentCard';
 import { FinalView } from '../season/GameViews';
@@ -128,18 +129,29 @@ function JcGame() {
   const spot = watchSpot(state, n);
   const note = spot ? `Watch list ${spot.at} of ${spot.of}` : undefined;
   // The bracket around this game: a conference tournament, the NIT or March Madness, or the preseason tournament it belongs to.
-  const { snippet, event } = ((): { snippet: ReactNode; event?: string } => {
+  const { snippet, event, confFinal } = ((): { snippet: ReactNode; event?: string; confFinal?: { conf: string; home: string | null; away: string | null } } => {
     const confBracket = nextConf && typeof nextConf !== 'string' && nextConf.gameNo === n ? state.postseason!.conf.find(x => x.id === nextConf.bracketId) : undefined;
     const target = found?.bracket && found.game ? { b: found.bracket, id: found.game.id }
       : confBracket && nextConf && typeof nextConf !== 'string' ? { b: confBracket, id: nextConf.gameId }
       : upcoming && seedBracket ? { b: seedBracket, id: upcoming.id } : null;
-    if (target) return { event: bracketTitle(target.b), snippet: <BracketSnippet bracket={target.b} gameId={target.id} teams={state.teams.teams} season={state.season} info={teamInfo(state)} /> };
+    if (target) {
+      // The last game of a conference tournament: the one the champions shelf belongs to.
+      const g = target.b.games.find(x => x.id === target.id);
+      const last = target.b.kind === 'conf' && g && !g.next ? { conf: target.b.id, home: g.home, away: g.away } : undefined;
+      return { event: bracketTitle(target.b), confFinal: last, snippet: <BracketSnippet bracket={target.b} gameId={target.id} teams={state.teams.teams} season={state.season} info={teamInfo(state)} /> };
+    }
     const sg = regular ? state.schedule?.days.flatMap(d => d.games).find(g => g.gameNo === n) : undefined;
     const field = sg?.tournament ? state.schedule?.tournaments.find(f => f.id === sg.tournament) : undefined;
     return field ? { event: field.name, snippet: <TournamentSnippet state={state} fieldId={field.id} gameNo={n} rounds={tournamentRounds(field, state)} /> } : { snippet: null };
   })();
   // In the regular season's last four days the conference table is beside the game, as the World Cup shows the group table.
   const standings = regular ? <GameConfStandings state={state} gameNo={n} /> : null;
+  // A conference tournament final stands on its champions instead of its bracket, which has nothing left to fill in until the buzzer.
+  const champs = confFinal
+    ? <ConfChampions conf={confFinal.conf} season={state.season} teams={state.teams.teams}
+        champion={found ? (found.result.homePts > found.result.awayPts ? found.result.home : found.result.away) : null}
+        finalists={confFinal.home && confFinal.away ? [confFinal.home, confFinal.away] : null} />
+    : null;
   const postUrl = post ? `/league/fbajc/postseason?tab=${post.kind}&region=${post.region}` : '/league/fbajc/postseason';
   const back = regular
     ? { to: '/league/fbajc/scores', label: 'back to scores ▸' }
@@ -152,6 +164,7 @@ function JcGame() {
         {bracket && game && <p className="page-kicker">{bracket.kind === 'conf' ? `${bracket.id} tournament` : bracket.name} · {roundName(bracket.kind, game.round)}</p>}
         <FinalView state={view} r={found.result} event={bracket ? undefined : event} note={note} />
         {standings}
+        {champs}
         {snippet}
         <p><Link className="btn" to={back.to}>{back.label.replace('back', 'Back')}</Link></p>
       </div>
@@ -175,5 +188,5 @@ function JcGame() {
   };
   // The record under each team is its overall one, so a postseason run shows in it.
   const recs = overallRecords(state);
-  return <LiveGame state={view} sim={sim} save={save} back={back} next={nextLink} sub={id => recs.get(id)} aside={standings || snippet ? <>{standings}{snippet}</> : null} event={event} note={note} />;
+  return <LiveGame state={view} sim={sim} save={save} back={back} next={nextLink} sub={id => recs.get(id)} aside={standings || champs || snippet ? <>{standings}{champs ?? snippet}</> : null} event={event} note={note} />;
 }
