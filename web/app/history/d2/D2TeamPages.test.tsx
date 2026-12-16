@@ -108,12 +108,13 @@ describe('D2 season, teams and team pages', () => {
     stub();
     at('/history/fbad2/teams/LIS');
     expect(await screen.findByRole('heading', { name: 'Atlético Lisboa' })).toBeTruthy();
-    expect(await screen.findByText('Euro-South S56–S67')).toBeTruthy();
-    expect(screen.getByText('Premier League S68–pres.')).toBeTruthy();
+    const path = (await screen.findByRole('heading', { name: 'League path' })).closest('.honor-card') as HTMLElement;
+    expect([...path.querySelectorAll('.league-path li')].map(li => li.textContent)).toEqual(['Euro-SouthS56–S67', 'Premier LeagueS68–pres.']);
     expect(screen.getByText('Lisbon, Portugal')).toBeTruthy();
-    const titlesList = screen.getAllByRole('heading', { name: 'Titles' })[0].parentElement as HTMLElement;
-    expect(within(titlesList).getByText('S69 Premier League Champion')).toBeTruthy();
-    const pick = screen.getByRole('heading', { name: 'Draft picks' }).parentElement as HTMLElement;
+    // the title hangs as a banner on the shelf, with the league it was won in
+    const shelf = screen.getByRole('heading', { name: 'Titles' }).closest('.trophy-shelf') as HTMLElement;
+    expect(within(shelf).getByRole('link').textContent).toBe('S69Premier League');
+    const pick = (screen.getByRole('heading', { name: 'Draft picks' }).closest('.honor-card')) as HTMLElement;
     expect(within(pick).getByRole('link', { name: 'S70' }).getAttribute('href')).toBe('/history/fbad2/drafts/70');
   });
 

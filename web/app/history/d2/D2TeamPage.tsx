@@ -7,6 +7,7 @@ import { docFailure, docSettled, useDoc, useHistory } from '../../api';
 import { Hero } from '../../components/Hero';
 import { teamTheme } from '../../components/teamColors';
 import { TeamMark } from '../../components/TeamMark';
+import { HonorCard, HonorGrid, HonorRow, HonorRows, TitleBanner, TrophyShelf } from '../Honors';
 import { PlayerLink } from '../PlayerLink';
 import '../history.css';
 import { HistoryLeagueSwitch } from './HistoryLeagueSwitch';
@@ -48,67 +49,55 @@ export function D2TeamPage() {
         {team.city && <p className="hero-place">{team.country ? `${team.city}, ${team.country}` : team.city}</p>}
       </Hero>
       <HistoryLeagueSwitch />
-      <div>
-        <h2 className="section-title">League path</h2>
-        {!history.data && <p className="muted">No D2 league history yet. Run npm run import -- --d2-history --data data.</p>}
-        {path.length > 0 && (
-          <ul className="chips">
-            {path.map((p, i) => <li key={i} className="chip">{groupLabel('fbad2', p.group)} {span(p)}</li>)}
+      <TrophyShelf
+        title="Titles" theme={teamTheme(team, 'fbad2')} mark={<TeamMark team={team} season={currentSeason} size={220} silent />}
+        count={c.titles.length} empty="No titles yet"
+      >
+        {[...c.titles].sort((a, b) => b.season - a.season).map((t, i) => (
+          <TitleBanner key={i} season={`S${t.season}`} to={`/history/fbad2/season/${t.season}`} label={t.title.replace(' Champion', '')} />
+        ))}
+      </TrophyShelf>
+      <HonorGrid>
+        <HonorCard title="League path" icon="flag" count={path.length} empty="No D2 league history yet. Run npm run import -- --d2-history --data data." span2>
+          {!history.data && <p className="honor-empty">No D2 league history yet. Run npm run import -- --d2-history --data data.</p>}
+          <ul className="league-path">
+            {path.map((p, i) => <li key={i}><b>{groupLabel('fbad2', p.group)}</b><span className="muted">{span(p)}</span></li>)}
           </ul>
-        )}
-      </div>
-      {c.titles.length > 0 && (
-        <div>
-          <h2 className="section-title">Titles</h2>
-          <ul className="plain-list">
-            {c.titles.map((t, i) => <li key={i}>{`S${t.season} ${t.title}`}</li>)}
-          </ul>
-        </div>
-      )}
-      {c.finalsLost.length > 0 && (
-        <div>
-          <h2 className="section-title">Finals lost</h2>
-          <ul className="plain-list">
-            {c.finalsLost.map((t, i) => <li key={i}>{`S${t.season} ${finalOf(t.title)}`}</li>)}
-          </ul>
-        </div>
-      )}
-      {c.rsTitles.length > 0 && (
-        <div>
-          <h2 className="section-title">Regular-season titles</h2>
-          <ul className="plain-list">
-            {c.rsTitles.map((t, i) => <li key={i}>{`S${t.season} ${groupLabel('fbad2', t.group)}`}</li>)}
-          </ul>
-        </div>
-      )}
-      {c.mvps.length > 0 && (
-        <div>
-          <h2 className="section-title">MVPs</h2>
-          <ul className="plain-list">
-            {c.mvps.map((m, i) => <li key={i}>S{m.season} {AWARD_LABEL[m.award as keyof typeof AWARD_LABEL]} <PlayerLink id={m.playerId} players={roster} /></li>)}
-          </ul>
-        </div>
-      )}
-      {c.seriesMvps.length > 0 && (
-        <div>
-          <h2 className="section-title">Series MVPs</h2>
-          <ul className="plain-list">
-            {c.seriesMvps.map((m, i) => <li key={i}>S{m.season} {finalOf(m.title)} <PlayerLink id={m.playerId} players={roster} /></li>)}
-          </ul>
-        </div>
-      )}
-      {c.picks.length > 0 && (
-        <div>
-          <h2 className="section-title">Draft picks</h2>
-          <ul className="plain-list">
-            {c.picks.map((p, i) => (
-              <li key={i}>
-                <Link to={`/history/fbad2/drafts/${p.season}`}>S{p.season}</Link> pick {p.pick}: {p.playerId ? <PlayerLink id={p.playerId} players={roster} /> : p.name}
-              </li>
+        </HonorCard>
+        <HonorCard title="Finals lost" icon="medal" tone="silver" count={c.finalsLost.length}>
+          <HonorRows>
+            {c.finalsLost.map((t, i) => <HonorRow key={i} k={`S${t.season}`}>{finalOf(t.title)}</HonorRow>)}
+          </HonorRows>
+        </HonorCard>
+        <HonorCard title="Regular-season titles" icon="banner" tone="bronze" count={c.rsTitles.length}>
+          <HonorRows>
+            {c.rsTitles.map((t, i) => <HonorRow key={i} k={`S${t.season}`}>{groupLabel('fbad2', t.group)}</HonorRow>)}
+          </HonorRows>
+        </HonorCard>
+        <HonorCard title="MVPs" icon="star" tone="accent" count={c.mvps.length}>
+          <HonorRows>
+            {c.mvps.map((m, i) => (
+              <HonorRow key={i} k={`S${m.season}`}>{AWARD_LABEL[m.award as keyof typeof AWARD_LABEL]} <PlayerLink id={m.playerId} players={roster} /></HonorRow>
             ))}
-          </ul>
-        </div>
-      )}
+          </HonorRows>
+        </HonorCard>
+        <HonorCard title="Series MVPs" icon="trophy" tone="gold" count={c.seriesMvps.length}>
+          <HonorRows>
+            {c.seriesMvps.map((m, i) => (
+              <HonorRow key={i} k={`S${m.season}`}>{finalOf(m.title)} <PlayerLink id={m.playerId} players={roster} /></HonorRow>
+            ))}
+          </HonorRows>
+        </HonorCard>
+        <HonorCard title="Draft picks" icon="board" count={c.picks.length} span2>
+          <HonorRows>
+            {c.picks.map((p, i) => (
+              <HonorRow key={i} k={<Link to={`/history/fbad2/drafts/${p.season}`}>S{p.season}</Link>}>
+                <span className="pick-token">{p.pick}</span> {p.playerId ? <PlayerLink id={p.playerId} players={roster} /> : p.name}
+              </HonorRow>
+            ))}
+          </HonorRows>
+        </HonorCard>
+      </HonorGrid>
     </section>
   );
 }

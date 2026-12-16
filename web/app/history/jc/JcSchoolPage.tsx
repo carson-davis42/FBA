@@ -12,14 +12,14 @@ import { teamTheme } from '../../components/teamColors';
 import { SkippedWarning } from '../PlayerLink';
 import '../history.css';
 import { HistoryLeagueSwitch } from '../d2/HistoryLeagueSwitch';
+import { HonorCard, HonorGrid, HonorRow, HonorRows, SeasonChips, TitleBanner, TrophyShelf } from '../Honors';
 import { SchoolPlayers } from './SchoolPlayers';
 import { JcPerson, useJcSchoolHistory, useJcSeasonFiles, useJcTeams } from './useJc';
 
 const ROUND_LABEL: Record<MmRound, string> = { app: 'Appearance', sweet16: 'Sweet 16', elite8: 'Elite 8', final4: 'Final Four', titleGame: 'Title game', champion: 'Champion' };
 
-const SeasonLinks = ({ list }: { list: number[] }) => (
-  list.length === 0 ? <>—</> : <>{list.map((n, i) => <span key={n}>{i > 0 && ', '}<Link to={`/history/fbajc/season/${n}`}>{jcSeasonLabel(n)}</Link></span>)}</>
-);
+const seasonHref = (n: number) => `/history/fbajc/season/${n}`;
+const plain = (list: number[]) => list.map(n => ({ season: n, text: jcSeasonLabel(n) }));
 
 export function JcSchoolPage() {
   const { teamId = '' } = useParams();
@@ -43,9 +43,6 @@ export function JcSchoolPage() {
   const k = jcSchoolCase(team, seasons, doc);
   const lastSeason = seasons.reduce((m, s) => Math.max(m, s.season), 0);
   const conf = (c: string | null) => (c ? ` (${groupLabel('fbajc', c)})` : '');
-  const titleSeason = (list: { season: number; conf: string | null }[]) => (
-    list.length === 0 ? <>—</> : <>{list.map((t, i) => <span key={`${t.season}-${i}`}>{i > 0 && ', '}<Link to={`/history/fbajc/season/${t.season}`}>{jcSeasonLabel(t.season)}</Link>{conf(t.conf)}</span>)}</>
-  );
   const awardRows = [
     ...k.awards.national.map(a => ({ ...a, label: NATIONAL_LABEL[a.award as keyof typeof NATIONAL_LABEL] ?? a.award })),
     ...k.awards.conference.map(a => ({ ...a, label: `${groupLabel('fbajc', a.conf)} player of the year` })),
@@ -75,46 +72,58 @@ export function JcSchoolPage() {
       ) : (
       <>
       {!doc && <p className="muted">The imported school history has no entry for this school, so March Madness runs and older conference titles come from the season records only.</p>}
-      <div>
-        <h2 className="section-title">Titles</h2>
-        <ul className="plain-list">
-          <li><b>National champion:</b> <SeasonLinks list={k.national} /></li>
-          <li><b>National runner-up:</b> <SeasonLinks list={k.runnerUp} /></li>
-          <li><b>NIT champion:</b> <SeasonLinks list={k.nit} /></li>
-          <li><b>NIT runner-up:</b> <SeasonLinks list={k.nitRunnerUp} /></li>
-          <li><b>Conference regular season:</b> {titleSeason(k.rsTitles)}</li>
-          <li><b>Conference tournament:</b> {titleSeason(k.tournamentTitles)}</li>
-          <li><b>Preseason tournaments:</b> {k.preseason.length === 0 ? '—' : k.preseason.map((p, i) => <span key={i}>{i > 0 && ', '}<Link to={`/history/fbajc/season/${p.season}`}>{jcSeasonLabel(p.season)}</Link> {p.event}</span>)}</li>
-        </ul>
-      </div>
-      <div>
-        <h2 className="section-title">March Madness</h2>
-        {k.mm.length === 0 ? <p className="muted">No March Madness appearances recorded.</p> : (
-          <div className="table-wrap">
+      <TrophyShelf
+        title="Titles" theme={teamTheme(team, 'fbajc')} mark={<TeamMark team={team} season={lastSeason} size={220} silent />}
+        count={k.national.length + k.nit.length} empty="No national titles yet"
+      >
+        {[...k.national].sort((a, b) => b - a).map(n => <TitleBanner key={`nc-${n}`} season={jcSeasonLabel(n)} to={seasonHref(n)} label="National champion" />)}
+        {[...k.nit].sort((a, b) => b - a).map(n => <TitleBanner key={`nit-${n}`} season={jcSeasonLabel(n)} to={seasonHref(n)} label="NIT champion" />)}
+      </TrophyShelf>
+      <HonorGrid>
+        <HonorCard title="National runner-up" icon="medal" tone="silver" count={k.runnerUp.length}>
+          <SeasonChips list={plain(k.runnerUp)} href={seasonHref} label="National runner-up" />
+        </HonorCard>
+        <HonorCard title="NIT runner-up" icon="medal" tone="bronze" count={k.nitRunnerUp.length}>
+          <SeasonChips list={plain(k.nitRunnerUp)} href={seasonHref} label="NIT runner-up" />
+        </HonorCard>
+        <HonorCard title="Conference regular season" icon="flag" tone="accent" count={k.rsTitles.length}>
+          <SeasonChips list={k.rsTitles.map(t => ({ season: t.season, text: `${jcSeasonLabel(t.season)}${conf(t.conf)}` }))} href={seasonHref} label="Conference regular season" />
+        </HonorCard>
+        <HonorCard title="Conference tournament" icon="net" tone="accent" count={k.tournamentTitles.length}>
+          <SeasonChips list={k.tournamentTitles.map(t => ({ season: t.season, text: `${jcSeasonLabel(t.season)}${conf(t.conf)}` }))} href={seasonHref} label="Conference tournament" />
+        </HonorCard>
+        <HonorCard title="Preseason tournaments" icon="trophy" tone="gold" count={k.preseason.length} span2>
+          <HonorRows>
+            {k.preseason.map((p, i) => <HonorRow key={i} k={<Link to={seasonHref(p.season)}>{jcSeasonLabel(p.season)}</Link>}>{p.event}</HonorRow>)}
+          </HonorRows>
+        </HonorCard>
+        <HonorCard title="March Madness" icon="ball" count={k.mm.length} empty="No March Madness appearances recorded." span2>
+          <div className="table-wrap tall">
             <table className="stat-table">
               <thead><tr><th>Season</th><th>Reached</th></tr></thead>
               <tbody>
                 {k.mm.map(r => (
                   <tr key={r.season}>
-                    <td><Link to={`/history/fbajc/season/${r.season}`}>{jcSeasonLabel(r.season)}</Link></td>
-                    <td>{ROUND_LABEL[r.round]}</td>
+                    <td><Link to={seasonHref(r.season)}>{jcSeasonLabel(r.season)}</Link></td>
+                    <td><span className={`round-tag r-${r.round}`}>{ROUND_LABEL[r.round]}</span></td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+        </HonorCard>
+        {awardRows.length > 0 && (
+          <HonorCard title="Awards won by its players" icon="star" tone="accent" count={awardRows.length} wide>
+            <HonorRows>
+              {awardRows.map((a, i) => (
+                <HonorRow key={i} k={<Link to={seasonHref(a.season)}>{jcSeasonLabel(a.season)}</Link>}>
+                  {a.label}: <JcPerson id={a.playerId} name={a.name} players={players.data!} />
+                </HonorRow>
+              ))}
+            </HonorRows>
+          </HonorCard>
         )}
-      </div>
-      {awardRows.length > 0 && (
-        <div>
-          <h2 className="section-title">Awards won by its players</h2>
-          <ul className="plain-list">
-            {awardRows.map((a, i) => (
-              <li key={i}><Link to={`/history/fbajc/season/${a.season}`}>{jcSeasonLabel(a.season)}</Link> {a.label}: <JcPerson id={a.playerId} name={a.name} players={players.data!} /></li>
-            ))}
-          </ul>
-        </div>
-      )}
+      </HonorGrid>
       </>
       )}
     </section>

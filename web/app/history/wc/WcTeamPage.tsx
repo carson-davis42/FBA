@@ -5,6 +5,7 @@ import { Hero } from '../../components/Hero';
 import { TeamMark } from '../../components/TeamMark';
 import { teamTheme } from '../../components/teamColors';
 import { HistoryLeagueSwitch } from '../d2/HistoryLeagueSwitch';
+import { HonorCard, HonorGrid, HonorRow, HonorRows, SeasonChips, TitleBanner, TrophyShelf } from '../Honors';
 import { SkippedWarning } from '../PlayerLink';
 import '../history.css';
 import { useWcTeams } from './useWc';
@@ -40,38 +41,41 @@ export function WcTeamPage() {
           { label: 'Finals', value: titles.length + runnerUps.length },
           { label: 'Semi-finals', value: titles.length + runnerUps.length + semis.length },
         ]}
-      >
-        {hosted.length > 0 && <p className="hero-place">Hosted: {hosted.map(h => `S${h.season}`).join(', ')}</p>}
-      </Hero>
+      />
       <HistoryLeagueSwitch />
       <SkippedWarning errors={errors} />
       {rows.length === 0 && <p className="muted">No World Cups on record.</p>}
-      {titles.length > 0 && (
-        <div>
-          <h2 className="section-title">Titles</h2>
-          <ul className="plain-list">
-            {titles.map(t => {
-              const f = bySeason.get(t.season);
-              return <li key={t.season}>{seasonLink(t.season)}{t.host ? ` in ${t.host}` : ''}{f?.runnerUp ? `, over ${f.runnerUp}` : ''}{f?.mvpName ? ` · Finals MVP ${f.mvpName}` : ''}</li>;
-            })}
-          </ul>
-        </div>
-      )}
-      {runnerUps.length > 0 && (
-        <div>
-          <h2 className="section-title">Finals lost</h2>
-          <ul className="plain-list">
+      <TrophyShelf
+        title="Titles" theme={teamTheme(team, 'fbawc')} mark={<TeamMark team={team} season={latest} size={220} silent />}
+        count={titles.length} empty="No World Cup won yet"
+      >
+        {titles.map(t => {
+          const f = bySeason.get(t.season);
+          return (
+            <TitleBanner
+              key={t.season} season={`S${t.season}`} to={`/history/fbawc/season/${t.season}`} label="World Cup"
+              note={[t.host ? `in ${t.host}` : null, f?.runnerUp ? `over ${f.runnerUp}` : null].filter(Boolean).join(', ') || undefined}
+            />
+          );
+        })}
+      </TrophyShelf>
+      <HonorGrid>
+        <HonorCard title="Finals lost" icon="medal" tone="silver" count={runnerUps.length}>
+          <HonorRows>
             {runnerUps.map(t => {
               const f = bySeason.get(t.season);
-              return <li key={t.season}>{seasonLink(t.season)}{t.host ? ` in ${t.host}` : ''}{f?.champion ? `, lost to ${f.champion}` : ''}</li>;
+              return <HonorRow key={t.season} k={seasonLink(t.season)}>{t.host ? `in ${t.host}` : ''}{f?.champion ? `${t.host ? ', ' : ''}lost to ${f.champion}` : ''}</HonorRow>;
             })}
-          </ul>
-        </div>
-      )}
-      {rows.length > 0 && (
-        <div>
-          <h2 className="section-title">World Cups</h2>
-          <div className="table-wrap">
+          </HonorRows>
+        </HonorCard>
+        <HonorCard title="Semi-finals" icon="ball" tone="bronze" count={semis.length}>
+          <SeasonChips list={semis.map(t => ({ season: t.season, text: `S${t.season}` }))} href={n => `/history/fbawc/season/${n}`} label="Semi-finals" />
+        </HonorCard>
+        <HonorCard title="Hosted" icon="flag" count={hosted.length}>
+          <SeasonChips list={hosted.map(t => ({ season: t.season, text: `S${t.season}` }))} href={n => `/history/fbawc/season/${n}`} label="Hosted" />
+        </HonorCard>
+        <HonorCard title="World Cups" icon="net" count={rows.length} empty="No World Cups on record." wide>
+          <div className="table-wrap tall">
             <table className="stat-table" aria-label="World Cups">
               <thead><tr><th>Season</th><th>Host</th><th>Result</th></tr></thead>
               <tbody>
@@ -79,15 +83,15 @@ export function WcTeamPage() {
                   <tr key={r.season}>
                     <td>{seasonLink(r.season)}</td>
                     <td>{r.host ?? '—'}</td>
-                    <td>{r.result ?? 'Played'}</td>
+                    <td><span className={`round-tag${r.result === 'Champion' ? ' r-champion' : r.result === 'Runner-up' ? ' r-titleGame' : r.result === 'Semi-final' ? ' r-final4' : ''}`}>{r.result ?? 'Played'}</span></td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </div>
-      )}
-      <p><Link to="/history/fbawc">Back to World Cup history</Link></p>
+        </HonorCard>
+      </HonorGrid>
+      <p><Link className="btn" to="/history/fbawc">Back to World Cup history</Link></p>
     </section>
   );
 }

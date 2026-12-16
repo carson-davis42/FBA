@@ -11,6 +11,7 @@ import { TeamMark } from '../components/TeamMark';
 import { SubNav } from '../components/SubNav';
 import { EraStrip } from './EraStrip';
 import { FranchisePlayers } from './FranchisePlayers';
+import { HonorCard, HonorGrid, HonorRow, HonorRows, SeasonChips, TitleBanner, TrophyShelf } from './Honors';
 import { PlayerLink } from './PlayerLink';
 import { useFbaTeams } from './useTeams';
 import './history.css';
@@ -59,16 +60,14 @@ export function FranchisePage() {
   const latest = Math.max(79, calendar.data?.season ?? 0, ...seasons.map(s => s.season), ...franchise.eras.map(e => e.from));
   const c = trophyCase(teamId, { summaries: seasons, teams, franchises, hallOfFame: hof.data ? linkHallByName(hof.data, players.data) : null });
   const name = team?.name ?? franchise.eras[0].name;
-  const chips = (title: string, list: number[]) => (
-    <div>
-      <h2 className="section-title">{title}</h2>
-      {list.length === 0 ? <p className="muted">None yet</p> : (
-        <ul className="chips">
-          {list.map(n => <li key={n}><Link className="chip" to={`/history/fba/season/${n}`}>S{n}</Link></li>)}
-        </ul>
-      )}
-    </div>
-  );
+  const theme = team ? teamTheme(team, 'fba', latest) : undefined;
+  const seasonHref = (n: number) => `/history/fba/season/${n}`;
+  const plain = (list: number[]) => list.map(n => ({ season: n, text: `S${n}` }));
+  // Who each title was won against, for the line under the season on its banner.
+  const beaten = new Map(seasons.flatMap(s => {
+    const f = s.champions.find(x => x.title === 'FBA Champion');
+    return f?.runnerUp ? [[s.season, f.runnerUp] as const] : [];
+  }));
   const awardRows = TROPHY_AWARDS.map(a => ({ award: a, wins: c.awards.filter(x => x.award === a) })).filter(r => r.wins.length > 0);
   const picks = (drafts.data?.drafts ?? [])
     .flatMap(d => d.picks.filter(p => p.teamId === teamId).map(p => ({ ...p, season: d.season, kind: d.kind })))
@@ -96,71 +95,76 @@ export function FranchisePage() {
         </div>
       ) : (
         <>
-        {chips('Championships', c.championships)}
-        {chips('Finals appearances', c.finals)}
-        {chips('Conference titles', c.confTitles)}
-        <div>
-          <h2 className="section-title">Division titles</h2>
-          {c.divisionTitles.length === 0 ? (
-            <p className="muted">None yet{latest < DIVISIONS_SEASON + 1 ? ` (divisions began in S${DIVISIONS_SEASON})` : ''}</p>
-          ) : (
-            <ul className="chips" aria-label="Division titles">
-              {c.divisionTitles.map(d => (
-                <li key={d.season}><Link className="chip" to={`/history/fba/season/${d.season}`} title={`${d.w}-${d.l}`}>S{d.season} {divisionName(d.division) || d.division}</Link></li>
-              ))}
-            </ul>
-          )}
-        </div>
-        {chips('Tournament appearances', c.tournaments)}
-        <div>
-          <h2 className="section-title">Awards</h2>
-          {awardRows.length === 0 ? <p className="muted">None yet</p> : (
-            <ul className="plain-list">
+        <TrophyShelf title="Championships" theme={theme} mark={team && <TeamMark team={team} season={latest} size={220} silent />} count={c.championships.length} empty="No titles in the rafters yet">
+          {[...c.championships].sort((a, b) => b - a).map(n => (
+            <TitleBanner key={n} season={`S${n}`} to={seasonHref(n)} label="FBA Champions" note={beaten.get(n) ? `over ${beaten.get(n)}` : undefined} />
+          ))}
+        </TrophyShelf>
+        <HonorGrid>
+          <HonorCard title="Finals" icon="trophy" tone="silver" count={c.finals.length} empty="No Finals yet">
+            <SeasonChips list={plain(c.finals)} href={seasonHref} label="Finals appearances" />
+          </HonorCard>
+          <HonorCard title="Conference titles" icon="flag" tone="accent" count={c.confTitles.length}>
+            <SeasonChips list={plain(c.confTitles)} href={seasonHref} label="Conference titles" />
+          </HonorCard>
+          <HonorCard
+            title="Division titles" icon="banner" count={c.divisionTitles.length}
+            empty={`None yet${latest < DIVISIONS_SEASON + 1 ? ` (divisions began in S${DIVISIONS_SEASON})` : ''}`}
+          >
+            <SeasonChips
+              list={c.divisionTitles.map(d => ({ season: d.season, text: `S${d.season} ${divisionName(d.division) || d.division}`, title: `${d.w}-${d.l}` }))}
+              href={seasonHref} label="Division titles"
+            />
+          </HonorCard>
+          <HonorCard title="Tournament appearances" icon="ball" count={c.tournaments.length}>
+            <SeasonChips list={plain(c.tournaments)} href={seasonHref} label="Tournament appearances" />
+          </HonorCard>
+          <HonorCard title="Awards" icon="star" tone="accent" count={c.awards.length} span2>
+            <HonorRows>
               {awardRows.map(r => (
-                <li key={r.award}>
-                  <b>{r.award}</b>{' '}
+                <HonorRow key={r.award} k={r.award}>
                   {r.wins.map((w, i) => (
                     <span key={`${w.playerId}-${w.season}`}>{i > 0 && ', '}<PlayerLink id={w.playerId} players={playerDoc} /> (S{w.season})</span>
                   ))}
-                </li>
+                </HonorRow>
               ))}
-            </ul>
-          )}
-        </div>
-        <div>
-          <h2 className="section-title">Hall of Famers</h2>
-          {c.hallOfFamers.length === 0 ? <p className="muted">None yet</p> : (
-            <ul className="plain-list">
+            </HonorRows>
+          </HonorCard>
+          <HonorCard title="Hall of Famers" icon="crown" tone="gold" count={c.hallOfFamers.length} span2>
+            <HonorRows>
               {c.hallOfFamers.map(h => (
-                <li key={`${h.season}-${h.name}`}>
-                  {h.playerId ? <PlayerLink id={h.playerId} players={playerDoc} /> : h.name} <span className="muted">{h.season}</span>
-                </li>
+                <HonorRow key={`${h.season}-${h.name}`} k={h.season}>
+                  {h.playerId ? <PlayerLink id={h.playerId} players={playerDoc} /> : h.name}
+                </HonorRow>
               ))}
-            </ul>
+            </HonorRows>
+          </HonorCard>
+          {picks.length > 0 && (
+            <HonorCard title="Draft picks" icon="board" count={picks.length} wide>
+              <div className="table-wrap tall">
+                <table className="stat-table">
+                  <thead><tr><th>Season</th><th className="n">Pick</th><th>Player</th><th>Pos</th><th>College</th></tr></thead>
+                  <tbody>
+                    {picks.map((p, i) => (
+                      <tr key={`${p.season}-${p.kind}-${i}`}>
+                        <td>S{p.season}</td>
+                        <td className="n">
+                          {p.kind === 'expansion' ? <span className="pick-token">Exp.</span>
+                            : p.pick === null || p.pick === undefined ? '—'
+                            : <span className={`pick-token${p.pick <= 5 ? ' top' : p.pick <= 14 ? ' lottery' : ''}`}>{p.pick}</span>}
+                        </td>
+                        <td>{p.playerId ? <PlayerLink id={p.playerId} players={playerDoc} /> : p.name}</td>
+                        <td>{p.pos}</td>
+                        <td>{p.college ?? '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </HonorCard>
           )}
-        </div>
-        {picks.length > 0 && (
-          <div>
-            <h2 className="section-title">Draft picks</h2>
-            <div className="table-wrap">
-              <table className="stat-table">
-                <thead><tr><th>Season</th><th className="n">Pick</th><th>Player</th><th>Pos</th><th>College</th></tr></thead>
-                <tbody>
-                  {picks.map((p, i) => (
-                    <tr key={`${p.season}-${p.kind}-${i}`}>
-                      <td>S{p.season}</td>
-                      <td className="n">{p.kind === 'expansion' ? 'Exp.' : p.pick ?? '—'}</td>
-                      <td>{p.playerId ? <PlayerLink id={p.playerId} players={playerDoc} /> : p.name}</td>
-                      <td>{p.pos}</td>
-                      <td>{p.college ?? '—'}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
-        <p><Link to={`/history/fba/transactions?team=${teamId}`}>Transactions →</Link></p>
+        </HonorGrid>
+        <p><Link className="btn" to={`/history/fba/transactions?team=${teamId}`}>Transactions →</Link></p>
         </>
       )}
     </section>

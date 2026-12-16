@@ -180,3 +180,12 @@ export function lightAccent(theme: TeamTheme): string {
 export function teamVars(theme: TeamTheme): CSSProperties {
   return { '--team': theme.primary, '--team-2': theme.secondary, '--team-ink': theme.ink, '--team-line': lightAccent(theme) } as CSSProperties;
 }
+
+/**
+ * A team's colours for a filled panel (a title banner, a trophy shelf): the primary, unless it is near white, in which case the secondary
+ * leads and the primary becomes the trim, so the panel still reads as the team's.
+ */
+export function bannerTheme(theme: TeamTheme): TeamTheme {
+  const main = lightAccent(theme);
+  return main === theme.primary ? theme : { primary: main, secondary: theme.primary, ink: inkFor(main) };
+}
