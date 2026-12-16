@@ -91,3 +91,32 @@ tr.jc-champion td { font-weight: 700; }
 .jc-game-standings h3 { margin: 0 0 2px; }
 .jc-game-standings > .muted { margin: 0 0 var(--s2); font-size: var(--fs-sm); }
 .jc-game-standings tr.jc-playing td { font-weight: 700; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+
+/* The conference tournament's champions, standing where the bracket goes while the final is played. */
+.jc-champs h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 var(--s2); font-size: var(--fs-md); text-transform: uppercase; letter-spacing: 0.06em; }
+.jc-champ-trophy { flex: none; color: var(--gold); }
+.jc-champ-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.jc-champ { --team: var(--border); display: grid; grid-template-columns: 4.5em 24px minmax(0, 1fr) auto; align-items: center; gap: var(--s2);
+  padding: 4px 8px; border: 1px solid var(--border); border-radius: var(--r-sm);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--team) 26%, var(--surface)) 0, var(--surface) 60%); }
+.jc-champ-season { font-family: var(--font-head); font-weight: 800; font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+.jc-champ-mark { display: grid; place-items: center; }
+.jc-champ-team { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jc-champ.now { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.jc-champ.now .jc-champ-season { color: var(--text); }
+.jc-champ-tag { font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gold); }
+.jc-champ-pending { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--muted); }
+.jc-champ-side { display: inline-flex; align-items: center; gap: 5px; }
+.jc-champ-side i { margin-right: 3px; font-style: normal; text-transform: uppercase; font-size: var(--fs-xs); letter-spacing: 0.06em; }
+.jc-champ-note { margin: var(--s2) 0 0; font-size: var(--fs-xs); color: var(--muted); }
+
+/* Selection Sunday: one big click target, since the reveal only moves when you click it. */
+.jc-reveal-stage { display: grid; justify-items: center; gap: 2px; padding: var(--s3) var(--s2); border: 1px dashed var(--border); border-radius: var(--r-lg); cursor: pointer; }
+.jc-reveal-stage:hover { border-color: var(--accent); background: var(--surface-2); }
+.jc-reveal-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.jc-reveal-stage.is-done { cursor: default; border-style: solid; }
+.jc-reveal-stage.is-done:hover { border-color: var(--border); background: none; }
+.jc-reveal-stage .reveal-spotlight { width: 100%; }
+.jc-reveal-empty { margin: 0; padding: var(--s4) 0; color: var(--muted); }
+.jc-reveal-hint { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.jc-reveal-stage:hover .jc-reveal-hint { color: var(--accent); }

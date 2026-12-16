@@ -33,25 +33,17 @@ export function bracketAround(b: Bracket, gameId: string): { pair: BracketGame[]
 
 /**
  * The groups to draw for a conference tournament, so four games lead into two: the slot this game feeds and the slot beside it, each
- * with the games feeding it. A semifinal (its slot is the final) steps back a round, showing the quarterfinals into both semifinals.
+ * with the games feeding it. From the final four on, where the slot this game feeds is the final itself, it is the two games leading
+ * into that one slot instead.
  */
 export function bracketGroups(b: Bracket, gameId: string): { pair: BracketGame[]; target: BracketGame }[] {
   const first = bracketAround(b, gameId);
   if (!first) return [];
   const feedersOf = (id: string) => b.games.filter(x => x.next?.id === id).sort((x, y) => (x.next!.side === 'home' ? 0 : 1) - (y.next!.side === 'home' ? 0 : 1));
-  const groupOf = (t: BracketGame) => ({ pair: feedersOf(t.id), target: t });
   const next = first.target.next;
-  if (next) {
-    const groups = feedersOf(next.id).map(groupOf).filter(g => g.pair.length > 0);
-    return groups.length > 1 ? groups : [first];
-  }
-  // The final is the slot: for one of its feeders, show the games into both of them.
-  const game = b.games.find(x => x.id === gameId)!;
-  if (game.id !== first.target.id) {
-    const groups = first.pair.map(groupOf).filter(g => g.pair.length > 0);
-    if (groups.length > 1) return groups;
-  }
-  return [first];
+  if (!next) return [first];
+  const groups = feedersOf(next.id).map(t => ({ pair: feedersOf(t.id), target: t })).filter(g => g.pair.length > 0);
+  return groups.length > 1 ? groups : [first];
 }
 
 /**

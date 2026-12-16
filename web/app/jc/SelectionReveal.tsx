@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { BracketView } from './BracketView';
 import type { Projection } from '../../engine/jc/bracketology';
 import { revealPlan } from '../../engine/jc/reveal';
@@ -6,7 +6,6 @@ import type { Bracket, JcPostseasonFile, Team } from '../../engine/shared/types'
 import { RevealCard } from '../components/RevealStage';
 
 type Field = NonNullable<JcPostseasonFile['field']>;
-const SPEED_MS = 900;
 
 /**
  * The field shown the way Selection Sunday shows it: region by region and seed by seed, then the bubble lists, then the NIT.
@@ -23,16 +22,11 @@ export function SelectionReveal({ field, p, teamCell, count, onCount, nit = null
   season?: number;
 }) {
   const plan = revealPlan(field, nit);
-  const [playing, setPlaying] = useState(false);
-  useEffect(() => {
-    if (!playing) return;
-    if (count >= plan.length) { setPlaying(false); return; }
-    const t = setTimeout(() => onCount(count + 1), SPEED_MS);
-    return () => clearTimeout(t);
-  }, [playing, count, plan.length, onCount]);
-
   const shown = plan.slice(0, count);
   const [picked, setPicked] = useState<number | null>(null);
+  // Nothing moves on its own: every spot waits for a click, so the field is read out at the pace you want.
+  const done = count >= plan.length;
+  const next = () => { setPicked(null); onCount(count + 1); };
   const revealedSpots = new Set(shown.flatMap(s => (s.kind === 'spot' ? [s.id] : [])));
   const revealedNit = new Set(shown.flatMap(s => (s.kind === 'nit' ? [s.id] : [])));
   const sections = new Set(shown.flatMap(s => (s.kind === 'bubble' ? [s.section] : [])));
@@ -63,20 +57,23 @@ export function SelectionReveal({ field, p, teamCell, count, onCount, nit = null
   return (
     <section aria-label="Selection Sunday">
       <div className="jc-actions jc-reveal-controls">
-        <button className="btn primary" disabled={count >= plan.length} onClick={() => { setPlaying(false); setPicked(null); onCount(count + 1); }}>
-          {count === 0 ? 'Reveal bracket' : 'Next spot'}
-        </button>
-        <button className="btn" disabled={count >= plan.length} onClick={() => { setPicked(null); setPlaying(v => !v); }}>{playing ? 'Pause' : 'Play'}</button>
-        <button className="btn" onClick={() => { setPlaying(false); onCount(plan.length); }}>Skip to the end</button>
+        <button className="btn primary" disabled={done} onClick={next}>{count === 0 ? 'Reveal bracket' : 'Next spot'}</button>
+        <button className="btn" onClick={() => onCount(plan.length)}>Skip to the end</button>
         <span className="muted">{count} of {plan.length}</span>
       </div>
-      {spotTeam && last && (
-        <div className="reveal-spotlight" role="status" aria-live="polite">
-          <RevealCard team={spotTeam} season={season} league="fbajc" animateKey={count} seed={spotSeed}
-            how={`${last.kind === 'spot' ? 'March Madness' : 'NIT'}${last.kind === 'spot' ? ` · Region ${last.region + 1}` : ''} · ${describe && lastId ? describe(lastId) : ''}`} />
-        </div>
-      )}
-      <p className="muted">The field is set. Reveal it spot by spot, region by region, then the bubble and the NIT.</p>
+      {/* The stage is one big click target: the card just revealed, and the hint that another click brings the next. */}
+      <div className={`jc-reveal-stage${done ? ' is-done' : ''}`} role="button" tabIndex={done ? -1 : 0} aria-disabled={done || undefined}
+        onClick={() => { if (!done) next(); }}
+        onKeyDown={e => { if (!done && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); next(); } }}>
+        {spotTeam && last ? (
+          <div className="reveal-spotlight" role="status" aria-live="polite">
+            <RevealCard team={spotTeam} season={season} league="fbajc" animateKey={count} seed={spotSeed}
+              how={`${last.kind === 'spot' ? 'March Madness' : 'NIT'}${last.kind === 'spot' ? ` · Region ${last.region + 1}` : ''} · ${describe && lastId ? describe(lastId) : ''}`} />
+          </div>
+        ) : <p className="jc-reveal-empty">{done ? 'Every spot is in.' : 'The field is set.'}</p>}
+        {!done && <span className="jc-reveal-hint">Click to reveal {count === 0 ? 'the first spot' : 'the next spot'}</span>}
+      </div>
+      <p className="muted">The field is read out spot by spot, region by region, then the bubble and the NIT. Nothing moves until you click.</p>
       <h2>March Madness field</h2>
       <div className="jc-tabs">
         <button type="button" className="btn" aria-pressed={view === -2} onClick={() => setPicked(-2)}>First Four</button>

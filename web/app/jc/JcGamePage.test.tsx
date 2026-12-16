@@ -5,9 +5,10 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mulberry32 } from '../../engine/d2/random';
 import { playPostRound } from '../../engine/jc/postseason';
 import { playConfRound, startConfTournaments } from '../../engine/jc/confTourney';
+import { nextConfGame } from '../../engine/jc/watch';
 import { jcPlayedFixture, jcReadyForNit, jcStateFixture } from '../../engine/jc/testFixtures';
 import type { JcState } from '../../engine/jc/state';
-import { bracketGroups } from './BracketSnippet';
+import { bracketAround, bracketGroups } from './BracketSnippet';
 import { JcGamePage, backRegion } from './JcGamePage';
 import { docsOf } from './postseasonTestDocs';
 
@@ -27,7 +28,7 @@ beforeAll(() => {
   confStarted = c.state;
 }, 300000);
 
-function mount(s: JcState, gameNo: number) {
+function mount(s: JcState, gameNo: number, history: unknown = { seasons: [] }) {
   batches = [];
   const docs = docsOf(s);
   vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
@@ -35,6 +36,7 @@ function mount(s: JcState, gameNo: number) {
       batches.push(JSON.parse(String(init?.body)));
       return new Response(JSON.stringify({ batchId: 'b1', versions: {} }), { status: 200 });
     }
+    if (url === '/api/history/fbajc') return new Response(JSON.stringify(history), { status: 200 });
     const doc = docs[url.replace('/api/state/', '')];
     return doc ? new Response(JSON.stringify(doc), { headers: { ETag: '"v1"' } }) : new Response('{}', { status: 404 });
   }));
@@ -192,18 +194,102 @@ describe('JcGamePage', () => {
     expect((await screen.findByLabelText(/standings$/)).textContent).toContain('The last game of the regular season');
   });
 
-  it('draws a conference tournament as four games leading into two', () => {
+  it('draws a conference tournament as four games leading into two, and two into one from the final four', () => {
     for (const b of confStarted.postseason!.conf) {
       const semis = b.games.filter(g => g.next && !b.games.find(x => x.id === g.next!.id)!.next);
+      const final = b.games.find(g => !g.next)!;
+      expect(semis).toHaveLength(2);
       for (const g of b.games) {
         const groups = bracketGroups(b, g.id);
-        expect(groups.length).toBeGreaterThan(0);
-        // Two slots wherever there is a slot beside this one; only the final's own page shows one.
-        if (g.next) expect(groups).toHaveLength(2);
+        // Two slots while there is a slot beside this one; from the final four on, the two semifinals into the final alone.
+        expect(groups).toHaveLength(g.next && !semis.includes(g) ? 2 : 1);
         expect(groups.flatMap(x => [x.target, ...x.pair]).some(x => x.id === g.id)).toBe(true);
       }
-      expect(semis).toHaveLength(2);
+      // A semifinal and the final both draw the same group: the two semifinals leading into the final.
+      for (const g of [semis[0], semis[1], final]) {
+        const [only] = bracketGroups(b, g.id);
+        expect(only.target.id).toBe(final.id);
+        expect(only.pair.map(x => x.id).sort()).toEqual(semis.map(x => x.id).sort());
+      }
     }
+  });
+
+  it('shows the two semifinals leading into the final once a conference tournament reaches the final four', async () => {
+    let s = confStarted;
+    for (let i = 0; i < 2; i++) {
+      const r = playConfRound(s, mulberry32(10 + i));
+      if (!r.ok) throw new Error(r.problems.join());
+      s = r.state;
+    }
+    const next = nextConfGame(s);
+    if (typeof next === 'string') throw new Error(next);
+    mount(s, next.gameNo);
+    const bracket = await screen.findByLabelText('Bracket');
+    // Two games on the left, one on the right: both semifinals, then the final they feed.
+    expect(bracket.querySelectorAll('.bk-card')).toHaveLength(3);
+    const feet = [...bracket.querySelectorAll('.bk-foot')].map(e => e.textContent ?? '');
+    expect(feet.filter(t => t.startsWith('Semifinals'))).toHaveLength(2);
+    expect(feet.filter(t => t.includes('this game'))).toHaveLength(1);
+    expect(feet[2]).toBe('Final');
+  });
+
+  it('draws the NIT and March Madness final four as two games into one', () => {
+    const brackets = [oneRound.postseason!.nit, oneRound.postseason!.mm].filter(b => b !== null);
+    expect(brackets.length).toBeGreaterThan(0);
+    for (const b of brackets) {
+      const final = b.games.find(g => !g.next)!;
+      const semis = b.games.filter(g => g.next?.id === final.id);
+      expect(semis).toHaveLength(2);
+      for (const g of [...semis, final]) {
+        const around = bracketAround(b, g.id)!;
+        expect(around.target.id).toBe(final.id);
+        expect(around.pair.map(x => x.id).sort()).toEqual(semis.map(x => x.id).sort());
+      }
+    }
+  });
+
+  it('stands a conference tournament final on its last champions, and fills this season in once it is won', async () => {
+    const rounds = (from: JcState, n: number, seed: number): JcState => {
+      let s = from;
+      for (let i = 0; i < n; i++) {
+        const r = playConfRound(s, mulberry32(seed + i));
+        if (!r.ok) throw new Error(r.problems.join());
+        s = r.state;
+      }
+      return s;
+    };
+    const atFinal = rounds(confStarted, 3, 20);
+    const next = nextConfGame(atFinal);
+    if (typeof next === 'string') throw new Error(next);
+    const conf = next.bracketId;
+    const history = {
+      seasons: [
+        { season: atFinal.season - 1, jc: { confChampions: [{ conf, tournament: next.home, regularSeason: [] }] } },
+        { season: atFinal.season - 2, jc: { confChampions: [{ conf, tournament: next.away, regularSeason: [] }] } },
+      ],
+    };
+
+    mount(atFinal, next.gameNo, history);
+    const shelf = await screen.findByLabelText(`${conf} tournament champions`);
+    // The bracket gives way to it while the final is played, and this season sits on top, still to be decided.
+    expect(screen.queryByLabelText('Bracket')).toBeNull();
+    expect([...shelf.querySelectorAll('.jc-champ-season')].map(e => e.textContent))
+      .toEqual([`S${atFinal.season}`, `S${atFinal.season - 1}`, `S${atFinal.season - 2}`]);
+    expect(shelf.querySelector('.jc-champ.now')!.textContent).toContain('vs');
+    cleanup();
+
+    // Once it is won, the champion tops the shelf and the filled-in bracket is back under it.
+    const done = rounds(atFinal, 1, 30);
+    const final = done.postseason!.conf.find(b => b.id === conf)!.games.find(g => !g.next)!;
+    const r = final.result!;
+    const champion = r.homePts > r.awayPts ? r.home : r.away;
+    mount(done, r.gameNo, history);
+    const after = await screen.findByLabelText(`${conf} tournament champions`);
+    const top = after.querySelector('.jc-champ.now')!;
+    expect(top.className).toContain('won');
+    expect(top.textContent).toContain(done.teams.teams.find(t => t.teamId === champion)!.name);
+    expect(top.textContent).toContain('Champion');
+    expect(screen.getByLabelText('Bracket')).toBeTruthy();
   });
 
   it('goes back to the conference of a conference tournament game', async () => {

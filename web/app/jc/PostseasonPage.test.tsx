@@ -88,6 +88,25 @@ describe('PostseasonPage', () => {
     expect(screen.getByRole('heading', { name: 'First Four Out' })).toBeTruthy();
   });
 
+  it('waits for a click for every spot: the stage reveals the next one, with no Play to run away with it', async () => {
+    const withField = setFields(afterConf);
+    if (!withField.ok) throw new Error('x');
+    const { container } = mount(withField.state, '/league/fbajc/postseason?tab=field', { reveal: false });
+    await screen.findByRole('button', { name: 'Reveal bracket' });
+    const count = () => Number(/^(\d+) of (\d+)$/.exec(container.querySelector('.jc-reveal-controls .muted')!.textContent ?? '')![1]);
+    expect(count()).toBe(0);
+    expect(screen.queryByRole('button', { name: 'Play' })).toBeNull();
+    // Clicking the stage reveals one spot, and so does the next click.
+    fireEvent.click(container.querySelector('.jc-reveal-stage') as HTMLElement);
+    expect(count()).toBe(1);
+    fireEvent.click(container.querySelector('.jc-reveal-stage') as HTMLElement);
+    expect(count()).toBe(2);
+    // Once every spot is in, the stage stops taking clicks.
+    fireEvent.click(screen.getByRole('button', { name: 'Skip to the end' }));
+    await screen.findByRole('button', { name: 'Swap' });
+    expect(container.querySelector('.jc-reveal-stage')).toBeNull();
+  });
+
   it('fills the NIT bracket a spot at a time after March Madness and the bubble lists', async () => {
     const withField = setFields(afterConf);
     if (!withField.ok) throw new Error('x');
