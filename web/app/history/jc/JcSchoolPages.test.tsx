@@ -98,7 +98,11 @@ describe('JcSchoolPage', () => {
     expect(tiles).toEqual(['1National titles', '1Runner-up', '0NIT titles', '3March Madness']);
     const mm = [...container.querySelectorAll('table.stat-table tbody tr')].map(tr => tr.textContent);
     expect(mm).toEqual(['S1 · FFL S46Appearance', 'S53Sweet 16', 'S75Champion']);
-    expect(container.textContent).toContain('Conference regular season: S53 (Big 12), S75');
+    const card = (title: string) => [...container.querySelectorAll('.honor-card')].find(c => c.textContent!.startsWith(title))!;
+    expect(card('Conference regular season').textContent).toContain('S53 (Big 12)');
+    expect(card('Conference regular season').textContent).toContain('S75');
+    // the national title hangs as a banner on the shelf
+    expect(container.querySelector('.trophy-shelf')!.textContent).toContain('S75National champion');
     expect(screen.getByRole('link', { name: 'Rylan Rush' }).getAttribute('href')).toBe('/history/fba/players/p00001');
     expect(screen.queryByText(/has no entry for this school/)).toBeNull();
     const hero = container.querySelector('section.hero-team') as HTMLElement;

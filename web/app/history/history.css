@@ -98,3 +98,89 @@
 
 a.series-link { display: block; color: inherit; text-decoration: none; }
 a.series-link:hover .series-box, a.series-link:focus-visible .series-box { border-color: var(--accent); box-shadow: var(--shadow-1); }
+
+/* ── A team's honours: the rafters, then a card per kind of honour ────────────────────────────────── */
+
+/* The rafters: banners hanging under a strip in the team's colours. */
+.trophy-shelf {
+  position: relative; padding: var(--s5) var(--s4) var(--s4); border: 1px solid var(--border); border-radius: var(--r-lg);
+  background: radial-gradient(120% 140% at 50% -40%, color-mix(in srgb, var(--team, var(--accent)) 30%, var(--surface)) 0, var(--surface) 68%);
+  box-shadow: var(--shadow-1); overflow: hidden;
+}
+.trophy-shelf::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: linear-gradient(90deg, var(--team, var(--accent)), var(--team-2, var(--gold))); }
+.banners { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); }
+.shelf-empty { margin: 0; text-align: center; color: var(--muted); font-family: var(--font-head); font-size: var(--fs-lg); letter-spacing: 0.04em; text-transform: var(--head-transform); }
+.banner {
+  --b: var(--team, #26304f);
+  position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; width: 112px; min-height: 104px;
+  padding: 14px var(--s2) 26px; text-align: center; color: var(--team-ink, #fff);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--b) 86%, #fff) 0, var(--b) 42%, color-mix(in srgb, var(--b) 72%, #000) 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%);
+  filter: drop-shadow(0 3px 7px rgb(0 0 0 / 0.28)); transition: transform var(--dur-fast) var(--ease);
+}
+a.banner:hover, a.banner:focus-visible { transform: translateY(-3px); }
+.banner-rod { position: absolute; left: 0; right: 0; top: 0; height: 7px; background: var(--team-2, var(--gold)); }
+.banner-season { font-family: var(--font-head); font-size: 27px; font-weight: 800; line-height: 1; }
+.banner-label { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85; }
+.banner-note { font-size: var(--fs-xs); line-height: 1.2; opacity: 0.85; }
+
+/* One card per kind of honour, in a grid so the short ones sit side by side. */
+.honor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: var(--s3); align-items: start; }
+.honor-card {
+  --tone: var(--muted); position: relative; display: grid; gap: var(--s3); align-content: start; overflow: hidden;
+  padding: var(--s4) var(--s4) var(--s4) calc(var(--s4) + 4px); background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); box-shadow: var(--shadow-1);
+}
+.honor-card::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--tone); }
+.honor-card.gold { --tone: var(--gold); }
+.honor-card.silver { --tone: var(--silver); }
+.honor-card.bronze { --tone: var(--bronze); }
+.honor-card.accent { --tone: var(--accent); }
+.honor-card.bare { background: var(--surface-2); box-shadow: none; }
+.honor-card.bare::before { opacity: 0.4; }
+.honor-card.wide { grid-column: 1 / -1; }
+.honor-head { display: flex; align-items: center; gap: var(--s2); }
+.honor-head h2 { margin: 0; font-size: var(--fs-md); letter-spacing: 0.04em; }
+.honor-icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--tone); background: color-mix(in srgb, var(--tone) 16%, transparent); }
+.honor-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.honor-count { margin-left: auto; font-family: var(--font-head); font-size: var(--fs-xl); font-weight: 800; line-height: 1; color: var(--tone); font-variant-numeric: tabular-nums; }
+.honor-card .chips { margin: 0; }
+.honor-empty { margin: 0; color: var(--muted); font-size: var(--fs-sm); }
+.honor-card .table-wrap { border: 0; border-radius: 0; margin: 0 calc(var(--s4) * -1) calc(var(--s4) * -1); width: auto; }
+.honor-card .table-wrap th { background: var(--surface-2); }
+.chip.tone { border-color: color-mix(in srgb, var(--tone) 45%, var(--border)); background: color-mix(in srgb, var(--tone) 12%, var(--surface)); }
+a.chip.tone:hover { background: color-mix(in srgb, var(--tone) 26%, var(--surface)); }
+
+/* Label-and-value rows inside a card: an award and its winners, a season and what happened. */
+.honor-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+.honor-rows > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s3); padding: 7px var(--s3); background: var(--surface); }
+.honor-rows > li:nth-child(even) { background: var(--surface-2); }
+.honor-rows .k { flex: none; min-width: 8em; font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tone, var(--muted)); }
+.honor-rows .v { flex: 1 1 150px; min-width: 0; }
+
+/* The league a D2 club played in, season by season. */
+.league-path { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
+.league-path li { display: grid; gap: 1px; padding: var(--s2) var(--s3); background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--team-line, var(--accent)); border-radius: var(--r); }
+.league-path b { font-family: var(--font-head); font-size: var(--fs-md); letter-spacing: 0.02em; }
+.league-path .muted { font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 560px) {
+  .banner { width: 96px; }
+  .honor-rows .k { min-width: 0; }
+}
+
+.shelf-title { margin: 0 0 var(--s4); text-align: center; font-family: var(--font-head); font-size: var(--fs-lg); letter-spacing: 0.08em; color: var(--text); }
+.pick-token { display: inline-grid; place-items: center; min-width: 28px; height: 22px; padding: 0 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-weight: 800; font-size: var(--fs-sm); }
+.pick-token.top { background: var(--gold); color: var(--on-gold); border-color: transparent; }
+.pick-token.lottery { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+
+.shelf-mark { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); opacity: 0.16; pointer-events: none; line-height: 0; }
+.trophy-shelf > .shelf-title, .trophy-shelf > .banners, .trophy-shelf > .shelf-empty { position: relative; }
+@media (min-width: 900px) { .honor-card.span2 { grid-column: span 2; } }
+
+/* How far a school went in March Madness, coloured by round. */
+.round-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
+.round-tag.r-champion { background: var(--gold); color: var(--on-gold); border-color: transparent; }
+.round-tag.r-titleGame { background: var(--silver); color: var(--on-silver); border-color: transparent; }
+.round-tag.r-final4 { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.round-tag.r-elite8 { background: var(--accent-soft); color: var(--accent); border-color: transparent; }

@@ -1,14 +1,7 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { inkFor } from '../../engine/shared/ink';
-import { lightAccent, teamVars, type TeamTheme } from '../components/teamColors';
+import { bannerTheme, teamVars, type TeamTheme } from '../components/teamColors';
 import './history.css';
-
-/** A team's colours as a banner background: the primary, or the secondary for a team whose primary is near white. */
-function bannerStyle(theme: TeamTheme): CSSProperties {
-  const main = lightAccent(theme);
-  return teamVars(main === theme.primary ? theme : { primary: main, secondary: theme.primary, ink: inkFor(main) });
-}
 
 /** One title, in the champion's colours: who won it, the score, who they beat and the MVP. Team names are passed in already linked. */
 export function ChampionBanner({ season, to, theme, label = 'Champions', champion, scoreLabel = 'Series', score, runnerUp, mvpLabel, mvp }: {
@@ -28,7 +21,7 @@ export function ChampionBanner({ season, to, theme, label = 'Champions', champio
   const [main, ...tail] = season.split(' · ');
   const [wins, losses] = (score ?? '').split('–');
   return (
-    <li className="champ-row" style={theme ? bannerStyle(theme) : undefined}>
+    <li className="champ-row" style={theme ? teamVars(bannerTheme(theme)) : undefined}>
       <Link className="champ-season" to={to}>{main}{tail.length > 0 && <small> · {tail.join(' · ')}</small>}</Link>
       <div className="champ-winner">
         <span className="champ-label">{label}</span>
