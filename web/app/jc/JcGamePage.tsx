@@ -14,6 +14,7 @@ import { PageHeader } from '../components/PageHeader';
 import { commitDocs } from '../roster/commit';
 import { jcNext, type NextLink } from '../season/nextGame';
 import { BracketSnippet, TournamentSnippet, bracketTitle, teamInfo } from './BracketSnippet';
+import { GameConfStandings } from './GameConfStandings';
 import { tournamentRounds } from './TournamentCard';
 import { FinalView } from '../season/GameViews';
 import { LiveGame } from '../season/LiveGame';
@@ -136,6 +137,8 @@ function JcGame() {
     const field = sg?.tournament ? state.schedule?.tournaments.find(f => f.id === sg.tournament) : undefined;
     return field ? { event: field.name, snippet: <TournamentSnippet state={state} fieldId={field.id} gameNo={n} rounds={tournamentRounds(field, state)} /> } : { snippet: null };
   })();
+  // In the regular season's last four days the conference table is beside the game, as the World Cup shows the group table.
+  const standings = regular ? <GameConfStandings state={state} gameNo={n} /> : null;
   const postUrl = post ? `/league/fbajc/postseason?tab=${post.kind}&region=${post.region}` : '/league/fbajc/postseason';
   const back = regular
     ? { to: '/league/fbajc/scores', label: 'back to scores ▸' }
@@ -147,6 +150,7 @@ function JcGame() {
       <div className="stack">
         {bracket && game && <p className="page-kicker">{bracket.kind === 'conf' ? `${bracket.id} tournament` : bracket.name} · {roundName(bracket.kind, game.round)}</p>}
         <FinalView state={view} r={found.result} event={bracket ? undefined : event} note={note} />
+        {standings}
         {snippet}
         <p><Link className="btn" to={back.to}>{back.label.replace('back', 'Back')}</Link></p>
       </div>
@@ -168,5 +172,5 @@ function JcGame() {
     await commitDocs(r.label, jcWrites(r), docs.versions);
     setNextLink(jcNext(r.state));
   };
-  return <LiveGame state={view} sim={sim} save={save} back={back} next={nextLink} aside={snippet} event={event} note={note} />;
+  return <LiveGame state={view} sim={sim} save={save} back={back} next={nextLink} aside={standings || snippet ? <>{standings}{snippet}</> : null} event={event} note={note} />;
 }
