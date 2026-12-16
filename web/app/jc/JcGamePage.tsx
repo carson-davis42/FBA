@@ -19,6 +19,7 @@ import { tournamentRounds } from './TournamentCard';
 import { FinalView } from '../season/GameViews';
 import { LiveGame } from '../season/LiveGame';
 import { watchSpot } from '../../engine/jc/watchList';
+import { overallRecords } from './overall';
 import { usePostseasonDocs } from './usePostseasonDocs';
 import '../pages/season.css';
 
@@ -172,5 +173,7 @@ function JcGame() {
     await commitDocs(r.label, jcWrites(r), docs.versions);
     setNextLink(jcNext(r.state));
   };
-  return <LiveGame state={view} sim={sim} save={save} back={back} next={nextLink} aside={standings || snippet ? <>{standings}{snippet}</> : null} event={event} note={note} />;
+  // The record under each team is its overall one, so a postseason run shows in it.
+  const recs = overallRecords(state);
+  return <LiveGame state={view} sim={sim} save={save} back={back} next={nextLink} sub={id => recs.get(id)} aside={standings || snippet ? <>{standings}{snippet}</> : null} event={event} note={note} />;
 }

@@ -10,7 +10,6 @@ import { namesNeeded, redrawFields, startSeason } from '../../engine/jc/start';
 import { DAYS, dayPlayed, jcWrites, type JcState } from '../../engine/jc/state';
 import { tournamentChampion } from '../../engine/jc/tournaments';
 import { calendarProblem } from '../../engine/season/moves';
-import { records } from '../../engine/season/standings';
 import { collegeName } from '../../engine/college/state';
 import { pollRanks } from '../../engine/jc/rankings';
 import { groupLabel } from '../../engine/shared/leagues';
@@ -22,6 +21,7 @@ import { PlayerName } from '../components/PlayerName';
 import { TeamName } from '../components/TeamName';
 import { jcGate } from './JcGate';
 import { TournamentCard } from './TournamentCard';
+import { overallRecords } from './overall';
 import { useJcDocs } from './useJcDocs';
 import { useJcRun } from './useJcRun';
 import '../pages/season.css';
@@ -92,7 +92,8 @@ export function ScoresPage() {
   const day = Math.min(Math.max(picked ?? Math.min(played + 1, DAYS), 1), DAYS);
   const dayDoc = schedule.days.find(d => d.day === day);
   const results = new Map((state.results?.games ?? []).map(g => [g.gameNo, g]));
-  const recs = records(state.teams.teams.map(t => ({ teamId: t.teamId, group: t.group })), state.results?.games ?? []);
+  // A team's record is its overall one: the conference tournaments, the NIT and March Madness count towards it too.
+  const recs = overallRecords(state);
   const over = regularSeasonOver(state);
   const playReason = stepProblem ?? (over ? 'The regular season is over' : null);
   const blocked = saving || playing || !!playReason;
@@ -150,11 +151,10 @@ export function ScoresPage() {
     const top = lines.length ? lines.reduce((a, b) => (b.pts > a.pts ? b : a)) : null;
     const status = r ? ` · Final${r.ot ? (r.ot > 1 ? ` (${r.ot}OT)` : ' (OT)') : ''}` : '';
     const line = (t: Team, pts: number | null, won: boolean) => {
-      const rec = recs.get(t.teamId);
       return (
         <div className={`team-line${won ? ' won' : ''}`}>
           <TeamName team={t} season={season} to={link(t.teamId)} size={24} rank={ranks.get(t.teamId) ?? null} />
-          <span className="rec">{rec ? `${rec.w}-${rec.l}` : ''}</span>
+          <span className="rec">{recs.get(t.teamId) ?? ''}</span>
           <span className="pts">{pts ?? ''}</span>
         </div>
       );

@@ -1,21 +1,18 @@
 import { roundName } from '../../engine/jc/bracket';
 import { pollRanks } from '../../engine/jc/rankings';
 import type { JcState } from '../../engine/jc/state';
-import { records } from '../../engine/season/standings';
 import type { Bracket, BracketGame, GameResult, Team } from '../../engine/shared/types';
 import { BroadcastBracket, feederText, feederWaits, type BkCard } from '../components/BroadcastBracket';
+import { overallRecords } from './overall';
 
 /** A postseason bracket's name as a heading. */
 export const bracketTitle = (b: Bracket): string => (b.kind === 'conf' ? `${b.id} tournament` : b.name);
 
-/** Each team's poll rank (top 25) and season record, for the snippet rows. */
+/** Each team's poll rank (top 25) and overall record, for the snippet rows. */
 export function teamInfo(state: JcState): Map<string, { rank?: number; record?: string }> {
   const ranks = pollRanks(state.rankings?.snapshots);
-  const recs = records(state.teams.teams, state.results?.games ?? []);
-  return new Map(state.teams.teams.map(t => {
-    const r = recs.get(t.teamId);
-    return [t.teamId, { rank: ranks.get(t.teamId), record: r ? `${r.w}-${r.l}` : undefined }];
-  }));
+  const recs = overallRecords(state);
+  return new Map(state.teams.teams.map(t => [t.teamId, { rank: ranks.get(t.teamId), record: recs.get(t.teamId) }]));
 }
 
 const gameLink = (r: GameResult | null | undefined) => (r ? { label: 'Box score', to: `/league/fbajc/game/${r.gameNo}` } : undefined);

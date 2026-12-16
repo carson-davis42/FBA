@@ -8,9 +8,12 @@
 .bk-card.bk-here { box-shadow: 0 0 0 3px #e6b83c; }
 .bk-head { padding: 2px 8px; background: #fff; color: #222; text-align: center; font: 800 var(--fs-xs)/1.6 var(--font-head); letter-spacing: 0.08em; text-transform: uppercase; }
 .bk-row { --team: #444; --team-ink: #fff; display: flex; align-items: center; gap: 8px; min-height: 30px; padding-right: 0; background: #fff; color: #111; border-top: 1px solid #d5d9de; }
-.bk-seed { align-self: stretch; display: grid; place-items: center; min-width: 30px; padding: 0 4px; background: #14304f; color: #fff; font: 800 var(--fs-sm)/1 var(--font-head); }
-/* The logo sits on its team's colour, as in the broadcast graphic; a white outline keeps a logo of the same colour visible. */
-.bk-logo { align-self: stretch; display: grid; place-items: center; min-width: 40px; margin-right: 0; background: var(--team-line); }
+/* The seed and the logo make one block in the team's colour, as in the broadcast graphic: the seed on a darker shade of it, then the
+   logo on the colour itself, with a white outline so a logo of that same colour stays visible. Every seed is white, so the column reads
+   the same down the bracket; the shade is dark enough for white to carry even on a pale team colour. */
+.bk-seed { align-self: stretch; display: grid; place-items: center; min-width: 28px; padding: 0 4px; background: color-mix(in srgb, var(--team) 70%, #000); color: #fff; font: 800 var(--fs-sm)/1 var(--font-head); }
+.bk-logo { align-self: stretch; display: grid; place-items: center; min-width: 38px; margin-right: 0; background: var(--team); }
+.bk-seed + .bk-logo { margin-left: -8px; }
 .bk-logo img { filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff); }
 .bk-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 var(--fs-md)/1 var(--font-head); text-transform: uppercase; }
 .bk-score { align-self: stretch; display: grid; place-items: center; min-width: 38px; background: #f1f3f5; font: 800 var(--fs-md)/1 var(--font-head); }
