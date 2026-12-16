@@ -24,8 +24,7 @@ export function AllAmericanBoard({ awards, suggestions, disabled, who, teamCell,
 }) {
   const [selected, setSelected] = useState<{ team: Team; k: number } | null>(null);
   const byId = new Map(suggestions.map(s => [s.playerId, s]));
-  const placed = new Map<string, string>();
-  for (const t of awards) t.slots.forEach((s, k) => { if (s.playerId) placed.set(s.playerId, `Team ${t.team} ${JC_ALL_AMERICAN_SLOTS[k]}`); });
+  const placed = new Set(awards.flatMap(t => t.slots.map(s => s.playerId)));
 
   const nextEmpty = (from: { team: Team; k: number }): { team: Team; k: number } | null => {
     const order = awards.flatMap(t => t.slots.map((s, k) => ({ team: t.team as Team, k, empty: s.playerId === null })));
@@ -39,7 +38,8 @@ export function AllAmericanBoard({ awards, suggestions, disabled, who, teamCell,
   };
 
   const slot = selected ? JC_ALL_AMERICAN_SLOTS[selected.k] : null;
-  const rows = slot ? suggestions.filter(s => SLOT_POSITIONS[slot].includes(s.position)).slice(0, SHOWN) : [];
+  // Someone already on a team drops out of the suggestions; clearing their slot brings them back.
+  const rows = slot ? suggestions.filter(s => SLOT_POSITIONS[slot].includes(s.position) && !placed.has(s.playerId)).slice(0, SHOWN) : [];
   const why = (s: AllAmericanSuggestion): string => `score ${s.score.toFixed(1)} = ${s.parts.ppg.toFixed(1)} PPG + ${s.parts.rating.toFixed(1)} rtg + ${s.parts.team.toFixed(1)} team`;
 
   return (
@@ -81,12 +81,10 @@ export function AllAmericanBoard({ awards, suggestions, disabled, who, teamCell,
               <table className="stat-table">
                 <thead><tr><th>#</th><th>Player</th><th>Team</th><th>Pos</th><th>Class</th><th className="n">PPG</th><th className="n">Post PPG</th><th className="n">Rtg</th><th>Score</th><th>Odds</th></tr></thead>
                 <tbody>
-                  {rows.map((s, i) => {
-                    const on = placed.get(s.playerId);
-                    return (
-                      <tr key={s.playerId} {...pickableRow(disabled || on ? null : () => choose(s.playerId), on ? 'muted' : '')}>
+                  {rows.map((s, i) => (
+                      <tr key={s.playerId} {...pickableRow(disabled ? null : () => choose(s.playerId))}>
                         <td>{i + 1}</td>
-                        <td><PlayerName id={s.playerId} name={who(s.playerId, s.teamId)} />{on && <span className="muted"> · on {on}</span>}</td>
+                        <td><PlayerName id={s.playerId} name={who(s.playerId, s.teamId)} /></td>
                         <td>{teamCell(s.teamId)}</td>
                         <td>{s.position}</td>
                         <td>{s.classYear ?? '–'}</td>
@@ -96,8 +94,7 @@ export function AllAmericanBoard({ awards, suggestions, disabled, who, teamCell,
                         <td>{why(s)}</td>
                         <td>{s.odds}</td>
                       </tr>
-                    );
-                  })}
+                  ))}
                 </tbody>
               </table>
             </div>
