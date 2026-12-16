@@ -42,7 +42,7 @@ function Side({ id, seed, wins, won, teams, season }: { id: string | null; seed:
   return (
     <SideRow
       seed={seed}
-      name={t ? <TeamName team={t} season={season} variant="abbr" size={20} /> : id ?? 'TBD'}
+      name={t ? <TeamName team={t} season={season} size={20} /> : id ?? 'TBD'}
       wins={id ? wins : null}
       won={won}
     />

@@ -24,7 +24,7 @@ tr.jc-champion td { font-weight: 700; }
 .jc-tabs .btn[aria-pressed="true"] { font-weight: 700; border-color: var(--accent, currentColor); }
 /* A bracket tree: one column per round; every game sits in an equal slot, so a later round's game is centred between the two games feeding it. */
 .jc-tree.cols { gap: var(--s3, 16px); }
-.jc-tree .cols-col { width: 200px; }
+.jc-tree .cols-col { width: 260px; }
 .jc-tree .col-slot > .jc-bgame { width: 100%; }
 .jc-bgame { padding: 6px 8px; display: grid; gap: 2px; }
 .jc-bside { display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
@@ -52,19 +52,22 @@ tr.jc-champion td { font-weight: 700; }
 .jc-mini-pts { font-weight: 700; }
 .jc-mini-box { position: absolute; inset: 0; opacity: 0; }
 .jc-champion-line { margin: var(--s2) 0 0; }
-/* Keep a long abbreviation (STJOHNS) inside its box: it is cut off with an ellipsis instead of running into the next round. */
+/* A long school name wraps inside its box instead of running into the next round. */
 .jc-mini-game { min-width: 0; overflow: hidden; }
 .jc-mini-side > * { min-width: 0; }
 .jc-mini-team { flex: 1 1 auto; min-width: 0; overflow: hidden; }
 .jc-mini-team .team-name { max-width: 100%; min-width: 0; }
-.jc-mini-team .team-name-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.jc-mini-team .team-name-text { min-width: 0; white-space: normal; line-height: 1.15; }
 .jc-mini-pts { flex: 0 0 auto; }
 .jc-mini-game.jc-mini-ranked { box-shadow: inset 3px 0 0 var(--accent-soft, var(--accent)); }
 .jc-mini-game.jc-mini-ranked-both { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
 
 /* A conference tournament bracket with each team's pre-tournament bracketology on its right. */
-.jc-conf-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--s3); align-items: start; }
+.jc-conf-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s3); align-items: start; }
 .jc-conf-outlook h3 { margin: 0 0 var(--s2); font-size: var(--fs-sm); }
+.jc-conf-outlook { min-width: 0; }
+.jc-conf-outlook .stat-table td { white-space: normal; padding-left: var(--s2); padding-right: var(--s2); }
+.jc-conf-outlook .team-name-text { white-space: normal; line-height: 1.15; }
 @media (max-width: 900px) { .jc-conf-layout { grid-template-columns: minmax(0, 1fr); } }
 
 /* The spot just revealed on Selection Sunday. */
@@ -201,4 +204,3 @@ tr.jc-champion td { font-weight: 700; }
 .jc-fb-meter { height: 8px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--muted) 25%, transparent); }
 .jc-fb-meter span { display: block; height: 100%; background: var(--accent); }
 .jc-fb ol.jc-fb-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-.jc-fb .jc-tree .cols-col { width: 260px; }

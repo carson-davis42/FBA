@@ -42,7 +42,7 @@ export function TournamentCard({ field, state, season, ranks, watchNo = null, mi
   const teamCell = (id: string | null, size = 20) => {
     if (id === null) return <span className="muted">TBD</span>;
     const t = byId.get(id);
-    return t ? <TeamName team={t} season={season} variant="abbr" size={size} to={`/league/fbajc/team/${id}`} rank={ranks.get(id) ?? null} /> : <span>{id}</span>;
+    return t ? <TeamName team={t} season={season} size={size} to={`/league/fbajc/team/${id}`} rank={ranks.get(id) ?? null} /> : <span>{id}</span>;
   };
   const rating = (id: string) => teamRating(state.rosters.teams[id] ?? []).toFixed(1);
   const sched = state.schedule!.days.flatMap(d => d.games);

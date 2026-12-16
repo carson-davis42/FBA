@@ -51,8 +51,8 @@ describe('World Cup season page', () => {
     expect(facts.textContent).toContain('Italy');
     expect(facts.textContent).toContain('Rowan Hawthorne');
     const bracket = document.querySelector('.bracket') as HTMLElement;
-    expect(bracket.textContent).toContain('GER');
-    expect(bracket.textContent).toContain('ITA');
+    expect(bracket.textContent).toContain('Germany');
+    expect(bracket.textContent).toContain('Italy');
   });
 
   it('shows a generated MVP as plain text and no bracket message', async () => {

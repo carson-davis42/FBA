@@ -17,7 +17,7 @@ tr.wc-cut td { border-bottom: 2px dashed var(--muted); }
 .wc-team { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
 .wc-team-rating { font-variant-numeric: tabular-nums; font-weight: 700; }
 .wc-bracket.cols { gap: var(--s3, 16px); }
-.wc-bracket .cols-col { width: 170px; }
+.wc-bracket .cols-col { width: 230px; }
 .wc-bracket .col-slot > .wc-match { width: 100%; }
 .wc-round.wc-round-final .col-slot > .wc-match { border: 2px solid var(--accent); }
 .wc-match { padding: 6px 8px; display: grid; gap: 2px; }

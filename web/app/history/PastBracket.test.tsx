@@ -55,7 +55,7 @@ describe('PastBracket', () => {
   it('renders a team mark for a current team name, and plain text otherwise', () => {
     const { container } = render(<PastBracket bracket={tree} teams={teams} season={5} />);
     expect(screen.getAllByRole('img').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('ALP').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Alpha').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Beta').length).toBeGreaterThan(0);
   });
 });
@@ -75,10 +75,10 @@ describe('PastBracket with franchises', () => {
   const mon: Team = { teamId: 'MON', name: 'Montreal Chevaliers', abbr: 'MON', group: null, logoFolder: null, badge: { bg: '#000', fg: '#fff' } };
   const franchises: FranchisesFile = { franchises: [{ teamId: 'MON', eras: [{ name: 'Montreal', abbr: 'MTL', city: 'Montreal', from: 12, to: 56 }] }] };
   const bracket: PastBracketDoc = { rounds: 1, series: [{ id: 'R1-1', round: 1, home: { name: 'Montreal', record: null, seed: 1 }, away: { name: 'Gamma', record: null, seed: 2 }, homeWins: 4, awayWins: 1, winner: 'home' }] };
-  it('marks an old name with its franchise and era abbreviation', () => {
+  it('marks an old name with its franchise and spells out the old name', () => {
     const { container } = render(<PastBracket bracket={bracket} teams={[mon]} season={30} franchises={franchises} />);
     expect(container.querySelectorAll('.series-side .team-name')).toHaveLength(1);
-    expect(screen.getByText('MTL')).toBeTruthy();
+    expect(screen.getByText('Montreal')).toBeTruthy();
     expect(screen.getByText('Gamma')).toBeTruthy();
   });
   it('keeps plain text without franchises', () => {

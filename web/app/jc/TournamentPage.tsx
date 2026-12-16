@@ -37,7 +37,7 @@ export function TournamentPage() {
   const team = (teamId: string | null) => {
     if (teamId === null) return <span className="muted">TBD</span>;
     const t = byId.get(teamId);
-    return t ? <TeamName team={t} season={season} variant="abbr" to={`/league/fbajc/team/${teamId}`} rank={ranks.get(teamId) ?? null} /> : <span>{teamId}</span>;
+    return t ? <TeamName team={t} season={season} to={`/league/fbajc/team/${teamId}`} rank={ranks.get(teamId) ?? null} /> : <span>{teamId}</span>;
   };
   const sched = state.schedule.days.flatMap(d => d.games);
   const results: GameResult[] = state.results?.games ?? [];
