@@ -10,8 +10,8 @@ export interface BkSide { teamId: string | null; seed?: string; /** Poll rank an
 export interface BkCard { id: string; head: string; sides: [BkSide, BkSide]; foot: string; here?: boolean; link?: { label: string; to: string } }
 
 /** What a still-empty side of a slot says: the match that feeds it. */
-export const feederText = (home: string | null, away: string | null, abbr: (id: string) => string, id: string): string =>
-  home && away ? `Winner of ${abbr(home)} vs ${abbr(away)}` : `Winner of ${id}`;
+export const feederText = (home: string | null, away: string | null, nameOf: (id: string) => string, id: string): string =>
+  home && away ? `Winner of ${nameOf(home)} vs ${nameOf(away)}` : `Winner of ${id}`;
 
 /**
  * A small bracket laid out like a broadcast graphic: the match (or the two matches) that feed a slot on the left, joined by a line with a
@@ -63,12 +63,12 @@ export function BroadcastBracket({ pair, target, more = [], teams, season, leagu
  * What the still-empty sides of a slot say. A slot with one team known waits on the one feeder whose winner is not in it yet, so each
  * empty side names the feeder that has not been decided (in bracket order).
  */
-export function feederWaits(sides: (string | null)[], feeders: { id: string; home: string | null; away: string | null; winner: string | null }[], abbr: (id: string) => string): (string | undefined)[] {
+export function feederWaits(sides: (string | null)[], feeders: { id: string; home: string | null; away: string | null; winner: string | null }[], nameOf: (id: string) => string): (string | undefined)[] {
   const pending = feeders.filter(f => !f.winner || !sides.includes(f.winner));
   let k = 0;
   return sides.map(id => {
     if (id) return undefined;
     const f = pending[k++];
-    return f ? feederText(f.home, f.away, abbr, f.id) : undefined;
+    return f ? feederText(f.home, f.away, nameOf, f.id) : undefined;
   });
 }

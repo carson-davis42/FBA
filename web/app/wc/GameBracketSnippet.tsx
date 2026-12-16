@@ -28,7 +28,7 @@ export function GameBracketSnippet({ wc, teams, season, slotId }: { wc: WorldCup
   if (!around) return null;
   const byId = new Map(teams.map(t => [t.teamId, t]));
   const seeds = new Map(bracketSpots(wc).map(sp => [sp.teamId, sp.seed]));
-  const abbr = (id: string) => byId.get(id)?.abbr ?? id;
+  const nameOf = (id: string) => byId.get(id)?.name ?? id;
   const { pair, target, current } = around;
 
   const winnerOf = (g: KnockoutGame): string | null => (g.game ? (g.game.homePts > g.game.awayPts ? g.game.home : g.game.away) : null);
@@ -42,7 +42,7 @@ export function GameBracketSnippet({ wc, teams, season, slotId }: { wc: WorldCup
         teamId: id, seed: id ? seeds.get(id) ?? '' : '',
         score: g.game ? g.game[which === 'home' ? 'homePts' : 'awayPts'] : null,
         won: !!id && winnerOf(g) === id,
-        wait: from ? feederText(from.home, from.away, abbr, from.id) : undefined,
+        wait: from ? feederText(from.home, from.away, nameOf, from.id) : undefined,
       };
     }) as BkCard['sides'],
     foot: ROUND_LABEL[g.round], here: g.id === current,

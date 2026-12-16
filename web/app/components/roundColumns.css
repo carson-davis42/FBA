@@ -1,7 +1,7 @@
 /* Brackets drawn as columns (RoundColumns): one per round, each game centred between the two it came from. */
 .bracket.cols { display: flex; overflow-x: auto; max-width: 100%; padding: var(--s1) var(--s1) var(--s3); }
 .bracket.cols { gap: 28px; }
-.cols-col { display: flex; flex-direction: column; width: 220px; flex: none; transition: width var(--dur-slow, 0.45s) var(--ease), margin var(--dur-slow, 0.45s) var(--ease), opacity var(--dur-slow, 0.45s) var(--ease); }
+.cols-col { display: flex; flex-direction: column; width: 264px; flex: none; transition: width var(--dur-slow, 0.45s) var(--ease), margin var(--dur-slow, 0.45s) var(--ease), opacity var(--dur-slow, 0.45s) var(--ease); }
 /* A round before the one in focus folds away to the left. */
 .cols-col.gone { width: 0; margin-right: -28px; opacity: 0; overflow: hidden; pointer-events: none; }
 .cols-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s2); }
@@ -14,6 +14,7 @@
 .cols-col.gone .col-slot { height: var(--slot, 76px); }
 @media (prefers-reduced-motion: reduce) { .cols-col, .col-slot { transition: none; } }
 /* The past brackets draw the lines joining each game to the next round. */
+.col-slot > a.series-link { width: 100%; }
 .col-slot .series-box { width: 100%; }
 .cols.linked .cols-col:not(.last) .col-slot .series-box::after { content: ''; position: absolute; top: 50%; left: 100%; width: 14px; height: 1px; background: var(--border); }
 .cols.linked .cols-col:not(.first):not(.first-round) .col-slot .series-box::before { content: ''; position: absolute; top: 50%; right: 100%; width: 14px; height: 1px; background: var(--border); }

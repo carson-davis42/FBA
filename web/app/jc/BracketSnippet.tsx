@@ -54,12 +54,12 @@ export function BracketSnippet({ bracket, gameId, teams, season, info }: { brack
   const around = bracketAround(bracket, gameId);
   if (!around) return null;
   const byId = new Map(teams.map(t => [t.teamId, t]));
-  const abbr = (id: string) => byId.get(id)?.abbr ?? id;
+  const nameOf = (id: string) => byId.get(id)?.name ?? id;
   const groups = bracket.kind === 'conf' ? bracketGroups(bracket, gameId) : [around];
   const winnerOf = (g: BracketGame): string | null => (g.result ? (g.result.homePts > g.result.awayPts ? g.result.home : g.result.away) : null);
   const card = (g: BracketGame, feeders?: BracketGame[]): BkCard => {
     const waits = feeders
-      ? (['home', 'away'] as const).map(w => { const f = feeders.find(x => x.next?.side === w); return f && !g[w] ? feederText(f.home, f.away, abbr, f.id) : undefined; })
+      ? (['home', 'away'] as const).map(w => { const f = feeders.find(x => x.next?.side === w); return f && !g[w] ? feederText(f.home, f.away, nameOf, f.id) : undefined; })
       : undefined;
     return {
       id: g.id, head: head(!!g.result, g.home, g.away, g.result?.ot), foot: roundName(bracket.kind, g.round), here: g.id === gameId, link: gameLink(g.result),
@@ -89,7 +89,7 @@ export function TournamentSnippet({ state, fieldId, gameNo, rounds }: {
   const gi = idx % 4;
   const done = new Map((state.results?.games ?? []).map(r => [r.gameNo, r]));
   const byId = new Map(state.teams.teams.map(t => [t.teamId, t]));
-  const abbr = (id: string) => byId.get(id)?.abbr ?? id;
+  const nameOf = (id: string) => byId.get(id)?.name ?? id;
   const info = teamInfo(state);
   const LABELS = ['Round 1', 'Round 2', 'Placement'];
   const pick = (r: number, i: number) => rounds[r]?.[i];
@@ -122,7 +122,7 @@ export function TournamentSnippet({ state, fieldId, gameNo, rounds }: {
     const feeders = [2 * k, 2 * k + 1];
     const target = from === 0 ? k : 2 * k + (losers ? 1 : 0);
     const tg = pick(from + 1, target);
-    let waits = feederWaits([tg?.home ?? null, tg?.away ?? null], feeders.map(i => outcome(from, i, losers)), abbr);
+    let waits = feederWaits([tg?.home ?? null, tg?.away ?? null], feeders.map(i => outcome(from, i, losers)), nameOf);
     if (losers) waits = waits.map(w => w?.replace('Winner of', 'Loser of'));
     return {
       pair: feeders.map(i => card(from, i, ri === from && gi === i)),

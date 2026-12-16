@@ -50,7 +50,7 @@ export function RevealSlot({ team, season, league, seed, latest }: { team: Team 
   return team
     ? (
       <div className={`reveal-slot filled${latest ? ' latest' : ''}`} style={teamVars(teamTheme(team, league, season))}>
-        <TeamName team={team} season={season} variant="abbr" size={18} />
+        <TeamName team={team} season={season} size={18} />
         <span className="reveal-seed">{seed}</span>
       </div>
     )

@@ -20,7 +20,7 @@ export function SeriesSnippet({ lg, pf, teams, season, seriesId }: { lg: SeasonL
   const around = seriesAround(pf, seriesId);
   if (!around) return null;
   const byId = new Map(teams.map(t => [t.teamId, t]));
-  const abbr = (id: string) => byId.get(id)?.abbr ?? id;
+  const nameOf = (id: string) => byId.get(id)?.name ?? id;
   const labels = seedLabels(pf.seeds);
   const divisional = isDivisional(pf.seeds);
   const { pair, target } = around;
@@ -29,7 +29,7 @@ export function SeriesSnippet({ lg, pf, teams, season, seriesId }: { lg: SeasonL
     if (s.winner) return `Final · ${Math.max(s.homeWins, s.awayWins)}-${Math.min(s.homeWins, s.awayWins)}`;
     if (!s.home || !s.away) return 'To be decided';
     if (s.homeWins === s.awayWins) return s.homeWins === 0 ? 'To play' : `Series tied ${s.homeWins}-${s.awayWins}`;
-    return s.homeWins > s.awayWins ? `${abbr(s.home)} leads ${s.homeWins}-${s.awayWins}` : `${abbr(s.away)} leads ${s.awayWins}-${s.homeWins}`;
+    return s.homeWins > s.awayWins ? `${nameOf(s.home)} leads ${s.homeWins}-${s.awayWins}` : `${nameOf(s.away)} leads ${s.awayWins}-${s.homeWins}`;
   };
   const card = (s: PlayoffSeries, waits?: (string | undefined)[]): BkCard => ({
     id: s.id, head: head(s), foot: roundName(lg, s, divisional), here: s.id === seriesId,
@@ -41,7 +41,7 @@ export function SeriesSnippet({ lg, pf, teams, season, seriesId }: { lg: SeasonL
   });
   return (
     <BroadcastBracket
-      pair={pair.map(s => card(s))} target={card(target, feederWaits([target.home, target.away], pair, abbr))}
+      pair={pair.map(s => card(s))} target={card(target, feederWaits([target.home, target.away], pair, nameOf))}
       teams={byId} season={season} league={lg}
     />
   );

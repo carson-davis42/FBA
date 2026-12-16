@@ -79,6 +79,8 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--text); }
 .team-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; min-width: 0; max-width: 100%; }
 .team-name-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 a.team-name:hover .team-name-text { text-decoration: underline; }
+/* Brackets spell schools and clubs out, so a long name wraps in its box rather than being cut off. */
+.bracket .team-name-text, .jc-bgame .team-name-text, .wc-match .team-name-text, .reveal-slot .team-name-text { white-space: normal; overflow: visible; line-height: 1.15; }
 
 /* chips and badges */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }

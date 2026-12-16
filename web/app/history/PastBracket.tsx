@@ -12,7 +12,7 @@ function Side({ side, wins, won, teams, franchises, season, showRecords }: { sid
     <SideRow
       seed={side.seed}
       name={<>
-        <TeamFull teams={teams} franchises={franchises} name={side.name} season={season} variant="abbr" size={20} />
+        <TeamFull teams={teams} franchises={franchises} name={side.name} season={season} size={20} />
         {showRecords && side.record && <span className="rec">{side.record}</span>}
       </>}
       wins={wins}

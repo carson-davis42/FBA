@@ -40,7 +40,7 @@ export function KnockoutTab({ wc, byId, season, state, players, summary, blocked
     const won = !!g.game && !!id && ((g.game.homePts > g.game.awayPts ? g.home : g.away) === id);
     return (
       <div className={`wc-side${won ? ' wc-winner' : ''}`}>
-        {id === null ? <span className="muted">TBD</span> : team ? <TeamName team={team} season={season} variant="abbr" size={16} /> : <span>{id}</span>}
+        {id === null ? <span className="muted">TBD</span> : team ? <TeamName team={team} season={season} size={16} /> : <span>{id}</span>}
         <span className="wc-score">{score ?? ''}</span>
       </div>
     );

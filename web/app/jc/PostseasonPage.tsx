@@ -60,8 +60,7 @@ export function PostseasonPage() {
   const byId = new Map<string, Team>(state.teams.teams.map(t => [t.teamId, t]));
   const teamCell = (id: string): ReactNode => {
     const t = byId.get(id);
-    // The field and the bracketology spell the schools out; the tighter tournament views keep the abbreviations.
-    return t ? <TeamName team={t} season={season} variant={tab === 'field' || tab === 'bracketology' ? 'full' : 'abbr'} to={`/league/fbajc/team/${id}`} /> : <span>{id}</span>;
+    return t ? <TeamName team={t} season={season} to={`/league/fbajc/team/${id}`} /> : <span>{id}</span>;
   };
   const stepProblem = calendarProblem(state.calendar, 'fbajc', 'The season is played');
   const ps = state.postseason;

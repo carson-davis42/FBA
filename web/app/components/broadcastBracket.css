@@ -15,7 +15,7 @@
 .bk-logo { align-self: stretch; display: grid; place-items: center; min-width: 38px; margin-right: 0; background: var(--team); }
 .bk-seed + .bk-logo { margin-left: -8px; }
 .bk-logo img { filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff); }
-.bk-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 var(--fs-md)/1 var(--font-head); text-transform: uppercase; }
+.bk-name { flex: 1; min-width: 0; padding: 2px 0; font: 800 var(--fs-md)/1.05 var(--font-head); text-transform: uppercase; }
 .bk-score { align-self: stretch; display: grid; place-items: center; min-width: 38px; background: #f1f3f5; font: 800 var(--fs-md)/1 var(--font-head); }
 .bk-score.won { background: #c8202f; color: #fff; }
 .bk-empty { padding: 0 8px; min-height: 30px; }
