@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { LeagueId, Team } from '../../engine/shared/types';
 import { TeamMark } from './TeamMark';
-import { teamTheme, teamVars } from './teamColors';
+import { bannerTheme, teamTheme, teamVars } from './teamColors';
 import './broadcastBracket.css';
 
 /** One side of a match: the team (or, before it is known, what feeds the slot), its seed tag and its score. */
@@ -24,7 +24,7 @@ export function BroadcastBracket({ pair, target, more = [], teams, season, leagu
   const row = (s: BkSide, key: string) => {
     const team = s.teamId ? teams.get(s.teamId) : undefined;
     return team ? (
-      <div key={key} className="bk-row" style={teamVars(teamTheme(team, league, season))}>
+      <div key={key} className="bk-row" style={teamVars(bannerTheme(teamTheme(team, league, season)))}>
         {s.seed && <span className="bk-seed">{s.seed}</span>}
         <span className="bk-logo"><TeamMark team={team} season={season} size={24} decorative /></span>
         <span className="bk-name">{s.rank !== undefined && <small className="bk-rank">{s.rank}</small>}{team.name}{s.record && <small className="bk-record">{s.record}</small>}</span>

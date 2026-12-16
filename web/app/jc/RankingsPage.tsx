@@ -7,6 +7,7 @@ import { groupLabel } from '../../engine/shared/leagues';
 import { PageHeader } from '../components/PageHeader';
 import { TeamName } from '../components/TeamName';
 import { jcGate } from './JcGate';
+import { seasonGames } from './overall';
 import { useJcDocs } from './useJcDocs';
 import './jc.css';
 
@@ -35,7 +36,7 @@ export function RankingsPage() {
   const byId = new Map<string, Team>(teams.map(t => [t.teamId, t]));
 
   const record = new Map<string, [number, number]>();
-  for (const g of state.results?.games ?? []) {
+  for (const g of seasonGames(state)) {
     if (g.homePts === g.awayPts) continue;
     const [w, l] = g.homePts > g.awayPts ? [g.home, g.away] : [g.away, g.home];
     const rw = record.get(w) ?? [0, 0]; rw[0]++; record.set(w, rw);
