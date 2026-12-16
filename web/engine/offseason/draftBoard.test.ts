@@ -64,7 +64,7 @@ describe('declare', () => {
     expect(kept.writes.map(w => w.path)).toEqual([paths.draft, paths.rosters, paths.tx]);
   });
   it('refuses a non-candidate and a started draft', () => {
-    expect(problems(declare(draftBoardState(), 'p00002', ctx))).toEqual(["X can't declare"]);
+    expect(problems(declare(draftBoardState(), 'p00002', ctx))).toEqual(["Unnamed can't declare"]);
     expect(problems(declare(draftBoardState(), 'p00032', ctx))).toEqual(["Fred Fresh can't declare"]);
     expect(problems(declare(started(), 'p00003', ctx))).toEqual(['The S80 draft has started']);
   });

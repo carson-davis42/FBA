@@ -52,13 +52,13 @@ describe('LeadersPage', () => {
     expect(rows[1]).toContain('25.0');
   });
 
-  it('shows unnamed players as X (ABBR)', async () => {
+  it('shows unnamed players as Unnamed (ABBR)', async () => {
     const s = withGames();
     const id = s.rosters.teams["C00T01"][0].playerId!;
     s.players.players[id].name = null;
     mount(s);
     await screen.findByRole('combobox');
-    expect(bodyRows()[0]).toContain('X (C00T01)');
+    expect(bodyRows()[0]).toContain('Unnamed (C00T01)');
   });
 
   it('the conference selector filters to that conference', async () => {

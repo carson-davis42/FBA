@@ -6,6 +6,7 @@ import { PageHeader } from '../components/PageHeader';
 import { TeamName } from '../components/TeamName';
 import { PlayerLink } from '../history/PlayerLink';
 import { jcGate } from './JcGate';
+import { markEarned, useEarnedNames } from '../components/earnedNames';
 import { useJcDocs } from './useJcDocs';
 import './jc.css';
 
@@ -14,6 +15,7 @@ const NATIONAL = 'all';
 interface Leader { playerId: string; teamId: string; pts: number; gp: number; ppg: number }
 
 export function LeadersPage() {
+  const earned = useEarnedNames();
   const calendar = useDoc<CalendarFile>('calendar.json');
   const season = calendar.data?.season ?? null;
   const docs = useJcDocs(season);
@@ -71,7 +73,7 @@ export function LeadersPage() {
                   return (
                     <tr key={l.playerId}>
                       <td>{i + 1}</td>
-                      <td>{named ? <PlayerLink id={l.playerId} players={state.players} /> : `X (${team?.abbr ?? l.teamId})`}</td>
+                      <td>{named ? <PlayerLink id={l.playerId} players={state.players} /> : markEarned(l.playerId, `Unnamed (${team?.abbr ?? l.teamId})`, earned)}</td>
                       <td>{team ? <TeamName team={team} season={season} variant="abbr" to={`/league/fbajc/team/${l.teamId}`} /> : <Link to={`/league/fbajc/team/${l.teamId}`}>{l.teamId}</Link>}</td>
                       <td>{entry?.position ?? '–'}</td>
                       <td>{l.ppg.toFixed(1)}</td>

@@ -59,9 +59,9 @@ export function emptyRecruiting(season: number): RecruitingFile {
   return { league: 'fbajc', season, classOf: season + 1, locked: false, classDraft: [], created: false, recruits: [], portal: [] };
 }
 
-/** A college player's name; unnamed players are "X", as in the Java. */
+/** A college player's name; a player without a name reads "Unnamed". */
 export function collegeName(players: PlayersFile, playerId: string): string {
-  return players.players[playerId]?.name ?? 'X';
+  return players.players[playerId]?.name ?? 'Unnamed';
 }
 
 export function schoolName(state: RecruitingState, teamId: string): string {

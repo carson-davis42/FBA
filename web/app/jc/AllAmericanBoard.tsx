@@ -79,7 +79,7 @@ export function AllAmericanBoard({ awards, suggestions, disabled, who, teamCell,
             <p className="muted">The award score over the regular season, conference tournaments and postseason: 40% points, 35% rating, 25% team success.</p>
             <div className="table-wrap">
               <table className="stat-table">
-                <thead><tr><th>#</th><th>Player</th><th>Team</th><th>Pos</th><th className="n">PPG</th><th className="n">Post PPG</th><th className="n">Rtg</th><th>Score</th><th>Odds</th></tr></thead>
+                <thead><tr><th>#</th><th>Player</th><th>Team</th><th>Pos</th><th>Class</th><th className="n">PPG</th><th className="n">Post PPG</th><th className="n">Rtg</th><th>Score</th><th>Odds</th></tr></thead>
                 <tbody>
                   {rows.map((s, i) => {
                     const on = placed.get(s.playerId);
@@ -89,6 +89,7 @@ export function AllAmericanBoard({ awards, suggestions, disabled, who, teamCell,
                         <td><PlayerName id={s.playerId} name={who(s.playerId, s.teamId)} />{on && <span className="muted"> · on {on}</span>}</td>
                         <td>{teamCell(s.teamId)}</td>
                         <td>{s.position}</td>
+                        <td>{s.classYear ?? '–'}</td>
                         <td className="n">{s.ppg.toFixed(1)}</td>
                         <td className="n">{s.tournamentPpg ? s.tournamentPpg.toFixed(1) : '–'}</td>
                         <td className="n">{s.rating}</td>

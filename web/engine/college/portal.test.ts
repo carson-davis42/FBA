@@ -97,7 +97,7 @@ describe('enterPortal', () => {
     const s = open();
     const closed = { ...s, calendar: stepDone(s.calendar, 'fbajc') };
     expect(problems(enterPortal(closed, ['p00510'], ctx))).toEqual(['The S79 transfer portal is closed']);
-    expect(problems(enterPortal(s, ['p00510', 'p00511'], ctx))).toEqual(["X can't enter the portal"]);
+    expect(problems(enterPortal(s, ['p00510', 'p00511'], ctx))).toEqual(["Unnamed can't enter the portal"]);
     expect(problems(enterPortal(s, ['p00514'], ctx))).toEqual(["Cal Fry can't enter the portal"]);
     expect(problems(enterPortal(s, [], ctx))).toEqual(['Pick at least one player']);
     const next = { ...s, recruiting: { ...s.recruiting, season: 79, classOf: 80 } };

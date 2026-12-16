@@ -8,9 +8,10 @@ import { markStepDone } from '../shared/calendar';
 import { spanField } from '../shared/dates';
 import type { Bracket, BracketGame, JcPostseasonFile, SummaryFile } from '../shared/types';
 import { awardsComplete } from './awards';
-import { playableGames, recordResult } from './bracket';
+import { bracketResults, playableGames, recordResult } from './bracket';
 import { confDone } from './confTourney';
 import { addBoxPoints, newBook, playOne, regularSeasonOver } from './play';
+import { namesNeeded } from './start';
 import { jcFail, type JcResult, type JcState } from './state';
 import { recordSchoolSeason } from './bios';
 
@@ -42,11 +43,22 @@ export function nextPostGame(state: JcState, which: PostTournament): BracketGame
   return b ? (playableGames(b)[0] ?? null) : null;
 }
 
+function namesProblem(state: JcState, which: PostTournament | 'finish'): string | null {
+  const n = namesNeeded(state).length;
+  if (n === 0) return null;
+  const who = n === 1 ? '1 player who has earned a name' : `${n} players who have earned a name`;
+  const before = which === 'finish' ? 'the season is finished' : which === 'nit' ? 'the NIT starts' : 'March Madness starts';
+  return `Name the ${who} before ${before}`;
+}
+
 export function tournamentProblem(state: JcState, which: PostTournament): string | null {
   const problem = calendarProblem(state.calendar, 'fbajc', 'The season is played');
   if (problem) return problem;
   const stage = postseasonStage(state);
-  if (stage === which) return null;
+  if (stage === which) {
+    // Names come first: neither tournament tips off while a player who has earned one is still unnamed.
+    return bracketResults(state.postseason?.[which] ?? null).length === 0 ? namesProblem(state, which) : null;
+  }
   if (which === 'nit') {
     if (stage === 'regular' || stage === 'conf') return 'Finish the conference tournaments first';
     if (stage === 'fields') return 'Set the fields first';
@@ -219,6 +231,9 @@ export function finishJcSeason(state: JcState, ctx: { now?: string } = {}): JcRe
   else if (stage !== 'finish') problems.push('Finish the awards, tournaments, All-American teams and MVP picks first');
   const gate = fbajcGateProblem(state.board, state.rosters);
   if (gate) problems.push(gate);
+  // All-Americans and MVPs are picked after the tournaments, so their names are checked here.
+  const unnamed = namesProblem(state, 'finish');
+  if (unnamed) problems.push(unnamed);
   if (problems.length) return jcFail(problems);
   // The class that played this season is complete (the gate above needs every commit placed): save it into the past recruiting classes.
   const archived = archiveRecruitingClass(state.recruitingHistory, state.board, state.teams, state.players);
