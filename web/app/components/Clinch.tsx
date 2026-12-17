@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 
 /** What a standings row has clinched, shown as a coloured bar on the rank cell (FotMob style) with a legend below. */
-export type ClinchKind = 'promoted' | 'relegated' | 'conference' | 'first' | 'division' | 'playoff' | 'eliminated' | 'qualified' | 'advanced' | 'champion' | 'marchmadness' | 'nit' | 'stay' | 'close' | 'withdraw';
+export type ClinchKind = 'promoted' | 'relegated' | 'conference' | 'first' | 'division' | 'playoff' | 'eliminated' | 'qualified' | 'advanced' | 'champion' | 'marchmadness' | 'nit' | 'declare' | 'lean-declare' | 'toss-up' | 'lean-return' | 'return';
 type ClinchLeague = 'fba' | 'fbad2' | 'fbawc' | 'fbajc';
 
 /** Legend order. */
-const ORDER: ClinchKind[] = ['qualified', 'advanced', 'champion', 'marchmadness', 'nit', 'conference', 'first', 'division', 'playoff', 'promoted', 'relegated', 'eliminated', 'stay', 'close', 'withdraw'];
+const ORDER: ClinchKind[] = ['qualified', 'advanced', 'champion', 'marchmadness', 'nit', 'conference', 'first', 'division', 'playoff', 'promoted', 'relegated', 'eliminated', 'declare', 'lean-declare', 'toss-up', 'lean-return', 'return'];
 
 export function clinchLabel(kind: ClinchKind, league: ClinchLeague): string {
   switch (kind) {
@@ -21,9 +21,11 @@ export function clinchLabel(kind: ClinchKind, league: ClinchLeague): string {
     case 'division': return 'Clinched the division title';
     case 'playoff': return 'Clinched a playoff spot';
     case 'eliminated': return 'Eliminated';
-    case 'stay': return 'Likely to make an FBA roster';
-    case 'close': return 'A close call';
-    case 'withdraw': return 'Unlikely to make an FBA roster';
+    case 'declare': return 'Declare';
+    case 'lean-declare': return 'Lean declare';
+    case 'toss-up': return 'Toss-up';
+    case 'lean-return': return 'Lean return';
+    case 'return': return 'Return to school';
   }
 }
 

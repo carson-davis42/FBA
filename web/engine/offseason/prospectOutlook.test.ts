@@ -63,7 +63,7 @@ describe('prospectOutlook', () => {
     const o = prospectOutlook([prospect('first', 'PG', 'So', 80), prospect('second', 'PG', 'So', 80)], fba, wide);
     expect(o.get('first')!.overallRank).toBe(1);
   });
-  it('is green with both checks, amber with one, red with neither, and null for a senior who still takes a rank', () => {
+  it('scores each check, and is null for a senior who still takes a rank', () => {
     // PG has 2 spots, SG 1; history cutoff 2. Scores: sen 99, g 91, a 86, amber 71, red 61.
     const s = { ...none, historyCutoff: 2 };
     const o = prospectOutlook([
@@ -75,23 +75,33 @@ describe('prospectOutlook', () => {
     ], fba, s);
     expect(o.get('sen')!.signal).toBeNull();
     expect(o.get('sen')!.overallRank).toBe(1);
-    expect(o.get('g')!.signal).toBe('stay');
-    expect(o.get('a')!.signal).toBe('close');
-    expect(o.get('amber')!.signal).toBe('withdraw');
-    expect(o.get('red')!.signal).toBe('withdraw');
+    // g: 2nd at PG of 2 spots (1 point), 2nd overall of 2 (1 point); a: the only SG spot (2 points), 3rd overall (0).
+    expect(o.get('g')!.signal).toBe('toss-up');
+    expect(o.get('a')!.signal).toBe('toss-up');
+    expect(o.get('amber')!.signal).toBe('return');
+    expect(o.get('red')!.signal).toBe('return');
   });
-  it('gives green when both checks pass and amber when only one does', () => {
+  it('gives declare when well inside both checks and less as the checks get tighter', () => {
     const s = { ...none, historyCutoff: 2 };
     const o = prospectOutlook([prospect('p1', 'PG', 'Jr', 90), prospect('p2', 'PG', 'Jr', 85), prospect('p3', 'PG', 'Jr', 80)], fba, s);
-    expect([o.get('p1')!.signal, o.get('p2')!.signal, o.get('p3')!.signal]).toEqual(['stay', 'stay', 'withdraw']);
+    expect([o.get('p1')!.signal, o.get('p2')!.signal, o.get('p3')!.signal]).toEqual(['declare', 'toss-up', 'return']);
     const s2 = { ...none, historyCutoff: 1 };
     const o2 = prospectOutlook([prospect('p1', 'PG', 'Jr', 90), prospect('p2', 'PG', 'Jr', 85)], fba, s2);
-    expect([o2.get('p1')!.signal, o2.get('p2')!.signal]).toEqual(['stay', 'close']);
+    expect([o2.get('p1')!.signal, o2.get('p2')!.signal]).toEqual(['declare', 'lean-return']);
   });
   it('a position with no spots fails the position check for everyone, however high he ranks', () => {
     const o = prospectOutlook([prospect('c1', 'C', 'Fr', 99)], fba, wide);
     expect(o.get('c1')!.positionCheck).toBe(false);
-    expect(o.get('c1')!.signal).toBe('close');
+    expect(o.get('c1')!.signal).toBe('toss-up');
+  });
+  it('spans all five levels as a prospect slips down both rankings', () => {
+    // 10 PG spots and a history cutoff of 4: the top half of each limit is 5 at the position and 2 overall.
+    const big = rosters(Array.from({ length: 10 }, () => entry('PG', null)));
+    const field = Array.from({ length: 11 }, (_, k) => prospect(`p${k + 1}`, 'PG', 'Jr', 90 - k));
+    const o = prospectOutlook(field, big, { ...none, historyCutoff: 4 });
+    const at = (rank: number) => o.get(`p${rank}`)!;
+    expect([1, 3, 5, 6, 11].map(r => at(r).signal)).toEqual(['declare', 'lean-declare', 'toss-up', 'lean-return', 'return']);
+    expect([1, 3, 5, 6, 11].map(r => at(r).points)).toEqual([4, 3, 2, 1, 0]);
   });
   it('shifts the ranks up when a prospect leaves the list', () => {
     const all = [prospect('a', 'PG', 'Jr', 90), prospect('b', 'PG', 'Jr', 85), prospect('c', 'PG', 'Jr', 80)];

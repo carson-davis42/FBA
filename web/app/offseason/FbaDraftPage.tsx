@@ -9,7 +9,7 @@ import {
   draftPick, draftRoster, draftStepId, finishDraft, finishDraftProblems, onTheClock, startDraft, startDraftProblems, type FbaDraftState,
 } from '../../engine/offseason/fbaDraft';
 import { lotteryPath } from '../../engine/offseason/lottery';
-import { DEFAULT_OUTLOOK, prospectOutlook, rankedProspects } from '../../engine/offseason/prospectOutlook';
+import { DEFAULT_OUTLOOK, prospectOutlook, rankedProspects, type ProspectOutlook } from '../../engine/offseason/prospectOutlook';
 import { proRatingsPath } from '../../engine/offseason/proRatings';
 import { POSITIONS } from '../../engine/roster/rules';
 import { docPath } from '../../engine/roster/state';
@@ -20,7 +20,7 @@ import type {
   TeamsFile, TransactionsFile,
 } from '../../engine/shared/types';
 import { useDoc, useSaving, type Versions } from '../api';
-import { ClinchLegend, RankCell } from '../components/Clinch';
+import { ClinchLegend, RankCell, clinchLabel } from '../components/Clinch';
 import { PageHeader } from '../components/PageHeader';
 import { TeamName } from '../components/TeamName';
 import { commitDocs, newBatchId } from '../roster/commit';
@@ -161,12 +161,17 @@ export function FbaDraftPage() {
   const finished = d.locked;
   const onDraftStep = calendar.data!.steps[currentStepIndex(calendar.data!)]?.id === draftStepId(n);
   const ordered = boardOrder(boardState);
-  // Overall and position rank among everyone on the board; early entrants get a stay / close / withdraw bar until the draft starts.
-  const outlook = prospectOutlook(ordered, draftState.fba, undefined, d.rankOrder);
+  // Until the draft starts, everyone who could still declare is ranked with those already on the board (the draft scale), so a player can see where
+  // he would land before he declares. Early entrants and candidates get a five-level bar from "declare" to "return to school".
+  const candidates = started ? [] : declareCandidates(boardState);
+  const hypothetical: DraftProspect[] = candidates.map(c => (
+    { playerId: c.playerId, position: c.position, college: c.teamId, classYear: c.classYear, senior: false, collegeRating: c.rating, stars: null, fbaRating: null }
+  ));
+  const outlook = prospectOutlook([...ordered, ...hypothetical], draftState.fba, undefined, d.rankOrder);
   const ranked = rankedProspects(ordered, d.rankOrder);
   const outlookTitle = (id: string) => {
     const o = outlook.get(id)!;
-    return `Position rank ${o.positionRank} of ${o.spots} ${o.spots === 1 ? 'spot' : 'spots'}; overall rank ${o.overallRank} of ${DEFAULT_OUTLOOK.historyCutoff}`;
+    return `${o.signal ? `${clinchLabel(o.signal, 'fba')}: ` : ''}position rank ${o.positionRank} of ${o.spots} ${o.spots === 1 ? 'spot' : 'spots'}; overall rank ${o.overallRank} of ${DEFAULT_OUTLOOK.historyCutoff}`;
   };
   const inTab = (p: DraftProspect) => tab === 'ALL' || p.position === tab;
   const move = (p: DraftProspect, delta: -1 | 1) => run(() => moveProspectRank(boardState, p.playerId, delta, id => ordered.some(x => x.playerId === id && inTab(x))));
@@ -373,14 +378,16 @@ export function FbaDraftPage() {
     );
   }
 
-  const candidates = declareCandidates(boardState);
   const bySchool = new Map<string, typeof candidates>();
   for (const c of candidates) bySchool.set(c.teamId, [...(bySchool.get(c.teamId) ?? []), c]);
   const startProblems = startDraftProblems(draftState);
   return (
     <section className="stack">
       {title}
-      <p className="muted">The prospects for the S{n} draft. Early entrants can go back to school or into the transfer portal until the draft starts.</p>
+      <p className="muted">
+        The prospects for the S{n} draft. Early entrants can go back to school or into the transfer portal until the draft starts. Everyone who could still declare is
+        ranked with them on the draft scale (rating plus class boost), so the colour says how a player would fare: from declare down to return to school.
+      </p>
       {error && <p className="error">{error}</p>}
       <div className="card">
         <h2>Prospects</h2>
@@ -406,6 +413,9 @@ export function FbaDraftPage() {
         <h2>Declare early entrants</h2>
         {candidates.length === 0
           ? <p className="muted">Nobody else is eligible to declare.</p>
+          : <p className="muted">Ranked on the draft scale with everyone on the board. The colour is how well the player would fare if he declared.</p>}
+        {candidates.length === 0
+          ? null
           : [...bySchool.entries()].map(([teamId, list]) => (
             <div key={teamId} className="group">
               <h3>{school(teamId)}</h3>
@@ -413,6 +423,7 @@ export function FbaDraftPage() {
                 {list.map(c => (
                   <li key={c.playerId}>
                     <PlayerName id={c.playerId} name={nameOf(c.playerId)} />, {c.classYear} {c.position}{c.rating !== null && `, ${c.rating}`}{' '}
+                    <CandidateSignal outlook={outlook.get(c.playerId)} title={outlookTitle(c.playerId)} />{' '}
                     <button className="btn" disabled={saving} onClick={() => run(() => declare(boardState, c.playerId, ctx()))}>Declare</button>
                     {' '}
                     <button className="btn" disabled={saving} onClick={() => run(() => enterPortal(boardState, c.playerId, ctx()))}>Portal</button>
@@ -421,6 +432,7 @@ export function FbaDraftPage() {
               </ul>
             </div>
           ))}
+        <ClinchLegend kinds={candidates.map(c => outlook.get(c.playerId)?.signal ?? null)} league="fba" />
       </div>
       <div className="card">
         <h2>Start the draft</h2>
@@ -432,5 +444,16 @@ export function FbaDraftPage() {
         {startProblems.length > 0 && <ul className="plain-list tight" aria-label="Before the draft can start">{startProblems.map(p => <li key={p} className="muted">{p}</li>)}</ul>}
       </div>
     </section>
+  );
+}
+
+/** A candidate's five-level signal: the colour swatch, the label and where he would rank if he declared. */
+function CandidateSignal({ outlook, title }: { outlook: ProspectOutlook | undefined; title: string }) {
+  if (!outlook?.signal) return null;
+  return (
+    <span className={`signal-chip clinch-${outlook.signal}`} title={title}>
+      <span className="clinch-swatch" aria-hidden="true" />
+      {clinchLabel(outlook.signal, 'fba')} · #{outlook.overallRank} overall, #{outlook.positionRank} at the position
+    </span>
   );
 }
