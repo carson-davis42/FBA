@@ -349,6 +349,25 @@ describe('FbaDraftPage prospect outlook', () => {
     expect(log.batches[0].writes.map(w => w.path)).toEqual([draftPath(80)]);
   });
 
+  it('sets an eligible player aside as returning to school: he leaves the declare list and can be brought back', async () => {
+    const log = stubApi(docs());
+    renderPage();
+    const list = await screen.findByRole('list', { name: 'School One early entrants' });
+    const sophie = within(list).getByText(/Sophie So/).closest('li') as HTMLElement;
+    const button = within(sophie).getByRole('button', { name: 'Return to school' }) as HTMLButtonElement;
+    await waitFor(() => expect(button.disabled).toBe(false));
+    fireEvent.click(button);
+    fireEvent.click(button);
+    await waitFor(() => expect(log.batches).toHaveLength(1));
+    expect(log.batches[0].label).toBe('Sophie So returns to school');
+    expect(log.batches[0].writes.map(w => w.path)).toEqual([draftPath(80)]);
+    expect(log.batches).toHaveLength(1);
+    const away = await screen.findByRole('list', { name: 'Returning to school' });
+    expect(within(away).getByText(/Sophie So/)).toBeTruthy();
+    expect(within(away).getByRole('button', { name: 'Undo' })).toBeTruthy();
+    expect(within(screen.getByRole('list', { name: 'School One early entrants' })).queryByText(/Sophie So/)).toBeNull();
+  });
+
   it('has no adjustable numbers: the calculation is the engine\'s', async () => {
     render80();
     await screen.findByRole('table', { name: 'Prospects' });

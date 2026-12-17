@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { DraftFile, PlayersFile, RecruitingFile, RostersFile, TransactionsFile } from '../shared/types';
-import { allRanked, backToSchool, boardOrder, candidateProspects, declare, declareCandidates, draftBoardProblem, draftToPortal, enterPortal, moveProspectRank } from './draftBoard';
+import { allRanked, backToSchool, boardOrder, candidateProspects, declare, setReturning, declareCandidates, draftBoardProblem, draftToPortal, enterPortal, moveProspectRank } from './draftBoard';
 import { draftBoardBoard, draftBoardDraft, draftBoardState } from './testFixtures';
 
 const ctx = { batchId: 'b1' };
@@ -181,6 +181,28 @@ describe('boardOrder class boost', () => {
   });
   it('still goes by rating in the same class', () => {
     expect(order([prospect('pA', 'So', 85, null), prospect('pB', 'So', 87, null)])).toEqual(['pB', 'pA']);
+  });
+});
+
+describe('setReturning', () => {
+  it('sets a player who could declare aside as returning, keeping him in the rankings, and undoes it', () => {
+    const r = ok(setReturning(draftBoardState(), 'p00003', true));
+    expect(r.label).toBe('Cal Center returns to school');
+    expect(r.writes.map(w => w.path)).toEqual([paths.draft]);
+    const draft = r.writes[0].doc as DraftFile;
+    expect(draft.returning).toEqual(['p00003']);
+    const s = draftBoardState({ draft });
+    expect(allRanked(s).map(p => p.playerId)).toContain('p00003');
+    const back = ok(setReturning(s, 'p00003', false));
+    expect(back.label).toBe('Cal Center is back on the declare list');
+    expect((back.writes[0].doc as DraftFile).returning).toEqual([]);
+  });
+  it('refuses a player who cannot declare, a repeat, an undo of nothing and a started draft', () => {
+    expect(problems(setReturning(draftBoardState(), 'p00001', true))).toEqual(["Sam Senior can't declare"]);
+    const s = draftBoardState({ draft: ok(setReturning(draftBoardState(), 'p00003', true)).writes[0].doc as DraftFile });
+    expect(problems(setReturning(s, 'p00003', true))).toEqual(['Cal Center is already returning to school']);
+    expect(problems(setReturning(draftBoardState(), 'p00003', false))).toEqual(["Cal Center isn't returning to school"]);
+    expect(problems(setReturning(started(), 'p00003', true))).toEqual(['The S80 draft has started']);
   });
 });
 

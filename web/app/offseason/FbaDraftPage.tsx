@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 import { boardPath, collegeName, emptyRecruiting } from '../../engine/college/state';
 import { draftPath } from '../../engine/offseason/adjustAge';
 import {
-  backToSchool, boardOrder, candidateProspects, declare, declareCandidates, draftToPortal, enterPortal, moveProspectRank, type DraftBoardState,
+  backToSchool, boardOrder, candidateProspects, declare, setReturning, declareCandidates, draftToPortal, enterPortal, moveProspectRank, type DraftBoardState,
 } from '../../engine/offseason/draftBoard';
 import {
   draftPick, draftRoster, draftStepId, finishDraft, finishDraftProblems, onTheClock, startDraft, startDraftProblems, type FbaDraftState,
 } from '../../engine/offseason/fbaDraft';
+import { ordinal, schoolSeasons, type SchoolSeason } from '../../engine/jc/schoolSeason';
+import { groupLabel } from '../../engine/shared/leagues';
 import { lotteryPath } from '../../engine/offseason/lottery';
 import { DEFAULT_OUTLOOK, prospectOutlook, rankedProspects, type ProspectOutlook } from '../../engine/offseason/prospectOutlook';
 import { proRatingsPath } from '../../engine/offseason/proRatings';
@@ -23,6 +25,7 @@ import { useDoc, useSaving, type Versions } from '../api';
 import { ClinchLegend, RankCell, clinchLabel } from '../components/Clinch';
 import { PageHeader } from '../components/PageHeader';
 import { TeamName } from '../components/TeamName';
+import { useJcDocs } from '../jc/useJcDocs';
 import { commitDocs, newBatchId } from '../roster/commit';
 import { DraftTeamRoster } from './DraftTeamRoster';
 import './offseason.css';
@@ -68,6 +71,15 @@ export function FbaDraftPage() {
   const [listView, setListView] = useState<'declared' | 'rankings'>('declared');
   const [view, setView] = useState<'board' | 'picks'>('board');
   const [needPos, setNeedPos] = useState<Position | null>(null);
+
+  // Last season's college results, for each school's record, conference place and honours beside its early entrants. Optional: nothing shows without them.
+  const last = useJcDocs(n === undefined ? null : n - 1);
+  const lastState = last.state;
+  const lastSeasons = useMemo(
+    () => (lastState && lastState.results ? schoolSeasons(lastState) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lastState?.results, lastState?.postseason, lastState?.rankings, lastState?.summary, lastState?.teams, lastState?.schedule],
+  );
 
   const required = [players, calendar, collegeTeams];
   const optional = [draft, ratings, lottery, fba, freeAgents, fbaTx, fbaTeams, jcRosters, board, collegeTx];
@@ -164,7 +176,11 @@ export function FbaDraftPage() {
   const ordered = boardOrder(boardState);
   // Until the draft starts, everyone who could still declare is ranked with those already on the board (the draft scale), so a player can see where
   // he would land before he declares. Early entrants and candidates get a five-level bar from "declare" to "return to school".
-  const candidates = started ? [] : declareCandidates(boardState);
+  const allCandidates = started ? [] : declareCandidates(boardState);
+  // Players set aside as returning to school leave the declare list but stay in the rankings.
+  const returningIds = new Set(d.returning ?? []);
+  const candidates = allCandidates.filter(c => !returningIds.has(c.playerId));
+  const returning = allCandidates.filter(c => returningIds.has(c.playerId));
   const hypothetical = candidateProspects(boardState);
   const outlook = prospectOutlook([...ordered, ...hypothetical], draftState.fba, undefined, d.rankOrder);
   const ranked = rankedProspects(ordered, d.rankOrder);
@@ -243,7 +259,7 @@ export function FbaDraftPage() {
                     <RankCell kind={kind} league="fba" title={kind ? outlookTitle(p.playerId) : undefined}>{o?.overallRank ?? '—'}</RankCell>
                     <td className="num">{o?.positionRank ?? '—'}</td>
                     <td className="num">{p.collegeRating ?? '—'}</td>
-                    <td>{p.senior ? 'Senior' : declaredIds.has(p.playerId) ? 'Declared' : 'Not declared'}</td>
+                    <td>{p.senior ? 'Senior' : declaredIds.has(p.playerId) ? 'Declared' : returningIds.has(p.playerId) ? 'Returning to school' : 'Not declared'}</td>
                     <td className="rank-move">
                       <button type="button" className="btn" disabled={saving || p.playerId === rows[0]?.playerId} aria-label={`Move ${nameOf(p.playerId)} up in the rankings`} onClick={() => move(p, -1, rankedAll)}>↑</button>
                       <button type="button" className="btn" disabled={saving || p.playerId === rows[rows.length - 1]?.playerId} aria-label={`Move ${nameOf(p.playerId)} down in the rankings`} onClick={() => move(p, 1, rankedAll)}>↓</button>
@@ -458,13 +474,14 @@ export function FbaDraftPage() {
       <div className="card">
         <h2>Declare early entrants</h2>
         {candidates.length === 0
-          ? <p className="muted">Nobody else is eligible to declare.</p>
+          ? <p className="muted">{returning.length > 0 ? 'Everyone else who is eligible is set aside as returning to school.' : 'Nobody else is eligible to declare.'}</p>
           : <p className="muted">Ranked on the draft scale with everyone on the board. The colour is how well the player would fare if he declared.</p>}
         {candidates.length === 0
           ? null
           : [...bySchool.entries()].map(([teamId, list]) => (
             <div key={teamId} className="group">
               <h3>{school(teamId)}</h3>
+              {lastSeasons?.get(teamId) && <SchoolSeasonNote season={n - 1} s={lastSeasons.get(teamId)!} nameOf={nameOf} />}
               <ul className="plain-list tight" aria-label={`${school(teamId)} early entrants`}>
                 {list.map(c => (
                   <li key={c.playerId}>
@@ -473,12 +490,28 @@ export function FbaDraftPage() {
                     <button className="btn" disabled={saving} onClick={() => run(() => declare(boardState, c.playerId, ctx()))}>Declare</button>
                     {' '}
                     <button className="btn" disabled={saving} onClick={() => run(() => enterPortal(boardState, c.playerId, ctx()))}>Portal</button>
+                    {' '}
+                    <button className="btn" disabled={saving} onClick={() => run(() => setReturning(boardState, c.playerId, true))}>Return to school</button>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
         <ClinchLegend kinds={candidates.map(c => outlook.get(c.playerId)?.signal ?? null)} league="fba" />
+        {returning.length > 0 && (
+          <div className="group">
+            <h3>Returning to school · {returning.length}</h3>
+            <p className="muted">Set aside for now. They can still enter the transfer portal later from the portal page.</p>
+            <ul className="plain-list tight" aria-label="Returning to school">
+              {returning.map(c => (
+                <li key={c.playerId}>
+                  <PlayerName id={c.playerId} name={nameOf(c.playerId)} />, {school(c.teamId)}, {c.classYear} {c.position}{c.rating !== null && `, ${c.rating}`}{' '}
+                  <button className="btn" disabled={saving} onClick={() => run(() => setReturning(boardState, c.playerId, false))}>Undo</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
       <div className="card">
         <h2>Start the draft</h2>
@@ -501,5 +534,18 @@ function CandidateSignal({ outlook, title }: { outlook: ProspectOutlook | undefi
       <span className="clinch-swatch" aria-hidden="true" />
       {clinchLabel(outlook.signal, 'fba')} · #{outlook.overallRank} overall, #{outlook.positionRank} at the position
     </span>
+  );
+}
+
+/** A school's last season in a line or two: its record, where it finished in the conference, what it won, and its players' honours. */
+function SchoolSeasonNote({ season, s, nameOf }: { season: number; s: SchoolSeason; nameOf: (id: string) => string }) {
+  const place = `${s.tied ? 'T-' : ''}${ordinal(s.place)} of ${s.confSize} in the ${groupLabel('fbajc', s.conference)}`;
+  const players = s.playerHonors.map(h => `${nameOf(h.playerId)}, ${h.honor}`);
+  return (
+    <p className="muted school-season" aria-label="Last season">
+      <strong>S{season}: {s.record}</strong> ({s.confRecord} in conference), {place}
+      {s.honors.length > 0 && <> · {s.honors.join(' · ')}</>}
+      {players.length > 0 && <> · {players.join(' · ')}</>}
+    </p>
   );
 }
