@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { useState } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { addProjection, commit } from '../../engine/college/recruiting';
+import { addProjection, commit, heldSpot } from '../../engine/college/recruiting';
 import type { RecruitingResult, RecruitingState } from '../../engine/college/state';
 import { collegeBaseState, collegeClassState, collegeCurrentClassState } from '../../engine/college/testFixtures';
 import { walkOnProblem } from '../../engine/college/walkOns';
@@ -33,6 +33,23 @@ const ranks = (table: string) => within(screen.getByRole('table', { name: table 
   .map(r => (r as HTMLTableRowElement).cells[0].textContent);
 
 describe('BoardTab', () => {
+  it('picks out a commitment held back at Adjust Age and reaffirms it from the row', () => {
+    const s = collegeCurrentClassState();
+    const initial = { ...s, recruiting: { ...s.recruiting, recruits: s.recruiting.recruits.map(p => (p.playerId === 'p01914' ? { ...p, committedTo: 'BAY' } : p)) } };
+    const runs: RecruitingResult[] = [];
+    render(<Harness initial={initial} runs={runs} />);
+    const row = within(screen.getByRole('table', { name: 'Class of S79' })).getByText('Zion Carter').closest('tr')!;
+    expect(row.className).toContain('board-held');
+    expect(row.textContent).toContain('Jaden Moss still holds the PG spot');
+    expect(document.querySelectorAll('tr.board-held')).toHaveLength(1);
+    fireEvent.click(button('Reaffirm commitment for Zion Carter'));
+    expect(runs).toHaveLength(1);
+    expect(runs[0].ok && runs[0].label).toBe('Zion Carter reaffirms the commitment to Baylor');
+    expect(document.querySelectorAll('tr.board-held')).toHaveLength(0);
+    expect(screen.queryByRole('button', { name: /^Reaffirm commitment/ })).toBeNull();
+    expect(heldSpot(initial, 'p01914')).not.toBeNull();
+  });
+
   it('takes the page to the school picker when a projection or commit is started', () => {
     const scroll = vi.fn();
     Element.prototype.scrollIntoView = scroll;

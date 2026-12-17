@@ -84,7 +84,7 @@ export function AdjustAgePage() {
       </section>
     );
   }
-  const { aged, seniors, xSeniors, placed, displaced } = result.preview;
+  const { aged, seniors, xSeniors, placed, held } = result.preview;
   const school = (teamId: string) => collegeTeams.data!.teams.find(t => t.teamId === teamId)?.name ?? teamId;
 
   // Documents that don't exist yet (the S{n} college rosters, the draft board, maybe the college transactions) are written without a version.
@@ -133,12 +133,13 @@ export function AdjustAgePage() {
           <li>{plural(placed, 'commitment joins its school', 'commitments join their schools')}</li>
         </ul>
       </div>
-      {displaced.length > 0 && (
+      {held.length > 0 && (
         <div className="card">
-          <h2>Displaced to the portal</h2>
-          <ul className="plain-list" aria-label="Displaced to the portal">
-            {displaced.map(d => (
-              <li key={d.playerId}>{collegeName(players.data!, d.playerId)}, {school(d.teamId)}, {d.classYear}</li>
+          <h2>Waiting to be reaffirmed</h2>
+          <p className="muted">A returning player still holds the spot. These commitments stay on the recruiting board, highlighted, until you reaffirm them (the returning player then enters the portal) or decommit them.</p>
+          <ul className="plain-list" aria-label="Waiting to be reaffirmed">
+            {held.map(d => (
+              <li key={d.playerId}>{collegeName(players.data!, d.playerId)} ({d.position}) to {school(d.teamId)}, spot held by {collegeName(players.data!, d.holderId)}</li>
             ))}
           </ul>
         </div>

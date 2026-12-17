@@ -25,7 +25,8 @@ export interface AdjustAgeState {
 
 export interface AdjustAgePreview {
   aged: number; seniors: number; xSeniors: number; placed: number;
-  displaced: { playerId: string; teamId: string; classYear: ClassYear; position: Position; rating: number | null }[];
+  /** Commitments whose spot is still held by a returning player: they wait on the recruiting board to be reaffirmed. */
+  held: { playerId: string; teamId: string; position: Position; holderId: string }[];
 }
 
 type Aging = { playerId: string | null; age: number | null };
@@ -47,7 +48,6 @@ interface Built {
   rosters: RostersFile; board: RecruitingFile | null; draft: DraftFile;
   /** players.json with birth seasons filled in for draft-bound Seniors; null when nothing changed. */
   players: PlayersFile | null;
-  portalLines: { teamId: string; line: string }[];
 }
 
 function build(state: AdjustAgeState): { ok: true; built: Built } | { ok: false; problems: string[] } {
@@ -98,8 +98,7 @@ function build(state: AdjustAgeState): { ok: true; built: Built } | { ok: false;
   }
 
   // 3. Place the S{n} board commits, in board order.
-  const displaced: AdjustAgePreview['displaced'] = [];
-  const portalLines: Built['portalLines'] = [];
+  const held: AdjustAgePreview['held'] = [];
   const problems: string[] = [];
   let placed = 0;
   let board = state.board;
@@ -118,20 +117,12 @@ function build(state: AdjustAgeState): { ok: true; built: Built } | { ok: false;
         problems.push(slot.problem);
         continue;
       }
-      let recruiting = rs.recruiting;
+      // A returning player still holds the spot: the commitment waits on the board to be reaffirmed (that sends the holder to the portal).
       if (slot.displaced) {
-        const d = slot.displaced;
-        const dId = d.playerId!;
-        const transfer: PortalPlayer = {
-          playerId: dId, position: d.position, classYear: d.classYear!, rating: d.rating, stars: d.stars ?? null, projections: {}, committedTo: null, fromTeam: teamId,
-        };
-        recruiting = { ...recruiting, portal: [...recruiting.portal, transfer] };
-        displaced.push({ playerId: dId, teamId, classYear: d.classYear!, position: d.position, rating: d.rating });
-        portalLines.push({
-          teamId,
-          line: `${collegeName(players, dId)} (${d.classYear} ${d.position}${ratingNote(d.rating)}) enters the transfer portal from ${school}`,
-        });
+        held.push({ playerId: p.playerId, teamId, position: p.position, holderId: slot.displaced.playerId! });
+        continue;
       }
+      const recruiting = rs.recruiting;
       const entry: RosterEntry = { playerId: p.playerId, position: p.position, rating: p.rating, age: null, points: 0, stars: p.stars, classYear: p.classYear };
       const next = withTeam(rs.rosters, teamId, rs.rosters.teams[teamId].map((e, i) => (i === slot.index ? entry : e)));
       rs = { ...rs, recruiting, rosters: next };
@@ -145,8 +136,8 @@ function build(state: AdjustAgeState): { ok: true; built: Built } | { ok: false;
   return {
     ok: true,
     built: {
-      preview: { aged, seniors: prospects.length, xSeniors, placed, displaced },
-      fba, freeAgents, d2, reserves, rosters, board, portalLines,
+      preview: { aged, seniors: prospects.length, xSeniors, placed, held },
+      fba, freeAgents, d2, reserves, rosters, board,
       players: Object.keys(filled).length ? { ...players, players: { ...players.players, ...filled } } : null,
       draft: { league: 'fba', season: n, locked: false, started: false, prospects, picks: [] },
     },
@@ -166,14 +157,14 @@ export function adjustAge(state: AdjustAgeState, ctx: MoveContext): WritesResult
   if (!r.ok) return r;
   const n = state.season;
   const b = r.built;
-  const { aged, seniors, xSeniors, placed } = b.preview;
+  const { aged, seniors, xSeniors, placed, held } = b.preview;
   const summary = `Class years move up: ${[
     count(seniors, `Senior enters the S${n} draft`, `Seniors enter the S${n} draft`),
     count(xSeniors, 'unnamed Senior leaves', 'unnamed Seniors leave'),
     count(placed, 'commitment joins its school', 'commitments join their schools'),
+    ...(held.length ? [count(held.length, 'commitment waits on a spot a returning player still holds', 'commitments wait on spots returning players still hold')] : []),
   ].join(', ')}`;
   let collegeTx = appendTx(state.collegeTx, ctx, 'adjust-age', [], [summary]);
-  for (const { teamId, line } of b.portalLines) collegeTx = appendTx(collegeTx, ctx, 'portal', [teamId], [line]);
   const fbaTx = appendTx(state.fbaTx, ctx, 'adjust-age', [], [count(aged, 'player ages a year', 'players age a year')]);
   const meta: MetaFile = { ...state.meta, rosterSeason: { ...state.meta.rosterSeason, fbajc: n } };
 
@@ -182,7 +173,6 @@ export function adjustAge(state: AdjustAgeState, ctx: MoveContext): WritesResult
   writes.push({ path: docPath('d2', n), doc: b.d2 });
   if (b.reserves) writes.push({ path: docPath('reserves', n), doc: b.reserves });
   writes.push({ path: `leagues/fbajc/S${n}/rosters.json`, doc: b.rosters });
-  if (b.board && placed > 0) writes.push({ path: boardPath(n - 1), doc: b.board });
   if (b.players) writes.push({ path: 'players.json', doc: b.players });
   writes.push(
     { path: draftPath(n), doc: b.draft },

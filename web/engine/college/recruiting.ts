@@ -296,6 +296,13 @@ export function commit(state: RecruitingState, playerId: string, teamId: string,
       label: `${name} commits to ${school}`,
     };
   }
+  return placeOnRoster(state, p, teamId, name, commitLine, `${name} commits to ${school}`, ctx);
+}
+
+/** Puts a committed player on this season's roster at their position; a returning player in that slot enters the portal. */
+function placeOnRoster(state: RecruitingState, p: Prospect, teamId: string, name: string, commitLine: string, label: string, ctx: MoveContext): RecruitingResult {
+  const playerId = p.playerId;
+  const school = schoolName(state, teamId);
   const slot = slotFor(state, p, teamId, school);
   if (!slot.ok) return recruitingFail([slot.problem]);
   let recruiting = state.recruiting;
@@ -315,7 +322,36 @@ export function commit(state: RecruitingState, playerId: string, teamId: string,
   const rosters = withTeam(state.rosters, teamId, state.rosters.teams[teamId].map((e, i) => (i === slot.index ? entry : e)));
   recruiting = withProspect(recruiting, playerId, x => ({ ...x, committedTo: teamId }));
   tx = appendTx(tx, ctx, 'commit', [teamId], [commitLine]);
-  return { ok: true, state: { ...state, recruiting, rosters, tx }, changed: ['recruiting', 'rosters', 'tx'], label: `${name} commits to ${school}` };
+  return { ok: true, state: { ...state, recruiting, rosters, tx }, changed: ['recruiting', 'rosters', 'tx'], label };
+}
+
+/**
+ * What a commitment waiting off the roster is up against: the returning player holding the spot (they enter the portal if the commitment
+ * is reaffirmed), nobody (the spot is open), or null when the player is placed already or hasn't committed.
+ */
+export function heldSpot(state: RecruitingState, playerId: string): { holderId: string | null } | null {
+  const found = onBoard(state.recruiting, playerId);
+  const teamId = found?.p.committedTo;
+  if (!found || !teamId || !playsThisSeason(state)) return null;
+  if (state.rosters.teams[teamId]?.some(e => e.playerId === playerId)) return null;
+  const slot = slotFor(state, found.p, teamId, schoolName(state, teamId));
+  return { holderId: slot.ok && slot.displaced ? slot.displaced.playerId : null };
+}
+
+/**
+ * A commitment that Adjust Age held back (a returning player still held the spot) is reaffirmed: the player takes the spot and the
+ * returning player enters the transfer portal.
+ */
+export function reaffirm(state: RecruitingState, playerId: string, ctx: MoveContext): RecruitingResult {
+  if (state.recruiting.locked) return recruitingFail([LOCKED]);
+  const found = onBoard(state.recruiting, playerId);
+  if (!found) return recruitingFail([`${playerId} isn't on the recruiting board`]);
+  const name = collegeName(state.players, playerId);
+  const teamId = found.p.committedTo;
+  if (!teamId) return recruitingFail([`${name} hasn't committed`]);
+  if (!playsThisSeason(state)) return recruitingFail([`${name}'s commitment is placed at Adjust Age`]);
+  if (state.rosters.teams[teamId]?.some(e => e.playerId === playerId)) return recruitingFail([`${name} is on ${schoolName(state, teamId)}'s roster already`]);
+  return placeOnRoster(state, found.p, teamId, name, `${name} reaffirms their commitment to ${schoolName(state, teamId)}`, `${name} reaffirms the commitment to ${schoolName(state, teamId)}`, ctx);
 }
 
 /** The player decommits: their slot becomes a hole; projections are kept; anyone they displaced stays in the portal (7a-2). */

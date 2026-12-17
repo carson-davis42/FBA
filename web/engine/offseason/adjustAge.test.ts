@@ -40,7 +40,7 @@ describe('adjustAge', () => {
     expect(doc<ReservesFile>('leagues/fbad2/S80/reserves.json').players[0].age).toBe(22);
   });
 
-  it('builds the S80 college rosters and places the S80 commits', () => {
+  it('builds the S80 college rosters and places the S80 commits whose spot is free', () => {
     const { doc } = run();
     const rosters = doc<RostersFile>('leagues/fbajc/S80/rosters.json');
     expect(rosters).toMatchObject({ league: 'fbajc', season: 80, locked: false });
@@ -49,18 +49,17 @@ describe('adjustAge', () => {
     expect(sg).toEqual(collegeHole('SG'));
     expect(sf).toEqual(collegeHole('SF'));
     expect(pf).toEqual(collegeHole('PF'));
-    expect(c).toEqual({ playerId: 'p00010', position: 'C', rating: 70, age: null, points: 0, stars: 3, classYear: 'Fr' });
+    // Cal Center (Jr C) still holds this spot, so the C commitment waits on the board instead of replacing him.
+    expect(c).toEqual({ playerId: 'p00003', position: 'C', rating: 74, age: null, points: 0, stars: 3, classYear: 'Jr' });
     expect(rosters.teams.t2[0]).toEqual({ playerId: 'p00011', position: 'PG', rating: 75, age: null, points: 0, stars: 4, classYear: 'Fr' });
     expect(rosters.teams.t2.slice(1).every(e => e.playerId === null)).toBe(true);
   });
 
-  it('sends a displaced named holder to the board portal, and simply replaces an X holder', () => {
-    const { doc } = run();
-    const board = doc<RecruitingFile>('leagues/fbajc/S79/recruiting.json');
-    expect(board.portal).toEqual([
-      { playerId: 'p00003', position: 'C', classYear: 'Jr', rating: 74, stars: 3, projections: {}, committedTo: null, fromTeam: 't1' },
-    ]);
-    expect(board.recruits).toEqual(ageBoard().recruits);
+  it('holds a commitment back when a returning named player still has the spot, and leaves the board alone', () => {
+    const { paths } = run();
+    expect(paths).not.toContain('leagues/fbajc/S79/recruiting.json');
+    const r = adjustAgePreview(ageState());
+    expect(r.ok && r.preview.held).toEqual([{ playerId: 'p00010', teamId: 't1', position: 'C', holderId: 'p00003' }]);
   });
 
   it('moves a returning named player up a class year with points reset', () => {
@@ -87,8 +86,7 @@ describe('adjustAge', () => {
     expect(doc<MetaFile>('meta.json').rosterSeason).toEqual({ fba: 80, fbad2: 80, fbajc: 80, fbawc: 79 });
     expect(doc<CalendarFile>('calendar.json').steps.find(s => s.id === ADJUST_AGE_STEP)?.done).toBe(true);
     expect(doc<TransactionsFile>('leagues/fbajc/S80/transactions.json').entries).toEqual([
-      { seq: 1, batchId: 'b1', type: 'adjust-age', teams: [], lines: ['Class years move up: 1 Senior enters the S80 draft, 1 unnamed Senior leaves, 2 commitments join their schools'] },
-      { seq: 2, batchId: 'b1', type: 'portal', teams: ['t1'], lines: ['Cal Center (Jr C, 74) enters the transfer portal from School One'] },
+      { seq: 1, batchId: 'b1', type: 'adjust-age', teams: [], lines: ['Class years move up: 1 Senior enters the S80 draft, 1 unnamed Senior leaves, 1 commitment joins its school, 1 commitment waits on a spot a returning player still holds'] },
     ]);
     expect(doc<TransactionsFile>('leagues/fba/S80/transactions.json').entries).toEqual([
       { seq: 1, batchId: 'b1', type: 'adjust-age', teams: [], lines: ['4 players age a year'] },
@@ -102,7 +100,6 @@ describe('adjustAge', () => {
       'leagues/fbad2/S80/rosters.json',
       'leagues/fbad2/S80/reserves.json',
       'leagues/fbajc/S80/rosters.json',
-      'leagues/fbajc/S79/recruiting.json',
       'players.json',
       'leagues/fba/S80/draft.json',
       'meta.json',
@@ -164,12 +161,15 @@ describe('adjustAge', () => {
       expect(problems(ageState({ draftExists: true }))).toEqual(['The S80 draft board already exists']);
     });
 
-    it('when two commits land on one slot', () => {
+    it('when two commits land on one open slot', () => {
       const board = ageBoard();
-      board.recruits.push({ playerId: 'p00013', position: 'C', classYear: 'Fr', rating: 66, stars: null, projections: {}, committedTo: 't1' });
+      // The Senior PG at School One leaves, so the slot is open for the first of them.
+      board.recruits = board.recruits.map(p => (p.playerId === 'p00011' ? { ...p, committedTo: 't1' } : p));
+      board.recruits.push({ playerId: 'p00013', position: 'PG', classYear: 'Fr', rating: 66, stars: null, projections: {}, committedTo: 't1' });
       const out = problems(ageState({ board }));
       expect(out).toHaveLength(1);
-      expect(out[0]).toContain('School One already has Rick One committed at C');
+      expect(out[0]).toContain('School One already has');
+      expect(out[0]).toContain('committed at PG');
     });
 
     it('when a commit goes to a school with no roster', () => {
@@ -183,13 +183,13 @@ describe('adjustAge', () => {
 });
 
 describe('adjustAgePreview', () => {
-  it('matches the move’s counts and lists the displaced', () => {
+  it('matches the move’s counts and lists the commitments held back', () => {
     const r = adjustAgePreview(ageState());
     expect(r).toEqual({
       ok: true,
       preview: {
-        aged: 4, seniors: 1, xSeniors: 1, placed: 2,
-        displaced: [{ playerId: 'p00003', teamId: 't1', classYear: 'Jr', position: 'C', rating: 74 }],
+        aged: 4, seniors: 1, xSeniors: 1, placed: 1,
+        held: [{ playerId: 'p00010', teamId: 't1', position: 'C', holderId: 'p00003' }],
       },
     });
   });
