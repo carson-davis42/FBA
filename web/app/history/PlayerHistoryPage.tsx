@@ -15,7 +15,11 @@ import { Link } from 'react-router-dom';
 import { franchiseByAbbr } from '../../engine/shared/franchises';
 import { draftLine, draftTeamId } from './DraftSeasonPage';
 import { playerEmblem } from './PlayerEmblem';
-import { useJcTeams } from './jc/useJc';
+import { useJcLiveBoards, useJcRecruitingHistory, useJcTeams } from './jc/useJc';
+import { liveRecruitingClasses } from '../../engine/history/jcLiveClasses';
+import { recruitProfiles } from '../../engine/history/recruitProfile';
+import { HonorGrid } from './Honors';
+import { RecruitProfileCard } from './RecruitProfileCard';
 import { PlayerLink, SkippedWarning } from './PlayerLink';
 import { useD2Teams } from './d2/useD2';
 import { findTeam, TeamAbbr, useFbaTeams } from './useTeams';
@@ -60,6 +64,9 @@ export function PlayerHistoryPage() {
   const d2Drafts = useDoc<D2DraftHistoryFile>('leagues/fbad2/draftHistory.json');
   const d2Teams = useD2Teams();
   const jcTeams = useJcTeams();
+  // The recruiting classes decorate the page like the family links do: a missing file just means no recruit profile.
+  const recruiting = useJcRecruitingHistory();
+  const liveBoards = useJcLiveBoards(recruiting.file?.throughSeason ?? null);
   const wcTeams = useDoc<TeamsFile>('leagues/fbawc/teams.json');
   // The live rosters move before any season summary exists (an offseason signing, a trade, a draft pick), so they decide where he is now.
   const meta = useDoc<MetaFile>('meta.json');
@@ -149,6 +156,10 @@ export function PlayerHistoryPage() {
   // extended what they cover, so what is still open ran to the end of the bios, or to the last college roster that has him.
   const lastSeen = Math.max(BIO_THROUGH, ...jcPastRosters.flatMap(d => (d.data && onTeam(d.data) ? [d.data.season] : [])));
   const career = unsignedNow ? applyUnsigned(placed, lastSeen) : placed;
+  const recruitClasses = recruiting.file && players.data
+    ? [...recruiting.file.classes, ...liveRecruitingClasses(liveBoards.boards, { league: 'fbajc', teams: jcTeams.teams }, players.data, { have: new Set(recruiting.file.classes.map(c => c.season)), before: liveBoards.current })]
+    : [];
+  const recruitCard = recruitProfiles(playerId, recruitClasses);
   const totals = awardTotals(playerId, counts.data ?? null, seasons);
   const stats = careerStats(playerId, seasons);
   const hasAwards = Object.values(totals).some(n => n > 0);
@@ -198,6 +209,9 @@ export function PlayerHistoryPage() {
       {drafted && <p className="muted"><DraftedLine text={drafted} teamId={draftTeamId(drafts.data ?? null, playerId)} teams={teams} /></p>}
       <SkippedWarning errors={errors} />
       {!bio && !hasCareer(career) && !hasAwards && honours.length === 0 && d2Honours.length === 0 && stats.rows.length === 0 && <p className="muted">No history recorded</p>}
+      {(recruitCard.recruit.length > 0 || recruitCard.portal.length > 0) && (
+        <HonorGrid><RecruitProfileCard recruit={recruitCard.recruit} portal={recruitCard.portal} teams={jcTeams.teams} /></HonorGrid>
+      )}
       <CareerSection career={career} born={bio ? bio.born : null} age={age} currentSeason={meta.data?.currentSeason} totals={totals} teams={{ fba: teams, d2: d2Teams.teams, college: jcTeams.teams, wc: wcTeams.data?.teams ?? [], franchises }} />
       {relatives.length > 0 && (
         <div>
