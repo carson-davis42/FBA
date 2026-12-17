@@ -1,5 +1,6 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { jcSchoolCase, jcSeasonLabel, type MmRound } from '../../../engine/history/jc';
+import { conferenceStints, type ConferenceStint } from '../../../engine/history/jcConferences';
 import { NATIONAL_LABEL } from '../../../engine/jc/awards';
 import { groupLabel } from '../../../engine/shared/leagues';
 import { linkHallByName } from '../../../engine/offseason/hallOfFame';
@@ -20,6 +21,24 @@ const ROUND_LABEL: Record<MmRound, string> = { app: 'Appearance', sweet16: 'Swee
 
 const seasonHref = (n: number) => `/history/fbajc/season/${n}`;
 const plain = (list: number[]) => list.map(n => ({ season: n, text: jcSeasonLabel(n) }));
+
+/** "S61 – S69", "S70 – present", "S63" or "The beginning – S60". */
+function stintYears(st: ConferenceStint): string {
+  const from = st.from === null ? 'The beginning' : jcSeasonLabel(st.from);
+  if (st.to === null) return `${from} – present`;
+  return st.from === st.to ? from : `${from} – ${jcSeasonLabel(st.to)}`;
+}
+
+/** How a stretch of history began: where the school came from, or that it was new, dropped, or back. */
+function stintNote(st: ConferenceStint, before: ConferenceStint | undefined): string {
+  switch (st.begins) {
+    case 'beginning': return st.state === 'member' ? 'In this conference since the beginning' : 'Before the records of conference moves begin';
+    case 'new': return 'New program';
+    case 'drop': return 'Program dropped, no games played';
+    case 'return': return 'Program returned';
+    case 'move': return before?.conf ? `Moved from ${groupLabel('fbajc', before.conf)}` : 'Moved conferences';
+  }
+}
 
 export function JcSchoolPage() {
   const { teamId = '' } = useParams();
@@ -42,6 +61,7 @@ export function JcSchoolPage() {
   const doc = sh.file?.schools.find(s => s.teamId === team.teamId) ?? null;
   const k = jcSchoolCase(team, seasons, doc);
   const lastSeason = seasons.reduce((m, s) => Math.max(m, s.season), 0);
+  const stints = conferenceStints(team.teamId, team.group);
   const conf = (c: string | null) => (c ? ` (${groupLabel('fbajc', c)})` : '');
   const awardRows = [
     ...k.awards.national.map(a => ({ ...a, label: NATIONAL_LABEL[a.award as keyof typeof NATIONAL_LABEL] ?? a.award })),
@@ -80,6 +100,16 @@ export function JcSchoolPage() {
         {[...k.nit].sort((a, b) => b - a).map(n => <TitleBanner key={`nit-${n}`} season={jcSeasonLabel(n)} to={seasonHref(n)} label="NIT champion" />)}
       </TrophyShelf>
       <HonorGrid>
+        <HonorCard title="Conference history" icon="flag" tone="accent" count={stints.length} wide>
+          <HonorRows>
+            {stints.map((st, i) => (
+              <HonorRow key={i} k={stintYears(st)}>
+                <strong>{st.state === 'member' ? groupLabel('fbajc', st.conf!) : st.state === 'dropped' ? 'Dropped' : 'Conference not recorded'}</strong>
+                {' · '}{stintNote(st, stints[i - 1])}
+              </HonorRow>
+            ))}
+          </HonorRows>
+        </HonorCard>
         <HonorCard title="National runner-up" icon="medal" tone="silver" count={k.runnerUp.length}>
           <SeasonChips list={plain(k.runnerUp)} href={seasonHref} label="National runner-up" />
         </HonorCard>

@@ -134,6 +134,48 @@ describe('JcSchoolPage', () => {
   });
 });
 
+describe('JcSchoolPage conference history', () => {
+  const card = (container: HTMLElement) => [...container.querySelectorAll('.honor-card')].find(c => c.textContent!.startsWith('Conference history'))!;
+
+  it('says a school with no listed change has been in its conference since the beginning', async () => {
+    stub();
+    const { container } = school('KU');
+    expect(await screen.findByRole('heading', { name: 'Kansas' })).toBeTruthy();
+    expect(card(container).textContent).toContain('The beginning – present');
+    expect(card(container).textContent).toContain('Big 12 · In this conference since the beginning');
+  });
+
+  it('lists a school that moved, with where it came from and when it started', async () => {
+    teams.teams.push(team('BYU', 'BYU', 'B12'));
+    try {
+      stub();
+      const { container } = school('BYU');
+      expect(await screen.findByRole('heading', { name: 'BYU' })).toBeTruthy();
+      const rows = [...card(container).querySelectorAll('.honor-rows li')].map(r => r.textContent);
+      expect(rows).toEqual(['S61 – S69Atlantic 10 · New program', 'S70 – presentBig 12 · Moved from Atlantic 10']);
+    } finally {
+      teams.teams.pop();
+    }
+  });
+
+  it('shows the years a dropped school played no games', async () => {
+    teams.teams.push(team('STB', 'St.Bonaventure', 'HOR'));
+    try {
+      stub();
+      const { container } = school('STB');
+      expect(await screen.findByRole('heading', { name: 'St.Bonaventure' })).toBeTruthy();
+      const rows = [...card(container).querySelectorAll('.honor-rows li')].map(r => r.textContent);
+      expect(rows).toEqual([
+        'The beginning – S60Conference not recorded · Before the records of conference moves begin',
+        'S61 – S64Dropped · Program dropped, no games played',
+        'S65 – presentHorizon · Program returned',
+      ]);
+    } finally {
+      teams.teams.pop();
+    }
+  });
+});
+
 describe('JcSchoolPage players', () => {
   const bios = { league: 'fba', bios: [{ playerId: 'p00001', born: 'Born-S40', entries: ['Duke-S74-S76', 'S75 ACC POY', 'BOS-S77-pres.'] }] };
   const rosters = { league: 'fbajc', season: 78, locked: false, teams: { DUKE: [{ playerId: 'p00002', position: 'PG', rating: 77, age: 20, points: 400 }] } };
