@@ -7,8 +7,8 @@
  *  - `return`: the program came back in that conference.
  */
 export type ConferenceEventKind = 'new' | 'move' | 'drop' | 'return';
-/** [season, teamId, conference (null when dropped), kind] */
-export type ConferenceEvent = readonly [season: number, teamId: string, conf: string | null, kind: ConferenceEventKind];
+/** [season, teamId, conference (null when dropped), kind, from (a move of a school with no earlier event: the conference it left)] */
+export type ConferenceEvent = readonly [season: number, teamId: string, conf: string | null, kind: ConferenceEventKind, from?: string];
 
 export const JC_CONFERENCE_EVENTS: readonly ConferenceEvent[] = [
   // S61
@@ -46,23 +46,23 @@ export const JC_CONFERENCE_EVENTS: readonly ConferenceEvent[] = [
   [65, 'STJ', 'COL', 'new'],
   // S70
   [70, 'ARK', 'SEC', 'move'],
-  [70, 'BC', 'A10', 'new'],
+  [70, 'BC', 'A10', 'move', 'COL'],
   [70, 'BUF', 'A10', 'move'],
   [70, 'BYU', 'B12', 'move'],
-  [70, 'UH', 'B12', 'new'],
+  [70, 'UH', 'B12', 'move', 'AAC'],
   [70, 'LUC', 'A10', 'move'],
   [70, 'MIA', 'ACC', 'move'],
-  [70, 'NEB', 'A10', 'new'],
+  [70, 'NEB', 'A10', 'move', 'B10'],
   [70, 'UNT', 'COL', 'move'],
   [70, 'NW', 'B10', 'move'],
   [70, 'PSU', 'B10', 'move'],
   [70, 'PROV', 'BE', 'move'],
   [70, 'RICE', 'AAC', 'move'],
   [70, 'STJ', 'A10', 'move'],
-  [70, 'SFA', 'COL', 'new'],
+  [70, 'SFA', 'COL', 'move', 'PAT'],
   [70, 'TUL', 'AAC', 'move'],
-  [70, 'UCON', 'BE', 'new'],
-  [70, 'WF', 'ACC', 'new'],
+  [70, 'UCON', 'BE', 'move', 'AAC'],
+  [70, 'WF', 'ACC', 'move', 'AAC'],
   [70, 'AF', 'PAT', 'new'],
   [70, 'ARMY', 'PAT', 'new'],
   [70, 'BSU', 'AAC', 'new'],
@@ -88,9 +88,9 @@ export const JC_CONFERENCE_EVENTS: readonly ConferenceEvent[] = [
   [70, 'VAN', 'A10', 'new'],
   [70, 'WSU', 'P12', 'new'],
   // S71
-  [71, 'ETSU', 'SOCON', 'new'],
+  [71, 'ETSU', 'SOCON', 'move', 'HOR'],
   [71, 'KENN', 'SUN', 'move'],
-  [71, 'NMSU', 'SUN', 'new'],
+  [71, 'NMSU', 'SUN', 'move', 'PAT'],
   [71, 'UNT', 'SOCON', 'move'],
   [71, 'ORU', 'SOCON', 'move'],
   [71, 'SHSU', 'SOCON', 'move'],
@@ -125,11 +125,11 @@ export const JC_CONFERENCE_EVENTS: readonly ConferenceEvent[] = [
   [73, 'PTST', 'SKY', 'move'],
   [73, 'MON', 'SKY', 'move'],
   [73, 'MOST', 'SKY', 'move'],
-  [73, 'USU', 'MWC', 'new'],
+  [73, 'USU', 'MWC', 'move', 'PAT'],
   [73, 'NEV', 'MWC', 'move'],
   [73, 'BSU', 'MWC', 'move'],
   [73, 'UNLV', 'MWC', 'move'],
-  [73, 'SDSU', 'MWC', 'new'],
+  [73, 'SDSU', 'MWC', 'move', 'AAC'],
   [73, 'NMU', 'MWC', 'move'],
   [73, 'AF', 'MWC', 'move'],
   [73, 'NMSU', 'MWC', 'move'],
@@ -214,6 +214,9 @@ export function conferenceStints(teamId: string, current: string | null, events:
   if (mine.length === 0) return current ? [{ from: null, to: null, conf: current, state: 'member', begins: 'beginning' }] : [];
   const out: ConferenceStint[] = [];
   if (mine[0][3] === 'drop') out.push({ from: null, to: mine[0][0] - 1, conf: null, state: 'unrecorded', begins: 'beginning' });
+  // A school whose first listed change is a move ("Houston: AAC->B12") was in the conference it left from the beginning.
+  const origin = mine[0][3] === 'move' ? mine[0][4] : undefined;
+  if (origin) out.push({ from: null, to: mine[0][0] - 1, conf: origin, state: 'member', begins: 'beginning' });
   mine.forEach(([season, , conf, kind], i) => {
     out.push({ from: season, to: i + 1 < mine.length ? mine[i + 1][0] - 1 : null, conf, state: conf === null ? 'dropped' : 'member', begins: kind });
   });

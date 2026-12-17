@@ -22,9 +22,9 @@ const ROUND_LABEL: Record<MmRound, string> = { app: 'Appearance', sweet16: 'Swee
 const seasonHref = (n: number) => `/history/fbajc/season/${n}`;
 const plain = (list: number[]) => list.map(n => ({ season: n, text: jcSeasonLabel(n) }));
 
-/** "S61 – S69", "S70 – present", "S63" or "The beginning – S60". */
+/** "S61 – S69", "S70 – present", "S63" or "S1 – S60". */
 function stintYears(st: ConferenceStint): string {
-  const from = st.from === null ? 'The beginning' : jcSeasonLabel(st.from);
+  const from = st.from === null ? 'S1' : jcSeasonLabel(st.from);
   if (st.to === null) return `${from} – present`;
   return st.from === st.to ? from : `${from} – ${jcSeasonLabel(st.to)}`;
 }
@@ -32,7 +32,7 @@ function stintYears(st: ConferenceStint): string {
 /** How a stretch of history began: where the school came from, or that it was new, dropped, or back. */
 function stintNote(st: ConferenceStint, before: ConferenceStint | undefined): string {
   switch (st.begins) {
-    case 'beginning': return st.state === 'member' ? 'In this conference since the beginning' : 'Before the records of conference moves begin';
+    case 'beginning': return st.state === 'member' ? 'In this conference since S1' : 'Before the records of conference moves begin';
     case 'new': return 'New program';
     case 'drop': return 'Program dropped, no games played';
     case 'return': return 'Program returned';
