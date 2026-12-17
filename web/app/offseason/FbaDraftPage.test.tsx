@@ -304,30 +304,30 @@ describe('FbaDraftPage prospect outlook', () => {
     await screen.findByRole('table', { name: 'Prospects' });
     const head = within(screen.getByRole('table', { name: 'Prospects' })).getAllByRole('columnheader').map(h => h.textContent);
     expect(head.slice(0, 7)).toEqual(['Name', 'Pos', 'School', 'Class', 'Rank', 'Pos rank', 'College']);
-    // Scores: Sam 80, Tim 73, Dan 71, Eve 70; the table is in that order.
+    // Scores: Sam 80, Tim 73, Dan 71, Eve 70; the table is in that order. Players who could still declare are ranked among them, so the numbers skip.
     expect(names('Prospects')).toEqual(['Sam Senior', 'Tim Taken', 'Dan Draftee', 'Eve Early']);
-    expect([cells('Sam Senior')[4].textContent, cells('Tim Taken')[4].textContent, cells('Dan Draftee')[4].textContent, cells('Eve Early')[4].textContent]).toEqual(['1', '2', '3', '4']);
+    expect([cells('Sam Senior')[4].textContent, cells('Tim Taken')[4].textContent, cells('Dan Draftee')[4].textContent, cells('Eve Early')[4].textContent]).toEqual(['1', '4', '5', '6']);
     expect(cells('Dan Draftee')[5].textContent).toBe('1');
   });
 
-  it('colours early entrants: green inside both checks, amber inside one; a senior has none', async () => {
+  it('colours early entrants on the five-level scale; a senior has none', async () => {
     render80();
     await screen.findByRole('table', { name: 'Prospects' });
-    expect(barOf('Dan Draftee')).toContain('clinch-stay');
-    expect(barOf('Eve Early')).toContain('clinch-stay');
-    expect(barOf('Tim Taken')).toContain('clinch-close');
+    expect(barOf('Dan Draftee')).toContain('clinch-declare');
+    expect(barOf('Eve Early')).toContain('clinch-declare');
+    expect(barOf('Tim Taken')).toContain('clinch-toss-up');
     expect(barOf('Sam Senior')).not.toContain('clinch-');
-    expect(cells('Dan Draftee')[4].getAttribute('title')).toBe('Position rank 1 of 5 spots; overall rank 3 of 12');
+    expect(cells('Dan Draftee')[4].getAttribute('title')).toBe('Declare: position rank 1 of 5 spots; overall rank 5 of 12');
   });
 
-  it('is red inside neither check, and the legend lists the states that appear', async () => {
+  it('says return to school outside both checks, and the legend lists the states that appear', async () => {
     const base = draftBoardState().draft;
     render80({ ...base, prospects: [...base.prospects, ...filler(12)] });
     await screen.findByRole('table', { name: 'Prospects' });
-    expect(barOf('Tim Taken')).toContain('clinch-withdraw');
-    expect(barOf('Dan Draftee')).toContain('clinch-close');
-    const key = screen.getByRole('list', { name: 'Standings key' });
-    expect(within(key).getAllByRole('listitem').map(li => li.textContent)).toEqual(['A close call', 'Unlikely to make an FBA roster']);
+    expect(barOf('Tim Taken')).toContain('clinch-return');
+    expect(barOf('Dan Draftee')).toContain('clinch-toss-up');
+    const key = screen.getAllByRole('list', { name: 'Standings key' })[0];
+    expect(within(key).getAllByRole('listitem').map(li => li.textContent)).toEqual(['Toss-up', 'Return to school']);
   });
 
   it('has no adjustable numbers: the calculation is the engine\'s', async () => {
@@ -342,7 +342,16 @@ describe('FbaDraftPage prospect outlook', () => {
     await screen.findByRole('table', { name: 'Prospects' });
     fireEvent.click(await enabled('Back to school', rowOf('Tim Taken')));
     await waitFor(() => expect(names('Prospects')).not.toContain('Tim Taken'));
-    expect(cells('Dan Draftee')[4].textContent).toBe('2');
+    expect(Number(cells('Dan Draftee')[4].textContent)).toBeLessThan(5);
+    expect(barOf('Dan Draftee')).toContain('clinch-declare');
+  });
+
+  it('shows a candidate where he would rank if he declared, with his level, before anyone declares', async () => {
+    render80();
+    const list = await screen.findByRole('list', { name: 'School One early entrants' });
+    const chip = within(list).getByText(/Cal Center/).closest('li')!.querySelector('.signal-chip')!;
+    expect(chip.className).toMatch(/clinch-(declare|lean-declare|toss-up|lean-return|return)/);
+    expect(chip.textContent).toMatch(/#\d+ overall, #\d+ at the position/);
   });
 
   it('moves a prospect with the arrows: one batch that saves the ranking, and the table follows', async () => {
@@ -354,7 +363,7 @@ describe('FbaDraftPage prospect outlook', () => {
     expect(log.batches[0].label).toBe('Eve Early moves up the rankings');
     expect(log.batches[0].writes.map(w => w.path)).toEqual([draftPath(80)]);
     await waitFor(() => expect(names('Prospects')).toEqual(['Sam Senior', 'Tim Taken', 'Eve Early', 'Dan Draftee']));
-    expect(cells('Eve Early')[4].textContent).toBe('3');
+    expect(cells('Eve Early')[4].textContent).toBe('5');
   });
 
   it('has no up arrow on the top row or down arrow on the bottom row', async () => {
@@ -371,7 +380,7 @@ describe('FbaDraftPage prospect outlook', () => {
     expect(screen.getByRole('button', { name: 'All', pressed: true })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'PF' }));
     expect(names('Prospects')).toEqual(['Dan Draftee']);
-    expect(cells('Dan Draftee')[4].textContent).toBe('3');
+    expect(cells('Dan Draftee')[4].textContent).toBe('5');
     fireEvent.click(screen.getByRole('button', { name: 'All' }));
     expect(names('Prospects')).toHaveLength(4);
   });

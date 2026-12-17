@@ -13,7 +13,13 @@ export interface OutlookSettings {
 
 export const DEFAULT_OUTLOOK: OutlookSettings = { replaceableAtOrBelow: 67, historyCutoff: 12, d2Reserve: 5 };
 
-export type Signal = 'stay' | 'close' | 'withdraw';
+/** From "should declare" down to "should return to school". */
+export type Signal = 'declare' | 'lean-declare' | 'toss-up' | 'lean-return' | 'return';
+/** Indexed by points (0 to 4). */
+const SIGNALS: Signal[] = ['return', 'lean-return', 'toss-up', 'lean-declare', 'declare'];
+
+/** 2 points when comfortably inside a limit (the top half of it), 1 when inside, 0 when outside. */
+const checkPoints = (rank: number, limit: number): number => (rank > limit ? 0 : rank <= Math.ceil(limit / 2) ? 2 : 1);
 
 export interface ProspectOutlook {
   overallRank: number;
@@ -22,6 +28,8 @@ export interface ProspectOutlook {
   spots: number;
   positionCheck: boolean;
   historyCheck: boolean;
+  /** The two checks' points added up, 0 to 4. */
+  points: number;
   /** Null for a senior, who graduates whatever he does. */
   signal: Signal | null;
 }
@@ -74,8 +82,9 @@ export function rankedProspects(prospects: DraftProspect[], manualOrder: string[
 
 /**
  * Each prospect's overall and position rank (by college rating plus the class boost; a missing rating last; equal scores keep the input order,
- * so pass them in the draft board's order) and, for an early entrant, the stay / close / withdraw signal: both checks (position rank within
- * the spots at his position, overall rank within the history cutoff) is `stay`, one is `close`, neither is `withdraw`.
+ * so pass them in the draft board's order) and, for an early entrant, a five-level signal from the two checks (position rank within the spots
+ * at his position, overall rank within the history cutoff). Each check is worth 2 points when comfortably inside its limit (the top half), 1 when
+ * inside and 0 when outside; 4 points is `declare`, 3 `lean-declare`, 2 `toss-up`, 1 `lean-return` and 0 `return`.
  */
 export function prospectOutlook(
   prospects: DraftProspect[], fba: RostersFile, settings: OutlookSettings = DEFAULT_OUTLOOK, manualOrder: string[] = [],
@@ -89,13 +98,15 @@ export function prospectOutlook(
     seen.set(p.position, positionRank);
     const positionCheck = positionRank <= spots[p.position];
     const historyCheck = k + 1 <= settings.historyCutoff;
+    const points = checkPoints(positionRank, spots[p.position]) + checkPoints(k + 1, settings.historyCutoff);
     out.set(p.playerId, {
       overallRank: k + 1,
       positionRank,
       spots: spots[p.position],
       positionCheck,
       historyCheck,
-      signal: p.senior ? null : positionCheck && historyCheck ? 'stay' : positionCheck || historyCheck ? 'close' : 'withdraw',
+      points,
+      signal: p.senior ? null : SIGNALS[points],
     });
   });
   return out;
