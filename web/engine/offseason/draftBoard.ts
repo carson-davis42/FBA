@@ -184,6 +184,25 @@ export function enterPortal(state: DraftBoardState, playerId: string, ctx: MoveC
   };
 }
 
+/**
+ * Sets a player who could declare aside as returning to school (or brings him back to the declare list). Nothing else changes: he stays in the
+ * rankings, and he can still enter the transfer portal later.
+ */
+export function setReturning(state: DraftBoardState, playerId: string, returning: boolean): WritesResult {
+  const started = draftBoardProblem(state.draft);
+  if (started) return fail(started);
+  const name = collegeName(state.players, playerId);
+  if (!declareCandidates(state).some(c => c.playerId === playerId)) return fail(`${name} can't declare`);
+  const have = state.draft.returning ?? [];
+  if (have.includes(playerId) === returning) return fail(returning ? `${name} is already returning to school` : `${name} isn't returning to school`);
+  const next = returning ? [...have, playerId] : have.filter(id => id !== playerId);
+  return {
+    ok: true,
+    writes: [{ path: draftPath(state.season), doc: { ...state.draft, returning: next } }],
+    label: returning ? `${name} returns to school` : `${name} is back on the declare list`,
+  };
+}
+
 /** Everyone who could still declare, as the prospects they would be: ranked with the board before they declare. None once the draft has started. */
 export function candidateProspects(state: DraftBoardState): DraftProspect[] {
   if (draftBoardProblem(state.draft)) return [];

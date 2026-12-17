@@ -1389,6 +1389,8 @@ export const DraftFile = z.object({
   picks: z.array(DraftPick),
   /** The commissioner's own order of the prospects' rankings, best first (set by the up and down arrows); absent until he moves someone. */
   rankOrder: z.array(playerId).optional(),
+  /** Players who could declare but have been set aside as returning to school: they leave the declare list (and can still enter the transfer portal later). */
+  returning: z.array(playerId).optional(),
   /** The rookie ratings typed in the step after the draft (55 to 99), until the step is finished. */
   rookieRatings: z.record(playerId, int.min(55).max(99)).optional(),
   /** false from the moment the draft is finished until the rookie ratings step is done: the finished draft stays writable for the typed ratings (like `allFbaLocked` on the awards). */
