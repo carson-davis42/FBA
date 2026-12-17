@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  addProjection, commit, commitPreview, decommit, projectionShares, removeProjection, uncommitted,
+  addProjection, commit, commitPreview, decommit, heldSpot, projectionShares, reaffirm, removeProjection, uncommitted,
 } from '../../engine/college/recruiting';
 import { collegeName, playsThisSeason, schoolAbbr, schoolName, type RecruitingResult, type RecruitingState } from '../../engine/college/state';
 import { fillWalkOns, openSpots, walkOnProblem } from '../../engine/college/walkOns';
@@ -75,8 +75,11 @@ export function BoardTab({ state, saving, onRun, rng = Math.random }: Props) {
   classList.forEach((p, i) => rankOf.set(p.playerId, i + 1));
   const portal = portalByRating(state);
   portal.forEach((p, i) => rankOf.set(p.playerId, i + 1));
-  const row = (p: Prospect | PortalPlayer) => (
-    <tr key={p.playerId}>
+  const row = (p: Prospect | PortalPlayer) => {
+    // A commitment Adjust Age held back: a returning player still holds the spot, so the commitment waits to be reaffirmed.
+    const held = heldSpot(state, p.playerId);
+    return (
+    <tr key={p.playerId} className={held ? 'board-held' : undefined}>
       <td className="n">{rankOf.get(p.playerId)}</td>
       <td><PlayerName id={p.playerId} name={name(p.playerId)} /></td>
       <td>{p.position}</td>
@@ -85,7 +88,18 @@ export function BoardTab({ state, saving, onRun, rng = Math.random }: Props) {
       <td className="n">{p.rating ?? '—'}</td>
       {'fromTeam' in p && <td><School state={state} teamId={p.fromTeam} /></td>}
       <td>
-        {p.committedTo ? <strong>Committed: <School state={state} teamId={p.committedTo} /></strong> : (
+        {p.committedTo ? (
+          <>
+            <strong>Committed: <School state={state} teamId={p.committedTo} /></strong>
+            {held && (
+              <span className="held-note">
+                {held.holderId
+                  ? `Not on the roster yet: ${name(held.holderId)} still holds the ${p.position} spot`
+                  : `Not on the roster yet: the ${p.position} spot is open`}
+              </span>
+            )}
+          </>
+        ) : (
           <span className="shares">
             {projectionShares(p).map(s => (
               <span key={s.teamId} className="tag">
@@ -114,13 +128,21 @@ export function BoardTab({ state, saving, onRun, rng = Math.random }: Props) {
               onClick={() => setPicking({ playerId: p.playerId, mode: 'commit' })}>Commit</button>
           </>
         )}
+        {!locked && held && (
+          <>
+            <button type="button" className="btn primary" disabled={saving} aria-label={`Reaffirm commitment for ${name(p.playerId)}`}
+              title={held.holderId ? `${name(held.holderId)} enters the transfer portal` : undefined}
+              onClick={() => run(reaffirm(state, p.playerId, { batchId: newBatchId() }))}>Reaffirm commitment</button>{' '}
+          </>
+        )}
         {!locked && p.committedTo && (
           <button type="button" className="btn" disabled={saving} aria-label={`Decommit ${name(p.playerId)}`}
             onClick={() => run(decommit(state, p.playerId, { batchId: newBatchId() }))}>Decommit</button>
         )}
       </td>
     </tr>
-  );
+    );
+  };
 
   const head = (portal: boolean) => (
     <thead>

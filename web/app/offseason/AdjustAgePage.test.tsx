@@ -34,18 +34,18 @@ function docs(over: Partial<AdjustAgeState> = {}): Record<string, unknown> {
 const renderPage = () => render(<MemoryRouter><AdjustAgePage /></MemoryRouter>);
 
 describe('AdjustAgePage', () => {
-  it('shows the preview and who is displaced to the portal', async () => {
+  it('shows the preview and the commitments waiting to be reaffirmed', async () => {
     stubApi(docs());
     renderPage();
     expect(await screen.findByRole('heading', { name: 'Adjust Age' })).toBeTruthy();
     expect(await screen.findByText('4 players age a year')).toBeTruthy();
     expect(screen.getByText('1 Senior enters the S80 draft')).toBeTruthy();
     expect(screen.getByText('1 unnamed Senior leaves')).toBeTruthy();
-    expect(screen.getByText('2 commitments join their schools')).toBeTruthy();
-    const list = screen.getByRole('list', { name: 'Displaced to the portal' });
-    const item = within(list).getByText(/Cal Center/);
+    expect(screen.getByText('1 commitment joins its school')).toBeTruthy();
+    const list = screen.getByRole('list', { name: 'Waiting to be reaffirmed' });
+    const item = list.querySelector('li')!;
     expect(item.textContent).toContain('School One');
-    expect(item.textContent).toContain('Jr');
+    expect(item.textContent).toContain('spot held by Cal Center');
   });
 
   it('posts one batch with the writes from adjustAge, and a second click does not post again', async () => {
@@ -60,7 +60,6 @@ describe('AdjustAgePage', () => {
     const byPath = new Map(writes.map(w => [w.path, w]));
     expect([...byPath.keys()].sort()).toEqual([
       'calendar.json',
-      boardPath(79),
       docPath('d2', 80),
       docPath('fba', 80),
       docPath('fbaTx', 80),
@@ -75,7 +74,6 @@ describe('AdjustAgePage', () => {
     // Loaded documents carry their version; documents that don't exist yet are written without one.
     expect(byPath.get(docPath('fba', 80))!.baseVersion).toBe('0000000000000001');
     expect(byPath.get('calendar.json')!.baseVersion).toBe('0000000000000001');
-    expect(byPath.get(boardPath(79))!.baseVersion).toBe('0000000000000001');
     expect(byPath.get('players.json')!.baseVersion).toBe('0000000000000001');
     expect(byPath.get(draftPath(80))!.baseVersion).toBeNull();
     expect(byPath.get('leagues/fbajc/S80/rosters.json')!.baseVersion).toBeNull();

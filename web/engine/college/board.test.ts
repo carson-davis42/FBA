@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { RecruitingFile, RostersFile } from '../shared/types';
 import {
-  addProjection, commit, commitPreview, decommit, fbajcGateProblem, formatShares, projectionShares, removeProjection, uncommitted, unplacedCommits,
+  addProjection, commit, commitPreview, decommit, fbajcGateProblem, formatShares, heldSpot, projectionShares, reaffirm, removeProjection, uncommitted, unplacedCommits,
 } from './recruiting';
 import { collegeHole } from './setup';
 import { recruitingWrites, type RecruitingResult, type RecruitingState } from './state';
@@ -116,6 +116,39 @@ describe('commitPreview', () => {
     expect(commitPreview(s, 'p01915', 'DUKE')).toEqual({ ok: true, text: 'Replaces an unnamed player' });
     const c = ok(commit(s, 'p01914', 'BAY', ctx)).state;
     expect(commitPreview(c, 'p00485', 'BAY')).toEqual({ ok: false, text: 'Baylor already has Zion Carter committed at PG. Decommit them first' });
+  });
+});
+
+describe('a commitment held back at Adjust Age', () => {
+  /** Zion Carter (PG) committed to Baylor before the season rolled over, but Jaden Moss still holds Baylor's PG spot. */
+  const held = (): RecruitingState => {
+    const s = currentClassState();
+    return { ...s, recruiting: { ...s.recruiting, recruits: s.recruiting.recruits.map(p => (p.playerId === 'p01914' ? { ...p, committedTo: 'BAY' } : p)) } };
+  };
+
+  it('is picked out with who holds the spot, and nothing else is', () => {
+    expect(heldSpot(held(), 'p01914')).toEqual({ holderId: 'p00485' });
+    expect(heldSpot(held(), 'p01915')).toBeNull();
+    expect(heldSpot(ok(commit(currentClassState(), 'p01914', 'DUKE', ctx)).state, 'p01914')).toBeNull();
+  });
+
+  it('is reaffirmed: the player takes the spot and the returning player enters the portal', () => {
+    const r = ok(reaffirm(held(), 'p01914', ctx));
+    expect(r.label).toBe('Zion Carter reaffirms the commitment to Baylor');
+    expect(r.state.rosters.teams.BAY[0]).toMatchObject({ playerId: 'p01914', position: 'PG' });
+    expect(r.state.recruiting.portal.map(p => p.playerId)).toEqual(['p00485']);
+    expect(r.state.tx.entries.slice(-2).map(e => e.lines[0])).toEqual([
+      'Jaden Moss (So PG, 82) enters the transfer portal from Baylor', 'Zion Carter reaffirms their commitment to Baylor',
+    ]);
+    expect(heldSpot(r.state, 'p01914')).toBeNull();
+  });
+
+  it('refuses a player who is placed already, has not committed or when the board is locked', () => {
+    expect(reaffirm(currentClassState(), 'p01914', ctx)).toEqual({ ok: false, problems: ["Zion Carter hasn't committed"] });
+    const placed = ok(commit(currentClassState(), 'p01914', 'DUKE', ctx)).state;
+    expect(reaffirm(placed, 'p01914', ctx)).toEqual({ ok: false, problems: ["Zion Carter is on Duke's roster already"] });
+    const h = held();
+    expect(reaffirm({ ...h, recruiting: { ...h.recruiting, locked: true } }, 'p01914', ctx)).toEqual({ ok: false, problems: ['Recruiting for this class is finished'] });
   });
 });
 
