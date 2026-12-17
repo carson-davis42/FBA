@@ -330,6 +330,25 @@ describe('FbaDraftPage prospect outlook', () => {
     expect(within(key).getAllByRole('listitem').map(li => li.textContent)).toEqual(['Toss-up', 'Return to school']);
   });
 
+  it('has a Draft rankings tab with everyone, declared or not, and moves a player who has not declared', async () => {
+    const log = stubApi({ ...docs(), 'leagues/fba/S80/rosters.json': fbaWithSpots() });
+    renderPage();
+    await screen.findByRole('table', { name: 'Prospects' });
+    fireEvent.click(screen.getByRole('button', { name: 'Draft rankings' }));
+    const table = screen.getByRole('table', { name: 'Draft rankings' });
+    const row = (name: string) => within(table).getByRole('link', { name }).closest('tr') as HTMLTableRowElement;
+    expect(row('Sam Senior').cells[7].textContent).toBe('Senior');
+    expect(row('Tim Taken').cells[7].textContent).toBe('Declared');
+    expect(row('Sophie So').cells[7].textContent).toBe('Not declared');
+    expect(within(table).getAllByRole('row').length - 1).toBeGreaterThan(4);
+    const sophie = row('Sophie So');
+    const [up, down] = [...sophie.querySelectorAll('button')] as HTMLButtonElement[];
+    fireEvent.click(up.disabled ? down : up);
+    await waitFor(() => expect(log.batches).toHaveLength(1));
+    expect(log.batches[0].label).toMatch(/^Sophie So moves (up|down) the rankings$/);
+    expect(log.batches[0].writes.map(w => w.path)).toEqual([draftPath(80)]);
+  });
+
   it('has no adjustable numbers: the calculation is the engine\'s', async () => {
     render80();
     await screen.findByRole('table', { name: 'Prospects' });
