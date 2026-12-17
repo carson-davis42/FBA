@@ -184,6 +184,19 @@ export function enterPortal(state: DraftBoardState, playerId: string, ctx: MoveC
   };
 }
 
+/** Everyone who could still declare, as the prospects they would be: ranked with the board before they declare. None once the draft has started. */
+export function candidateProspects(state: DraftBoardState): DraftProspect[] {
+  if (draftBoardProblem(state.draft)) return [];
+  return declareCandidates(state).map(c => (
+    { playerId: c.playerId, position: c.position, college: c.teamId, classYear: c.classYear, senior: false, collegeRating: c.rating, stars: null, fbaRating: null }
+  ));
+}
+
+/** The whole ranking before the draft: the board and everyone who could declare, in the commissioner's order where he has set one. */
+export function allRanked(state: DraftBoardState): DraftProspect[] {
+  return rankedProspects([...boardOrder(state), ...candidateProspects(state)], state.draft.rankOrder);
+}
+
 /**
  * Moves a prospect one place up (-1) or down (1) in the rankings by swapping with the neighbour in that direction (with `visible`, the nearest
  * prospect it accepts, for a position view) and saves the whole ranking in the draft as the commissioner's own order.
@@ -192,7 +205,8 @@ export function moveProspectRank(state: DraftBoardState, playerId: string, delta
   const started = draftBoardProblem(state.draft);
   if (started) return fail(started);
   const name = collegeName(state.players, playerId);
-  const order = rankedProspects(boardOrder(state), state.draft.rankOrder).map(p => p.playerId);
+  // Players who could still declare are ranked too, so they can be moved before they declare.
+  const order = allRanked(state).map(p => p.playerId);
   const i = order.indexOf(playerId);
   if (i < 0) return fail(`${name} isn't on the draft board`);
   let j = i + delta;

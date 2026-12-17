@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { boardPath, collegeName, emptyRecruiting } from '../../engine/college/state';
 import { draftPath } from '../../engine/offseason/adjustAge';
 import {
-  backToSchool, boardOrder, declare, declareCandidates, draftToPortal, enterPortal, moveProspectRank, type DraftBoardState,
+  backToSchool, boardOrder, candidateProspects, declare, declareCandidates, draftToPortal, enterPortal, moveProspectRank, type DraftBoardState,
 } from '../../engine/offseason/draftBoard';
 import {
   draftPick, draftRoster, draftStepId, finishDraft, finishDraftProblems, onTheClock, startDraft, startDraftProblems, type FbaDraftState,
@@ -65,6 +65,7 @@ export function FbaDraftPage() {
   const busy = useRef(false);
   const [error, setError] = useState('');
   const [tab, setTab] = useState<'ALL' | Position>('ALL');
+  const [listView, setListView] = useState<'declared' | 'rankings'>('declared');
   const [view, setView] = useState<'board' | 'picks'>('board');
   const [needPos, setNeedPos] = useState<Position | null>(null);
 
@@ -164,17 +165,18 @@ export function FbaDraftPage() {
   // Until the draft starts, everyone who could still declare is ranked with those already on the board (the draft scale), so a player can see where
   // he would land before he declares. Early entrants and candidates get a five-level bar from "declare" to "return to school".
   const candidates = started ? [] : declareCandidates(boardState);
-  const hypothetical: DraftProspect[] = candidates.map(c => (
-    { playerId: c.playerId, position: c.position, college: c.teamId, classYear: c.classYear, senior: false, collegeRating: c.rating, stars: null, fbaRating: null }
-  ));
+  const hypothetical = candidateProspects(boardState);
   const outlook = prospectOutlook([...ordered, ...hypothetical], draftState.fba, undefined, d.rankOrder);
   const ranked = rankedProspects(ordered, d.rankOrder);
+  // The whole ranking: the board and everyone who could still declare, whatever their status.
+  const rankedAll = rankedProspects([...ordered, ...hypothetical], d.rankOrder);
+  const declaredIds = new Set(ordered.map(p => p.playerId));
   const outlookTitle = (id: string) => {
     const o = outlook.get(id)!;
     return `${o.signal ? `${clinchLabel(o.signal, 'fba')}: ` : ''}position rank ${o.positionRank} of ${o.spots} ${o.spots === 1 ? 'spot' : 'spots'}; overall rank ${o.overallRank} of ${DEFAULT_OUTLOOK.historyCutoff}`;
   };
   const inTab = (p: DraftProspect) => tab === 'ALL' || p.position === tab;
-  const move = (p: DraftProspect, delta: -1 | 1) => run(() => moveProspectRank(boardState, p.playerId, delta, id => ordered.some(x => x.playerId === id && inTab(x))));
+  const move = (p: DraftProspect, delta: -1 | 1, scope: DraftProspect[] = ordered) => run(() => moveProspectRank(boardState, p.playerId, delta, id => scope.some(x => x.playerId === id && inTab(x))));
   const drafted = new Set(d.picks.flatMap(p => (p.playerId ? [p.playerId] : [])));
   // Once the draft is on, the prospects stay in their ranking order (the commissioner's order included); the same order carries into free agency and the D2 pool.
   const remaining = ranked.filter(p => !drafted.has(p.playerId));
@@ -216,6 +218,46 @@ export function FbaDraftPage() {
       </table>
     </div>
   );
+
+  /** Everyone ranked on the draft scale, declared or not, with arrows to move a player a place up or down. */
+  const rankingsTable = () => {
+    const rows = rankedAll.filter(inTab);
+    return (
+      <>
+        <p className="muted">Every prospect and every player who could still declare, on the draft scale. The arrows move a player one place and save the order.</p>
+        <div className="table-wrap tall">
+          <table className="stat-table" aria-label="Draft rankings">
+            <thead>
+              <tr><th>Name</th><th>Pos</th><th>School</th><th>Class</th><th className="num">Rank</th><th className="num">Pos rank</th><th className="num">College</th><th>Status</th><th><span className="muted">Move</span></th></tr>
+            </thead>
+            <tbody>
+              {rows.map(p => {
+                const o = outlook.get(p.playerId);
+                const kind = p.senior ? null : o?.signal ?? null;
+                return (
+                  <tr key={p.playerId}>
+                    <td><PlayerName id={p.playerId} name={nameOf(p.playerId)} /></td>
+                    <td>{p.position}</td>
+                    <td>{school(p.college)}</td>
+                    <td>{p.classYear}</td>
+                    <RankCell kind={kind} league="fba" title={kind ? outlookTitle(p.playerId) : undefined}>{o?.overallRank ?? '—'}</RankCell>
+                    <td className="num">{o?.positionRank ?? '—'}</td>
+                    <td className="num">{p.collegeRating ?? '—'}</td>
+                    <td>{p.senior ? 'Senior' : declaredIds.has(p.playerId) ? 'Declared' : 'Not declared'}</td>
+                    <td className="rank-move">
+                      <button type="button" className="btn" disabled={saving || p.playerId === rows[0]?.playerId} aria-label={`Move ${nameOf(p.playerId)} up in the rankings`} onClick={() => move(p, -1, rankedAll)}>↑</button>
+                      <button type="button" className="btn" disabled={saving || p.playerId === rows[rows.length - 1]?.playerId} aria-label={`Move ${nameOf(p.playerId)} down in the rankings`} onClick={() => move(p, 1, rankedAll)}>↓</button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <ClinchLegend kinds={rankedAll.map(p => (p.senior ? null : outlook.get(p.playerId)?.signal ?? null))} league="fba" />
+      </>
+    );
+  };
 
   // A drafted player's age: from the rookie on the team's roster, else from his birth season.
   const pickAge = (owner: string, id: string): number | null => {
@@ -396,7 +438,11 @@ export function FbaDraftPage() {
             <button key={t} type="button" className="chip" aria-pressed={tab === t} onClick={() => setTab(t)}>{t === 'ALL' ? 'All' : t}</button>
           ))}
         </div>
-        {ordered.length === 0
+        <div className="chips" role="group" aria-label="Prospects view">
+          <button type="button" className="chip" aria-pressed={listView === 'declared'} onClick={() => setListView('declared')}>Declared</button>
+          <button type="button" className="chip" aria-pressed={listView === 'rankings'} onClick={() => setListView('rankings')}>Draft rankings</button>
+        </div>
+        {listView === 'rankings' ? rankingsTable() : ordered.length === 0
           ? <p className="muted">Nobody has declared yet.</p>
           : prospectTable(ranked.filter(inTab), p => (p.senior
             ? null
