@@ -6,9 +6,9 @@ import {
 import { collegeName, playsThisSeason, schoolAbbr, schoolName, type RecruitingResult, type RecruitingState } from '../../engine/college/state';
 import { fillWalkOns, openSpots, walkOnProblem } from '../../engine/college/walkOns';
 import type { Rng } from '../../engine/d2/random';
-import { groupLabel } from '../../engine/shared/leagues';
 import { POSITIONS } from '../../engine/roster/rules';
 import { portalByRating } from '../../engine/college/portal';
+import { schoolFits, SUCCESS_MAX, type SchoolSuccess } from '../../engine/college/schoolFit';
 import { classByRanking } from '../../engine/college/recruiting';
 import type { PortalPlayer, Position, Prospect, Team } from '../../engine/shared/types';
 import { newBatchId } from '../roster/commit';
@@ -30,10 +30,12 @@ interface Props {
   onRun: (result: RecruitingResult) => void;
   /** Random source for walk-on ratings; pages use Math.random. */
   rng?: Rng;
+  /** Each school's success score, for ordering and describing the schools when picking one. */
+  success?: ReadonlyMap<string, SchoolSuccess> | null;
 }
 
 /** The recruiting board: the class and the transfer portal, with projections, commits and decommits. */
-export function BoardTab({ state, saving, onRun, rng = Math.random }: Props) {
+export function BoardTab({ state, saving, onRun, rng = Math.random, success = null }: Props) {
   const [pos, setPos] = useState<'ALL' | Position>('ALL');
   const [status, setStatus] = useState<Status>('all');
   const [search, setSearch] = useState('');
@@ -182,7 +184,7 @@ export function BoardTab({ state, saving, onRun, rng = Math.random }: Props) {
       </div>
       {picking && picked && (
         <SchoolPicker
-          state={state} prospect={picked} mode={picking.mode} saving={saving} onClose={() => setPicking(null)}
+          state={state} prospect={picked} mode={picking.mode} saving={saving} success={success} onClose={() => setPicking(null)}
           onPick={teamId => run(picking.mode === 'project'
             ? addProjection(state, picked.playerId, teamId)
             : commit(state, picked.playerId, teamId, { batchId: newBatchId() }))}
@@ -214,8 +216,8 @@ export function BoardTab({ state, saving, onRun, rng = Math.random }: Props) {
 }
 
 /** Picks a school: every school by conference (projected schools first when committing). Committing shows who holds the spot first. */
-function SchoolPicker({ state, prospect, mode, saving, onPick, onClose }: {
-  state: RecruitingState; prospect: Prospect; mode: 'project' | 'commit'; saving: boolean;
+function SchoolPicker({ state, prospect, mode, saving, success, onPick, onClose }: {
+  state: RecruitingState; prospect: Prospect; mode: 'project' | 'commit'; saving: boolean; success: ReadonlyMap<string, SchoolSuccess> | null;
   onPick: (teamId: string) => void; onClose: () => void;
 }) {
   const [query, setQuery] = useState('');
@@ -230,23 +232,33 @@ function SchoolPicker({ state, prospect, mode, saving, onPick, onClose }: {
   const who = collegeName(state.players, prospect.playerId);
   const needle = query.trim().toLowerCase();
   const projected = new Set(Object.keys(prospect.projections));
+  // Every school, best fit first: an open spot at his position counts most, then a school he would upgrade, then its success score.
+  const fits = schoolFits(state, prospect, success);
+  const fitOf = new Map(fits.map(f => [f.teamId, f]));
   const first: Team[] = [];
-  const groups = new Map<string, Team[]>();
-  for (const t of state.teams.teams) {
+  const rest: Team[] = [];
+  for (const f of fits) {
+    const t = state.teams.teams.find(x => x.teamId === f.teamId)!;
     if (!`${t.name} ${t.abbr}`.toLowerCase().includes(needle)) continue;
     if (mode === 'commit' && projected.has(t.teamId)) first.push(t);
-    else groups.set(t.group ?? '', [...(groups.get(t.group ?? '') ?? []), t]);
+    else rest.push(t);
   }
-  const byName = (a: Team, b: Team) => a.name.localeCompare(b.name);
   const preview = mode === 'commit' && chosen ? commitPreview(state, prospect.playerId, chosen) : null;
-  const schoolButton = (t: Team) => (
-    <button
-      key={t.teamId} type="button" className={`chip${chosen === t.teamId ? ' on' : ''}`} disabled={saving}
-      onClick={() => (mode === 'project' ? onPick(t.teamId) : setChosen(t.teamId))}
-    >
-      <TeamMark team={t} season={state.season} size={18} silent />{t.name}
-    </button>
-  );
+  const schoolButton = (t: Team) => {
+    const f = fitOf.get(t.teamId)!;
+    const label = { open: 'Open', upgrade: 'Upgrade', filled: 'Filled', taken: 'Taken' }[f.need.kind];
+    const detail = `${f.need.note}${f.success ? ` · Success ${f.success.score}/${SUCCESS_MAX} (recent ${f.success.recent}, historic ${f.success.historic})` : ''} · Fit ${f.fit}`;
+    return (
+      <button
+        key={t.teamId} type="button" className={`chip fit-chip${chosen === t.teamId ? ' on' : ''}`} disabled={saving} aria-label={t.name} title={detail}
+        onClick={() => (mode === 'project' ? onPick(t.teamId) : setChosen(t.teamId))}
+      >
+        <TeamMark team={t} season={state.season} size={18} silent />{t.name}
+        <span className={`need-tag need-${f.need.kind}`}>{label}</span>
+        {f.success && <span className="success-tag">{f.success.score}</span>}
+      </button>
+    );
+  };
   return (
     <div ref={box} className="card picker" role="dialog" aria-label={`${mode === 'project' ? 'Project' : 'Commit'} ${who}`}>
       <div className="toolbar">
@@ -257,15 +269,19 @@ function SchoolPicker({ state, prospect, mode, saving, onPick, onClose }: {
       {first.length > 0 && (
         <>
           <h4>Projected</h4>
-          <div className="chips">{[...first].sort(byName).map(schoolButton)}</div>
+          <div className="chips">{first.map(schoolButton)}</div>
         </>
       )}
-      {[...groups.entries()].map(([group, list]) => (
-        <div key={group}>
-          <h4>{groupLabel('fbajc', group || null)}</h4>
-          <div className="chips">{[...list].sort(byName).map(schoolButton)}</div>
-        </div>
-      ))}
+      {rest.length > 0 && (
+        <>
+          <h4>Best fit</h4>
+          <p className="muted">
+            {`Needs at ${prospect.position}: Open = no one holds the spot${state.recruiting.classOf === state.season ? '' : ' or a senior leaves'}; Upgrade = he is rated above the holder. `}
+            The number is the school's success score out of {SUCCESS_MAX} (recent success 30, historic 20).
+          </p>
+          <div className="chips">{rest.map(schoolButton)}</div>
+        </>
+      )}
       {preview && (
         <div className="picker-preview">
           <span className={preview.ok ? undefined : 'error'}>{preview.text}</span>

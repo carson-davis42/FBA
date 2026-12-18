@@ -141,12 +141,24 @@ describe('BoardTab', () => {
     expect(runs.at(-1)).toMatchObject({ ok: true, label: 'Remove a Texas projection for Zion Carter' });
   });
 
+  it('lists the other schools best fit first, tagged with what they need at his position', () => {
+    const runs: RecruitingResult[] = [];
+    render(<Harness initial={collegeCurrentClassState()} runs={runs} />);
+    fireEvent.click(button('Commit Zion Carter'));
+    const dialog = screen.getByRole('dialog', { name: 'Commit Zion Carter' });
+    const chips = within(dialog).getAllByRole('button').filter(b => b.classList.contains('fit-chip'));
+    // Zion is a PG: Baylor's Jaden Moss holds it (filled); Duke and Texas have the spot open.
+    expect(chips.map(c => [c.getAttribute('aria-label'), c.querySelector('.need-tag')!.textContent])).toEqual([['Duke', 'Open'], ['Texas', 'Open'], ['Baylor', 'Filled']]);
+    expect(chips[2].getAttribute('title')).toContain('Jaden Moss (82) holds the PG spot');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
+  });
+
   it('commits through the picker, listing projected schools first and saying who would leave', () => {
     const runs: RecruitingResult[] = [];
     render(<Harness initial={ok(addProjection(collegeCurrentClassState(), 'p01914', 'BAY'))} runs={runs} />);
     fireEvent.click(button('Commit Zion Carter'));
     const dialog = screen.getByRole('dialog', { name: 'Commit Zion Carter' });
-    expect(within(dialog).getAllByRole('heading').map(h => h.textContent)).toEqual(['Commit · Zion Carter', 'Projected', 'Big 12', 'ACC']);
+    expect(within(dialog).getAllByRole('heading').map(h => h.textContent)).toEqual(['Commit · Zion Carter', 'Projected', 'Best fit']);
     fireEvent.click(within(dialog).getByRole('button', { name: 'Duke' }));
     expect(within(dialog).getByText('Open spot')).toBeTruthy();
     fireEvent.click(within(dialog).getByRole('button', { name: 'Baylor' }));
