@@ -3,7 +3,7 @@ import { applyAllSuggestions, setRating, suggestion, take, takeRest } from '../r
 import { collegeName } from '../college/state';
 import { RankingFile as RankingFileSchema, type DraftFile, type RankingFile, type RatingPauseFile, type RostersFile } from '../shared/types';
 import {
-  finishProRatings, proCurve, proMembershipBlockers, proRatingRows, proRatingsBlockers, proRatingsPath, PRO_RATINGS_STEP, startProRatings,
+  finishProRatings, proCurve, proMembershipBlockers, proRatingRows, withCurrentPrev, proRatingsBlockers, proRatingsPath, PRO_RATINGS_STEP, startProRatings,
   syncProRatings, type ProRatingsState,
 } from './proRatings';
 import { proRatingsState as baseState } from './testFixtures';
@@ -37,7 +37,7 @@ describe('proRatingsPath', () => {
 describe('proRatingRows', () => {
   it('lists the FBA roster players with team, age, previous rating and last season\'s points, and no draft prospects', () => {
     expect(proRatingRows(baseState())).toEqual([
-      { playerId: 'p00020', position: 'PG', age: 21, team: 'BOS', prevRating: 70, otherRating: null, stat: 'S79: 412 pts' },
+      { playerId: 'p00020', position: 'PG', age: 21, team: 'BOS', prevRating: 68, otherRating: null, stat: 'S79: 412 pts' },
       { playerId: 'p00024', position: 'SG', age: 30, team: 'BOS', prevRating: 65, otherRating: null, stat: null },
     ]);
     expect(baseState().draft!.prospects.length).toBeGreaterThan(0);
@@ -48,14 +48,26 @@ describe('proRatingRows', () => {
     expect(rows.map(r => [r.playerId, r.stat])).toEqual([['p00020', null], ['p00024', null]]);
   });
 
-  it('takes the previous rating from a finished reset, else the ratings pause, else the roster', () => {
-    const p = pause([{ playerId: 'p00020', oldRating: 68 }]);
-    const prev = lockedPrev({ p00020: 88 });
+  it('takes the rating he finished last season with: last season\'s roster, else the ratings pause, else the earlier reset, else the roster', () => {
+    const base = baseState();
+    const last = { ...base.prevFba!, teams: { BOS: [{ playerId: 'p00020', position: 'PG' as const, rating: 77, age: 20, points: 412 }] } };
+    const p = pause([{ playerId: 'p00020', oldRating: 68 }, { playerId: 'p00024', oldRating: 61 }]);
+    const prev = lockedPrev({ p00020: 88, p00024: 89 });
     const prevOf = (s: ProRatingsState) => proRatingRows(s).map(r => r.prevRating).slice(0, 2);
-    expect(prevOf({ ...baseState(), prevRatings: prev, pause: p })).toEqual([88, 65]);
-    expect(prevOf({ ...baseState(), prevRatings: { ...prev, locked: false }, pause: p })).toEqual([68, 65]);
-    expect(prevOf({ ...baseState(), pause: p })).toEqual([68, 65]);
-    expect(prevOf(baseState())).toEqual([70, 65]);
+    expect(prevOf({ ...base, prevFba: last, prevRatings: prev, pause: p })).toEqual([77, 61]);
+    expect(prevOf({ ...base, prevFba: null, prevRatings: prev, pause: p })).toEqual([68, 61]);
+    expect(prevOf({ ...base, prevFba: null, prevRatings: prev })).toEqual([88, 89]);
+    expect(prevOf({ ...base, prevFba: null, prevRatings: { ...prev, locked: false } })).toEqual([70, 65]);
+  });
+
+  it('brings a reset already under way up to date, and leaves a finished one alone', () => {
+    const s = started();
+    const stale = { ...s.ratings!, rows: s.ratings!.rows.map(r => ({ ...r, prevRating: 1 })) };
+    const fresh = withCurrentPrev(stale, s);
+    expect(fresh.rows.map(r => r.prevRating)).toEqual(proRatingRows(s).map(r => r.prevRating));
+    expect(withCurrentPrev(fresh, s)).toBe(fresh);
+    const finished = { ...stale, locked: true };
+    expect(withCurrentPrev(finished, s)).toBe(finished);
   });
 });
 
@@ -67,7 +79,7 @@ describe('proCurve', () => {
   it('uses the final ratings of the pause, not the ones it started from', () => {
     const p: RatingPauseFile = { ...pause([{ playerId: 'p00020', oldRating: 68 }]) };
     p.players[0].rating = 66;
-    expect(proRatingRows({ ...baseState(), pause: p }).find(r => r.playerId === 'p00020')?.prevRating).toBe(66);
+    expect(proRatingRows({ ...baseState(), prevFba: null, pause: p }).find(r => r.playerId === 'p00020')?.prevRating).toBe(66);
     expect(proCurve({ ...baseState(), pause: p })).toEqual([66]);
   });
   it('falls back to the pause old ratings, then the roster ratings', () => {

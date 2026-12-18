@@ -35,12 +35,34 @@ const MAX_RATING = 99;
 const stepProblem = (state: ProRatingsState) => calendarProblem(state.calendar, PRO_RATINGS_STEP, 'Pro ratings are reset');
 const nameOf = (state: ProRatingsState) => (id: string) => collegeName(state.players, id);
 
-/** Last season's rating for an FBA player: the finished reset, else the season's last ratings pause (its final ratings, after the season was played), else the roster rating. */
+/**
+ * The rating a player finished last season with: last season's roster, else (released during it) the season's last ratings pause, else the
+ * finished reset from before it, else the current roster rating.
+ */
 function prevRatingOf(state: ProRatingsState, playerId: string, rosterRating: number | null): number | null {
-  if (state.prevRatings?.locked && state.prevRatings.ratings[playerId] !== undefined) return state.prevRatings.ratings[playerId];
+  const finished = Object.values(state.prevFba?.teams ?? {}).flat().find(e => e.playerId === playerId && e.rating !== null);
+  if (finished) return finished.rating;
   const paused = state.pause?.players.find(p => p.playerId === playerId);
   if (paused) return paused.rating;
+  if (state.prevRatings?.locked && state.prevRatings.ratings[playerId] !== undefined) return state.prevRatings.ratings[playerId];
   return rosterRating;
+}
+
+/**
+ * A reset already under way with each row's previous rating brought up to date (a list started before Prev meant the end of last season
+ * still holds the older numbers). A finished reset is left as it was, and the same object comes back when nothing differs.
+ */
+export function withCurrentPrev(doc: RankingFile, state: ProRatingsState): RankingFile {
+  if (doc.locked) return doc;
+  const now = new Map(proRatingRows(state).map(r => [r.playerId, r.prevRating]));
+  let changed = false;
+  const rows = doc.rows.map(r => {
+    const prevRating = now.get(r.playerId);
+    if (prevRating === undefined || prevRating === r.prevRating) return r;
+    changed = true;
+    return { ...r, prevRating };
+  });
+  return changed ? { ...doc, rows } : doc;
 }
 
 /** Everyone being ranked: the FBA roster players, in team order. The draft class is rated separately after the draft (the rookie ratings step). */
