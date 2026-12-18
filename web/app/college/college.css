@@ -23,3 +23,13 @@ fieldset.readonly { border: 0; padding: 0; margin: 0; min-width: 0; }
 .board-table tr.board-held td { background: color-mix(in srgb, var(--accent, #c0392b) 14%, transparent); }
 .board-table tr.board-held td:first-child { box-shadow: inset 4px 0 0 var(--accent, #c0392b); }
 .held-note { display: block; margin-top: 2px; font-size: var(--fs-xs); color: var(--muted); }
+
+/* The school picker: each school shows what it needs at the position and its success score. */
+.fit-chip .need-tag, .fit-chip .success-tag {
+  margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; line-height: 1.5;
+}
+.fit-chip .need-open { background: #d9f2df; color: #14532d; }
+.fit-chip .need-upgrade { background: #fdf0c8; color: #7a5200; }
+.fit-chip .need-filled { background: #e8eaee; color: #4b5563; }
+.fit-chip .need-taken { background: #fbdcdc; color: #8a1c1c; }
+.fit-chip .success-tag { background: #dde7fb; color: #1e3a8a; }

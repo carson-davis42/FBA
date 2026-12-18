@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { boardPath, currentClassBoardSeason, recruitingWrites, type RecruitingResult } from '../../engine/college/state';
-import type { MetaFile, RecruitingFile } from '../../engine/shared/types';
-import { useDoc, useSaving } from '../api';
+import { schoolSuccessScores } from '../../engine/college/schoolFit';
+import type { JcSchoolHistoryFile, MetaFile, RecruitingFile } from '../../engine/shared/types';
+import { useDoc, useHistory, useSaving } from '../api';
 import { PageHeader } from '../components/PageHeader';
 import { commitDocs } from '../roster/commit';
 import { useAutosaveDoc } from '../useAutosaveDoc';
@@ -39,6 +40,14 @@ export function RecruitingPage() {
   const path = boardSeason === undefined ? '' : boardPath(boardSeason);
   const autosave = useAutosaveDoc<RecruitingFile>(path, load.state?.recruiting, load.versions[path] ?? null);
   const [actionError, setActionError] = useState('');
+  // Each school's success score (recent and historic) helps pick a school for a player. It only decorates the board: a missing history just leaves it out.
+  const past = useHistory('fbajc');
+  const schoolHistory = useDoc<JcSchoolHistoryFile>('leagues/fbajc/schoolHistory.json');
+  const teamList = load.state?.teams.teams;
+  const success = useMemo(
+    () => (teamList && n !== undefined && past.seasons ? schoolSuccessScores(teamList, schoolHistory.data ?? null, past.seasons, n - 1) : null),
+    [teamList, n, past.seasons, schoolHistory.data],
+  );
 
   if (meta.error) return <p className="error">Couldn't load recruiting: {meta.error.message}</p>;
   if (load.error) return <p className="error">Couldn't load recruiting: {load.error.message}</p>;
@@ -102,7 +111,7 @@ export function RecruitingPage() {
           ? <ClassTab state={state} saving={saving} onDraft={readOnly ? () => undefined : autosave.update} onRun={run} />
           : tab === 'scores'
             ? <TeamScoresTab state={state} />
-            : <BoardTab state={state} saving={saving} onRun={run} rng={Math.random} />}
+            : <BoardTab state={state} saving={saving} onRun={run} rng={Math.random} success={success} />}
       </fieldset>
     </section>
   );
