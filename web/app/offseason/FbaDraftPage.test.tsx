@@ -262,6 +262,7 @@ describe('FbaDraftPage', () => {
     expect(within(stage).getByText('Pick 3 of 30')).toBeTruthy();
     expect(stage.querySelector('.stage-last')!.textContent).toContain('Sam Senior');
     expect(stage.querySelectorAll('.stage-deck li')).toHaveLength(4);
+    expect(within(stage).getByRole('complementary', { name: 'Trade interest' })).toBeTruthy();
   });
 
   it('announces a pick made on the page until it is dismissed', async () => {
