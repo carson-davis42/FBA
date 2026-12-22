@@ -27,6 +27,7 @@ import { PageHeader } from '../components/PageHeader';
 import { TeamName } from '../components/TeamName';
 import { useJcDocs } from '../jc/useJcDocs';
 import { commitDocs, newBatchId } from '../roster/commit';
+import { tradeSuitors } from '../../engine/offseason/tradeInterest';
 import { DraftStage, PickReveal, type Reveal } from './DraftStage';
 import { DraftTeamRoster } from './DraftTeamRoster';
 import './offseason.css';
@@ -374,6 +375,10 @@ export function FbaDraftPage() {
               needs={draftRoster(fba.data.teams[clock.owner] ?? [], n).filter(r => r.need).map(r => r.position)}
               last={lastPick ? { slot: lastPick.slot, teamName: proTeam(lastPick.owner), playerName: nameOf(lastPick.playerId!) } : null}
               next={bySlot.filter(p => !p.playerId && p.slot > clock.slot).slice(0, 4).map(stagePick)}
+              suitors={tradeSuitors(d.picks, clock.slot, remaining, fba.data.teams, n).slice(0, 4).map(s => ({
+                teamId: s.teamId, team: teamById(s.teamId), teamName: proTeam(s.teamId), abbr: proAbbr(s.teamId), slot: s.slot,
+                wants: s.wants.map(w => ({ position: w.position, player: nameOf(w.prospectId) })),
+              }))}
             />
           )
           : <div className="card clock-card"><p className="muted">Every pick is made.</p></div>}

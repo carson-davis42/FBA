@@ -6,19 +6,23 @@ import { TeamMark } from '../components/TeamMark';
 import { DraftSchool } from './DraftSchool';
 import './draftStage.css';
 
+export interface StageSuitor { teamId: string; team: Team | undefined; teamName: string; abbr: string; slot: number; wants: { position: string; player: string }[] }
+
 export interface StagePick { slot: number; team: Team | undefined; teamName: string; from: string | null }
 
 /**
  * The live draft's main stage: who is on the clock, in their colours, how far the draft has come, the positions they need, the pick just
  * made and who is on deck.
  */
-export function DraftStage({ season, clock, total, needs, last, next }: {
+export function DraftStage({ season, clock, total, needs, last, next, suitors }: {
   season: number;
   clock: StagePick;
   total: number;
   needs: string[];
   last: { slot: number; teamName: string; playerName: string } | null;
   next: StagePick[];
+  /** Teams that would trade up for the pick, keenest first. */
+  suitors: StageSuitor[];
 }) {
   const theme = clock.team ? teamTheme(clock.team, 'fba', season) : undefined;
   return (
@@ -39,6 +43,22 @@ export function DraftStage({ season, clock, total, needs, last, next }: {
               {needs.length === 0 ? 'No open positions' : <>Needs {needs.map(p => <span key={p} className="stage-need">{p}</span>)}</>}
             </p>
           </div>
+          <aside className="stage-trade" aria-label="Trade interest">
+            <h3>Trade interest</h3>
+            {suitors.length === 0
+              ? <p className="stage-trade-none">No team is looking to move up.</p>
+              : (
+                <ul>
+                  {suitors.map(s => (
+                    <li key={s.teamId} title={`${s.teamName}: ${s.wants.map(w => `${w.position} ${w.player}`).join(', ')}`}>
+                      {s.team && <TeamMark team={s.team} season={season} size={30} decorative />}
+                      <span className="stage-trade-team"><b>{s.abbr}</b> <i>#{s.slot}</i></span>
+                      <span className="stage-trade-wants">{s.wants.map(w => <em key={w.position}>{w.position}</em>)}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+          </aside>
           <div className="stage-number" aria-hidden="true">{clock.slot}</div>
         </div>
       </div>

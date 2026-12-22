@@ -69,3 +69,14 @@
 .draftpick-honors { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 4px 0 0; padding: 0; font-size: var(--fs-sm); font-weight: 700; }
 .draftpick-honors li { padding: 2px 10px; border-radius: 999px; background: rgb(255 255 255 / 0.16); }
 .draftpick-honors li.own { background: var(--gold, #f2c14e); color: #111; }
+
+/* The open space beside the team on the clock: who would trade up for the pick. */
+.stage-trade { flex: 0 1 300px; min-width: 220px; padding: var(--s2) var(--s3); border-radius: var(--r-lg); background: rgb(0 0 0 / 0.32); border: 1px solid rgb(255 255 255 / 0.16); animation: stage-slide 500ms var(--ease) 300ms both; }
+.stage-trade h3 { margin: 0 0 var(--s1); font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold, #f2c14e); }
+.stage-trade ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.stage-trade li { display: flex; align-items: center; gap: 8px; padding: 3px 6px; border-radius: var(--r); background: rgb(255 255 255 / 0.10); }
+.stage-trade-team { flex: 1; font-weight: 700; }
+.stage-trade-team i { font-style: normal; opacity: 0.7; font-weight: 600; margin-left: 4px; }
+.stage-trade-wants { display: inline-flex; gap: 4px; }
+.stage-trade-wants em { font-style: normal; font-size: var(--fs-xs); font-weight: 800; padding: 1px 8px; border-radius: 999px; background: #fff; color: #111; }
+.stage-trade-none { margin: 0; font-size: var(--fs-sm); opacity: 0.8; }
