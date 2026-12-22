@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { collegeName } from '../../engine/college/state';
 import { draftPath } from '../../engine/offseason/adjustAge';
 import {
-  finishProRatings, proMembershipBlockers, proRatingsPath, startProRatings, withCurrentPrev, syncProRatings, type ProRatingsState,
+  finishProRatings, proMembershipBlockers, proRatingsPath, startProRatings, upToDate, syncProRatings, type ProRatingsState,
 } from '../../engine/offseason/proRatings';
 import { docPath } from '../../engine/roster/state';
 import type { WritesResult } from '../../engine/season/moves';
@@ -75,8 +75,8 @@ export function ProRatingsPage() {
     pause: pauseDoc.data ?? null,
     tx: tx.data ?? emptyTx!,
   };
-  // Prev shows where each player finished last season, also on a list started before it did; the next edit saves it.
-  const doc = saved ? withCurrentPrev(saved, state) : null;
+  // Prev and the suggestions follow the current rules also on a list started before them; the next edit saves it.
+  const doc = saved ? upToDate(saved, state) : null;
   // Documents that don't exist yet are written without a version.
   const versions: Versions = {
     [ratingsPath]: doc ? autosave.version : ratings.version,
@@ -137,7 +137,7 @@ export function ProRatingsPage() {
         name={id => collegeName(state.players, id)}
         teamLabel={teamOf}
         otherLabel="College"
-        onChange={change => autosave.update(cur => change(withCurrentPrev(cur, state)))}
+        onChange={change => autosave.update(cur => change(upToDate(cur, state)))}
         extraBlockers={blockers}
         finishLabel="Finish ratings"
         onFinish={() => run(() => finishProRatings(state, { batchId: newBatchId() }))}

@@ -184,3 +184,6 @@ a.chip.tone:hover { background: color-mix(in srgb, var(--tone) 26%, var(--surfac
 .round-tag.r-titleGame { background: var(--silver); color: var(--on-silver); border-color: transparent; }
 .round-tag.r-final4 { background: var(--accent); color: var(--on-accent); border-color: transparent; }
 .round-tag.r-elite8 { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+
+/* A label that links somewhere keeps the row label's colour and shows it can be clicked. */
+.honor-rows .k a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

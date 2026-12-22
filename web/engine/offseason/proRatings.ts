@@ -1,3 +1,4 @@
+import { stretchCurve } from '../d2/ratings';
 import { collegeName } from '../college/state';
 import { rankingBlockers, suggestionsTaken, syncRows } from '../rank/ranking';
 import { appendTx, docPath, type MoveContext } from '../roster/state';
@@ -48,11 +49,29 @@ function prevRatingOf(state: ProRatingsState, playerId: string, rosterRating: nu
   return rosterRating;
 }
 
+/** The FBA roster spots (teams × positions): how many ranks the suggestion ladder reaches, so it grows with the league. */
+const rosterSlots = (state: ProRatingsState): number => Object.values(state.fba.teams).reduce((n, t) => n + t.length, 0);
+
+/** The suggestion at the bottom of the ladder: the last roster spot in the league. */
+export const LADDER_FLOOR = 65;
+
 /**
- * A reset already under way with each row's previous rating brought up to date (a list started before Prev meant the end of last season
- * still holds the older numbers). A finished reset is left as it was, and the same object comes back when nothing differs.
+ * The suggestion ladder over every roster spot: last season's ladder stretched to the league's size, then spread so its top keeps its value
+ * and its last rank is LADDER_FLOOR. The same array comes back when it already fits.
  */
-export function withCurrentPrev(doc: RankingFile, state: ProRatingsState): RankingFile {
+function ladder(curve: number[], state: ProRatingsState): number[] {
+  const long = stretchCurve(curve, rosterSlots(state));
+  const [top, bottom] = [long[0], long[long.length - 1]];
+  if (long.length < 2 || top === bottom || top <= LADDER_FLOOR || bottom === LADDER_FLOOR) return long;
+  return long.map(v => Math.round(LADDER_FLOOR + ((v - bottom) * (top - LADDER_FLOOR)) / (top - bottom)));
+}
+
+/**
+ * A reset already under way brought up to date: each row's previous rating (a list started before Prev meant the end of last season still
+ * holds the older numbers) and a suggestion ladder over every roster spot (one started from a smaller league is too short).
+ * A finished reset is left as it was, and the same object comes back when nothing differs.
+ */
+export function upToDate(doc: RankingFile, state: ProRatingsState): RankingFile {
   if (doc.locked) return doc;
   const now = new Map(proRatingRows(state).map(r => [r.playerId, r.prevRating]));
   let changed = false;
@@ -62,7 +81,8 @@ export function withCurrentPrev(doc: RankingFile, state: ProRatingsState): Ranki
     changed = true;
     return { ...r, prevRating };
   });
-  return changed ? { ...doc, rows } : doc;
+  const curve = ladder(doc.curve, state);
+  return changed || curve !== doc.curve ? { ...doc, rows, curve } : doc;
 }
 
 /** Everyone being ranked: the FBA roster players, in team order. The draft class is rated separately after the draft (the rookie ratings step). */
@@ -104,7 +124,7 @@ export function startProRatings(state: ProRatingsState): WritesResult {
   if (!state.draft) return { ok: false, problems: ['Run Adjust Age first'] };
   if (state.ratings) return { ok: false, problems: ['The pro ratings reset has already started'] };
   const ratings: RankingFile = {
-    league: 'fba', season: state.season, kind: 'fba-reset', locked: false, rows: proRatingRows(state), order: [], ratings: {}, curve: proCurve(state),
+    league: 'fba', season: state.season, kind: 'fba-reset', locked: false, rows: proRatingRows(state), order: [], ratings: {}, curve: ladder(proCurve(state), state),
   };
   return { ok: true, writes: [{ path: proRatingsPath(state.season), doc: ratings }], label: 'Start the pro ratings reset' };
 }

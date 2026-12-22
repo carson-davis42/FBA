@@ -254,6 +254,29 @@ describe('FbaDraftPage', () => {
     expect((await screen.findByText(/On the clock:/)).textContent).toBe('On the clock: #4 City 26');
   });
 
+  it('puts the team on the clock on stage, with the last pick and who is on deck', async () => {
+    stubApi(docs({ draft: startedDraft() }));
+    renderPage();
+    const stage = await screen.findByRole('region', { name: 'Draft stage' });
+    expect(within(stage).getByRole('heading', { name: 'City 05' })).toBeTruthy();
+    expect(within(stage).getByText('Pick 3 of 30')).toBeTruthy();
+    expect(stage.querySelector('.stage-last')!.textContent).toContain('Sam Senior');
+    expect(stage.querySelectorAll('.stage-deck li')).toHaveLength(4);
+  });
+
+  it('announces a pick made on the page until it is dismissed', async () => {
+    stubApi(docs({ draft: startedDraft() }));
+    renderPage();
+    await screen.findByRole('table', { name: 'Prospects' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.click(await enabled('Draft', rowOf('Tim Taken')));
+    const reveal = await screen.findByRole('dialog', { name: 'The pick is in' });
+    expect(reveal.textContent).toContain('With the #3 pick in the S80 draft, the City 05 select');
+    expect(within(reveal).getByText('Tim Taken')).toBeTruthy();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
   it('finishes once every prospect is drafted, in one batch', async () => {
     const d = startedDraft();
     const all = { ...d, picks: d.picks.map(p => ({ ...p, playerId: p.slot === 3 ? 'p00036' : p.slot === 4 ? 'p00035' : p.playerId })) };
