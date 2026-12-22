@@ -7,13 +7,15 @@ import { TeamMark } from '../components/TeamMark';
 import './offseason.css';
 
 /** The team on the clock in a draft: a banner in its colours and logo, its roster by position and the positions it still needs. */
-export function DraftTeamRoster({ team, entries, season, kicker, nameOf }: {
+export function DraftTeamRoster({ team, entries, season, kicker, nameOf, banner = true }: {
   team: Team | undefined; entries: RosterEntry[]; season: number; kicker: string; nameOf: (id: string) => string;
+  /** False when the page already heads the team with its own banner (the live draft stage). */
+  banner?: boolean;
 }) {
   const rows = draftRoster(entries, season);
   return (
     <>
-      {team && (
+      {banner && team && (
         <Hero
           level="h2"
           theme={teamTheme(team, 'fba', season)}

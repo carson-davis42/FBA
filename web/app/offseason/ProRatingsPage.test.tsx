@@ -86,7 +86,7 @@ describe('ProRatingsPage', () => {
     renderPage();
     fireEvent.click(await enabled('Start the pro ratings reset'));
     await waitFor(() => expect(log.batches).toHaveLength(1));
-    expect((log.batches[0].writes[0].doc as RankingFile).curve).toEqual([88, 77]);
+    expect((log.batches[0].writes[0].doc as RankingFile).curve).toEqual([88, 78, 65]);
   });
 
   it('shows team names and last season points, and no draft prospects', async () => {

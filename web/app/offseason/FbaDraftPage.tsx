@@ -27,6 +27,7 @@ import { PageHeader } from '../components/PageHeader';
 import { TeamName } from '../components/TeamName';
 import { useJcDocs } from '../jc/useJcDocs';
 import { commitDocs, newBatchId } from '../roster/commit';
+import { DraftStage, PickReveal, type Reveal } from './DraftStage';
 import { DraftTeamRoster } from './DraftTeamRoster';
 import './offseason.css';
 import { PlayerName } from '../components/PlayerName';
@@ -71,6 +72,8 @@ export function FbaDraftPage() {
   const [listView, setListView] = useState<'declared' | 'rankings'>('declared');
   const [view, setView] = useState<'board' | 'picks'>('board');
   const [needPos, setNeedPos] = useState<Position | null>(null);
+  // The pick just made here, announced until it is dismissed.
+  const [reveal, setReveal] = useState<Reveal | null>(null);
 
   // Last season's college results, for each school's record, conference place and honours beside its early entrants. Optional: nothing shows without them.
   const last = useJcDocs(n === undefined ? null : n - 1);
@@ -344,20 +347,36 @@ export function FbaDraftPage() {
   if (started) {
     const clock = onTheClock(d);
     const finishProblems = finishDraftProblems(draftState);
+    const teamById = (teamId: string) => fbaTeams.data?.teams.find(t => t.teamId === teamId);
+    const stagePick = (p: (typeof d.picks)[number]) => ({
+      slot: p.slot, team: teamById(p.owner), teamName: proTeam(p.owner), from: p.owner !== p.originalTeam ? proAbbr(p.originalTeam) : null,
+    });
+    const bySlot = [...d.picks].sort((a, b) => a.slot - b.slot);
+    const lastPick = bySlot.filter(p => p.playerId).at(-1);
+    const announce = async (p: DraftProspect) => {
+      if (!clock) return;
+      const made: Reveal = {
+        slot: clock.slot, team: teamById(clock.owner), teamName: proTeam(clock.owner), playerId: p.playerId, playerName: nameOf(p.playerId), position: p.position,
+        school: school(p.college),
+      };
+      if (await run(() => draftPick(draftState, p.playerId, ctx()))) setReveal(made);
+    };
     return (
       <section className="stack">
         {title}
-        <div className="card clock-card">
-          {clock
-            ? (
-              <p>
-                <strong>
-                  On the clock: #{clock.slot} {proTeam(clock.owner)}{clock.owner !== clock.originalTeam && ` (from ${proAbbr(clock.originalTeam)})`}
-                </strong>
-              </p>
-            )
-            : <p className="muted">Every pick is made.</p>}
-        </div>
+        {reveal && <PickReveal season={n} pick={reveal} onClose={() => setReveal(null)} />}
+        {clock
+          ? (
+            <DraftStage
+              season={n}
+              clock={stagePick(clock)}
+              total={d.picks.length}
+              needs={draftRoster(fba.data.teams[clock.owner] ?? [], n).filter(r => r.need).map(r => r.position)}
+              last={lastPick ? { slot: lastPick.slot, teamName: proTeam(lastPick.owner), playerName: nameOf(lastPick.playerId!) } : null}
+              next={bySlot.filter(p => !p.playerId && p.slot > clock.slot).slice(0, 4).map(stagePick)}
+            />
+          )
+          : <div className="card clock-card"><p className="muted">Every pick is made.</p></div>}
         {view === 'board' && clock && (
           <DraftTeamRoster
             team={fbaTeams.data?.teams.find(t => t.teamId === clock.owner)}
@@ -365,6 +384,7 @@ export function FbaDraftPage() {
             season={n}
             kicker={`On the clock · Pick #${clock.slot}`}
             nameOf={nameOf}
+            banner={false}
           />
         )}
         <div className="chips" role="group" aria-label="Draft view">
@@ -423,7 +443,7 @@ export function FbaDraftPage() {
               {remaining.length === 0
                 ? <p className="muted">No prospects are left.</p>
                 : prospectTable(remaining, p => (
-                  <button className="btn" disabled={saving || !clock} onClick={() => run(() => draftPick(draftState, p.playerId, ctx()))}>Draft</button>
+                  <button className="btn" disabled={saving || !clock} onClick={() => announce(p)}>Draft</button>
                 ))}
             </div>
             <div className="card">

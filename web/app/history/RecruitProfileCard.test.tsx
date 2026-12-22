@@ -35,6 +35,11 @@ describe('RecruitProfileCard', () => {
     expect(rows[1]).toContain('#3 of 40');
     expect(rows[1]).toMatch(/Duke.*→.*Kansas/);
   });
+  it('links the class and the portal row to that season\'s recruiting page', () => {
+    const { getByRole } = show([recruit], [move]);
+    expect(getByRole('link', { name: 'S79 class' }).getAttribute('href')).toBe('/history/fbajc/recruiting?class=79');
+    expect(getByRole('link', { name: 'S80 portal' }).getAttribute('href')).toBe('/history/fbajc/recruiting?class=80');
+  });
   it('leaves out what an early class never recorded', () => {
     const { container } = show([{ ...recruit, season: 60, positionRank: null, pos: 'OUT', stars: null, rating: null, consensus: null }], []);
     const row = container.querySelector('.honor-rows li')!.textContent!;

@@ -3,7 +3,7 @@ import { applyAllSuggestions, setRating, suggestion, take, takeRest } from '../r
 import { collegeName } from '../college/state';
 import { RankingFile as RankingFileSchema, type DraftFile, type RankingFile, type RatingPauseFile, type RostersFile } from '../shared/types';
 import {
-  finishProRatings, proCurve, proMembershipBlockers, proRatingRows, withCurrentPrev, proRatingsBlockers, proRatingsPath, PRO_RATINGS_STEP, startProRatings,
+  finishProRatings, proCurve, proMembershipBlockers, proRatingRows, upToDate, LADDER_FLOOR, proRatingsBlockers, proRatingsPath, PRO_RATINGS_STEP, startProRatings,
   syncProRatings, type ProRatingsState,
 } from './proRatings';
 import { proRatingsState as baseState } from './testFixtures';
@@ -63,11 +63,11 @@ describe('proRatingRows', () => {
   it('brings a reset already under way up to date, and leaves a finished one alone', () => {
     const s = started();
     const stale = { ...s.ratings!, rows: s.ratings!.rows.map(r => ({ ...r, prevRating: 1 })) };
-    const fresh = withCurrentPrev(stale, s);
+    const fresh = upToDate(stale, s);
     expect(fresh.rows.map(r => r.prevRating)).toEqual(proRatingRows(s).map(r => r.prevRating));
-    expect(withCurrentPrev(fresh, s)).toBe(fresh);
+    expect(upToDate(fresh, s)).toBe(fresh);
     const finished = { ...stale, locked: true };
-    expect(withCurrentPrev(finished, s)).toBe(finished);
+    expect(upToDate(finished, s)).toBe(finished);
   });
 });
 
@@ -89,6 +89,26 @@ describe('proCurve', () => {
     expect(proCurve(baseState())).toEqual([70, 65]);
   });
 
+  it('stretches the ladder over every roster spot when the reset starts, keeping its top', () => {
+    const s = baseState();
+    const spots = Object.values(s.fba.teams).flat().length;
+    const doc = started().ratings!;
+    expect(spots).toBeGreaterThan(proCurve(s).length);
+    expect(doc.curve).toHaveLength(spots);
+    expect([doc.curve[0], doc.curve.at(-1)]).toEqual([proCurve(s)[0], LADDER_FLOOR]);
+  });
+
+  it('stretches the ladder of a reset already under way, but not a finished one', () => {
+    const s = started();
+    const short = { ...s.ratings!, curve: [90, 60] };
+    expect(Object.values(s.fba.teams).flat()).toHaveLength(3);
+    const fresh = upToDate(short, s);
+    // The last roster spot is a 65 however low the old ladder went, and the top keeps its value.
+    expect(fresh.curve).toEqual([90, 78, 65]);
+    expect(upToDate(fresh, s).curve).toBe(fresh.curve);
+    expect(upToDate({ ...short, locked: true }, s).curve).toEqual([90, 60]);
+  });
+
   it('gives no suggestion beyond the curve', () => {
     const s = started();
     expect(suggestion(s.ratings!, s.ratings!.curve.length + 1)).toBeNull();
@@ -104,7 +124,7 @@ describe('startProRatings', () => {
     const doc = r.writes[0].doc as RankingFile;
     expect(doc).toMatchObject({ league: 'fba', season: 80, kind: 'fba-reset', locked: false, order: [], ratings: {} });
     expect(doc.rows).toEqual(proRatingRows(s));
-    expect(doc.curve).toEqual([70, 65]);
+    expect(doc.curve).toEqual([70, 68, 65]);
     expect(RankingFileSchema.safeParse(doc).success).toBe(true);
   });
 
