@@ -62,6 +62,37 @@ describe('RookieRatingsPage', () => {
     expect(box('Ann').getAttribute('max')).toBe('99');
   });
 
+  // Two past classes: S79's typed ratings for slots 1 to 3, S78's roster ratings through the imported history.
+  const pastDocs = (): Record<string, unknown> => ({
+    ...docs(),
+    'leagues/fba/S79/draft.json': draft({ season: 79, rookieRatings: { [ids[0]]: 90, [ids[1]]: 80, [ids[2]]: 70, [ids[3]]: 60 } }),
+    'leagues/fba/S78/rosters.json': { league: 'fba', season: 78, locked: true, teams: { T1: [{ ...rookie(0), rating: 80 }, { ...rookie(1), rating: 74 }, { ...rookie(2), rating: 68 }] } },
+    'leagues/fba/draftHistory.json': { drafts: [{ season: 78, kind: 'draft', picks: [1, 2, 3].map(n => ({ pick: n, teamId: null, teamName: null, viaTeamId: null, name: `P${n}`, playerId: ids[n - 1], pos: 'PG', detail: null, college: null })) }] },
+  });
+
+  it('suggests a rating for each rank from the recent classes, and stops where they run out', async () => {
+    stubApi(pastDocs());
+    renderPage();
+    await screen.findByRole('table', { name: 'Rookie ratings' });
+    expect(screen.getByText(/follow the S79, S78 classes by draft position/)).toBeTruthy();
+    const col = rows().map(r => r.cells[5].textContent);
+    // S79 weighs 1 and S78 0.75: rank 1 is (90 + 0.75 * 80) / 1.75 = 85.7.
+    expect(col[0]).toBe('86');
+    expect(col[2]).toBe('69');
+    expect(col[3]).toBe('—');
+    expect(col.slice(0, 3).every((v, i) => i === 0 || Number(v) <= Number(col[i - 1]))).toBe(true);
+  });
+
+  it('writes every suggestion in one batch from the button', async () => {
+    const log = stubApi(pastDocs());
+    renderPage();
+    await screen.findByRole('table', { name: 'Rookie ratings' });
+    fireEvent.click(screen.getByRole('button', { name: 'Use the suggestions' }));
+    await waitFor(() => expect(log.batches).toHaveLength(1));
+    expect(log.batches[0].label).toBe('Rookie ratings: 3 suggested ratings used');
+    expect(Object.keys((log.batches[0].writes[0].doc as DraftFile).rookieRatings ?? {})).toEqual(ids.slice(0, 3));
+  });
+
   it('follows the manual order of the prospect rankings', async () => {
     stubApi(docs({ draft: draft({ rankOrder: [ids[2], ids[0]] }) }));
     renderPage();

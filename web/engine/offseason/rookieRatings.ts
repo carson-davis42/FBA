@@ -53,6 +53,19 @@ export function setRookieRating(state: RookieRatingsState, playerId: string, val
   return { ok: true, writes: [{ path: draftPath(state.season), doc: draft }], label: value === null ? `${name(state, playerId)}: rating cleared` : `${name(state, playerId)}: rookie rating ${value}` };
 }
 
+/** Saves many typed ratings at once (the page's "use suggestions"), each whole and 55 to 99, replacing any already typed for those players. */
+export function setRookieRatings(state: RookieRatingsState, values: Record<string, number>): WritesResult {
+  const step = stepAndDraftProblem(state, 'Rookies are rated');
+  if (step) return { ok: false, problems: [step] };
+  const ids = new Set(state.draft.prospects.map(p => p.playerId));
+  for (const [id, v] of Object.entries(values)) {
+    if (!ids.has(id)) return { ok: false, problems: [`${id} isn't a prospect`] };
+    if (!Number.isInteger(v) || v < ROOKIE_MIN_RATING || v > MAX_RATING) return { ok: false, problems: [`Enter a whole number from ${ROOKIE_MIN_RATING} to ${MAX_RATING}`] };
+  }
+  const draft: DraftFile = { ...state.draft, rookieRatings: { ...(state.draft.rookieRatings ?? {}), ...values } };
+  return { ok: true, writes: [{ path: draftPath(state.season), doc: draft }], label: `Rookie ratings: ${Object.keys(values).length} suggested ratings used` };
+}
+
 /** Ratings go top down with no gap, and never rise. */
 export function rookieBlockers(state: RookieRatingsState): string[] {
   const ratings = state.draft.rookieRatings ?? {};
