@@ -153,6 +153,24 @@ describe('draftPick', () => {
     expect(r.teams.T27).toEqual([]);
   });
 
+  it('takes the vacant placeholder at his position, so the rookie fills the spot instead of sitting beside an empty one', () => {
+    const s = started();
+    const vacant = { playerId: null, position: 'SG' as const, rating: null, age: null, points: 0, contractEnd: null, contractAmount: null };
+    const other = { playerId: 'p00099', position: 'PG' as const, rating: 70, age: 25, points: 0, contractEnd: 81, contractAmount: 3 };
+    const withVacant = { ...s, fba: { ...s.fba, teams: { ...s.fba.teams, T29: [other, vacant] } } };
+    const r = doc<RostersFile>(ok(draftPick(withVacant, 'p00041', ctx)), 'leagues/fba/S80/rosters.json');
+    expect(r.teams.T29.map(e => [e.position, e.playerId])).toEqual([['PG', 'p00099'], ['SG', 'p00041']]);
+  });
+
+  it('puts the rookie with his position, not at the end', () => {
+    const s = started();
+    const mk = (position: 'PG' | 'SG' | 'SF' | 'PF' | 'C', playerId: string) => ({ playerId, position, rating: 70, age: 25, points: 0, contractEnd: 81, contractAmount: 3 });
+    const team = [mk('PG', 'p00091'), mk('SG', 'p00092'), mk('C', 'p00093')];
+    const r = doc<RostersFile>(ok(draftPick({ ...s, fba: { ...s.fba, teams: { ...s.fba.teams, T29: team } } }, 'p00041', ctx)), 'leagues/fba/S80/rosters.json');
+    // p00041 is a SG: he follows the SG already there, ahead of the C.
+    expect(r.teams.T29.map(e => e.playerId)).toEqual(['p00091', 'p00092', 'p00041', 'p00093']);
+  });
+
   it('leaves the age unknown when the birth season is', () => {
     const s = started();
     const players = { ...s.players, players: { ...s.players.players, p00040: { ...s.players.players.p00040, birthSeason: null } } };
