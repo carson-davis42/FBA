@@ -108,6 +108,44 @@ describe('team page actions', () => {
     expect(screen.queryByRole('region', { name: 'Extend Gabriel Greenwood' })).toBeNull();
   });
 
+  it('queues two extensions and a release, previews the roster, and saves them as one batch', async () => {
+    renderAt('/league/fba/team/BOS');
+    const rowOf = async (name: string) => (await screen.findByText(name)).closest('tr')!;
+    fireEvent.click(await within(await rowOf('Gabriel Greenwood')).findByRole('button', { name: 'Extend' }));
+    let dialog = screen.getByRole('region', { name: 'Extend Gabriel Greenwood' });
+    expect(within(dialog).getByRole('button', { name: 'Extend contract' })).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add to batch' }));
+    // With a move waiting, a dialog can only add to the batch, and the rows no longer offer Edit.
+    fireEvent.click(await within(await rowOf('Yasin Milovanovic')).findByRole('button', { name: 'Extend' }));
+    dialog = screen.getByRole('region', { name: 'Extend Yasin Milovanovic' });
+    expect(within(dialog).queryByRole('button', { name: 'Extend contract' })).toBeNull();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add to batch' }));
+    fireEvent.click(within(await rowOf('Olufemi Cisneros')).getByRole('button', { name: 'Cut' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add to batch' }));
+    const card = screen.getByRole('region', { name: 'Batch of moves' });
+    expect(within(card).getByText('Batch (3 moves)')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Edit' })).toBeNull();
+    expect(posted).toBeNull();
+    fireEvent.click(within(card).getByRole('button', { name: 'Apply all 3' }));
+    await waitFor(() => expect(posted).not.toBeNull());
+    expect(posted!.label).toMatch(/^3 roster moves:/);
+    const roster = posted!.writes.find(w => w.path === 'leagues/fba/S79/rosters.json')!.doc as { teams: { BOS: { playerId: string | null; contractEnd: number | null }[] } };
+    expect(roster.teams.BOS.find(e => e.playerId === 'p00001')!.contractEnd).toBe(81);
+    expect(roster.teams.BOS.find(e => e.playerId === 'p00002')!.contractEnd).toBe(82);
+    expect(roster.teams.BOS.some(e => e.playerId === 'p00005')).toBe(false);
+    await waitFor(() => expect(screen.queryByRole('region', { name: 'Batch of moves' })).toBeNull());
+  });
+
+  it('drops a queued move and clears the batch', async () => {
+    renderAt('/league/fba/team/BOS');
+    const row = (await screen.findByText('Gabriel Greenwood')).closest('tr')!;
+    fireEvent.click(await within(row).findByRole('button', { name: 'Extend' }));
+    fireEvent.click(within(screen.getByRole('region', { name: 'Extend Gabriel Greenwood' })).getByRole('button', { name: 'Add to batch' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Drop move 1' }));
+    expect(screen.queryByRole('region', { name: 'Batch of moves' })).toBeNull();
+    expect(posted).toBeNull();
+  });
+
   it('disables an extension that violates length versus pay', async () => {
     renderAt('/league/fba/team/MON');
     const row = (await screen.findByText('Milo Lawrenz')).closest('tr')!;

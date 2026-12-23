@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { teamsInSeason } from '../../engine/shared/teams';
 import { Link, useParams } from 'react-router-dom';
+import { applyBatch, type BatchAction } from '../../engine/roster/batch';
 import { releasePlayer } from '../../engine/roster/moves';
 import { isExpired, payroll } from '../../engine/roster/rules';
 import { lockProblem } from '../../engine/season/locks';
@@ -50,16 +51,21 @@ export function TeamPage() {
   const [editing, setEditing] = useState<string | null>(null);
   const [extending, setExtending] = useState<string | null>(null);
   const [resigning, setResigning] = useState<string | null>(null);
+  const [queue, setQueue] = useState<BatchAction[]>([]);
   const [error, setError] = useState('');
   const [tab, setTab] = useState('roster');
   const saving = useSaving();
+  // Moves waiting to be saved together: the page shows (and the dialogs check) the roster as it would be once all of them are applied.
+  const batch = useMemo(() => (state && queue.length ? applyBatch(state, queue, { batchId: 'preview', phase }) : null), [state, queue, phase]);
+  const viewState = batch?.ok ? batch.state : state;
 
   if (!valid) return <p className="error">Unknown league "{league}".</p>;
   if (isWc && wc.settled && wc.rosters === null) return <p className="muted">No World Cup rosters yet. Start qualifying to generate them.</p>;
   if (!teams || !players || !rosters || season === undefined) return <p className="muted">Loading…</p>;
   const team = teams.teams.find(t => t.teamId === teamId);
   if (!team) return <p className="error">No team "{teamId}" in {LEAGUE_LABEL[league]}.</p>;
-  const entries = rosters.teams[team.teamId] ?? [];
+  const lgKey = league === 'fbad2' ? 'd2' : 'fba';
+  const entries = (batch?.ok ? batch.state[lgKey].teams[team.teamId] : rosters.teams[team.teamId]) ?? [];
   const lg = league === 'fbad2' ? 'fbad2' : 'fba';
   const pStats = playerSeasonStats(results ?? null);
   const ppg = new Map([...pStats].map(([id, s]) => [id, s.games ? s.pts / s.games : 0]));
@@ -78,6 +84,19 @@ export function TeamPage() {
     }
   };
 
+  const applyQueue = async () => {
+    if (!state) return;
+    setError('');
+    const result = applyBatch(state, queue, { batchId: newBatchId(), phase });
+    if (!result.ok) return setError(result.problems.join('; '));
+    try {
+      await commitMove(result, versions);
+      setQueue([]);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  };
+
   const actions = (e: RosterEntry) => {
     if (!e.playerId || !state || phase === undefined) return null;
     const tags = [];
@@ -87,7 +106,8 @@ export function TeamPage() {
       const verb = pending.kind === 'cut' ? 'cut' : 'release';
       return (
         <span className="row-actions">
-          <button className="btn primary" disabled={saving} onClick={() => release(e.playerId!, pending.kind)}>Confirm {verb}</button>
+          {queue.length === 0 && <button className="btn primary" disabled={saving} onClick={() => release(e.playerId!, pending.kind)}>Confirm {verb}</button>}
+          <button className={queue.length ? 'btn primary' : 'btn'} onClick={() => { setQueue(q => [...q, { kind: pending.kind === 'cut' ? 'cut' : 'release', league: lg, teamId, playerId: e.playerId! }]); setPending(null); }}>Add to batch</button>
           <button className="btn" onClick={() => setPending(null)}>Cancel</button>
         </span>
       );
@@ -98,7 +118,7 @@ export function TeamPage() {
         {lg === 'fba' && e.contractEnd != null && e.contractAmount != null && !isExpired(e, state.season) && (
           <button className="btn" onClick={() => { setEditing(null); setResigning(null); setExtending(e.playerId); }}>Extend</button>
         )}
-        {lg === 'fba' && isExpired(e, state.season) && !state.freeAgents.locked && !lockProblem(phase, 'fba', 'sign') && (
+        {lg === 'fba' && queue.length === 0 && isExpired(e, state.season) && !state.freeAgents.locked && !lockProblem(phase, 'fba', 'sign') && (
           <button className="btn" onClick={() => { setExtending(null); setEditing(null); setResigning(e.playerId); }}>Re-sign</button>
         )}
         {!lockProblem(phase, lg, 'release') && (
@@ -107,7 +127,7 @@ export function TeamPage() {
             <button className="btn" onClick={() => setPending({ playerId: e.playerId!, kind: 'cut' })}>Cut</button>
           </>
         )}
-        {!lockProblem(phase, lg, 'edit') && <button className="btn" onClick={() => { setExtending(null); setEditing(e.playerId); }}>Edit</button>}
+        {queue.length === 0 && !lockProblem(phase, lg, 'edit') && <button className="btn" onClick={() => { setExtending(null); setEditing(e.playerId); }}>Edit</button>}
       </span>
     );
   };
@@ -139,10 +159,32 @@ export function TeamPage() {
         {league === 'fbad2' && <Link className="btn" to={`/history/fbad2/teams/${teamId}`}>Team history</Link>}
         {league === 'fbawc' && <Link className="btn" to={`/history/fbawc/teams/${teamId}`}>Team history</Link>}
       </Hero>
+      {editable && queue.length > 0 && viewState && (
+        <section className="card headed" aria-label="Batch of moves">
+          <h3>Batch ({queue.length} {queue.length === 1 ? 'move' : 'moves'})</h3>
+          <p className="muted">The roster below shows the team once every move here is applied. Nothing is saved until you apply them.</p>
+          <ol className="plain-list tight">
+            {queue.map((a, i) => {
+              const name = viewState.players.players[a.playerId]?.name ?? 'Unnamed';
+              return (
+                <li key={`${a.kind}-${a.playerId}-${i}`}>
+                  {a.kind === 'extend' ? `Extend ${name}: ${a.seasons} more ${a.seasons === 1 ? 'season' : 'seasons'} at $${a.amount}` : `${a.kind === 'cut' ? 'Cut' : 'Release'} ${name}`}
+                  {' '}<button className="btn" aria-label={`Drop move ${i + 1}`} onClick={() => setQueue(q => q.filter((_, j) => j !== i))}>Drop</button>
+                </li>
+              );
+            })}
+          </ol>
+          {batch && !batch.ok && <ul className="problems">{batch.problems.map(p => <li key={p}>{p}</li>)}</ul>}
+          <div className="form-row">
+            <button className="btn primary" disabled={saving || !batch?.ok} onClick={applyQueue}>Apply all {queue.length}</button>
+            <button className="btn" onClick={() => setQueue([])}>Clear</button>
+          </div>
+        </section>
+      )}
       {lg === 'fba' && editable && <PayrollBar total={payroll(entries, season)} />}
       {error && <p className="error">{error}</p>}
       {editing && state && <EditDialog key={editing} state={state} league={lg} teamId={teamId} playerId={editing} onClose={() => setEditing(null)} versions={versions} phase={phase} />}
-      {extending && state && <ExtendDialog key={extending} state={state} teamId={teamId} playerId={extending} onClose={() => setExtending(null)} versions={versions} />}
+      {extending && viewState && <ExtendDialog key={extending} state={viewState} teamId={teamId} playerId={extending} onClose={() => setExtending(null)} versions={versions} queued={queue.length} onQueue={a => setQueue(q => [...q, a])} />}
       {resigning && state && fbaTeams && <SignPanel key={resigning} state={state} teams={fbaTeams} playerId={resigning} defaultTeam={teamId} onClose={() => setResigning(null)} versions={versions} phase={phase} />}
       {editable && phase && lockProblem(phase, lg, 'release') && <p className="muted">{lockProblem(phase, lg, 'release')}</p>}
       {sections.length > 1 && <SubNav label="Team sections" items={sections} active={shown} onSelect={setTab} />}
