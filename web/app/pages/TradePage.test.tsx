@@ -52,6 +52,18 @@ describe('TradePage', () => {
     expect(posted!.writes.map(w => w.path).sort()).toEqual(['leagues/fba/S79/rosters.json', 'leagues/fba/S79/transactions.json', 'leagues/fba/picks.json']);
   });
 
+  it('opens with both teams and the draft pick from the link already in the trade', async () => {
+    render(
+      <MemoryRouter initialEntries={['/trade/fba?team=CAR&team=MON&slot=7']}>
+        <Routes><Route path="/trade/:league" element={<TradePage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(await screen.findByRole('region', { name: 'CAR Team' })).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'MON Team' })).toBeTruthy();
+    // The fixture has no draft under way, so the pick can't be moved; the summary naming pick #7 shows it is in the trade.
+    expect(screen.getByText('The S79 draft has no pick #7 to trade')).toBeTruthy();
+  });
+
   it("doesn't offer a pick the team has already traded away, protected or not", async () => {
     setupFetch(st => {
       st.picks = { ...st.picks, obligations: [{ id: 'o1', season: 81, originalTeam: 'MON', owner: 'CAR', condition: { kind: 'top', n: 4 }, originalCondition: { kind: 'top', n: 4 }, originSeason: 81, priority: 1, rolls: [], note: '' }] };

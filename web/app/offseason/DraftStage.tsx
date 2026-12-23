@@ -1,12 +1,13 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 import type { Team } from '../../engine/shared/types';
 import { teamTheme, teamVars } from '../components/teamColors';
 import { TeamMark } from '../components/TeamMark';
 import { DraftSchool } from './DraftSchool';
 import './draftStage.css';
 
-export interface StageSuitor { teamId: string; team: Team | undefined; teamName: string; abbr: string; slot: number; wants: { position: string; player: string }[] }
+export interface StageSuitor { teamId: string; team: Team | undefined; teamName: string; abbr: string; slot: number; wants: { position: string; player: string }[]; /** The trade page with the pick on the clock already in it. */ href: string }
 
 export interface StagePick { slot: number; team: Team | undefined; teamName: string; from: string | null }
 
@@ -50,10 +51,12 @@ export function DraftStage({ season, clock, total, needs, last, next, suitors }:
               : (
                 <ul>
                   {suitors.map(s => (
-                    <li key={s.teamId} title={`${s.teamName}: ${s.wants.map(w => `${w.position} ${w.player}`).join(', ')}`}>
-                      {s.team && <TeamMark team={s.team} season={season} size={30} decorative />}
-                      <span className="stage-trade-team"><b>{s.abbr}</b> <i>#{s.slot}</i></span>
-                      <span className="stage-trade-wants">{s.wants.map(w => <em key={w.position}>{w.position}</em>)}</span>
+                    <li key={s.teamId}>
+                      <Link to={s.href} title={`Trade pick #${clock.slot} to ${s.teamName}: ${s.wants.map(w => `${w.position} ${w.player}`).join(', ')}`} aria-label={`Trade pick #${clock.slot} to ${s.teamName}`}>
+                        {s.team && <TeamMark team={s.team} season={season} size={30} decorative />}
+                        <span className="stage-trade-team"><b>{s.abbr}</b> <i>#{s.slot}</i></span>
+                        <span className="stage-trade-wants">{s.wants.map(w => <em key={w.position}>{w.position}</em>)}</span>
+                      </Link>
                     </li>
                   ))}
                 </ul>

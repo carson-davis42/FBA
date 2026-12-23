@@ -262,7 +262,8 @@ describe('FbaDraftPage', () => {
     expect(within(stage).getByText('Pick 3 of 30')).toBeTruthy();
     expect(stage.querySelector('.stage-last')!.textContent).toContain('Sam Senior');
     expect(stage.querySelectorAll('.stage-deck li')).toHaveLength(4);
-    expect(within(stage).getByRole('complementary', { name: 'Trade interest' })).toBeTruthy();
+    const panel = within(stage).getByRole('complementary', { name: 'Trade interest' });
+    for (const link of within(panel).queryAllByRole('link')) expect(link.getAttribute('href')).toMatch(/^\/trade\/fba\?team=T05&team=\w+&slot=3$/);
   });
 
   it('announces a pick made on the page until it is dismissed', async () => {

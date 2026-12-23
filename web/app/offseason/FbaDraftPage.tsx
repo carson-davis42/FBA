@@ -378,6 +378,7 @@ export function FbaDraftPage() {
               suitors={tradeSuitors(d.picks, clock.slot, remaining, fba.data.teams, n).slice(0, 4).map(s => ({
                 teamId: s.teamId, team: teamById(s.teamId), teamName: proTeam(s.teamId), abbr: proAbbr(s.teamId), slot: s.slot,
                 wants: s.wants.map(w => ({ position: w.position, player: nameOf(w.prospectId) })),
+                href: `/trade/fba?team=${clock.owner}&team=${s.teamId}&slot=${clock.slot}`,
               }))}
             />
           )
