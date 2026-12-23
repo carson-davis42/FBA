@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { type BatchAction } from '../../engine/roster/batch';
 import { extendPlayer, extensionRoom } from '../../engine/roster/moves';
 import type { RosterState } from '../../engine/roster/state';
 import { MAX_AMOUNT, MAX_YEARS_RESIGN, payroll, RETIRE_AGE } from '../../engine/roster/rules';
@@ -6,8 +7,12 @@ import { useSaving, type Versions } from '../api';
 import { commitMove, newBatchId } from '../roster/commit';
 import { PlayerName } from './PlayerName';
 
-export function ExtendDialog({ state, teamId, playerId, onClose, versions }: {
+export function ExtendDialog({ state, teamId, playerId, onClose, versions, onQueue, queued }: {
   state: RosterState; teamId: string; playerId: string; onClose: () => void; versions: Versions;
+  /** Offered by a page that batches moves: adds the extension to its batch instead of saving it. */
+  onQueue?: (action: Extract<BatchAction, { kind: 'extend' }>) => void;
+  /** Moves already waiting in that batch; `state` then includes them, so saving this one alone is no longer possible. */
+  queued?: number;
 }) {
   const entry = state.fba.teams[teamId]?.find(e => e.playerId === playerId);
   const [amount, setAmount] = useState(String(entry?.contractAmount ?? ''));
@@ -52,7 +57,8 @@ export function ExtendDialog({ state, teamId, playerId, onClose, versions }: {
         : <ul className="problems">{result.problems.map(p => <li key={p}>{p}</li>)}</ul>}
       {error && <p className="error">Save failed: {error}</p>}
       <div className="form-row">
-        <button className="btn primary" disabled={saving || !result.ok} onClick={save}>Extend contract</button>
+        {!queued && <button className="btn primary" disabled={saving || !result.ok} onClick={save}>Extend contract</button>}
+        {onQueue && <button className={queued ? 'btn primary' : 'btn'} disabled={saving || !result.ok} onClick={() => { onQueue({ kind: 'extend', teamId, playerId, amount: Number(amount), seasons: added }); onClose(); }}>Add to batch</button>}
         <button className="btn" onClick={onClose}>Cancel</button>
       </div>
     </section>
