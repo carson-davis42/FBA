@@ -136,6 +136,22 @@ describe('team page actions', () => {
     await waitFor(() => expect(screen.queryByRole('region', { name: 'Batch of moves' })).toBeNull());
   });
 
+  it('lets a move that is not valid yet into the batch, holds Apply, and says why', async () => {
+    renderAt('/league/fba/team/BOS');
+    const row = (await screen.findByText('Gabriel Greenwood')).closest('tr')!;
+    fireEvent.click(await within(row).findByRole('button', { name: 'Extend' }));
+    const dialog = screen.getByRole('region', { name: 'Extend Gabriel Greenwood' });
+    // $8 down to $1 is more than the $1 a season an extension may cut.
+    fireEvent.change(within(dialog).getByLabelText('Amount ($)'), { target: { value: '1' } });
+    expect(within(dialog).getByText(/can still go in the batch/)).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add to batch' }));
+    const card = screen.getByRole('region', { name: 'Batch of moves' });
+    expect(within(card).getByText(/Move 1: Pay can decrease by at most \$1 per season extended/)).toBeTruthy();
+    expect((within(card).getByRole('button', { name: 'Apply all 1' }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(within(card).getByRole('button', { name: 'Drop move 1' }));
+    expect(screen.queryByRole('region', { name: 'Batch of moves' })).toBeNull();
+  });
+
   it('drops a queued move and clears the batch', async () => {
     renderAt('/league/fba/team/BOS');
     const row = (await screen.findByText('Gabriel Greenwood')).closest('tr')!;
