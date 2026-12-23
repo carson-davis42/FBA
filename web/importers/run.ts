@@ -26,6 +26,8 @@ import { JC_LOGO_FOLDER, wireJcLogos, type JcLogoColors } from './jcLogos';
 import { planJcSchools } from './jcSchools';
 import { parseNationalChampions } from './sheets/jcHistory';
 import { buildLogoManifest, diffLogoManifests } from './logoManifest';
+import { missingColorEras, suggestLogoColors } from './logoColors';
+import { COLOR_ERAS } from '../app/components/teamColors';
 import { Report } from './report';
 import { assembleRefresh } from './refresh';
 import { applyNameFixes, planNameFixes } from './fixNames';
@@ -328,6 +330,7 @@ function refreshLogos(): void {
   for (const e of report.entries.filter(x => x.level === 'warn')) console.warn(`warning: ${e.message}`);
   if (added.length + removed.length + changed.length === 0) {
     console.log(`${rel} is already up to date.`);
+    warnMissingColors(manifest);
     return;
   }
   mkdirSync(path.dirname(file), { recursive: true });
@@ -336,6 +339,19 @@ function refreshLogos(): void {
     if (list.length) console.log(`${label}: ${list.join(', ')}`);
   }
   console.log(`Wrote ${file}.`);
+  warnMissingColors(manifest);
+}
+
+/** Every logo a team has worn needs its colour pair in COLOR_ERAS (app/components/teamColors.ts); this says which are missing and suggests a pair from the logo. */
+function warnMissingColors(manifest: LogoManifest): void {
+  const teamsFile = path.join(dataDir(), 'leagues', 'fba', 'teams.json');
+  if (!existsSync(teamsFile)) return;
+  const teams = (JSON.parse(readFileSync(teamsFile, 'utf8')) as { teams: { teamId: string; logoFolder: string | null }[] }).teams;
+  for (const m of missingColorEras(manifest, teams, COLOR_ERAS)) {
+    const suggestion = suggestLogoColors(readFileSync(path.join(REPO, 'FBA Logos', 'FBA_Main', m.folder, m.file)));
+    const pair = suggestion ? `suggested { from: ${m.from}, primary: '${suggestion.primary}', secondary: '${suggestion.secondary}' }` : 'no suggestion (the PNG could not be read)';
+    console.warn(`warning: ${m.teamId} has a logo from S${m.from} (${m.file}) with no colours. Add it to COLOR_ERAS.${m.teamId} in web/app/components/teamColors.ts: ${pair}`);
+  }
 }
 
 /** Reads each franchise's name eras from the team history sheet into leagues/fba/franchises.json. Writes nothing else. */
