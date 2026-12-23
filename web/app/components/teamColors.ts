@@ -120,6 +120,7 @@ export const COLOR_ERAS: Record<string, { from: number; primary: string; seconda
   OV: [
     { from: 41, primary: '#6B0417', secondary: '#166C6E' },
     { from: 70, ...TEAM_COLORS.OV },
+    { from: 81, primary: '#760529', secondary: '#73BDE9' },
   ],
   SAS: [
     { from: 1, primary: '#964619', secondary: '#EDC98B' },
