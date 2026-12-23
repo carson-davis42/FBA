@@ -29,3 +29,22 @@ describe('InterestedTeams minimum contract', () => {
     expect(screen.getByText('Interested teams (1)')).toBeTruthy();
   });
 });
+
+describe('InterestedTeams remove', () => {
+  it('removes a team from the list and brings it back with undo', () => {
+    renderTeams();
+    fireEvent.click(screen.getByRole('button', { name: 'Remove CAR' }));
+    expect(screen.getByText('Interested teams (0)')).toBeTruthy();
+    expect(screen.getByText('Every interested team has been removed.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Bring back CAR' }));
+    expect(screen.getByText('Interested teams (1)')).toBeTruthy();
+    expect(screen.queryByLabelText('Removed teams')).toBeNull();
+  });
+  it('does not open the sign panel when Remove is clicked', () => {
+    let opened = 0;
+    render(<InterestedTeams state={baseState()} teams={[]} playerId="p00030" onSign={() => { opened++; }} context={context} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Remove CAR' }));
+    expect(opened).toBe(0);
+  });
+});
+
