@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { interestedTeams, WEIGHTS, type InterestScore } from '../../engine/roster/interest';
 import type { RosterState } from '../../engine/roster/state';
 import type { Team } from '../../engine/shared/types';
@@ -19,17 +19,26 @@ export function InterestedTeams({ state, teams, playerId, onSign, context }: {
   context: InterestContext;
 }) {
   const options = useMemo(() => interestOptions(context, playerId, state.season), [context, playerId, state.season]);
-  const rows = interestedTeams(state, playerId, options);
+  const all = interestedTeams(state, playerId, options);
+  // The least he will sign for: a team whose most it can offer is under it drops out.
+  const [minText, setMinText] = useState('');
+  const min = minText.trim() === '' ? 0 : Number(minText);
+  const rows = Number.isFinite(min) && min > 0 ? all.filter(r => r.maxOffer >= min) : all;
+  const dropped = all.length - rows.length;
   const name = state.players.players[playerId]?.name ?? 'Unnamed';
   return (
     <section className="card" aria-label={`Teams interested in ${name}`}>
       <h3>Interested teams ({rows.length})</h3>
+      <p>
+        <label>Minimum contract he needs: $<input type="number" min={0} className="rating-input" aria-label="Minimum contract he needs" value={minText} onChange={e => setMinText(e.target.value)} /></label>
+        {dropped > 0 && <span className="muted"> {dropped} {dropped === 1 ? 'team' : 'teams'} can't offer that much and {dropped === 1 ? 'is' : 'are'} hidden.</span>}
+      </p>
       <p className="muted">
         Ranked by a score: team strength, filled spots (up to 4), his college's region, seasons he played here, and a boost for his own team.
         Hover a score for the breakdown.
       </p>
       {rows.length === 0
-        ? <p className="muted">No team has a need for {name}.</p>
+        ? <p className="muted">{all.length === 0 ? `No team has a need for ${name}.` : `No team can offer ${name} $${min} or more.`}</p>
         : (
           <div className="table-wrap">
             <table className="stat-table" aria-label="Interested teams">

@@ -188,7 +188,7 @@ export function FreeAgencyPage() {
       {selected && !closed && (
         <SignPanel key={`${selected}-${signTeam}`} state={state} teams={teams} playerId={selected} defaultTeam={signTeam || teamId} onClose={() => setSelected(null)} versions={versions} phase={phase} interest={interestContext} />
       )}
-      {selected && !closed && <InterestedTeams state={state} teams={teams.teams} playerId={selected} onSign={setSignTeam} context={interestContext} />}
+      {selected && !closed && <InterestedTeams key={selected} state={state} teams={teams.teams} playerId={selected} onSign={setSignTeam} context={interestContext} />}
 
       {full.length > 0 && <p className="muted">No spots left at {full.join(', ')}: free agents there are hidden.</p>}
 
