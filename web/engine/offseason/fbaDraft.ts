@@ -102,11 +102,16 @@ export function draftPick(state: FbaDraftState, playerId: string, ctx: MoveConte
     ok: true,
     writes: [
       { path: draftPath(n), doc: nextDraft },
-      { path: docPath('fba', n), doc: withTeam(state.fba, pick.owner, [...(state.fba.teams[pick.owner] ?? []), rookie]) },
+      { path: docPath('fba', n), doc: withTeam(state.fba, pick.owner, inPositionOrder([...(state.fba.teams[pick.owner] ?? []).filter(e => !(e.playerId === null && e.rating === null && e.position === rookie.position)), rookie])) },
       { path: docPath('fbaTx', n), doc: appendTx(state.tx, ctx, 'drafted', [pick.owner], [line]) },
     ],
     label: `#${pick.slot}: ${team} selects ${name}`,
   };
+}
+
+/** PG to C, each position's players keeping their order, so a rookie lands with his position instead of at the end. */
+function inPositionOrder(entries: RosterEntry[]): RosterEntry[] {
+  return [...entries].sort((a, b) => POSITIONS.indexOf(a.position) - POSITIONS.indexOf(b.position));
 }
 
 export function finishDraftProblems(state: FbaDraftState): string[] {

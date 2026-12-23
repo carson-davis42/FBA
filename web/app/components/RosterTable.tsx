@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { LeagueId, Player, RosterEntry } from '../../engine/shared/types';
+import { POSITIONS } from '../../engine/roster/rules';
 import { playerLabel, rosterColumns } from './rosterColumns';
 import { SortTh } from './SortTh';
 import { useSort, type SortValue } from './useSort';
@@ -28,7 +29,11 @@ export function RosterTable({ league, entries, players, ppg, extraLabel, renderE
 }) {
   const columns = rosterColumns(league);
   const sortable = !renderExtra;
-  const rows: Row[] = entries.map(e => ({ e, name: playerLabel(e, players) }));
+  // A vacant row only stands in for a position nobody plays; one left beside a player (a rookie added to it) is not shown.
+  const held = new Set(entries.filter(e => e.playerId !== null).map(e => e.position));
+  // The main league's rows run PG to C; a player added at the end (a rookie) still sits with his position.
+  const ordered = league === 'fba' ? [...entries].sort((a, b) => POSITIONS.indexOf(a.position) - POSITIONS.indexOf(b.position)) : entries;
+  const rows: Row[] = ordered.filter(e => e.playerId !== null || e.rating !== null || !held.has(e.position)).map(e => ({ e, name: playerLabel(e, players) }));
   const { rows: shown, sortProps } = useSort(rows, sortValue);
   const list = sortable ? shown : rows;
   return (
