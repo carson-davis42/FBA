@@ -42,8 +42,13 @@ export function TradePage() {
   const { data: rawTeams } = useDoc<TeamsFile>(`leagues/${lg}/teams.json`);
   const stateSeason = state?.season;
   const teams = useMemo(() => (rawTeams && stateSeason !== undefined ? teamsInSeason(rawTeams, stateSeason) : undefined), [rawTeams, stateSeason]);
-  const [teamIds, setTeamIds] = useState<string[]>(search.get('team') ? [search.get('team')!] : []);
-  const [assets, setAssets] = useState<TradeAsset[]>([]);
+  // `?team=A` starts a trade with A. `?team=A&team=B&slot=7` starts one in which A sends B its draft pick #7 (the draft's "Trade interest" links).
+  const [teamIds, setTeamIds] = useState<string[]>(() => [...new Set(search.getAll('team'))]);
+  const [assets, setAssets] = useState<TradeAsset[]>(() => {
+    const [from, to] = [...new Set(search.getAll('team'))];
+    const slot = Number(search.get('slot'));
+    return from && to && Number.isInteger(slot) && slot > 0 ? [{ kind: 'draftSlot', slot, from, to }] : [];
+  });
   const [pickOpts, setPickOpts] = useState<Record<string, { kind: Kind; n: number; text: string; betterTo: string }>>({});
   const [fair, setFair] = useState<{ added: TradeAsset[]; base: string; index: number; note: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -169,7 +174,7 @@ export function TradePage() {
               return (
                 <div key={e.playerId} className={`asset ${i >= 0 ? 'sending' : ''}`}>
                   <span onClick={() => toggle({ kind: 'player', playerId: e.playerId!, from, to: defaultTo(from) }, a => a.kind === 'player' && a.playerId === e.playerId)}>
-                    {e.position} <b><PlayerName id={e.playerId} name={name} /></b> {e.rating ?? '—'}{lg === 'fba' && e.contractEnd != null ? ` · S${e.contractEnd} $${e.contractAmount}` : ''}
+                    {e.position} <b><PlayerName id={e.playerId} name={name} /></b> {e.rating ?? '—'} · age {e.age ?? '—'}{lg === 'fba' && e.contractEnd != null ? ` · S${e.contractEnd} $${e.contractAmount}` : ''}
                   </span>
                   {i >= 0 && teamIds.length > 2 && (
                     <select aria-label={`Send ${name} to`} value={assets[i].to} onChange={ev => setDest(i, ev.target.value)}>
