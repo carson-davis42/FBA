@@ -23,8 +23,11 @@ export function InterestedTeams({ state, teams, playerId, onSign, context }: {
   // The least he will sign for: a team whose most it can offer is under it drops out.
   const [minText, setMinText] = useState('');
   const min = minText.trim() === '' ? 0 : Number(minText);
-  const rows = Number.isFinite(min) && min > 0 ? all.filter(r => r.maxOffer >= min) : all;
-  const dropped = all.length - rows.length;
+  const [removed, setRemoved] = useState<string[]>([]);
+  const kept = all.filter(r => !removed.includes(r.teamId));
+  const rows = Number.isFinite(min) && min > 0 ? kept.filter(r => r.maxOffer >= min) : kept;
+  const dropped = kept.length - rows.length;
+  const label = (teamId: string) => teams.find(t => t.teamId === teamId)?.abbr ?? teamId;
   const name = state.players.players[playerId]?.name ?? 'Unnamed';
   return (
     <section className="card" aria-label={`Teams interested in ${name}`}>
@@ -33,16 +36,22 @@ export function InterestedTeams({ state, teams, playerId, onSign, context }: {
         <label>Minimum contract he needs: $<input type="number" min={0} className="rating-input" aria-label="Minimum contract he needs" value={minText} onChange={e => setMinText(e.target.value)} /></label>
         {dropped > 0 && <span className="muted"> {dropped} {dropped === 1 ? 'team' : 'teams'} can't offer that much and {dropped === 1 ? 'is' : 'are'} hidden.</span>}
       </p>
+      {removed.length > 0 && (
+        <p className="muted" aria-label="Removed teams">
+          Removed: {removed.map(id => <button key={id} className="btn" aria-label={`Bring back ${label(id)}`} onClick={() => setRemoved(prev => prev.filter(x => x !== id))}>Undo {label(id)}</button>)}
+          {removed.length > 1 && <button className="btn" onClick={() => setRemoved([])}>Undo all</button>}
+        </p>
+      )}
       <p className="muted">
         Ranked by a score: team strength, filled spots (up to 4), his college's region, seasons he played here, and a boost for his own team.
         Hover a score for the breakdown.
       </p>
       {rows.length === 0
-        ? <p className="muted">{all.length === 0 ? `No team has a need for ${name}.` : `No team can offer ${name} $${min} or more.`}</p>
+        ? <p className="muted">{all.length === 0 ? `No team has a need for ${name}.` : kept.length === 0 ? `Every interested team has been removed.` : `No team can offer ${name} $${min} or more.`}</p>
         : (
           <div className="table-wrap">
             <table className="stat-table" aria-label="Interested teams">
-              <thead><tr><th className="rank">#</th><th>Team</th><th className="num">Score</th><th className="num">Strength</th><th>Why</th><th className="num">Cap room</th><th className="num">Max offer</th><th /></tr></thead>
+              <thead><tr><th className="rank">#</th><th>Team</th><th className="num">Score</th><th className="num">Strength</th><th>Why</th><th className="num">Cap room</th><th className="num">Max offer</th><th /><th /></tr></thead>
               <tbody>
                 {rows.map((r, i) => {
                   const team = teams.find(t => t.teamId === r.teamId);
@@ -61,6 +70,7 @@ export function InterestedTeams({ state, teams, playerId, onSign, context }: {
                       <td className="num">${r.room}</td>
                       <td className="num" title={r.ask === null ? undefined : `A typical contract costs about $${r.ask}`}>{r.maxOffer > 0 ? `$${r.maxOffer}` : <span className="muted">None</span>}</td>
                       <td><button className="btn" onClick={ev => { ev.stopPropagation(); onSign(r.teamId); }}>See roster with {team?.abbr ?? r.teamId}</button></td>
+                      <td><button className="btn" aria-label={`Remove ${label(r.teamId)}`} onClick={ev => { ev.stopPropagation(); setRemoved(prev => [...prev, r.teamId]); }}>Remove</button></td>
                     </tr>
                   );
                 })}
