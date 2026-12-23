@@ -189,7 +189,7 @@ export function extendPlayer(state: RosterState, input: ExtendInput, ctx: MoveCo
     if (years > input.amount) problems.push(`Years can't exceed dollars (${years} years needs at least $${years})`);
   }
   const entries = team.map(e => e === before ? { ...e, contractEnd: end, contractAmount: input.amount } : e);
-  const cap = capProblem(payroll(entries, state.season));
+  const cap = ctx.ignoreCap ? null : capProblem(payroll(entries, state.season));
   if (cap) problems.push(cap);
   if (problems.length) return fail(problems);
   const name = nameOf(state, input.playerId);

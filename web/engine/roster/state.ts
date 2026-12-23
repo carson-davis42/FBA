@@ -39,6 +39,8 @@ export interface MoveContext {
   batchId: string;
   /** The season phase for roster locks; omitted means the offseason (nothing locked). */
   phase?: SeasonPhase;
+  /** An extension skips its own payroll-cap check: the caller (a batch of moves) checks the cap once, on the finished set. */
+  ignoreCap?: boolean;
   /** The real-life moment of the move (ISO datetime); callers that stamp history pass it, omitted writes no date. */
   now?: string;
 }

@@ -54,11 +54,11 @@ export function ExtendDialog({ state, teamId, playerId, onClose, versions, onQue
         <label>Amount ($) <input type="number" min={Math.max(1, entry.contractAmount - added, years)} max={MAX_AMOUNT} step={1} value={amount} onChange={e => setAmount(e.target.value)} /></label>
       </div>
       {result.ok ? <p>New payroll: ${payroll(result.state.fba.teams[teamId], state.season)} / $25</p>
-        : <ul className="problems">{result.problems.map(p => <li key={p}>{p}</li>)}</ul>}
+        : <><ul className="problems">{result.problems.map(p => <li key={p}>{p}</li>)}</ul>{onQueue && <p className="muted">It can still go in the batch: other moves there (a release, a pay cut) may make it valid, and the batch is checked as a whole when you apply it.</p>}</>}
       {error && <p className="error">Save failed: {error}</p>}
       <div className="form-row">
         {!queued && <button className="btn primary" disabled={saving || !result.ok} onClick={save}>Extend contract</button>}
-        {onQueue && <button className={queued ? 'btn primary' : 'btn'} disabled={saving || !result.ok} onClick={() => { onQueue({ kind: 'extend', teamId, playerId, amount: Number(amount), seasons: added }); onClose(); }}>Add to batch</button>}
+        {onQueue && <button className={queued ? 'btn primary' : 'btn'} disabled={saving || amount.trim() === ''} onClick={() => { onQueue({ kind: 'extend', teamId, playerId, amount: Number(amount), seasons: added }); onClose(); }}>Add to batch</button>}
         <button className="btn" onClick={onClose}>Cancel</button>
       </div>
     </section>

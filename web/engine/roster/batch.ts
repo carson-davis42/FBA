@@ -1,4 +1,5 @@
 import { extendPlayer, releasePlayer } from './moves';
+import { capProblem, payroll } from './rules';
 import { fail, type DocKey, type MoveContext, type MoveResult, type RosterState } from './state';
 
 /** One roster move waiting in a batch: an extension, or a release or cut. */
@@ -7,24 +8,33 @@ export type BatchAction =
   | { kind: 'release' | 'cut'; league: 'fba' | 'fbad2'; teamId: string; playerId: string };
 
 /**
- * Applies the moves in order, each on the state the one before left, so the cap, the contract limits and who is still on the team are checked
- * against everything already queued (two extensions that together pass the cap fail on the second). All of them are valid or none is applied.
+ * Applies the moves in the order queued, then checks the payroll cap once, on the finished roster, for each team that has an extension. A move
+ * may be over the cap on its own and still belong to a batch: two $1 pay cuts that each leave a team at $26 together bring it to $25, so the
+ * cap is not checked between them. Everything else (who is on the team, contract length and pay limits) is checked move by move.
+ * All of them are valid or none is applied.
  */
 export function applyBatch(state: RosterState, actions: BatchAction[], ctx: MoveContext): MoveResult {
   if (actions.length === 0) return fail(['Nothing is queued']);
+  const step: MoveContext = { ...ctx, ignoreCap: true };
   let current = state;
   const changed = new Set<DocKey>();
   const warnings: string[] = [];
   const labels: string[] = [];
+  const problems: string[] = [];
   for (const [i, a] of actions.entries()) {
     const r = a.kind === 'extend'
-      ? extendPlayer(current, { teamId: a.teamId, playerId: a.playerId, amount: a.amount, seasons: a.seasons }, ctx)
-      : releasePlayer(current, { league: a.league, teamId: a.teamId, playerId: a.playerId, kind: a.kind === 'cut' ? 'cut' : 'released' }, ctx);
-    if (!r.ok) return fail(r.problems.map(p => `Move ${i + 1}: ${p}`));
+      ? extendPlayer(current, { teamId: a.teamId, playerId: a.playerId, amount: a.amount, seasons: a.seasons }, step)
+      : releasePlayer(current, { league: a.league, teamId: a.teamId, playerId: a.playerId, kind: a.kind === 'cut' ? 'cut' : 'released' }, step);
+    if (!r.ok) { problems.push(...r.problems.map(p => `Move ${i + 1}: ${p}`)); continue; }
     current = r.state;
     r.changed.forEach(k => changed.add(k));
     warnings.push(...r.warnings);
     labels.push(r.label);
+  }
+  if (problems.length) return fail(problems);
+  for (const teamId of new Set(actions.filter(a => a.kind === 'extend').map(a => a.teamId))) {
+    const cap = capProblem(payroll(current.fba.teams[teamId] ?? [], current.season));
+    if (cap) return fail([`${teamId}: ${cap}`]);
   }
   return {
     ok: true,
