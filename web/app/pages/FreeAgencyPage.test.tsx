@@ -85,6 +85,19 @@ describe('FreeAgencyPage', () => {
     expect(posted!.writes.map(w => w.path).sort()).toEqual(['leagues/fba/S79/freeAgents.json', 'leagues/fba/S79/rosters.json', 'leagues/fba/S79/transactions.json']);
   });
 
+  it('takes an FBA rating for a D2 player in the list and carries it into the sign panel', async () => {
+    const name = baseState().players.players['p00021'].name!;
+    renderPage();
+    const row = (await screen.findByText(name)).closest('tr')!;
+    fireEvent.change(within(row).getByLabelText(`FBA rating for ${name}`), { target: { value: '71' } });
+    expect(screen.queryByRole('region', { name: new RegExp(`sign ${name}`, 'i') })).toBeNull();
+    fireEvent.click(row);
+    const panel = screen.getByRole('region', { name: new RegExp(`sign ${name}`, 'i') });
+    expect((within(panel).getByLabelText('FBA rating') as HTMLInputElement).value).toBe('71');
+    fireEvent.change(within(row).getByLabelText(`FBA rating for ${name}`), { target: { value: '72' } });
+    expect((within(panel).getByLabelText('FBA rating') as HTMLInputElement).value).toBe('72');
+  });
+
   it('sends the loaded version with every write', async () => {
     renderPage();
     fireEvent.click((await screen.findByText('Azubuike Okoro')).closest('tr')!);

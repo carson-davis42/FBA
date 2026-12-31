@@ -32,8 +32,9 @@ const TYPES: MarketType[] = ['FA', 'Rookie', 'D2', 'Expired'];
 type MarketRow = ReturnType<typeof marketRows>[number];
 const marketValue = (r: MarketRow, key: string): SortValue => (key === 'name' ? r.name : key === 'position' ? r.position : key === 'age' ? r.age : r.rating);
 
-function MarketTable({ rows, selected, onSelect, teams, season }: {
+function MarketTable({ rows, selected, onSelect, teams, season, fbaRatings, onFbaRating }: {
   rows: MarketRow[]; selected: string | null; onSelect: (id: string) => void; teams: Team[]; season: number;
+  fbaRatings: Record<string, string>; onFbaRating: (playerId: string, value: string) => void;
 }) {
   const { rows: sorted, sortProps } = useSort(rows, marketValue);
   return (
@@ -45,6 +46,7 @@ function MarketTable({ rows, selected, onSelect, teams, season }: {
             <SortTh label="Player" {...sortProps('name', 'asc')} />
             <SortTh label="Age" className="num" {...sortProps('age', 'asc')} />
             <SortTh label="Rating" className="num" {...sortProps('rating')} />
+            <th>FBA rating</th>
             <th>Type</th>
             <th>From</th>
           </tr>
@@ -58,6 +60,12 @@ function MarketTable({ rows, selected, onSelect, teams, season }: {
                 <td><PlayerName id={r.playerId} name={r.name} /></td>
                 <td className="num">{r.age ?? '—'}</td>
                 <td className="num">{r.rating ?? '—'}{r.scale === 'D2' ? ' D2' : ''}</td>
+                <td className="num" onClick={ev => ev.stopPropagation()}>
+                  {r.scale === 'D2' && (
+                    <input type="number" min={1} max={99} className="fba-rating-input" aria-label={`FBA rating for ${r.name}`} placeholder="FBA" style={{ width: '4.5em' }}
+                      value={fbaRatings[r.playerId] ?? ''} onChange={ev => onFbaRating(r.playerId, ev.target.value)} />
+                  )}
+                </td>
                 <td><span className={`tag tag-${r.type.toLowerCase()}`}>{r.type}</span></td>
                 <td>{from ? <TeamName team={from} season={season} variant="abbr" size={18} /> : r.from ?? '—'}</td>
               </tr>
@@ -81,6 +89,7 @@ export function FreeAgencyPage() {
   const [type, setType] = useState<MarketType | 'ALL'>('ALL');
   const [teamId, setTeamId] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
+  const [fbaRatings, setFbaRatings] = useState<Record<string, string>>({});
   // The team picked from the interested list for the selected player (reset when another player is selected).
   const [signTeam, setSignTeam] = useState('');
   const [extending, setExtending] = useState<{ teamId: string; playerId: string } | null>(null);
@@ -186,13 +195,13 @@ export function FreeAgencyPage() {
       )}
 
       {selected && !closed && (
-        <SignPanel key={`${selected}-${signTeam}`} state={state} teams={teams} playerId={selected} defaultTeam={signTeam || teamId} onClose={() => setSelected(null)} versions={versions} phase={phase} interest={interestContext} />
+        <SignPanel key={`${selected}-${signTeam}`} state={state} teams={teams} playerId={selected} fbaRating={fbaRatings[selected] ?? ''} defaultTeam={signTeam || teamId} onClose={() => setSelected(null)} versions={versions} phase={phase} interest={interestContext} />
       )}
       {selected && !closed && <InterestedTeams key={selected} state={state} teams={teams.teams} playerId={selected} onSign={setSignTeam} context={interestContext} />}
 
       {full.length > 0 && <p className="muted">No spots left at {full.join(', ')}: free agents there are hidden.</p>}
 
-      <MarketTable rows={rows} selected={selected} onSelect={id => { setSelected(id); setSignTeam(''); }} teams={teams.teams} season={state.season} />
+      <MarketTable rows={rows} selected={selected} onSelect={id => { setSelected(id); setSignTeam(''); }} teams={teams.teams} season={state.season} fbaRatings={fbaRatings} onFbaRating={(id, v) => setFbaRatings(r => ({ ...r, [id]: v }))} />
 
       {extending && <ExtendDialog key={extending.playerId} state={state} teamId={extending.teamId} playerId={extending.playerId} onClose={() => setExtending(null)} versions={versions} />}
       {passError && <p className="error">Save failed: {passError}</p>}
