@@ -101,13 +101,22 @@ describe('D2 history pages', () => {
     renderAt(<D2AwardsPage />);
     expect(await screen.findByRole('heading', { name: 'D2 Awards' })).toBeTruthy();
     const row = (await screen.findByRole('link', { name: 'S69' })).closest('tr') as HTMLElement;
-    expect(row.textContent).toContain('Premier League MVP');
-    expect(row.textContent).toContain('Premier League: Münchner BC / Roma Pallacanestro');
-    expect(row.textContent).toContain('Atlético Lisboa)');
+    expect(row.textContent).toContain('Münchner BC / Roma Pallacanestro');
+    expect(row.textContent).toContain('Atlético Lisboa');
     expect(row.textContent).not.toContain('(LIS)');
     const most = (await screen.findByRole('heading', { name: 'Most MVPs' })).parentElement!.querySelector('ol') as HTMLElement;
-    expect(within(most).getAllByRole('listitem')[0].textContent).toContain('Cameron Lučić');
-    expect(within(most).getAllByRole('listitem')[0].textContent).toContain('×2');
+    expect(within(most).getAllByRole('listitem')[0].textContent).toContain('Ray Allen');
+    expect(within(most).getAllByRole('listitem')[0].textContent).toContain('×1');
+  });
+
+  it('has a tab for each D2 level, showing only that level\'s awards', async () => {
+    stub();
+    renderAt(<D2AwardsPage />);
+    const nav = await screen.findByRole('navigation', { name: 'D2 level' });
+    expect(within(nav).getAllByRole('link').map(l => l.textContent)).toEqual(['Premier League', 'World League', 'United League', 'International League', 'Before the split']);
+    expect(within(nav).getByRole('link', { name: 'Premier League' }).getAttribute('aria-current')).toBe('page');
+    fireEvent.click(within(nav).getByRole('link', { name: 'World League' }));
+    expect(await screen.findByText('No World League awards on record.')).toBeTruthy();
   });
 
   it('the FBA hub shows the league switch', async () => {

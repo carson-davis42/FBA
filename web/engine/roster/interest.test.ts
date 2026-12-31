@@ -36,15 +36,15 @@ describe('interestedTeams', () => {
     expect(car.affordable).toBe(car.room >= (car.ask ?? 1) + 1);
   });
 
-  it('lists a team whose player at his position is clearly worse, but only when the ask fits', () => {
+  it('lists a team whose player at his position is worse, but only when the ask fits', () => {
     const s = baseState();
     s.fba.teams.MON = s.fba.teams.MON.map(e => (e.playerId === 'p00011' ? { ...e, rating: 60 } : e));
     // (BOS's SF contract has ended, so BOS needs one too; it is the stronger team, so it ranks first.)
     const r = interestedTeams(s, 'p00032');
     expect(r.map(x => [x.teamId, x.reason])).toEqual([['BOS', 'need'], ['MON', 'upgrade']]);
     expect(r[1]).toMatchObject({ teamId: 'MON', reason: 'upgrade', room: 19, affordable: true, holder: { playerId: 'p00011', rating: 60 } });
-    // Only a small gap: not interested.
-    s.fba.teams.MON = s.fba.teams.MON.map(e => (e.playerId === 'p00011' ? { ...e, rating: 66 } : e));
+    // As good as he is, or better: not interested.
+    s.fba.teams.MON = s.fba.teams.MON.map(e => (e.playerId === 'p00011' ? { ...e, rating: 99 } : e));
     expect(interestedTeams(s, 'p00032').map(x => x.teamId)).toEqual(['BOS']);
   });
 
