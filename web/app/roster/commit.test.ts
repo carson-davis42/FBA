@@ -12,7 +12,7 @@ describe('commitMove', () => {
     vi.stubGlobal('fetch', fetchMock);
     const saved: string[] = [];
     window.addEventListener('doc-saved', e => saved.push((e as CustomEvent<string>).detail));
-    const r = signPlayer(baseState(), { playerId: 'p00030', teamId: 'CAR', years: 2, amount: 2, conflict: 'release' }, { batchId: 'b1' });
+    const r = signPlayer(baseState(), { playerId: 'p00030', teamId: 'CAR', years: 2, amount: 2, conflict: 'cut' }, { batchId: 'b1' });
     if (!r.ok) throw new Error('sign failed');
     const versions = {
       'calendar.json': '000000000000000c',
@@ -31,7 +31,7 @@ describe('commitMove', () => {
 
   it('refuses to save a document whose version was never loaded', async () => {
     vi.stubGlobal('fetch', vi.fn());
-    const r = signPlayer(baseState(), { playerId: 'p00030', teamId: 'CAR', years: 2, amount: 2, conflict: 'release' }, { batchId: 'b1' });
+    const r = signPlayer(baseState(), { playerId: 'p00030', teamId: 'CAR', years: 2, amount: 2, conflict: 'cut' }, { batchId: 'b1' });
     if (!r.ok) throw new Error('sign failed');
     await expect(commitMove(r, {})).rejects.toThrow(/No loaded version for leagues\/fba\/S79\//);
   });

@@ -37,7 +37,7 @@ describe('moves honor the phase', () => {
       .toEqual({ ok: false, problems: [LOCK_MESSAGES.d2] });
     expect(editPlayer(baseState(), { league: 'fba', teamId: 'BOS', playerId: 'p00001', changes: { rating: 96 } }, { batchId: 'b', phase: 'fba-season' }))
       .toEqual({ ok: false, problems: [LOCK_MESSAGES.season] });
-    expect(releasePlayer(baseState(), { league: 'fba', teamId: 'BOS', playerId: 'p00001', kind: 'released' }, { batchId: 'b' }).ok).toBe(true);
+    expect(releasePlayer(baseState(), { league: 'fba', teamId: 'BOS', playerId: 'p00001', kind: 'cut' }, { batchId: 'b' }).ok).toBe(true);
   });
   it('blocks trades after the deadline', () => {
     const r = makeTrade(baseState(), { league: 'fba', teams: ['BOS', 'CAR'], assets: [] }, { batchId: 'b', phase: 'post-deadline' });

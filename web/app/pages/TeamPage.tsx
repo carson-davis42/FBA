@@ -123,8 +123,8 @@ export function TeamPage() {
         )}
         {!lockProblem(phase, lg, 'release') && (
           <>
-            <button className="btn" onClick={() => setPending({ playerId: e.playerId!, kind: 'released' })}>Release</button>
-            <button className="btn" onClick={() => setPending({ playerId: e.playerId!, kind: 'cut' })}>Cut</button>
+            {(lg !== 'fba' || isExpired(e, state.season)) && <button className="btn" onClick={() => setPending({ playerId: e.playerId!, kind: 'released' })}>Release</button>}
+            {(lg !== 'fba' || !isExpired(e, state.season)) && <button className="btn" onClick={() => setPending({ playerId: e.playerId!, kind: 'cut' })}>Cut</button>}
           </>
         )}
         {queue.length === 0 && !lockProblem(phase, lg, 'edit') && <button className="btn" onClick={() => { setExtending(null); setEditing(e.playerId); }}>Edit</button>}

@@ -43,7 +43,7 @@ describe('applyBatch', () => {
     const s = state();
     const raises = [raise('p00001', 3), raise('p00002', 3), raise('p00003', 3)];
     expect(applyBatch(s, raises, ctx).ok).toBe(false);
-    const r = applyBatch(s, [{ kind: 'release', league: 'fba', teamId: 'BOS', playerId: 'p00004' }, ...raises], ctx);
+    const r = applyBatch(s, [{ kind: 'cut', league: 'fba', teamId: 'BOS', playerId: 'p00004' }, ...raises], ctx);
     expect(r.ok).toBe(true);
     if (r.ok) expect(payroll(r.state.fba.teams.BOS, s.season)).toBe(24);
   });
@@ -51,7 +51,7 @@ describe('applyBatch', () => {
   it('a release queued after the raises still makes room for them', () => {
     const s = state();
     const raises = [raise('p00001', 3), raise('p00002', 3), raise('p00003', 3)];
-    const release = { kind: 'release' as const, league: 'fba' as const, teamId: 'BOS', playerId: 'p00004' };
+    const release = { kind: 'cut' as const, league: 'fba' as const, teamId: 'BOS', playerId: 'p00004' };
     const r = applyBatch(s, [...raises, release], ctx);
     expect(r.ok).toBe(true);
     if (r.ok) {

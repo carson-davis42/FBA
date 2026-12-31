@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { marketRows } from '../../engine/roster/market';
 import { signPlayer, type SignInput } from '../../engine/roster/moves';
-import { payroll } from '../../engine/roster/rules';
+import { isExpired, payroll } from '../../engine/roster/rules';
 import type { RosterState } from '../../engine/roster/state';
 import type { SeasonPhase } from '../../engine/season/locks';
 import type { TeamsFile } from '../../engine/shared/types';
@@ -35,9 +35,11 @@ export function SignPanel({ state, teams, playerId, defaultTeam, onClose, versio
 
   const chosen = teams.teams.find(t => t.teamId === teamId);
   const needsRating = row.scale === 'D2' || row.rating === null;
-  const input: SignInput = { playerId, teamId, years, amount, rating: rating === '' ? undefined : Number(rating), conflict };
-  const preview = teamId ? signPlayer(state, input, { batchId: 'preview', phase }) : null;
   const occupant = teamId ? state.fba.teams[teamId]?.find(e => e.position === row.position && e.playerId !== null && e.playerId !== playerId) : undefined;
+  const canRelease = !!occupant && isExpired(occupant, state.season);
+  const effectiveConflict: SignInput['conflict'] = conflict === 'release' && occupant && !isExpired(occupant, state.season) ? 'cut' : conflict;
+  const input: SignInput = { playerId, teamId, years, amount, rating: rating === '' ? undefined : Number(rating), conflict: effectiveConflict };
+  const preview = teamId ? signPlayer(state, input, { batchId: 'preview', phase }) : null;
   const occupantName = occupant ? state.players.players[occupant.playerId!]?.name ?? 'Unnamed' : '';
 
   const sign = async () => {
@@ -73,8 +75,8 @@ export function SignPanel({ state, teams, playerId, defaultTeam, onClose, versio
       {occupant && (
         <fieldset className="form-row">
           <legend>{teamId} already has <PlayerName id={occupant?.playerId} name={occupantName} /> at {row.position}</legend>
-          {(['release', 'cut', 'keep'] as const).map(c => (
-            <label key={c}><input type="radio" name="conflict" checked={conflict === c} onChange={() => setConflict(c)} />
+          {(canRelease ? ['release', 'cut', 'keep'] as const : ['cut', 'keep'] as const).map(c => (
+            <label key={c}><input type="radio" name="conflict" checked={effectiveConflict === c} onChange={() => setConflict(c)} />
               {c === 'release' ? `Release ${occupantName}` : c === 'cut' ? `Cut ${occupantName}` : 'Keep both for now'}</label>
           ))}
         </fieldset>
