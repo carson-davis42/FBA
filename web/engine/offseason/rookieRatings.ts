@@ -116,6 +116,13 @@ export function finishRookieRatings(state: RookieRatingsState, ctx: MoveContext)
   const toReserves: ReservePlayer[] = order.filter(p => !ratedIds.has(p.playerId)).map(p => ({
     playerId: p.playerId, position: p.position, age: ageOf(state, p.playerId), rating: null, fromFba: true as const,
   }));
+  // A drafted rookie left unrated leaves his team's roster: log it as that team's cut, not only in the league-wide line.
+  let cutTx = state.tx;
+  for (const [teamId, entries] of Object.entries(state.fba.teams)) {
+    const lines = entries.flatMap(e => e.playerId && drafted.has(e.playerId) && owner.get(e.playerId) === teamId && !ratedIds.has(e.playerId)
+      ? [`Cut ${e.position}-${name(state, e.playerId)} (unrated rookie, to the D2 draft pool)`] : []);
+    if (lines.length) cutTx = appendTx(cutTx, ctx, 'cut', [teamId], lines);
+  }
   const line = `The S${n} rookies are rated: ${ratedIds.size} rated (${agents.length} to free agency), ${toReserves.length} to the D2 draft pool`;
   return {
     ok: true,
@@ -124,7 +131,7 @@ export function finishRookieRatings(state: RookieRatingsState, ctx: MoveContext)
       { path: docPath('fba', n), doc: { ...state.fba, teams } },
       { path: docPath('freeAgents', n), doc: { ...state.freeAgents, players: [...state.freeAgents.players, ...agents] } },
       { path: docPath('reserves', n), doc: { ...state.reserves, players: [...state.reserves.players, ...toReserves] } },
-      { path: docPath('fbaTx', n), doc: appendTx(state.tx, ctx, 'drafted', [], [line]) },
+      { path: docPath('fbaTx', n), doc: appendTx(cutTx, ctx, 'drafted', [], [line]) },
       { path: 'calendar.json', doc: markStepDone(state.calendar, rookieStepId(n)) },
     ],
     label: `Finish the S${n} rookie ratings`,
