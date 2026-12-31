@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { linkHallByName } from '../../engine/offseason/hallOfFame';
 import { BIO_THROUGH, applyPlacement, applyPlayed, applyUnsigned, awardTotals, careerSpan, careerStats, collegeLead, liveCareer, mergeCollegeLead, playerStatus, teamsPlayedFor, type Placement } from '../../engine/history/career';
 import { d2PlayerHonours } from '../../engine/history/d2';
-import { withCallUps, type WcCallUp } from '../../engine/offseason/tribute';
+import { callUpsOf, wcSeasonsAfterBios, withCallUps } from '../../engine/offseason/tribute';
 import { playerHonours } from '../../engine/history/honours';
 import { relativesOf } from '../../engine/history/relatives';
 import type { AwardCountsFile, D2DraftHistoryFile, DraftFile, DraftHistoryFile, HallOfFameFile, MetaFile, PlayerBiosFile, PlayersFile, RelativesFile, ResultsFile, RostersFile, TeamsFile } from '../../engine/shared/types';
@@ -78,7 +78,7 @@ export function PlayerHistoryPage() {
   useEffect(() => {
     if (!wcThrough) return;
     let live = true;
-    const seasons = Array.from({ length: Math.max(0, wcThrough - 78) }, (_, i) => 79 + i);
+    const seasons = wcSeasonsAfterBios(wcThrough);
     void Promise.all(seasons.map(async season => {
       try { return { season, doc: await getDoc<RostersFile>(`leagues/fbawc/S${season}/rosters.json`) }; } catch { return null; }
     })).then(list => { if (live) setWcRosters(list.filter((x): x is { season: number; doc: RostersFile } => x !== null)); });
@@ -164,9 +164,7 @@ export function PlayerHistoryPage() {
         })),
       })
     : [];
-  const callUps: WcCallUp[] = (wcRosters ?? []).flatMap(({ season, doc }) => Object.entries(doc.teams)
-    .filter(([, es]) => es.some(e => e.playerId === playerId))
-    .map(([teamId]) => ({ season, country: wcTeams.data?.teams.find(t => t.teamId === teamId)?.name ?? teamId })));
+  const callUps = callUpsOf(wcRosters ?? [], wcTeams.data?.teams ?? [], playerId);
   const withCollege = withCallUps({ ...lived, stints: mergeCollegeLead(lived.stints, collegeLeadStints, leadSeason) }, callUps);
   const placed = applyPlacement(applyPlayed(withCollege, playedFor, unsummarised?.season ?? 0), placement?.now ?? null, placement?.season ?? 0);
   // Out of his school or club into a reserve pool or the free-agent list: no stint stays "present". The season records have already ended or
