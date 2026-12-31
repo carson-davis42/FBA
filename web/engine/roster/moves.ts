@@ -189,7 +189,8 @@ export function extendPlayer(state: RosterState, input: ExtendInput, ctx: MoveCo
     if (years > input.amount) problems.push(`Years can't exceed dollars (${years} years needs at least $${years})`);
   }
   const entries = team.map(e => e === before ? { ...e, contractEnd: end, contractAmount: input.amount } : e);
-  const cap = ctx.ignoreCap ? null : capProblem(payroll(entries, state.season));
+  // Like a trade, an extension may take a team up to the $27 ceiling; signings and re-signings stop at $25.
+  const cap = ctx.ignoreCap ? null : capProblem(payroll(entries, state.season), TRADE_CAP);
   if (cap) problems.push(cap);
   if (problems.length) return fail(problems);
   const name = nameOf(state, input.playerId);

@@ -8,7 +8,7 @@ const ctx = { batchId: 'b1' };
 const player = (playerId: string, position: RosterEntry['position'], amount: number): RosterEntry =>
   ({ playerId, position, rating: 70, age: 25, points: 0, contractEnd: 81, contractAmount: amount });
 
-/** BOS with four players on $5 each (payroll $20 of the $25 cap); the C is vacant. */
+/** BOS with four players on $5 each (payroll $20 of the $27 ceiling for extensions); the C is vacant. */
 function state() {
   const s = baseState();
   const bos = [player('p00001', 'PG', 5), player('p00002', 'SG', 5), player('p00003', 'SF', 5), player('p00004', 'PF', 5)];
@@ -33,10 +33,10 @@ describe('applyBatch', () => {
 
   it('checks the cap on the finished roster: each raise is fine alone, all three together pass it', () => {
     const s = state();
-    for (const id of ['p00001', 'p00002', 'p00003']) expect(applyBatch(s, [raise(id, 2)], ctx).ok).toBe(true);
-    const all = applyBatch(s, [raise('p00001', 2), raise('p00002', 2), raise('p00003', 2)], ctx);
+    for (const id of ['p00001', 'p00002', 'p00003']) expect(applyBatch(s, [raise(id, 3)], ctx).ok).toBe(true);
+    const all = applyBatch(s, [raise('p00001', 3), raise('p00002', 3), raise('p00003', 3)], ctx);
     expect(all.ok).toBe(false);
-    if (!all.ok) expect(all.problems).toEqual(['BOS: Payroll would be $26 (cap $25)']);
+    if (!all.ok) expect(all.problems).toEqual(['BOS: Payroll would be $29 (cap $27)']);
   });
 
   it('a release earlier in the batch makes room for the raises after it', () => {
@@ -59,25 +59,29 @@ describe('applyBatch', () => {
     }
   });
 
-  it('lets two moves that are each over the cap alone be valid together', () => {
-    // Payroll $27 (over the cap, as after trades): each $1 pay cut leaves $26, both leave $25.
+  /** BOS at $29, over the $27 ceiling (a team can be there after trades). */
+  const over = () => {
     const base = state();
-    const s = { ...base, fba: { ...base.fba, teams: { ...base.fba.teams, BOS: [...base.fba.teams.BOS, player('p00005', 'C', 7)] } } };
-    expect(payroll(s.fba.teams.BOS, s.season)).toBe(27);
-    const cut = (id: string) => ({ kind: 'extend' as const, teamId: 'BOS', playerId: id, amount: 4, seasons: 1 });
+    const bos = base.fba.teams.BOS.map(e => (e.playerId === 'p00003' ? { ...e, contractAmount: 6 } : e)).concat(player('p00005', 'C', 8));
+    return { ...base, fba: { ...base.fba, teams: { ...base.fba.teams, BOS: bos } } };
+  };
+  const cut = (id: string) => ({ kind: 'extend' as const, teamId: 'BOS', playerId: id, amount: 4, seasons: 1 });
+
+  it('lets two moves that are each over the ceiling alone be valid together', () => {
+    const s = over();
+    expect(payroll(s.fba.teams.BOS, s.season)).toBe(29);
+    // Each $1 pay cut leaves $28; both leave $27.
     expect(applyBatch(s, [cut('p00001')], ctx).ok).toBe(false);
     expect(applyBatch(s, [cut('p00002')], ctx).ok).toBe(false);
     const both = applyBatch(s, [cut('p00001'), cut('p00002')], ctx);
     expect(both.ok).toBe(true);
-    if (both.ok) expect(payroll(both.state.fba.teams.BOS, s.season)).toBe(25);
+    if (both.ok) expect(payroll(both.state.fba.teams.BOS, s.season)).toBe(27);
   });
 
-  it('refuses a batch that still ends over the cap, naming the team', () => {
-    const base = state();
-    const s = { ...base, fba: { ...base.fba, teams: { ...base.fba.teams, BOS: [...base.fba.teams.BOS, player('p00005', 'C', 7)] } } };
-    const r = applyBatch(s, [{ kind: 'extend', teamId: 'BOS', playerId: 'p00001', amount: 4, seasons: 1 }], ctx);
+  it('refuses a batch that still ends over the ceiling, naming the team', () => {
+    const r = applyBatch(over(), [cut('p00001')], ctx);
     expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.problems).toEqual(['BOS: Payroll would be $26 (cap $25)']);
+    if (!r.ok) expect(r.problems).toEqual(['BOS: Payroll would be $28 (cap $27)']);
   });
 
   it('still checks everything else move by move', () => {
