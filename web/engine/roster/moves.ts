@@ -65,7 +65,11 @@ export function signPlayer(state: RosterState, input: SignInput, ctx: MoveContex
   if (src.kind === 'expired' && !resign && src.entry.restricted) return fail([`${name} is restricted: only ${src.teamId} can re-sign him`]);
   const kind: ContractKind = resign ? 'resign' : src.kind === 'fa' && (src.fa.rookie || draftedThisYear(state, input.playerId)) ? 'rookie' : 'new';
 
-  const problems = contractProblems({ years: input.years, amount: input.amount }, kind);
+  // A $0 contract is signed at $0 but counts as $1 everywhere: a one-year stopgap for a team the cap leaves no room for.
+  const zero = input.amount === 0;
+  const stored = zero ? 1 : input.amount;
+  const problems = contractProblems({ years: input.years, amount: stored }, kind);
+  if (zero && input.years !== 1) problems.push('A $0 contract is for 1 year');
   if (state.players.players[input.playerId]?.retired) problems.push('A retired player cannot be signed');
   const career = careerEndProblem({ season, years: input.years, age, birthSeason: state.players.players[input.playerId]?.birthSeason });
   if (career) problems.push(career);
@@ -84,13 +88,15 @@ export function signPlayer(state: RosterState, input: SignInput, ctx: MoveContex
   if (displaced) entries = entries.filter(e => e !== displaced);
   const end = contractEndFor(season, input.years);
   entries = normalizeRoster(
-    [...entries, { playerId: input.playerId, position, rating: rating ?? null, age, points: 0, contractEnd: end, contractAmount: input.amount, restricted: kind === 'rookie' }],
+    [...entries, { playerId: input.playerId, position, rating: rating ?? null, age, points: 0, contractEnd: end, contractAmount: stored, restricted: kind === 'rookie' }],
     'fba',
   );
-  const cap = capProblem(payroll(entries, season), CAP);
+  if (zero && occupant && !displaced) problems.push('A $0 contract only fills an open spot');
+  else if (zero && payroll(entries, season) <= CAP) problems.push('A $0 contract is only for a team a $1 signing would put over the $25 cap; sign him for $1');
+  const cap = capProblem(payroll(entries, season), zero ? TRADE_CAP : CAP);
   if (cap) problems.push(cap);
   else {
-    const reserve = reserveProblem(entries, season);
+    const reserve = reserveProblem(entries, season, zero ? TRADE_CAP : CAP);
     if (reserve) problems.push(reserve);
   }
   if (problems.length) return fail(problems);

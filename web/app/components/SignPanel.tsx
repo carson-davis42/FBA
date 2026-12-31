@@ -69,7 +69,7 @@ export function SignPanel({ state, teams, playerId, defaultTeam, onClose, versio
         </label>
         {chosen && <span className="picked-team"><TeamName team={chosen} season={state.season} /></span>}
         <label>Years <input type="number" min={1} max={5} value={years} onChange={e => setYears(Number(e.target.value))} /></label>
-        <label>Amount ($) <input type="number" min={1} max={8} value={amount} onChange={e => setAmount(Number(e.target.value))} /></label>
+        <label>Amount ($) <input type="number" min={0} max={8} value={amount} onChange={e => setAmount(Number(e.target.value))} /></label>
         {needsRating && <label>FBA rating <input type="number" min={1} max={99} value={rating} onChange={e => setRating(e.target.value)} /></label>}
       </div>
       {occupant && (

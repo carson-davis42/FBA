@@ -122,6 +122,38 @@ describe('signPlayer', () => {
     });
   });
 
+  describe('$0 contracts', () => {
+    // MON at $26 with its PF open: a $1 signing is over the $25 cap.
+    const monAt26 = (): RosterState => {
+      const s = baseState();
+      s.fba.teams.MON = s.fba.teams.MON.map(e => (e.playerId && e.playerId !== 'p00012' ? { ...e, contractAmount: 8 } : e));
+      return s;
+    };
+    const zero = (s: RosterState, over: Partial<Parameters<typeof signPlayer>[1]> = {}) =>
+      signPlayer(s, { playerId: 'p00030', teamId: 'MON', years: 1, amount: 0, conflict: 'keep', ...over }, ctx);
+
+    it('is signed at $0, counts as $1 in the roster and payroll, and may take payroll to $27', () => {
+      const s = monAt26();
+      s.fba.teams.MON = s.fba.teams.MON.map(e => (e.position === 'SG' && e.playerId === null ? { ...e, playerId: 'p00013', rating: 70, age: 25, contractEnd: 85, contractAmount: 1 } : e));
+      const r = zero(s, { playerId: 'p00012' });
+      const res = ok(r);
+      expect(res.state.fba.teams.MON.find(e => e.playerId === 'p00012')).toMatchObject({ contractAmount: 1 });
+      expect(res.state.fbaTx.entries[0].lines[0]).toMatch(/\(1\/\$0, thru S79\)/);
+    });
+
+    it('is only for a team a $1 signing would put over the cap', () => {
+      const s = baseState();
+      expect(problems(zero(s, { playerId: 'p00012' })).join(' ')).toMatch(/only for a team a \$1 signing would put over the \$25 cap/);
+    });
+
+    it('is one year only and never past the $27 ceiling', () => {
+      expect(problems(zero(monAt26(), { years: 2 })).join(' ')).toMatch(/1 year/);
+      const s = monAt26();
+      s.fba.teams.MON = s.fba.teams.MON.map(e => (e.playerId && e.playerId !== 'p00012' ? { ...e, contractAmount: 9 } : e));
+      expect(problems(zero(s)).join(' ')).toMatch(/cap \$27/);
+    });
+  });
+
   it('refuses to sign a player who is listed in more than one place', () => {
     const dup: RosterState = {
       ...baseState(),
