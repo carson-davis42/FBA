@@ -68,13 +68,13 @@ describe('team page actions', () => {
     expect(await screen.findByText('Expired')).toBeTruthy();
   });
 
-  it('releases a player after confirming', async () => {
+  it('cuts a player under contract after confirming (release is for expired contracts)', async () => {
     renderAt('/league/fba/team/BOS');
     const row = (await screen.findByText('Yasin Milovanovic')).closest('tr')!;
-    fireEvent.click(await within(row).findByRole('button', { name: 'Release' }));
-    fireEvent.click(within(row).getByRole('button', { name: 'Confirm release' }));
+    fireEvent.click(await within(row).findByRole('button', { name: 'Cut' }));
+    fireEvent.click(within(row).getByRole('button', { name: 'Confirm cut' }));
     await waitFor(() => expect(posted).not.toBeNull());
-    expect(posted!.label).toBe('Release Yasin Milovanovic (BOS)');
+    expect(posted!.label).toBe('Cut Yasin Milovanovic (BOS)');
   });
 
   it('edits a rating', async () => {

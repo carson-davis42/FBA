@@ -14,7 +14,7 @@ const problems = (r: MoveResult) => (r.ok ? [] : r.problems);
 
 describe('signPlayer', () => {
   it('signs a free agent into an open slot', () => {
-    const r = ok(signPlayer(baseState(), { playerId: 'p00030', teamId: 'CAR', years: 2, amount: 2, conflict: 'release' }, ctx));
+    const r = ok(signPlayer(baseState(), { playerId: 'p00030', teamId: 'CAR', years: 2, amount: 2, conflict: 'cut' }, ctx));
     expect(r.state.fba.teams.CAR[4]).toEqual({ playerId: 'p00030', position: 'C', rating: 68, age: 27, points: 0, contractEnd: 80, contractAmount: 2, restricted: false });
     expect(payroll(r.state.fba.teams.CAR, 79)).toBe(25);
     expect(r.state.freeAgents.players.map(p => p.playerId)).toEqual(['p00031', 'p00032']);
@@ -29,30 +29,30 @@ describe('signPlayer', () => {
     const s = baseState();
     s.freeAgents.players = s.freeAgents.players.map(p => (p.playerId === 'p00030' ? { ...p, age: 31 } : p));
     // age 31 in S79: S79 (31), S80 (32): two years at most.
-    expect(ok(signPlayer(s, { playerId: 'p00030', teamId: 'MON', years: 2, amount: 2, conflict: 'release' }, ctx)).ok).toBe(true);
-    expect(problems(signPlayer(s, { playerId: 'p00030', teamId: 'MON', years: 3, amount: 3, conflict: 'release' }, ctx)).join(' '))
+    expect(ok(signPlayer(s, { playerId: 'p00030', teamId: 'MON', years: 2, amount: 2, conflict: 'cut' }, ctx)).ok).toBe(true);
+    expect(problems(signPlayer(s, { playerId: 'p00030', teamId: 'MON', years: 3, amount: 3, conflict: 'cut' }, ctx)).join(' '))
       .toMatch(/Contract cannot run past S80, the player's age-32 season \(2 years at most\)/);
     // A birth season on the player record wins over the listed age.
     s.players.players.p00030 = { ...s.players.players.p00030, birthSeason: 47 };
-    expect(problems(signPlayer(s, { playerId: 'p00030', teamId: 'MON', years: 2, amount: 2, conflict: 'release' }, ctx)).join(' ')).toMatch(/S79.*1 year at most/);
+    expect(problems(signPlayer(s, { playerId: 'p00030', teamId: 'MON', years: 2, amount: 2, conflict: 'cut' }, ctx)).join(' ')).toMatch(/S79.*1 year at most/);
   });
 
   it('blocks deals that break the cap or contract rules', () => {
-    expect(problems(signPlayer(baseState(), { playerId: 'p00030', teamId: 'CAR', years: 3, amount: 3, conflict: 'release' }, ctx))).toEqual(['Payroll would be $26 (cap $25)']);
-    expect(problems(signPlayer(baseState(), { playerId: 'p00030', teamId: 'MON', years: 2, amount: 1, conflict: 'release' }, ctx))).toEqual(["Years can't exceed dollars (2 years needs at least $2)"]);
-    expect(problems(signPlayer(baseState(), { playerId: 'p00030', teamId: 'MON', years: 5, amount: 5, conflict: 'release' }, ctx))).toEqual(['New signings are limited to 4 years']);
+    expect(problems(signPlayer(baseState(), { playerId: 'p00030', teamId: 'CAR', years: 3, amount: 3, conflict: 'cut' }, ctx))).toEqual(['Payroll would be $26 (cap $25)']);
+    expect(problems(signPlayer(baseState(), { playerId: 'p00030', teamId: 'MON', years: 2, amount: 1, conflict: 'cut' }, ctx))).toEqual(["Years can't exceed dollars (2 years needs at least $2)"]);
+    expect(problems(signPlayer(baseState(), { playerId: 'p00030', teamId: 'MON', years: 5, amount: 5, conflict: 'cut' }, ctx))).toEqual(['New signings are limited to 4 years']);
   });
 
   it('signs rookies only to the rookie scale, restricted, with a rating', () => {
-    expect(problems(signPlayer(baseState(), { playerId: 'p00031', teamId: 'CAR', years: 2, amount: 2, conflict: 'release' }, ctx))).toEqual(['Enter a rating for this player']);
-    expect(problems(signPlayer(baseState(), { playerId: 'p00031', teamId: 'MON', years: 3, amount: 3, rating: 70, conflict: 'release' }, ctx))).toEqual(['Rookie contracts are 1/$1 or 2/$2']);
-    const r = ok(signPlayer(baseState(), { playerId: 'p00031', teamId: 'CAR', years: 1, amount: 1, rating: 70, conflict: 'release' }, ctx));
+    expect(problems(signPlayer(baseState(), { playerId: 'p00031', teamId: 'CAR', years: 2, amount: 2, conflict: 'cut' }, ctx))).toEqual(['Enter a rating for this player']);
+    expect(problems(signPlayer(baseState(), { playerId: 'p00031', teamId: 'MON', years: 3, amount: 3, rating: 70, conflict: 'cut' }, ctx))).toEqual(['Rookie contracts are 1/$1 or 2/$2']);
+    const r = ok(signPlayer(baseState(), { playerId: 'p00031', teamId: 'CAR', years: 1, amount: 1, rating: 70, conflict: 'cut' }, ctx));
     expect(r.state.fba.teams.CAR[4]).toMatchObject({ playerId: 'p00031', rating: 70, contractEnd: 79, contractAmount: 1, restricted: true });
   });
 
   it('signs a D2 player with a new FBA rating and opens his D2 slot', () => {
-    expect(problems(signPlayer(baseState(), { playerId: 'p00021', teamId: 'MON', years: 1, amount: 1, conflict: 'release' }, ctx))).toEqual(['Enter his FBA rating (D2 ratings are on a different scale)']);
-    const r = ok(signPlayer(baseState(), { playerId: 'p00021', teamId: 'MON', years: 1, amount: 1, rating: 70, conflict: 'release' }, ctx));
+    expect(problems(signPlayer(baseState(), { playerId: 'p00021', teamId: 'MON', years: 1, amount: 1, conflict: 'cut' }, ctx))).toEqual(['Enter his FBA rating (D2 ratings are on a different scale)']);
+    const r = ok(signPlayer(baseState(), { playerId: 'p00021', teamId: 'MON', years: 1, amount: 1, rating: 70, conflict: 'cut' }, ctx));
     expect(r.state.fba.teams.MON[1]).toMatchObject({ playerId: 'p00021', position: 'SG', rating: 70 });
     expect(r.state.d2.teams.AMS[1]).toEqual({ playerId: null, position: 'SG', rating: null, age: null, points: 0 });
     expect(r.state.d2Tx.entries[0].lines).toEqual(['SG-Brooks Burrows signed by MON (FBA)']);
@@ -85,7 +85,7 @@ describe('signPlayer', () => {
 
   it("protects a restricted expired player from other teams and lets his team re-sign him", () => {
     expect(problems(signPlayer(baseState(), { playerId: 'p00012', teamId: 'CAR', years: 1, amount: 1, conflict: 'keep' }, ctx))).toEqual(['Dan Price is restricted: only MON can re-sign him']);
-    const r = ok(signPlayer(baseState(), { playerId: 'p00012', teamId: 'MON', years: 5, amount: 5, conflict: 'release' }, ctx));
+    const r = ok(signPlayer(baseState(), { playerId: 'p00012', teamId: 'MON', years: 5, amount: 5, conflict: 'cut' }, ctx));
     expect(r.state.fba.teams.MON[3]).toMatchObject({ playerId: 'p00012', contractEnd: 83, contractAmount: 5, restricted: false });
     expect(r.state.fbaTx.entries[0]).toMatchObject({ type: 'resigned', lines: ['Re-signed PF-Dan Price (5/$5, thru S83)'] });
     expect(r.label).toBe('Re-sign Dan Price → MON');
@@ -98,12 +98,12 @@ describe('signPlayer', () => {
       s.fba.teams.MON = s.fba.teams.MON.map(e => (e.playerId && e.playerId !== 'p00012' ? { ...e, contractAmount: 8 } : e));
       return s;
     };
-    const resign = (amount: number) => signPlayer(monAt24(), { playerId: 'p00012', teamId: 'MON', years: 1, amount, conflict: 'release' }, ctx);
+    const resign = (amount: number) => signPlayer(monAt24(), { playerId: 'p00012', teamId: 'MON', years: 1, amount, conflict: 'cut' }, ctx);
 
     it('lets a team re-sign its own player up to payroll $25 when no other spot is open', () => {
       const s = monAt24();
       s.fba.teams.MON = s.fba.teams.MON.map(e => (e.position === 'SG' && e.playerId === null ? { ...e, playerId: 'p00013', rating: 70, age: 25, contractEnd: 85, contractAmount: 0 } : e));
-      const r = signPlayer(s, { playerId: 'p00012', teamId: 'MON', years: 1, amount: 1, conflict: 'release' }, ctx);
+      const r = signPlayer(s, { playerId: 'p00012', teamId: 'MON', years: 1, amount: 1, conflict: 'cut' }, ctx);
       expect(payroll(ok(r).state.fba.teams.MON, 79)).toBe(25);
     });
 
@@ -127,7 +127,7 @@ describe('signPlayer', () => {
       ...baseState(),
       freeAgents: { ...baseState().freeAgents, players: [...baseState().freeAgents.players, { playerId: 'p00021', position: 'SG', age: 26, rating: 72, rookie: false, note: '' }] },
     };
-    expect(problems(signPlayer(dup, { playerId: 'p00021', teamId: 'MON', years: 1, amount: 1, rating: 70, conflict: 'release' }, ctx)))
+    expect(problems(signPlayer(dup, { playerId: 'p00021', teamId: 'MON', years: 1, amount: 1, rating: 70, conflict: 'cut' }, ctx)))
       .toEqual(['Brooks Burrows is listed in more than one place (free agents, D2 AMS); fix the data first']);
   });
 
@@ -144,8 +144,8 @@ describe('releasePlayer', () => {
   it('sends a player cut by the team that drafted him this year to free agency as a rookie: only a restricted 1/$1 or 2/$2 deal', () => {
     const cut = ok(releasePlayer(withDraft(baseState(), 'BOS'), { league: 'fba', teamId: 'BOS', playerId: 'p00002', kind: 'cut' }, ctx));
     expect(cut.state.freeAgents.players.find(p => p.playerId === 'p00002')?.rookie).toBe(true);
-    expect(problems(signPlayer(cut.state, { playerId: 'p00002', teamId: 'CAR', years: 3, amount: 3, conflict: 'release' }, ctx))).toContain('Rookie contracts are 1/$1 or 2/$2');
-    const signed = ok(signPlayer(cut.state, { playerId: 'p00002', teamId: 'MON', years: 2, amount: 2, conflict: 'release' }, ctx));
+    expect(problems(signPlayer(cut.state, { playerId: 'p00002', teamId: 'CAR', years: 3, amount: 3, conflict: 'cut' }, ctx))).toContain('Rookie contracts are 1/$1 or 2/$2');
+    const signed = ok(signPlayer(cut.state, { playerId: 'p00002', teamId: 'MON', years: 2, amount: 2, conflict: 'cut' }, ctx));
     expect(signed.state.fba.teams.MON.find(e => e.playerId === 'p00002')?.restricted).toBe(true);
   });
 
@@ -160,15 +160,21 @@ describe('releasePlayer', () => {
     const s = withDraft(baseState(), 'BOS');
     // p00030 sits in the pool with rookie: false, as when he was cut before the rule existed.
     s.draft = { picks: [{ slot: 1, owner: 'NY', originalTeam: 'NY', playerId: 'p00030' }] } as unknown as RosterState['draft'];
-    expect(problems(signPlayer(s, { playerId: 'p00030', teamId: 'CAR', years: 2, amount: 3, conflict: 'release' }, ctx))).toContain('Rookie contracts are 1/$1 or 2/$2');
+    expect(problems(signPlayer(s, { playerId: 'p00030', teamId: 'CAR', years: 2, amount: 3, conflict: 'cut' }, ctx))).toContain('Rookie contracts are 1/$1 or 2/$2');
     expect(marketRows(s).find(r => r.playerId === 'p00030')?.type).toBe('Rookie');
   });
 
-  it('releases an FBA player to the free-agent pool', () => {
-    const r = ok(releasePlayer(baseState(), { league: 'fba', teamId: 'BOS', playerId: 'p00002', kind: 'released' }, ctx));
-    expect(r.state.fba.teams.BOS[1]).toMatchObject({ playerId: null, position: 'SG' });
-    expect(r.state.freeAgents.players.at(-1)).toMatchObject({ playerId: 'p00002', rating: 88 });
-    expect(r.state.fbaTx.entries[0]).toMatchObject({ type: 'released', teams: ['BOS'], lines: ['Released SG-Yasin Milovanovic'] });
+  it('only releases a player whose contract has expired; a player under contract must be cut', () => {
+    const under = problems(releasePlayer(baseState(), { league: 'fba', teamId: 'BOS', playerId: 'p00002', kind: 'released' }, ctx));
+    expect(under.join(' ')).toMatch(/still under contract.*cut him/);
+    const r = ok(releasePlayer(baseState(), { league: 'fba', teamId: 'MON', playerId: 'p00012', kind: 'released' }, ctx));
+    expect(r.state.freeAgents.players.at(-1)).toMatchObject({ playerId: 'p00012' });
+    expect(r.state.fbaTx.entries[0]).toMatchObject({ type: 'released', teams: ['MON'] });
+  });
+
+  it('signing with "release" is refused while the player at that position is under contract', () => {
+    const p = problems(signPlayer(baseState(), { playerId: 'p00030', teamId: 'MON', years: 1, amount: 1, conflict: 'release' }, ctx));
+    expect(p.join(' ')).toMatch(/still under contract/);
   });
 
   it('cuts a D2 player to Reserves, keeping his D2 rating', () => {

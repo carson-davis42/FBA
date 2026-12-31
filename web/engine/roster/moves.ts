@@ -78,6 +78,9 @@ export function signPlayer(state: RosterState, input: SignInput, ctx: MoveContex
   let entries = team.filter(e => e.playerId !== input.playerId);
   const occupant = entries.find(e => e.position === position && e.playerId !== null);
   const displaced = occupant && input.conflict !== 'keep' ? occupant : null;
+  if (displaced && input.conflict === 'release' && !isExpired(displaced, season)) {
+    problems.push(`${nameOf(state, displaced.playerId!)} is still under contract: a player can only be released once his contract has expired, so cut him`);
+  }
   if (displaced) entries = entries.filter(e => e !== displaced);
   const end = contractEndFor(season, input.years);
   entries = normalizeRoster(
@@ -223,6 +226,9 @@ export function releasePlayer(state: RosterState, input: ReleaseInput, ctx: Move
   if (!team || !entry) return fail([`That player is not on ${input.teamId}`]);
 
   const name = nameOf(state, input.playerId);
+  if (input.league === 'fba' && input.kind === 'released' && !isExpired(entry, state.season)) {
+    return fail([`${name} is still under contract: a player can only be released once his contract has expired, so cut him`]);
+  }
   const rosters = withTeam(state[key], input.teamId, normalizeRoster(team.filter(e => e !== entry), input.league));
   const changed: DocKey[] = [key, txKey];
   let { freeAgents, reserves } = state;

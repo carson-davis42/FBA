@@ -7,7 +7,7 @@ import { IfRosterCard } from './IfRosterCard';
 
 afterEach(cleanup);
 
-const input = { playerId: 'p00030', teamId: 'CAR', years: 1, amount: 2, conflict: 'release' as const };
+const input = { playerId: 'p00030', teamId: 'CAR', years: 1, amount: 2, conflict: 'cut' as const };
 
 describe('IfRosterCard fit breakdown', () => {
   it('shows the parts of the fit score for the team', () => {

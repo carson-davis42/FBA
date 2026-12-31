@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ifRoster } from './ifRoster';
 import { baseState } from './testFixtures';
 
-const input = (over: Partial<Parameters<typeof ifRoster>[1]> = {}) => ({ playerId: 'p00030', teamId: 'CAR', years: 1, amount: 2, conflict: 'release' as const, ...over });
+const input = (over: Partial<Parameters<typeof ifRoster>[1]> = {}) => ({ playerId: 'p00030', teamId: 'CAR', years: 1, amount: 2, conflict: 'cut' as const, ...over });
 
 describe('ifRoster', () => {
   it('shows the roster after a legal signing, with the new player in', () => {
