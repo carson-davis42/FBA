@@ -141,6 +141,7 @@ export const COLOR_ERAS: Record<string, { from: number; primary: string; seconda
   STL: [
     { from: 35, primary: '#0D0F17', secondary: '#B11024' },
     { from: 57, ...TEAM_COLORS.STL },
+    { from: 81, primary: '#B60114', secondary: '#FCBD02' },
   ],
   TOR: [
     { from: 68, primary: '#791D33', secondary: '#DC6222' },
