@@ -45,9 +45,11 @@ export interface InterestedTeam {
   holder: { playerId: string; name: string; rating: number | null } | null;
   /** Cap room: the cap less the contracts that still run (zero or less: the team would have to clear space first). */
   room: number;
+  /** What cutting the player he would replace frees: his contract, when it still runs (0 when nobody is replaced). It counts toward the max offer. */
+  freed: number;
   /** What a typical contract for his rating costs; null while he has no FBA rating (a D2 player). */
   ask: number | null;
-  /** The most the team can offer him a year: its room less the reserve, up to the $8 maximum ($2 for a rookie); 0 when it has none. */
+  /** The most the team can offer him a year: its room (plus what cutting the player he would replace frees) less the reserve, up to the $8 maximum ($2 for a rookie); 0 when it has none. */
   maxOffer: number;
   /** The $1 each of his team's other open spots still needs once he is signed. */
   reserve: number;
@@ -67,7 +69,7 @@ export interface InterestOptions {
 /**
  * The teams that would be interested in a player on the market: the team he is leaving, teams with nobody at his position, and teams that
  * hold someone clearly worse. A team with a need is listed even without cap room (it would have to clear space first, and `affordable` says so);
- * an upgrade is only listed when the typical ask fits.
+ * an upgrade is only listed when the typical ask fits once cutting the holder has given his salary back.
  *
  * They are ranked by a score out of 100 (plus 10 for his own team): team strength (the strongest team gets 40), filled spots (5 each for up to
  * four players under contract, so a team with one 88 doesn't lead), his college's region (the full 15 for the same region, a third for a
@@ -105,21 +107,23 @@ export function interestedTeams(state: RosterState, playerId: string, options: I
     // His own spot is already open for his own team (his contract ended) and for a team with nobody at his position; replacing a holder opens none.
     const reserveFor = (fillsOpen: boolean) => Math.max(0, open - (fillsOpen ? 1 : 0));
     const ceiling = row.type === 'Rookie' ? 2 : MAX_AMOUNT;
-    const maxOffer = (reserve: number) => Math.max(0, Math.min(ceiling, room - reserve));
-    const affordableWith = (reserve: number) => room >= (ask ?? 1) + reserve;
+    const maxOffer = (reserve: number, freed = 0) => Math.max(0, Math.min(ceiling, room + freed - reserve));
+    const affordableWith = (reserve: number, freed = 0) => room + freed >= (ask ?? 1) + reserve;
     if (own) {
       const reserve = reserveFor(true);
-      out.push({ teamId, strength: strengthOf(teamId), ...scored(teamId, entries, true), reason: 'resign', holder: null, room, ask, reserve, maxOffer: maxOffer(reserve), affordable: affordableWith(reserve) });
+      out.push({ teamId, strength: strengthOf(teamId), ...scored(teamId, entries, true), reason: 'resign', holder: null, room, freed: 0, ask, reserve, maxOffer: maxOffer(reserve), affordable: affordableWith(reserve) });
       continue;
     }
     // Players whose contracts ended leave with the market; a restricted one is a team option and still holds the spot.
     const holder = entries.find(e => e.playerId !== null && e.position === row.position && e.playerId !== playerId && !(isExpired(e, state.season) && !e.restricted));
     if (!holder) {
       const reserve = reserveFor(true);
-      out.push({ teamId, strength: strengthOf(teamId), ...scored(teamId, entries, false), reason: 'need', holder: null, room, ask, reserve, maxOffer: maxOffer(reserve), affordable: affordableWith(reserve) });
-    } else if (row.scale === 'FBA' && row.rating !== null && holder.rating !== null && row.rating >= holder.rating + UPGRADE_MARGIN && affordableWith(reserveFor(false))) {
+      out.push({ teamId, strength: strengthOf(teamId), ...scored(teamId, entries, false), reason: 'need', holder: null, room, freed: 0, ask, reserve, maxOffer: maxOffer(reserve), affordable: affordableWith(reserve) });
+    } else if (row.scale === 'FBA' && row.rating !== null && holder.rating !== null && row.rating >= holder.rating + UPGRADE_MARGIN && affordableWith(reserveFor(false), payroll([holder], state.season))) {
       const reserve = reserveFor(false);
-      out.push({ teamId, strength: strengthOf(teamId), ...scored(teamId, entries, false), reason: 'upgrade', holder: { playerId: holder.playerId!, name: nameOf(state, holder.playerId!), rating: holder.rating }, room, ask, reserve, maxOffer: maxOffer(reserve), affordable: true });
+      // Cutting the holder gives his salary back, so a team with no cap room can still make the offer.
+      const freed = payroll([holder], state.season);
+      out.push({ teamId, strength: strengthOf(teamId), ...scored(teamId, entries, false), reason: 'upgrade', holder: { playerId: holder.playerId!, name: nameOf(state, holder.playerId!), rating: holder.rating }, room, freed, ask, reserve, maxOffer: maxOffer(reserve, freed), affordable: true });
     }
   }
   return out.sort((a, b) => b.score.total - a.score.total || Number(b.affordable) - Number(a.affordable) || ORDER[a.reason] - ORDER[b.reason] || b.room - a.room || a.teamId.localeCompare(b.teamId));

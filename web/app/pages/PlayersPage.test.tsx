@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PlayersPage } from './PlayersPage';
+import { d2Prospects, PlayersPage } from './PlayersPage';
 
 const badge = { bg: 'hsl(10 55% 36%)', fg: '#ffffff' };
 const r = (playerId: string | null, position: string, rating: number | null, age: number | null, extra: Record<string, unknown> = {}) => ({ playerId, position, rating, age, points: 0, ...extra });
@@ -190,5 +190,16 @@ describe('PlayersPage', () => {
     } finally {
       delete docs['leagues/fbawc/S79/worldcup.json'];
     }
+  });
+});
+
+describe('d2Prospects', () => {
+  const d2 = { league: 'fbad2', season: 79, locked: false, teams: { AMS: [r('p00010', 'PG', 88, 24), r('p00011', 'SG', 80, 25), r(null, 'C', null, null)] } } as never;
+  it('lists D2 players with a typed FBA rating, at that rating, unless already taken', () => {
+    expect(d2Prospects(d2, { p00010: 77, p00011: 70 }, new Set(['p00011']))).toEqual([
+      { playerId: 'p00010', position: 'PG', age: 24, rating: 77, rookie: false, note: '' },
+    ]);
+    expect(d2Prospects(d2, {}, new Set())).toEqual([]);
+    expect(d2Prospects(undefined, { p00010: 77 }, new Set())).toEqual([]);
   });
 });

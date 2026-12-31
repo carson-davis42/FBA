@@ -67,7 +67,7 @@ export function InterestedTeams({ state, teams, playerId, onSign, context }: {
                         {r.reason === 'upgrade' && r.holder && <>Upgrade on <PlayerName id={r.holder.playerId} name={r.holder.name} /> ({r.holder.rating})</>}
                         {r.seasonsWith > 0 && <span className="muted"> · played here {r.seasonsWith} {r.seasonsWith === 1 ? 'season' : 'seasons'}</span>}
                       </td>
-                      <td className="num">${r.room}</td>
+                      <td className="num">${r.room}{r.freed > 0 && <span className="muted" title={`Cutting ${r.holder?.name ?? 'the player he replaces'} frees $${r.freed}`}> +${r.freed}</span>}</td>
                       <td className="num" title={r.ask === null ? undefined : `A typical contract costs about $${r.ask}`}>{r.maxOffer > 0 ? `$${r.maxOffer}` : <span className="muted">None</span>}</td>
                       <td><button className="btn" onClick={ev => { ev.stopPropagation(); onSign(r.teamId); }}>See roster with {team?.abbr ?? r.teamId}</button></td>
                       <td><button className="btn" aria-label={`Remove ${label(r.teamId)}`} onClick={ev => { ev.stopPropagation(); setRemoved(prev => [...prev, r.teamId]); }}>Remove</button></td>

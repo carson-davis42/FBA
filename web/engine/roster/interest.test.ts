@@ -48,6 +48,16 @@ describe('interestedTeams', () => {
     expect(interestedTeams(s, 'p00032').map(x => x.teamId)).toEqual(['BOS']);
   });
 
+  it('counts the salary freed by cutting the worse holder, so a team at the cap can still offer', () => {
+    const s = baseState();
+    s.fba.teams.MON = s.fba.teams.MON.map(e => (e.playerId === 'p00011' ? { ...e, rating: 60, contractEnd: 85, contractAmount: 8 } : e.playerId && e.playerId !== 'p00012' ? { ...e, contractAmount: 8 } : e));
+    const mon = interestedTeams(s, 'p00032').find(r => r.teamId === 'MON')!;
+    expect(mon.room).toBeLessThan(mon.ask!);
+    expect(mon).toMatchObject({ reason: 'upgrade', freed: 8, affordable: true });
+    expect(mon.maxOffer).toBe(Math.min(8, mon.room + 8 - mon.reserve));
+    expect(mon.maxOffer).toBeGreaterThan(0);
+  });
+
   it('puts his own team in the list with the boost, and treats an unrated D2 player as needing only the $1 minimum', () => {
     const s = baseState();
     // MON's PG p00010 has an ended, non-rookie contract.

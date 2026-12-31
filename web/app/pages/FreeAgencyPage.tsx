@@ -5,8 +5,9 @@ import { marketRows, type MarketType, openPositions } from '../../engine/roster/
 import { closeFreeAgency, freeAgencyBlockers, releasePlayer } from '../../engine/roster/moves';
 import { payroll, positionFill, POSITIONS } from '../../engine/roster/rules';
 import { currentStepIndex, markCurrentDone } from '../../engine/shared/calendar';
-import type { CalendarFile, DraftFile, ExtendPassedFile, FranchisesFile, PlayerBiosFile, Position, Team, TeamsFile } from '../../engine/shared/types';
+import type { CalendarFile, D2FbaRatingsFile, DraftFile, ExtendPassedFile, FranchisesFile, PlayerBiosFile, Position, Team, TeamsFile } from '../../engine/shared/types';
 import { useDoc, useSaving } from '../api';
+import { useAutosaveDoc } from '../useAutosaveDoc';
 import { ExpiringContracts } from '../components/ExpiringContracts';
 import { ExtendDialog } from '../components/ExtendDialog';
 import { InterestedTeams } from '../components/InterestedTeams';
@@ -89,13 +90,27 @@ export function FreeAgencyPage() {
   const [type, setType] = useState<MarketType | 'ALL'>('ALL');
   const [teamId, setTeamId] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
-  const [fbaRatings, setFbaRatings] = useState<Record<string, string>>({});
   // The team picked from the interested list for the selected player (reset when another player is selected).
   const [signTeam, setSignTeam] = useState('');
   const [extending, setExtending] = useState<{ teamId: string; playerId: string } | null>(null);
   const [closeError, setCloseError] = useState('');
   const passedPath = stateSeason === undefined ? '' : `leagues/fba/S${stateSeason}/extendPassed.json`;
   const passedDoc = useDoc<ExtendPassedFile>(stateSeason === undefined ? null : passedPath);
+  // The FBA rating typed for each D2 player on the list, saved as it is typed.
+  const ratingsPath = stateSeason === undefined ? '' : `leagues/fba/S${stateSeason}/d2FbaRatings.json`;
+  const ratingsDoc = useDoc<D2FbaRatingsFile>(stateSeason === undefined ? null : ratingsPath);
+  const ratingsSaved = useAutosaveDoc<D2FbaRatingsFile>(ratingsPath, ratingsDoc.data ?? (stateSeason === undefined ? undefined : { league: 'fba', season: stateSeason, ratings: {} }), ratingsDoc.version);
+  const fbaRatings = useMemo(() => Object.fromEntries(Object.entries(ratingsSaved.doc?.ratings ?? {}).map(([id, v]) => [id, String(v)])), [ratingsSaved.doc]);
+  const setFbaRating = (playerId: string, value: string) => {
+    const n = Number(value);
+    ratingsSaved.update(cur => {
+      const ratings = { ...cur.ratings };
+      if (value === '') delete ratings[playerId];
+      else if (Number.isInteger(n) && n >= 1 && n <= 99) ratings[playerId] = n;
+      else return cur;
+      return { ...cur, ratings };
+    });
+  };
   // What the interested-teams ranking reads about a player (his college and past teams); loaded once with the page.
   const franchisesDoc = useDoc<FranchisesFile>('leagues/fba/franchises.json');
   const biosDoc = useDoc<PlayerBiosFile>('leagues/fba/playerBios.json');
@@ -201,7 +216,7 @@ export function FreeAgencyPage() {
 
       {full.length > 0 && <p className="muted">No spots left at {full.join(', ')}: free agents there are hidden.</p>}
 
-      <MarketTable rows={rows} selected={selected} onSelect={id => { setSelected(id); setSignTeam(''); }} teams={teams.teams} season={state.season} fbaRatings={fbaRatings} onFbaRating={(id, v) => setFbaRatings(r => ({ ...r, [id]: v }))} />
+      <MarketTable rows={rows} selected={selected} onSelect={id => { setSelected(id); setSignTeam(''); }} teams={teams.teams} season={state.season} fbaRatings={fbaRatings} onFbaRating={setFbaRating} />
 
       {extending && <ExtendDialog key={extending.playerId} state={state} teamId={extending.teamId} playerId={extending.playerId} onClose={() => setExtending(null)} versions={versions} />}
       {passError && <p className="error">Save failed: {passError}</p>}
