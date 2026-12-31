@@ -5,8 +5,8 @@ import { nameOf, type RosterState } from './state';
 import { marketAmount, teamRanks } from './tradeValue';
 import { EMPTY_PROFILE, type PlayerProfile } from './interestProfile';
 
-/** How much better a free agent must be than the player a team holds at his position for it to be interested anyway. */
-export const UPGRADE_MARGIN = 5;
+/** How much better a free agent must be than the player a team holds at his position for it to be interested anyway: any improvement counts. */
+export const UPGRADE_MARGIN = 1;
 
 /** The points each part of the score is worth at most (100 in all, and the 10 for his own team on top). */
 export const WEIGHTS = {
@@ -40,7 +40,7 @@ export interface InterestedTeam {
   score: InterestScore;
   /** FBA seasons he has played for this team. */
   seasonsWith: number;
-  /** `resign`: his own team, whose contract with him has ended. `need`: nobody holds his position. `upgrade`: he is clearly better than the holder. */
+  /** `resign`: his own team, whose contract with him has ended. `need`: nobody holds his position. `upgrade`: he is better than the holder. */
   reason: 'resign' | 'need' | 'upgrade';
   holder: { playerId: string; name: string; rating: number | null } | null;
   /** Cap room: the cap less the contracts that still run (zero or less: the team would have to clear space first). */
@@ -68,7 +68,7 @@ export interface InterestOptions {
 
 /**
  * The teams that would be interested in a player on the market: the team he is leaving, teams with nobody at his position, and teams that
- * hold someone clearly worse. A team with a need is listed even without cap room (it would have to clear space first, and `affordable` says so);
+ * hold someone worse. A team with a need is listed even without cap room (it would have to clear space first, and `affordable` says so);
  * an upgrade is only listed when the typical ask fits once cutting the holder has given his salary back.
  *
  * They are ranked by a score out of 100 (plus 10 for his own team): team strength (the strongest team gets 40), filled spots (5 each for up to
