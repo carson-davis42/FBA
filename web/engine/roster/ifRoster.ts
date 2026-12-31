@@ -38,7 +38,7 @@ export function ifRoster(state: RosterState, input: SignInput, phase?: SeasonPha
   const age = row?.age ?? own?.age ?? null;
   const occupant = before.find(e => e.position === position && e.playerId !== input.playerId);
   const displaced = occupant && input.conflict !== 'keep' ? occupant : null;
-  const added: RosterEntry = { playerId: input.playerId, position, rating, age, points: 0, contractEnd: contractEndFor(state.season, input.years), contractAmount: input.amount };
+  const added: RosterEntry = { playerId: input.playerId, position, rating, age, points: 0, contractEnd: contractEndFor(state.season, input.years), contractAmount: input.amount === 0 ? 1 : input.amount };
   const entries = normalizeRoster([...before.filter(e => e.playerId !== input.playerId && e !== displaced), added], 'fba').filter(e => e.playerId !== null);
   return { entries, newId: input.playerId, leaving: displaced ? [displaced] : [], payroll: payroll(entries, state.season), ok: false, problems: result.problems };
 }
