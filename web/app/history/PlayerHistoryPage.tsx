@@ -1,11 +1,13 @@
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { linkHallByName } from '../../engine/offseason/hallOfFame';
 import { BIO_THROUGH, applyPlacement, applyPlayed, applyUnsigned, awardTotals, careerSpan, careerStats, collegeLead, liveCareer, mergeCollegeLead, playerStatus, teamsPlayedFor, type Placement } from '../../engine/history/career';
 import { d2PlayerHonours } from '../../engine/history/d2';
+import { withCallUps, type WcCallUp } from '../../engine/offseason/tribute';
 import { playerHonours } from '../../engine/history/honours';
 import { relativesOf } from '../../engine/history/relatives';
 import type { AwardCountsFile, D2DraftHistoryFile, DraftFile, DraftHistoryFile, HallOfFameFile, MetaFile, PlayerBiosFile, PlayersFile, RelativesFile, ResultsFile, RostersFile, TeamsFile } from '../../engine/shared/types';
-import { useDoc, useHistory } from '../api';
+import { getDoc, useDoc, useHistory } from '../api';
 import { Badge } from '../components/Badge';
 import { Hero } from '../components/Hero';
 import { TeamMark } from '../components/TeamMark';
@@ -70,6 +72,18 @@ export function PlayerHistoryPage() {
   const wcTeams = useDoc<TeamsFile>('leagues/fbawc/teams.json');
   // The live rosters move before any season summary exists (an offseason signing, a trade, a draft pick), so they decide where he is now.
   const meta = useDoc<MetaFile>('meta.json');
+  // The bios end at S78, so the World Cup rosters since then say which countries he has played for and in which seasons.
+  const [wcRosters, setWcRosters] = useState<{ season: number; doc: RostersFile }[] | null>(null);
+  const wcThrough = meta.data?.currentSeason;
+  useEffect(() => {
+    if (!wcThrough) return;
+    let live = true;
+    const seasons = Array.from({ length: Math.max(0, wcThrough - 78) }, (_, i) => 79 + i);
+    void Promise.all(seasons.map(async season => {
+      try { return { season, doc: await getDoc<RostersFile>(`leagues/fbawc/S${season}/rosters.json`) }; } catch { return null; }
+    })).then(list => { if (live) setWcRosters(list.filter((x): x is { season: number; doc: RostersFile } => x !== null)); });
+    return () => { live = false; };
+  }, [wcThrough]);
   const rosterOf = (lg: 'fba' | 'fbad2' | 'fbajc') => (meta.data ? `leagues/${lg}/S${meta.data.rosterSeason[lg]}/rosters.json` : null);
   const fbaRoster = useDoc<RostersFile>(rosterOf('fba'));
   const d2Roster = useDoc<RostersFile>(rosterOf('fbad2'));
@@ -91,7 +105,7 @@ export function PlayerHistoryPage() {
     ?? (counts.missing ? undefined : counts.error) ?? (hall.missing ? undefined : hall.error);
   if (failure) return <p className="error">Couldn't load the history: {failure.message}</p>;
   if (!seasons || !players.data || (!bios.data && !bios.missing) || (!counts.data && !counts.missing) || (!hall.data && !hall.missing) || (!drafts.data && !drafts.missing && !drafts.error) || !settled
-    || (!d2.seasons && !d2.error) || (!d2Drafts.data && !d2Drafts.missing && !d2Drafts.error) || !d2Teams.settled || !jcTeams.settled || !(meta.data || meta.missing || meta.error) || (!!meta.data && !(rosterSettled(fbaRoster) && rosterSettled(d2Roster) && rosterSettled(jcRoster) && jcPastRosters.every(rosterSettled) && rosterSettled(draftDoc) && unsigned.every(rosterSettled) && rosterSettled(results))) || (!wcTeams.data && !wcTeams.missing && !wcTeams.error)) {
+    || (!d2.seasons && !d2.error) || (!d2Drafts.data && !d2Drafts.missing && !d2Drafts.error) || !d2Teams.settled || !jcTeams.settled || !(meta.data || meta.missing || meta.error) || (!!meta.data && !(rosterSettled(fbaRoster) && rosterSettled(d2Roster) && rosterSettled(jcRoster) && jcPastRosters.every(rosterSettled) && rosterSettled(draftDoc) && unsigned.every(rosterSettled) && rosterSettled(results))) || (!wcTeams.data && !wcTeams.missing && !wcTeams.error) || (!!wcThrough && wcRosters === null)) {
     return <p className="muted">Loading…</p>;
   }
   const player = players.data.players[playerId];
@@ -150,7 +164,10 @@ export function PlayerHistoryPage() {
         })),
       })
     : [];
-  const withCollege = { ...lived, stints: mergeCollegeLead(lived.stints, collegeLeadStints, leadSeason) };
+  const callUps: WcCallUp[] = (wcRosters ?? []).flatMap(({ season, doc }) => Object.entries(doc.teams)
+    .filter(([, es]) => es.some(e => e.playerId === playerId))
+    .map(([teamId]) => ({ season, country: wcTeams.data?.teams.find(t => t.teamId === teamId)?.name ?? teamId })));
+  const withCollege = withCallUps({ ...lived, stints: mergeCollegeLead(lived.stints, collegeLeadStints, leadSeason) }, callUps);
   const placed = applyPlacement(applyPlayed(withCollege, playedFor, unsummarised?.season ?? 0), placement?.now ?? null, placement?.season ?? 0);
   // Out of his school or club into a reserve pool or the free-agent list: no stint stays "present". The season records have already ended or
   // extended what they cover, so what is still open ran to the end of the bios, or to the last college roster that has him.
