@@ -115,13 +115,14 @@ export function signPlayer(state: RosterState, input: SignInput, ctx: MoveContex
   if (displaced) {
     freeAgents = { ...freeAgents, players: [...freeAgents.players, toFreeAgent(displaced, state)] };
     changed.add('freeAgents');
-    lines.push(`${input.conflict === 'cut' ? 'Cut' : 'Released'} ${displaced.position}-${nameOf(state, displaced.playerId!)}`);
+    lines.unshift(`${input.conflict === 'cut' ? 'Cut' : 'Released'} ${displaced.position}-${nameOf(state, displaced.playerId!)}`);
   }
 
-  let fbaTx = appendTx(state.fbaTx, ctx, resign ? 'resigned' : 'signed', [input.teamId], lines);
+  let fbaTx = state.fbaTx;
   if (src.kind === 'expired' && !resign) {
     fbaTx = appendTx(fbaTx, ctx, 'released', [src.teamId], [`Released ${position}-${name} (contract ended)`]);
   }
+  fbaTx = appendTx(fbaTx, ctx, resign ? 'resigned' : 'signed', [input.teamId], lines);
 
   return {
     ok: true,

@@ -63,7 +63,7 @@ describe('signPlayer', () => {
     const r = ok(signPlayer(baseState(), { playerId: 'p00032', teamId: 'BOS', years: 1, amount: 1, conflict: 'cut' }, ctx));
     expect(r.state.fba.teams.BOS.filter(e => e.position === 'SF').map(e => e.playerId)).toEqual(['p00032']);
     expect(r.state.freeAgents.players.find(p => p.playerId === 'p00003')).toEqual({ playerId: 'p00003', position: 'SF', age: 25, rating: 67, rookie: false, note: '' });
-    expect(r.state.fbaTx.entries[0].lines).toEqual(['Signed SF-Mubiru Okeke (1/$1, thru S79)', "Cut SF-Koa'e Keano"]);
+    expect(r.state.fbaTx.entries[0].lines).toEqual(["Cut SF-Koa'e Keano", 'Signed SF-Mubiru Okeke (1/$1, thru S79)']);
   });
 
   it('can keep both players and warns about the doubled slot', () => {
@@ -78,8 +78,8 @@ describe('signPlayer', () => {
     expect(r.state.fba.teams.MON[3]).toMatchObject({ playerId: 'p00004' });
     expect(r.state.freeAgents.players.some(p => p.playerId === 'p00012')).toBe(true);
     expect(r.state.fbaTx.entries.map(e => [e.type, e.teams, e.lines])).toEqual([
-      ['signed', ['MON'], ['Signed PF-Callan Schwangau (1/$1, thru S79)', 'Released PF-Dan Price']],
       ['released', ['BOS'], ['Released PF-Callan Schwangau (contract ended)']],
+      ['signed', ['MON'], ['Released PF-Dan Price', 'Signed PF-Callan Schwangau (1/$1, thru S79)']],
     ]);
   });
 
