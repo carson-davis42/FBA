@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Career } from '../history/career';
 import { AWARD_KEYS, type AwardKey } from '../shared/types';
-import { careerScore, tributeStages, withCallUps, type TributeContext } from './tribute';
+import { callUpsOf, careerScore, tributeStages, wcSeasonsAfterBios, withCallUps, type TributeContext } from './tribute';
 
 const totals = (o: Partial<Record<AwardKey, number>> = {}) => Object.fromEntries(AWARD_KEYS.map(k => [k, o[k] ?? 0])) as Record<AwardKey, number>;
 const who = { playerId: 'p00001', name: 'Test Player', position: 'PG', age: 33, league: 'FBA', place: 'BOS' };
@@ -48,6 +48,16 @@ describe('tribute', () => {
     const a = withCallUps(c, [{ season: 79, country: 'Nigeria' }, { season: 80, country: 'Nigeria' }, { season: 80, country: 'Ghana' }]);
     expect(a.nationalTeams.map(s => [s.team, s.from, s.to, s.range])).toEqual([['WC(Nigeria)', 70, 80, 'S70-S80'], ['WC(Ghana)', 80, 80, 'S80']]);
     expect(c.nationalTeams[0].to).toBe(78);
+  });
+
+  it('picks up later World Cups by itself: every season after the bios up to the current one, and each player\'s call-ups in them', () => {
+    expect(wcSeasonsAfterBios(78)).toEqual([]);
+    expect(wcSeasonsAfterBios(81)).toEqual([79, 80, 81]);
+    const roster = (ids: string[]) => ({ teams: { RUS: ids.map(playerId => ({ playerId })), ITA: [{ playerId: null }] } });
+    const calls = callUpsOf([{ season: 79, doc: roster(['p1']) }, { season: 84, doc: roster(['p1', 'p2']) }], [{ teamId: 'RUS', name: 'Russia' }], 'p1');
+    expect(calls).toEqual([{ season: 79, country: 'Russia' }, { season: 84, country: 'Russia' }]);
+    const bio: Career = { ...small, nationalTeams: [{ kind: 'wc', team: 'WC(Russia)', range: 'S78', from: 78, to: 78, honours: [] }] };
+    expect(withCallUps(bio, calls).nationalTeams.map(s => [s.team, s.range])).toEqual([['WC(Russia)', 'S78-S84']]);
   });
 
   it('says went undrafted without a draft record, and transferred between schools', () => {

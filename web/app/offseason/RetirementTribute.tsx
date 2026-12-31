@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { awardTotals, careerAwardSums, careerStats, liveCareer } from '../../engine/history/career';
 import { linkHallByName } from '../../engine/offseason/hallOfFame';
 import type { Retiree } from '../../engine/offseason/retirement';
-import { careerScore, tributeStages, withCallUps, type WcCallUp } from '../../engine/offseason/tribute';
+import { callUpsOf, careerScore, tributeStages, wcSeasonsAfterBios, withCallUps } from '../../engine/offseason/tribute';
 import type { AwardCountsFile, RostersFile, D2DraftHistoryFile, DraftHistoryFile, HallOfFameFile, MetaFile, PlayerBiosFile, PlayersFile, TeamsFile } from '../../engine/shared/types';
 import { docFailure, docSettled, getDoc, useDoc, useHistory } from '../api';
 import { StintTeam } from '../history/CareerSection';
@@ -65,7 +65,7 @@ export function RetirementTribute({ retirees, place, players, onClose }: {
   useEffect(() => {
     if (!currentSeason) return;
     let live = true;
-    const seasons = Array.from({ length: Math.max(0, currentSeason - 78) }, (_, i) => 79 + i);
+    const seasons = wcSeasonsAfterBios(currentSeason);
     void Promise.all(seasons.map(async season => {
       try { return { season, doc: await getDoc<RostersFile>(`leagues/fbawc/S${season}/rosters.json`) }; } catch { return null; }
     })).then(list => { if (live) setWcRosters(list.filter((x): x is { season: number; doc: RostersFile } => x !== null)); });
@@ -90,9 +90,7 @@ export function RetirementTribute({ retirees, place, players, onClose }: {
     const linked = hall.data ? linkHallByName(hall.data, players) : null;
     const rows = retirees.map(r => {
       const bio = bios.data?.bios.find(b => b.playerId === r.playerId) ?? null;
-      const callUps: WcCallUp[] = (wcRosters ?? []).flatMap(({ season, doc }) => Object.entries(doc.teams)
-        .filter(([, es]) => es.some(e => e.playerId === r.playerId))
-        .map(([teamId]) => ({ season, country: wcTeams.data?.teams.find(t => t.teamId === teamId)?.name ?? teamId })));
+      const callUps = callUpsOf(wcRosters ?? [], wcTeams.data?.teams ?? [], r.playerId);
       const career = withCallUps(liveCareer(bio, r.playerId, fba.seasons!, linked, d2h.seasons ? { summaries: d2h.seasons, teams: d2Teams.teams } : undefined), callUps);
       // The award-count file can lag behind the bios, so the career's own honours count too.
       const base = awardTotals(r.playerId, counts.data ?? null, fba.seasons!);

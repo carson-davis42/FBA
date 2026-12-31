@@ -38,6 +38,22 @@ export interface TributeSubject { playerId: string; name: string; position: stri
 /** A season a player was on a national team's World Cup roster, with the country's name. */
 export interface WcCallUp { season: number; country: string }
 
+/** The first season whose World Cup call-ups are not in the bios. */
+export const WC_CALLUPS_FROM = 79;
+
+/** The seasons whose World Cup rosters to load: every one after the bios, up to the current season (so a future World Cup is picked up by itself). */
+export const wcSeasonsAfterBios = (currentSeason: number): number[] =>
+  Array.from({ length: Math.max(0, currentSeason - WC_CALLUPS_FROM + 1) }, (_, i) => WC_CALLUPS_FROM + i);
+
+/** One player's call-ups in the loaded World Cup rosters, the country named by the team's name (the bios do the same). */
+export function callUpsOf(
+  rosters: { season: number; doc: { teams: Record<string, { playerId: string | null }[]> } }[], teamNames: { teamId: string; name: string }[], playerId: string,
+): WcCallUp[] {
+  return rosters.flatMap(({ season, doc }) => Object.entries(doc.teams)
+    .filter(([, es]) => es.some(e => e.playerId === playerId))
+    .map(([teamId]) => ({ season, country: teamNames.find(t => t.teamId === teamId)?.name ?? teamId })));
+}
+
 /**
  * The bios stop at S78, so later World Cup call-ups come from the World Cup rosters: a call-up for a country he already played for
  * extends that stint to the latest season, and one for a new country starts a stint.
