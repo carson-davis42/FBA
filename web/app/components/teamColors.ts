@@ -61,6 +61,7 @@ export const COLOR_ERAS: Record<string, { from: number; primary: string; seconda
   CHI: [
     { from: 45, primary: '#1A2333', secondary: '#B9BDBF' },
     { from: 49, ...TEAM_COLORS.CHI },
+    { from: 81, primary: '#F80214', secondary: '#61CAFB' },
   ],
   CIN: [
     { from: 45, primary: '#D9620A', secondary: '#1886FE' },
