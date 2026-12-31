@@ -124,6 +124,16 @@ describe('finishRookieRatings', () => {
     expect(doc<ReservesFile>(r, 'leagues/fbad2/S80/reserves.json').players.map(p => p.playerId)).toEqual(['p00098', ids[1], ids[2], ids[3], ids[4], ids[5]]);
   });
 
+  it('logs a cut on the drafting team for each unrated drafted player it takes off a roster', () => {
+    const r = ok(finish(withRatings({ [ids[0]]: 80 })));
+    const tx = doc<TransactionsFile>(r, 'leagues/fba/S80/transactions.json');
+    const cuts = tx.entries.filter(e => e.type === 'cut');
+    expect(cuts.map(e => e.teams)).toEqual([['T1'], ['T2']]);
+    expect(cuts[0].lines).toHaveLength(1);
+    expect(cuts[0].lines[0]).toMatch(/^Cut \w+-.+ \(unrated rookie, to the D2 draft pool\)$/);
+    expect(tx.entries.at(-1)?.type).toBe('drafted');
+  });
+
   it('with no ratings at all, everyone goes to the Reserves in rank order', () => {
     const r = ok(finish(base()));
     expect(doc<ReservesFile>(r, 'leagues/fbad2/S80/reserves.json').players.map(p => p.playerId)).toEqual(['p00098', ...ids]);
