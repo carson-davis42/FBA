@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { type BatchAction } from '../../engine/roster/batch';
 import { extendPlayer, extensionRoom } from '../../engine/roster/moves';
 import type { RosterState } from '../../engine/roster/state';
-import { MAX_AMOUNT, MAX_YEARS_RESIGN, payroll, RETIRE_AGE } from '../../engine/roster/rules';
+import { CAP, MAX_AMOUNT, MAX_YEARS_RESIGN, payroll, RETIRE_AGE, TRADE_CAP } from '../../engine/roster/rules';
 import { useSaving, type Versions } from '../api';
 import { commitMove, newBatchId } from '../roster/commit';
 import { PlayerName } from './PlayerName';
@@ -41,7 +41,7 @@ export function ExtendDialog({ state, teamId, playerId, onClose, versions, onQue
     <section className="card headed sign-panel edit-dialog" aria-label={`Extend ${name}`}>
       <h3>Extend <PlayerName id={playerId} name={name} /></h3>
       <p>Add one season: S{entry.contractEnd} → S{end} ({years} seasons remaining, including S{state.season}).</p>
-      <p className="muted">New pay takes effect immediately. Pay can decrease by up to $1 per season added; remaining seasons cannot exceed pay. The $8 maximum and $25 team cap apply.</p>
+      <p className="muted">New pay takes effect immediately. Pay can decrease by up to $1 per season added; remaining seasons cannot exceed pay. The $8 maximum applies, and payroll can go up to ${TRADE_CAP} (signings stop at ${CAP}).</p>
       <p className="muted">The contract cannot go beyond the season the player plays at age {RETIRE_AGE}; he retires after that season.</p>
       <div className="form-row">
         {most > 1 && (
@@ -53,7 +53,7 @@ export function ExtendDialog({ state, teamId, playerId, onClose, versions, onQue
         )}
         <label>Amount ($) <input type="number" min={Math.max(1, entry.contractAmount - added, years)} max={MAX_AMOUNT} step={1} value={amount} onChange={e => setAmount(e.target.value)} /></label>
       </div>
-      {result.ok ? <p>New payroll: ${payroll(result.state.fba.teams[teamId], state.season)} / $25</p>
+      {result.ok ? <p>New payroll: ${payroll(result.state.fba.teams[teamId], state.season)} / ${TRADE_CAP}</p>
         : <><ul className="problems">{result.problems.map(p => <li key={p}>{p}</li>)}</ul>{onQueue && <p className="muted">It can still go in the batch: other moves there (a release, a pay cut) may make it valid, and the batch is checked as a whole when you apply it.</p>}</>}
       {error && <p className="error">Save failed: {error}</p>}
       <div className="form-row">

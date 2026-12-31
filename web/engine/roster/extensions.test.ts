@@ -98,14 +98,17 @@ describe('contract extensions', () => {
   it('enforces the salary maximum and immediate team cap', () => {
     const tooMuch = extendPlayer(baseState(), { ...input, amount: 9 }, ctx);
     expect(tooMuch).toEqual({ ok: false, problems: ["Amount can't exceed $8"] });
-    expect(extendPlayer(baseState(), { teamId: 'CAR', playerId: 'p00007', amount: 4 }, ctx)).toEqual({ ok: false, problems: ['Payroll would be $26 (cap $25)'] });
+    // $25 now; $26 is fine (extensions may go to the $27 ceiling), $28 is not.
+    expect(extendPlayer(baseState(), { teamId: 'CAR', playerId: 'p00007', amount: 4 }, ctx).ok).toBe(true);
+    expect(extendPlayer(baseState(), { teamId: 'CAR', playerId: 'p00007', amount: 6 }, ctx)).toEqual({ ok: false, problems: ['Payroll would be $28 (cap $27)'] });
   });
 
-  it('keeps the $25 cap for extensions even when the team is legally above it', () => {
+  it('lets an extension take a team up to the $27 trade ceiling, not past it', () => {
     const state = baseState();
     state.fba.teams.BOS[1].contractAmount = 11; // BOS payroll $27
-    expect(extendPlayer(state, input, { ...ctx }).ok).toBe(false);
-    expect(extendPlayer(state, { ...input, amount: 8 }, ctx)).toEqual({ ok: false, problems: ['Payroll would be $27 (cap $25)'] });
+    expect(extendPlayer(state, input, { ...ctx }).ok).toBe(true);
+    state.fba.teams.BOS[1].contractAmount = 12; // BOS payroll $28
+    expect(extendPlayer(state, { ...input, amount: 8 }, ctx)).toEqual({ ok: false, problems: ['Payroll would be $28 (cap $27)'] });
   });
 
   it('requires an active contract on the selected team', () => {
