@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { marketRows } from '../../engine/roster/market';
 import { signPlayer, type SignInput } from '../../engine/roster/moves';
 import { isExpired, payroll } from '../../engine/roster/rules';
@@ -15,7 +15,9 @@ import { commitMove, newBatchId } from '../roster/commit';
 import { PlayerName } from './PlayerName';
 import { byName } from '../../engine/shared/teamAbbr';
 
-export function SignPanel({ state, teams, playerId, defaultTeam, onClose, versions, phase, interest }: {
+export function SignPanel({ state, teams, playerId, defaultTeam, onClose, versions, phase, interest, fbaRating = '' }: {
+  /** The FBA rating typed in the market list for a D2 player; it fills the rating box and follows later changes there. */
+  fbaRating?: string;
   state: RosterState; teams: TeamsFile; playerId: string; defaultTeam: string; onClose: () => void; versions: Versions; phase?: SeasonPhase;
   /** What the fit score reads about the player; without it the roster shows no fit breakdown. */
   interest?: InterestContext;
@@ -26,7 +28,8 @@ export function SignPanel({ state, teams, playerId, defaultTeam, onClose, versio
   const [teamId, setTeamId] = useState(defaultTeam);
   const [years, setYears] = useState(1);
   const [amount, setAmount] = useState(1);
-  const [rating, setRating] = useState('');
+  const [rating, setRating] = useState(fbaRating);
+  useEffect(() => { setRating(fbaRating); }, [fbaRating]);
   const [conflict, setConflict] = useState<SignInput['conflict']>('release');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
