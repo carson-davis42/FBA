@@ -134,11 +134,28 @@ describe('BoardTab', () => {
     fireEvent.change(within(dialog).getByLabelText('Search schools'), { target: { value: 'tex' } });
     expect(within(dialog).queryByRole('button', { name: 'Baylor' })).toBeNull();
     fireEvent.click(within(dialog).getByRole('button', { name: 'Texas' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add 1 projection' }));
     expect(runs.at(-1)).toMatchObject({ ok: true, label: 'Project Zion Carter to Texas' });
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.getByText((_, el) => !!el?.classList.contains('tag') && /^100% TEX/.test(el.textContent ?? ''))).toBeTruthy();
     fireEvent.click(button('Remove a TEX projection for Zion Carter'));
     expect(runs.at(-1)).toMatchObject({ ok: true, label: 'Remove a Texas projection for Zion Carter' });
+  });
+
+  it('adds several projections for one player at once, a school clicked twice counting twice', () => {
+    const runs: RecruitingResult[] = [];
+    render(<Harness initial={collegeClassState()} runs={runs} />);
+    fireEvent.click(button('Add a projection for Zion Carter'));
+    const dialog = screen.getByRole('dialog', { name: 'Project Zion Carter' });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Texas' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Baylor' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Texas' }));
+    expect(runs).toHaveLength(0);
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Add 3 projections' }));
+    expect(runs).toHaveLength(1);
+    expect(runs[0]).toMatchObject({ ok: true, label: 'Project Zion Carter to Texas, Baylor (3 projections)' });
+    expect(screen.getByText((_, el) => !!el?.classList.contains('tag') && /^67% TEX/.test(el.textContent ?? ''))).toBeTruthy();
+    expect(screen.getByText((_, el) => !!el?.classList.contains('tag') && /^33% BAY/.test(el.textContent ?? ''))).toBeTruthy();
   });
 
   it('lists the other schools best fit first, tagged with what they need at his position', () => {

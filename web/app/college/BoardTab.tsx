@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  addProjection, commit, commitPreview, decommit, heldSpot, projectionShares, reaffirm, removeProjection, uncommitted,
+  addProjections, commit, commitPreview, decommit, heldSpot, projectionShares, reaffirm, removeProjection, uncommitted,
 } from '../../engine/college/recruiting';
 import { collegeName, playsThisSeason, schoolAbbr, schoolName, type RecruitingResult, type RecruitingState } from '../../engine/college/state';
 import { fillWalkOns, openSpots, walkOnProblem } from '../../engine/college/walkOns';
@@ -185,9 +185,8 @@ export function BoardTab({ state, saving, onRun, rng = Math.random, success = nu
       {picking && picked && (
         <SchoolPicker
           state={state} prospect={picked} mode={picking.mode} saving={saving} success={success} onClose={() => setPicking(null)}
-          onPick={teamId => run(picking.mode === 'project'
-            ? addProjection(state, picked.playerId, teamId)
-            : commit(state, picked.playerId, teamId, { batchId: newBatchId() }))}
+          onPick={teamId => run(commit(state, picked.playerId, teamId, { batchId: newBatchId() }))}
+          onProject={teamIds => run(addProjections(state, picked.playerId, teamIds))}
         />
       )}
       <div className="card">
@@ -216,11 +215,13 @@ export function BoardTab({ state, saving, onRun, rng = Math.random, success = nu
 }
 
 /** Picks a school: every school by conference (projected schools first when committing). Committing shows who holds the spot first. */
-function SchoolPicker({ state, prospect, mode, saving, success, onPick, onClose }: {
+function SchoolPicker({ state, prospect, mode, saving, success, onPick, onProject, onClose }: {
   state: RecruitingState; prospect: Prospect; mode: 'project' | 'commit'; saving: boolean; success: ReadonlyMap<string, SchoolSuccess> | null;
-  onPick: (teamId: string) => void; onClose: () => void;
+  onPick: (teamId: string) => void; onProject: (teamIds: string[]) => void; onClose: () => void;
 }) {
   const [query, setQuery] = useState('');
+  // Projecting takes several at once: each click adds one (a school clicked twice counts twice), and one button saves them all.
+  const [pending, setPending] = useState<string[]>([]);
   const [chosen, setChosen] = useState<string | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
@@ -251,9 +252,10 @@ function SchoolPicker({ state, prospect, mode, saving, success, onPick, onClose 
     return (
       <button
         key={t.teamId} type="button" className={`chip fit-chip${chosen === t.teamId ? ' on' : ''}`} disabled={saving} aria-label={t.name} title={detail}
-        onClick={() => (mode === 'project' ? onPick(t.teamId) : setChosen(t.teamId))}
+        onClick={() => (mode === 'project' ? setPending(p => [...p, t.teamId]) : setChosen(t.teamId))}
       >
         <TeamMark team={t} season={state.season} size={18} silent />{t.name}
+        {mode === 'project' && pending.includes(t.teamId) && <span className="success-tag">×{pending.filter(x => x === t.teamId).length}</span>}
         <span className={`need-tag need-${f.need.kind}`}>{label}</span>
         {f.success && <span className="success-tag">{f.success.score}</span>}
       </button>
@@ -281,6 +283,23 @@ function SchoolPicker({ state, prospect, mode, saving, success, onPick, onClose 
           </p>
           <div className="chips">{rest.map(schoolButton)}</div>
         </>
+      )}
+      {mode === 'project' && (
+        <div className="picker-preview">
+          <span className="shares">
+            {pending.length === 0 ? <span className="muted">Click schools to add several projections, then save them together.</span>
+              : [...new Set(pending)].map(id => (
+                <span key={id} className="tag">
+                  {`${pending.filter(x => x === id).length}× ${schoolAbbr(state, id)}`}
+                  <button type="button" className="tag-x" aria-label={`Take back a ${schoolAbbr(state, id)} projection`}
+                    onClick={() => setPending(p => { const i = p.lastIndexOf(id); return [...p.slice(0, i), ...p.slice(i + 1)]; })}>−</button>
+                </span>
+              ))}
+          </span>
+          <button type="button" className="btn primary" disabled={pending.length === 0 || saving} onClick={() => onProject(pending)}>
+            {pending.length === 1 ? 'Add 1 projection' : `Add ${pending.length} projections`}
+          </button>
+        </div>
       )}
       {preview && (
         <div className="picker-preview">

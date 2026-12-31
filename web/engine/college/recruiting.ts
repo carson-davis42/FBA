@@ -186,6 +186,22 @@ export function addProjection(state: RecruitingState, playerId: string, teamId: 
   return { ok: true, state: { ...state, recruiting }, changed: ['recruiting'], label: `Project ${check.name} to ${check.school}` };
 }
 
+/** Several projections for one player in a single move (a school listed twice counts twice); nothing changes unless every one is allowed. */
+export function addProjections(state: RecruitingState, playerId: string, teamIds: string[]): RecruitingResult {
+  if (teamIds.length === 0) return recruitingFail(['Choose at least one school']);
+  let current = state;
+  const schools: string[] = [];
+  let name = '';
+  for (const teamId of teamIds) {
+    const r = addProjection(current, playerId, teamId);
+    if (!r.ok) return r;
+    current = r.state;
+    if (!schools.includes(schoolName(state, teamId))) schools.push(schoolName(state, teamId));
+    name = collegeName(state.players, playerId);
+  }
+  return { ok: true, state: current, changed: ['recruiting'], label: `Project ${name} to ${schools.join(', ')}${teamIds.length > schools.length ? ` (${teamIds.length} projections)` : ''}` };
+}
+
 export function removeProjection(state: RecruitingState, playerId: string, teamId: string): RecruitingResult {
   const check = boardCheck(state, playerId, teamId);
   if (!check.ok) return check;
