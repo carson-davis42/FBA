@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { isLeagueId, LEAGUE_LABEL } from '../../engine/shared/leagues';
 import { playerRows, type PlayerRow } from '../../engine/shared/playerRows';
 import { teamsInSeason } from '../../engine/shared/teams';
-import type { CalendarFile, FreeAgent, FreeAgentsFile, LeagueId, MetaFile, PlayersFile, Position, QualifyingFile, ResultsFile, RostersFile, Team, TeamsFile, WorldCupFile } from '../../engine/shared/types';
+import type { CalendarFile, D2FbaRatingsFile, FreeAgent, FreeAgentsFile, LeagueId, MetaFile, PlayersFile, Position, QualifyingFile, ResultsFile, RostersFile, Team, TeamsFile, WorldCupFile } from '../../engine/shared/types';
 import { docFailure, docSettled, useDoc } from '../api';
 import { PageHeader } from '../components/PageHeader';
 import { PlayerName } from '../components/PlayerName';
@@ -49,6 +49,17 @@ const value = (r: PlayerRow, key: string, teamName: (id: string) => string): Sor
 export const FREE_AGENT_TEAM: Team = { ...FBA_EMBLEM, teamId: 'FA', name: 'Free agents', abbr: 'FA' };
 
 /** The free agents the Players tab lists: everyone in the pool with an FBA rating, rookies included (an unrated rookie waits for his rating). */
+/** The stand-in team of a D2 player the commissioner has given an FBA rating on the free-agency list: unsigned, but ranked among the FBA players. */
+export const D2_PROSPECT_TEAM: Team = { ...FBA_EMBLEM, teamId: 'D2', name: 'D2 players (unsigned)', abbr: 'D2' };
+
+/** D2 players with a typed FBA rating, as rows the Players tab ranks with the rest (those already on an FBA roster or in the pool are listed there). */
+export function d2Prospects(d2: RostersFile | undefined, ratings: Record<string, number> | undefined, taken: Set<string>): FreeAgent[] {
+  if (!d2 || !ratings) return [];
+  return Object.values(d2.teams).flat().flatMap(e =>
+    e.playerId && ratings[e.playerId] !== undefined && !taken.has(e.playerId)
+      ? [{ playerId: e.playerId, position: e.position, age: e.age, rating: ratings[e.playerId], rookie: false, note: '' } satisfies FreeAgent] : []);
+}
+
 export function listedFreeAgents(pool: FreeAgent[]): FreeAgent[] {
   return pool.filter(p => !p.rookie || p.rating !== null);
 }
@@ -62,10 +73,12 @@ interface PlayersData {
   players: PlayersFile;
   /** FBA only: the free agents to list after the rostered players. */
   freeAgents?: FreeAgent[];
+  /** FBA only: D2 players with a typed FBA rating, ranked as if signed. */
+  d2Rated?: FreeAgent[];
 }
 
 /** Filters, sorting and the table for one league's loaded season. */
-function PlayersView({ league, season, teams: teamsFile, rosters, results, players, freeAgents = [] }: PlayersData) {
+function PlayersView({ league, season, teams: teamsFile, rosters, results, players, freeAgents = [], d2Rated = [] }: PlayersData) {
   const [teamId, setTeamId] = useState('');
   const [pos, setPos] = useState<Position | ''>('');
   const [q, setQ] = useState('');
@@ -76,9 +89,13 @@ function PlayersView({ league, season, teams: teamsFile, rosters, results, playe
       playerId: p.playerId, name: players.players[p.playerId]?.name ?? 'Unnamed', teamId: FREE_AGENT_TEAM.teamId, position: p.position, rating: p.rating, age: p.age,
       gp: 0, pts: 0, ppg: null, contractAmount: null, contractEnd: null, classYear: null, stars: null,
     }));
-    return [...rostered, ...free].sort(byDefault);
-  }, [league, rosters, results, players, freeAgents]);
-  const teamList = useMemo(() => (freeAgents.length > 0 ? [...teamsFile.teams, FREE_AGENT_TEAM] : teamsFile.teams), [teamsFile.teams, freeAgents.length]);
+    const d2: PlayerRow[] = d2Rated.filter(p => !done.has(p.playerId)).map(p => ({
+      playerId: p.playerId, name: players.players[p.playerId]?.name ?? 'Unnamed', teamId: D2_PROSPECT_TEAM.teamId, position: p.position, rating: p.rating, age: p.age,
+      gp: 0, pts: 0, ppg: null, contractAmount: null, contractEnd: null, classYear: null, stars: null,
+    }));
+    return [...rostered, ...free, ...d2].sort(byDefault);
+  }, [league, rosters, results, players, freeAgents, d2Rated]);
+  const teamList = useMemo(() => [...teamsFile.teams, ...(freeAgents.length > 0 ? [FREE_AGENT_TEAM] : []), ...(d2Rated.length > 0 ? [D2_PROSPECT_TEAM] : [])], [teamsFile.teams, freeAgents.length, d2Rated.length]);
   const teamName = useMemo(() => {
     const m = new Map(teamList.map(t => [t.teamId, t.name]));
     return (id: string) => m.get(id) ?? id;
@@ -138,7 +155,7 @@ function PlayersView({ league, season, teams: teamsFile, rosters, results, playe
           <tbody>
             {rows.map((r, i) => {
               const team = teamList.find(t => t.teamId === r.teamId);
-              const isFa = r.teamId === FREE_AGENT_TEAM.teamId;
+              const isFa = r.teamId === FREE_AGENT_TEAM.teamId || r.teamId === D2_PROSPECT_TEAM.teamId;
               const to = isFa ? undefined : `/league/${league}/team/${r.teamId}`;
               return (
                 <tr key={r.playerId}>
@@ -172,11 +189,15 @@ function ProLoader({ league }: { league: 'fba' | 'fbad2' }) {
   const resultsDoc = useDoc<ResultsFile>(season === undefined ? null : `leagues/${league}/S${season}/results.json`);
   const playersDoc = useDoc<PlayersFile>('players.json');
   const faDoc = useDoc<FreeAgentsFile>(season === undefined || league !== 'fba' ? null : `leagues/fba/S${season}/freeAgents.json`);
+  const d2Season = meta?.rosterSeason.fbad2;
+  const d2Doc = useDoc<RostersFile>(league !== 'fba' || d2Season === undefined ? null : `leagues/fbad2/S${d2Season}/rosters.json`);
+  const typedDoc = useDoc<D2FbaRatingsFile>(season === undefined || league !== 'fba' ? null : `leagues/fba/S${season}/d2FbaRatings.json`);
   const teams = useMemo(() => (rawTeams && season !== undefined ? teamsInSeason(rawTeams, season) : undefined), [rawTeams, season]);
   const failure = teamsError ?? docFailure(rosterDoc) ?? docFailure(playersDoc) ?? docFailure(resultsDoc) ?? docFailure(faDoc);
   if (failure) return <p className="error">Couldn't load players: {failure.message}</p>;
   if (!teams || season === undefined || !rosterDoc.data || !playersDoc.data || !(resultsDoc.missing || resultsDoc.data) || (league === 'fba' && !docSettled(faDoc))) return <p className="muted">Loading…</p>;
-  return <PlayersView league={league} season={season} teams={teams} rosters={rosterDoc.data} results={resultsDoc.missing ? null : resultsDoc.data ?? null} players={playersDoc.data} freeAgents={faDoc.data ? listedFreeAgents(faDoc.data.players) : []} />;
+  return <PlayersView league={league} season={season} teams={teams} rosters={rosterDoc.data} results={resultsDoc.missing ? null : resultsDoc.data ?? null} players={playersDoc.data} freeAgents={faDoc.data ? listedFreeAgents(faDoc.data.players) : []}
+    d2Rated={league === 'fba' ? d2Prospects(d2Doc.data, typedDoc.data?.ratings, new Set(faDoc.data?.players.map(p => p.playerId))) : []} />;
 }
 
 function JcLoader() {

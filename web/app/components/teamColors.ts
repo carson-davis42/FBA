@@ -117,6 +117,10 @@ export const COLOR_ERAS: Record<string, { from: number; primary: string; seconda
     { from: 51, ...TEAM_COLORS.OAK },
     { from: 80, primary: '#0B7A3E', secondary: '#F5B800' },
   ],
+  NY: [
+    { from: 63, ...TEAM_COLORS.NY },
+    { from: 81, primary: '#012C7D', secondary: '#0052EE' },
+  ],
   OV: [
     { from: 41, primary: '#6B0417', secondary: '#166C6E' },
     { from: 70, ...TEAM_COLORS.OV },

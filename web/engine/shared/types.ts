@@ -1463,6 +1463,10 @@ export type TrimKeptFile = z.infer<typeof TrimKeptFile>;
 export const ExtendPassedFile = z.object({ league: z.literal('fba'), season: int, passed: z.array(playerId) }).strict();
 export type ExtendPassedFile = z.infer<typeof ExtendPassedFile>;
 
+/** leagues/fba/S<n>/d2FbaRatings.json: the FBA rating the commissioner typed for a D2 player on the free-agency list. */
+export const D2FbaRatingsFile = z.object({ league: z.literal('fba'), season: int, ratings: z.record(playerId, int.min(1).max(99)) }).strict();
+export type D2FbaRatingsFile = z.infer<typeof D2FbaRatingsFile>;
+
 export const ExpansionPick = z.object({
   n: int.positive(), teamId: z.string().min(1), fromTeamId: z.string().min(1), playerId, position: Position,
 }).strict();
